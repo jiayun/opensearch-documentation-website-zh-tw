@@ -3,7 +3,6 @@ layout: default
 title: Azure
 parent: Supported log types
 nav_order: 29
-canonical_url: https://docs.opensearch.org/latest/security-analytics/log-types-reference/azure/
 ---
 
 # Azure log type

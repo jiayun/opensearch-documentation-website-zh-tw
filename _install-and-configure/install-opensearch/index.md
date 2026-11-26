@@ -10,20 +10,19 @@ redirect_from:
   - /opensearch/install/important-settings/
   - /opensearch/install/index/
   - /install-and-configure/install-opensearch/
-canonical_url: https://docs.opensearch.org/latest/install-and-configure/install-opensearch/index/
 ---
 
 # 安裝 OpenSearch
 
-您可以使用 Docker、Helm、OpenSearch Kubernetes Operator、tarball、RPM、Debian 套件、Ansible 或在 Windows 上安裝 OpenSearch。每種方法都要求在您的主機上[開啟特定連接埠](#network-requirements)並設定[重要設定](#important-settings)。
+您可以使用 Docker、Helm、OpenSearch Kubernetes Operator、tarball、RPM、Debian 套件或 Ansible 安裝 OpenSearch，也可以在 Windows 上安裝。每種方法都需要在您的主機上[開放特定連接埠](#network-requirements)，並設定[重要設定](#important-settings)。
 
-若要在您的電腦上嘗試 OpenSearch，請參閱 [安裝快速入門]({{site.url}}{{site.baseurl}}/getting-started/quickstart/)。
+若要在您的電腦上試用 OpenSearch，請參閱[安裝快速入門]({{site.url}}{{site.baseurl}}/getting-started/quickstart/)。
 
-關於作業系統相容性，請參閱 [相容的作業系統]({{site.url}}{{site.baseurl}}/install-and-configure/os-comp/)。
+如需作業系統相容性資訊，請參閱[相容的作業系統]({{site.url}}{{site.baseurl}}/install-and-configure/os-comp/)。
 
 ## 安裝步驟
 
-安裝步驟根據部署方法而有所不同。如需針對您的部署方式的步驟，請參閱以下安裝指南：
+安裝步驟依部署方法而異。如需您的部署方式專屬的步驟，請參閱下列安裝指南：
 
 - [Docker]({{site.url}}{{site.baseurl}}/install-and-configure/install-opensearch/docker/)
 - [OpenSearch Kubernetes Operator]({{site.url}}{{site.baseurl}}/install-and-configure/install-opensearch/operator/)
@@ -34,39 +33,40 @@ canonical_url: https://docs.opensearch.org/latest/install-and-configure/install-
 - [Ansible playbook]({{site.url}}{{site.baseurl}}/install-and-configure/install-opensearch/ansible/)
 - [Windows]({{site.url}}{{site.baseurl}}/install-and-configure/install-opensearch/windows/)
 
-## 準備用於正式環境的叢集
+## 為生產環境準備叢集
 
-[安裝快速入門]({{site.url}}{{site.baseurl}}/getting-started/quickstart/)與大多數指南中的預設安裝程序會建立使用示範安全性組態的叢集。示範組態使用自我簽署的示範憑證，並為內部使用者設定已知的密碼，因此僅供測試使用。在正式環境中使用叢集之前，請完成下列工作：
+[安裝快速入門]({{site.url}}{{site.baseurl}}/getting-started/quickstart/)以及大多數指南中的預設安裝所建立的叢集，都會使用示範安全性組態。示範組態使用自我簽署的示範憑證，且內部使用者使用已知的密碼，因此僅適用於測試。在生產環境中使用叢集之前，請完成下列工作：
 
-- 將示範憑證替換為由您自己的憑證授權單位簽發的憑證。如需詳細資訊，請參閱[設定 TLS 憑證]({{site.url}}{{site.baseurl}}/security/configuration/tls/)。
+- 將示範憑證替換為由您自己的憑證授權單位核發的憑證。如需詳細資訊，請參閱[設定 TLS 憑證]({{site.url}}{{site.baseurl}}/security/configuration/tls/)。
 - 設定使用者的驗證方式。您可以使用 Security 外掛程式的內部使用者資料庫，或連接外部身分識別提供者以進行單一登入，例如 [SAML]({{site.url}}{{site.baseurl}}/security/authentication-backends/saml/)、[OpenID Connect]({{site.url}}{{site.baseurl}}/security/authentication-backends/openid-connect/) 或 [LDAP]({{site.url}}{{site.baseurl}}/security/authentication-backends/ldap/)。如需詳細資訊，請參閱[設定安全性後端]({{site.url}}{{site.baseurl}}/security/configuration/configuration/)。
-- 將使用者或身分識別提供者提供的後端角色對應至授予叢集存取權的角色。如需詳細資訊，請參閱[定義使用者與角色]({{site.url}}{{site.baseurl}}/security/access-control/users-roles/)。
-- 更換示範內部使用者的預設密碼，或移除您不需要的使用者。如需詳細資訊，請參閱[示範組態密碼]({{site.url}}{{site.baseurl}}/security/configuration/passwords/#demo-configuration-passwords)。
-- 在每部主機上設定[重要設定](#important-settings)。
-- 執行多個節點，包括專用叢集管理員節點，讓叢集在節點故障時仍可維持可用。如需詳細資訊，請參閱[建立叢集]({{site.url}}{{site.baseurl}}/tuning-your-cluster/creating-a-cluster/)。
+- 將使用者或您的身分識別提供者所提供的後端角色，對應至授予叢集存取權的角色。如需詳細資訊，請參閱[定義使用者和角色]({{site.url}}{{site.baseurl}}/security/access-control/users-roles/)。
+- 替換示範內部使用者的預設密碼，或移除您不需要的使用者。如需詳細資訊，請參閱[示範組態密碼]({{site.url}}{{site.baseurl}}/security/configuration/passwords/#demo-configuration-passwords)。
+- 在每一台主機上設定[重要設定](#important-settings)。
+- 執行多個節點（包括專用的叢集管理員節點），讓叢集在節點故障時仍可使用。如需詳細資訊，請參閱[建立叢集]({{site.url}}{{site.baseurl}}/tuning-your-cluster/creating-a-cluster/)。
 - 使用快照備份您的資料。如需詳細資訊，請參閱[快照]({{site.url}}{{site.baseurl}}/tuning-your-cluster/availability-and-recovery/snapshots/index/)。
 
 如需更多安全性建議，請參閱 [OpenSearch 安全性最佳實務]({{site.url}}{{site.baseurl}}/security/configuration/best-practices/)。
 
 ## 檔案系統建議
 
-在生產環境的工作流程中，請避免使用網路檔案系統作為節點儲存空間。使用網路檔案系統作為節點儲存空間可能會因為網路狀況（如延遲或吞吐量受限）或讀寫速度等因素，導致叢集出現效能問題。只要可能，您應該使用安裝在主機上的固態硬碟 (SSD) 作為節點儲存空間。
+在生產工作流程中，請避免使用網路檔案系統作為節點儲存空間。使用網路檔案系統作為節點儲存空間，可能會因網路狀況（例如延遲或輸送量受限）或讀寫速度等因素，導致叢集發生效能問題。請盡可能使用安裝在主機上的固態硬碟（SSD）作為節點儲存空間。
 
 ## Java 相容性
 
-Linux 版 OpenSearch 發行版會在 `jdk` 目錄中隨附相容的 [Adoptium JDK](https://adoptium.net/) Java 版本。若要找出 JDK 版本，請執行 `./jdk/bin/java -version`。例如，OpenSearch 1.0.0 tarball 隨附 Java 15.0.1+9（非 LTS），OpenSearch 1.3.0 隨附 Java 11.0.14.1+1（LTS），而 OpenSearch 2.0.0 隨附 Java 17.0.2+8（LTS）。OpenSearch 已使用所有相容的 Java 版本進行測試。
+適用於 Linux 的 OpenSearch 發行版本會在 `jdk` 目錄中隨附相容的 [Adoptium JDK](https://adoptium.net/) 版本 Java。若要查看 JDK 版本，請執行 `./jdk/bin/java -version`。例如，OpenSearch 1.0.0 tarball 隨附 Java 15.0.1+9（非 LTS），OpenSearch 1.3.0 隨附 Java 11.0.14.1+1（LTS），而 OpenSearch 2.0.0 隨附 Java 17.0.2+8（LTS）。OpenSearch 已使用所有相容的 Java 版本進行測試。
 
-OpenSearch 版本 | 相容的 Java 版本 | 隨附的 Java 版本
+OpenSearch 版本 | 相容的 Java 版本 | 最新版本中隨附的 Java 版本
 :---------- | :-------- | :-----------
 1.0--1.2.x    | 11, 15     | 15.0.1+9
 1.3.x          | 8, 11, 14  | 11.0.25+9
 2.0.0--2.11.x    | 11, 17     | 17.0.2+8
-2.12.0+        | 11, 17, 21 | 21.0.12.1+1
-3.2.0+        | 21, 24 | 24.0.2+12
-3.5.0+        | 21, 25 | 25.0.2+10
-3.6.1+        | 21, 25, 26 | 25.0.4.1+1
+2.12.0--2.19.x        | 11, 17, 21 | 21.0.13+9
+3.0.0--3.1.x        | 21 | 21.0.7+6
+3.2.0--3.3.x        | 21, 24 | 24.0.2+12
+3.4.0--3.6.0   | 21, 25 | 25.0.2+10
+3.7.0--3.10.x  | 21, 25, 26 | 25.0.5.1+2
 
-若要使用不同的 Java 安裝，請將 `OPENSEARCH_JAVA_HOME` 或 `JAVA_HOME` 環境變數設為 Java 安裝位置。例如：
+若要使用不同的 Java 安裝，請將 `OPENSEARCH_JAVA_HOME` 或 `JAVA_HOME` 環境變數設定為 Java 的安裝位置。例如：
 
 ```bash
 export OPENSEARCH_JAVA_HOME=/path/to/opensearch-{{site.opensearch_version}}/jdk
@@ -79,125 +79,166 @@ OpenSearch 元件需要開放下列 TCP 連接埠。
 
 連接埠號碼 | OpenSearch 元件
 :--- | :--- 
-443 | AWS OpenSearch Service 中啟用傳輸中加密 (TLS) 的 OpenSearch Dashboards
+443 | AWS OpenSearch Service 中使用傳輸中加密（TLS）的 OpenSearch Dashboards
 5601 | OpenSearch Dashboards
 9200 | OpenSearch REST API
 9300 | 節點通訊與傳輸（內部）、跨叢集搜尋
 
-不會使用任何 UDP 連接埠。
+不使用任何 UDP 連接埠。
 {: .note}
 
 ## 重要設定
 
-對於在 Linux 上執行的生產工作負載，請確認 [Linux 設定](https://www.kernel.org/doc/Documentation/sysctl/vm.txt) `vm.max_map_count` 至少設為 `262144`。
+下列設定適用於每一台執行 OpenSearch 的 Linux 主機。部分安裝方法會為您設定這些值，如各節所述。[Java 堆積大小](#java-heap-size)設定也適用於 Windows。
 
-即使您使用 Docker 映像，也請在主機機器上設定此值。若要檢查目前的值，請執行下列命令：
+如果 OpenSearch 繫結至非迴路位址（例如使用 `network.host: 0.0.0.0`），除非 `discovery.type` 設為 `single-node`，否則 OpenSearch 會在啟動時執行啟動程序檢查（bootstrap checks）。如果 `vm.max_map_count`、Java 堆積大小或檔案描述元限制不符合本節的需求，或 `bootstrap.memory_lock` 為 `true` 但 OpenSearch 無法鎖定記憶體，OpenSearch 將無法啟動。
+
+### `vm.max_map_count`
+
+對於在 Linux 上執行的生產工作負載，請確保 [Linux 設定](https://www.kernel.org/doc/Documentation/sysctl/vm.txt) `vm.max_map_count` 至少設為 `262144`。
+
+RPM 與 Debian 套件在安裝時，會使用 `/usr/lib/sysctl.d/opensearch.conf` 檔案將 `vm.max_map_count` 設為 `262144`。Helm 套件（chart）與 OpenSearch Kubernetes Operator 可以使用 init 容器設定此值。若使用其他安裝方法，請手動設定此值。
+
+即使您使用 Docker 映像檔，也請在主機上設定此值。若要檢查目前的值，請執行下列命令：
 
 ```bash
 cat /proc/sys/vm/max_map_count
 ```
 {% include copy.html %}
 
-若要提高此值，請將下列這一行加入 `/etc/sysctl.conf`：
+若要增加此值，請將下列這一行新增至 `/etc/sysctl.conf`：
 
 ```
 vm.max_map_count=262144
 ```
 {% include copy.html %}
 
-然後重新載入設定：
+接著重新載入設定：
 
 ```bash
 sudo sysctl -p
 ```
 {% include copy.html %}
 
-對於 Windows 工作負載，請在 Docker Desktop WSL 發行版中設定 `vm.max_map_count`。首先，在該發行版中開啟 shell：
+若為 Windows 工作負載，請在 Docker Desktop WSL 發行版本中設定 `vm.max_map_count`。首先，在該發行版本中開啟 shell：
 
 ```bash
 wsl -d docker-desktop
 ```
 {% include copy.html %}
 
-然後設定此值：
+接著設定此值：
 
 ```bash
 sysctl -w vm.max_map_count=262144
 ```
 {% include copy.html %}
 
-[範例 `docker-compose.yml`]({{site.url}}{{site.baseurl}}/install-and-configure/install-opensearch/docker/#sample-docker-composeyml) 檔案也包含幾項關鍵設定：
+### 記憶體鎖定
 
-- `bootstrap.memory_lock=true`
+記憶體置換（swapping）可能大幅降低效能與穩定性，因此請確保在生產環境叢集上，OpenSearch 的堆積（heap）絕不會被置換到磁碟。若要將堆積鎖定在記憶體中，請在 `opensearch.yml` 中將 `bootstrap.memory_lock` 設為 `true`，並允許執行 OpenSearch 的使用者鎖定無限量的記憶體。設定記憶體鎖定限制的方式取決於安裝方法：
 
-  停用置換（連同 `memlock`）。置換可能會大幅降低效能與穩定性，因此您應確保在生產叢集上停用此功能。
+- 若您使用 Docker，[範例 `docker-compose.yml`]({{site.url}}{{site.baseurl}}/install-and-configure/install-opensearch/docker/#sample-docker-composeyml) 檔案會設定 `bootstrap.memory_lock=true`，並將 `memlock` ulimits 設為 `-1`（無限制）。
+- 若您從 RPM 或 Debian 套件安裝 OpenSearch，`opensearch` systemd 服務不會設定記憶體鎖定限制。若要新增此限制，請執行 `sudo systemctl edit opensearch` 並加入以下幾行：
 
-  啟用 `bootstrap.memory_lock` 設定會使 JVM 保留其所需的任何記憶體。[Java SE Hotspot VM Garbage Collection Tuning Guide](https://docs.oracle.com/javase/9/gctuning/other-considerations.htm#JSGCT-GUID-B29C9153-3530-4C15-9154-E74F44E3DAD9) 記載了預設 1 GB 的 Class Metadata 原生記憶體保留量。再加上 Java 堆積，在記憶體少於這些需求的 VM 上，可能會因原生記憶體不足而導致錯誤。為避免錯誤，請使用 `-XX:CompressedClassSpaceSize` 或 `-XX:MaxMetaspaceSize` 限制保留的記憶體大小，並設定 Java 堆積的大小，以確保您有足夠的系統記憶體。
+  ```
+  [Service]
+  LimitMEMLOCK=infinity
+  ```
+  {% include copy.html %}
 
-- `OPENSEARCH_JAVA_OPTS=-Xms512m -Xmx512m`
+  接著執行 `sudo systemctl restart opensearch` 以重新啟動 OpenSearch。
 
-  設定 Java 堆積的大小（我們建議設為系統 RAM 的一半）。
-  
- OpenSearch 的堆積記憶體配置預設為 `-Xms1g -Xmx1g`，其優先順序高於使用百分比標記法（`-XX:MinRAMPercentage`、`-XX:MaxRAMPercentage`）指定的組態。例如，如果您設定 `OPENSEARCH_JAVA_OPTS=-XX:MinRAMPercentage=30 -XX:MaxRAMPercentage=70`，預先定義的 `-Xms1g -Xmx1g` 值將覆寫這些設定。使用 `OPENSEARCH_JAVA_OPTS` 定義記憶體配置時，請務必使用 `-Xms` 與 `-Xmx` 標記法。
+- 若您從 tarball 安裝 OpenSearch，請在 `/etc/security/limits.conf` 中設定限制，如[設定 tarball 安裝的限制](#setting-limits-for-tarball-installations)中所述。
+
+或者，您也可以執行 `sudo swapoff -a` 來停用主機上的記憶體置換。
+
+啟用記憶體鎖定時，JVM 會在啟動時保留其所需的所有記憶體。[Java SE HotSpot VM 垃圾回收調校指南](https://docs.oracle.com/javase/9/gctuning/other-considerations.htm#JSGCT-GUID-B29C9153-3530-4C15-9154-E74F44E3DAD9)記載，預設會為類別中繼資料保留 1 GB（gigabyte）的原生記憶體。在記憶體有限的 VM 上，此保留空間加上 Java 堆積可能會耗盡原生記憶體並導致錯誤。為避免錯誤，請使用 `-XX:CompressedClassSpaceSize` 或 `-XX:MaxMetaspaceSize` 限制保留的記憶體大小，並確保主機有足夠的記憶體供 Java 堆積使用。
+
+### Java 堆積大小
+
+OpenSearch 預設使用 1 GB 的 Java 堆積（`-Xms1g -Xmx1g`）。我們建議將堆積大小設為系統 RAM 的一半。請將初始堆積大小（`-Xms`）與最大堆積大小（`-Xmx`）設為相同的值。您可以在下列任一位置設定堆積大小：
+
+- OpenSearch 組態目錄中的 `jvm.options` 檔案（tarball 與 Windows 安裝為 `config/`，RPM 與 Debian 安裝為 `/etc/opensearch/`）。
+- `OPENSEARCH_JAVA_OPTS` 環境變數，例如 `OPENSEARCH_JAVA_OPTS="-Xms4g -Xmx4g"`。範例 `docker-compose.yml` 檔案即使用此變數。
+
+預設的 `-Xms1g -Xmx1g` 值優先於以百分比表示法（`-XX:MinRAMPercentage`、`-XX:MaxRAMPercentage`）指定的堆積大小。例如，若您設定 `OPENSEARCH_JAVA_OPTS=-XX:MinRAMPercentage=30 -XX:MaxRAMPercentage=70`，OpenSearch 仍會使用 1 GB 的堆積。若要設定堆積大小，請使用 `-Xms` 與 `-Xmx` 表示法。
 {: .note}
 
-- `nofile 65536`
-
-  為 OpenSearch 使用者設定 65536 個開啟檔案的上限。
-
-請勿在多個位置宣告相同的 JVM 選項，因為這可能導致非預期的行為，或使 OpenSearch 服務無法啟動。如果您使用環境變數（例如 `OPENSEARCH_JAVA_OPTS=-Xms3g -Xmx3g`）宣告 JVM 選項，則應將 `config/jvm.options` 中對該 JVM 選項的任何參照註解掉。反之，如果您在 `config/jvm.options` 中定義 JVM 選項，則不應使用環境變數定義這些 JVM 選項。
+請勿在多個位置宣告相同的 JVM 選項，否則可能導致非預期的行為，或使 OpenSearch 服務無法啟動。若您使用環境變數（例如 `OPENSEARCH_JAVA_OPTS=-Xms3g -Xmx3g`）宣告 JVM 選項，請將 `jvm.options` 中對該 JVM 選項的所有參照註解掉。反之，若您在 `jvm.options` 中定義 JVM 選項，則請勿再使用環境變數定義這些 JVM 選項。
 {: .note}
 
-## 重要系統屬性
+### 檔案描述元
 
-OpenSearch 有許多系統屬性（列於下表），您可以使用 `-D` 命令列參數表示法在 `config/jvm.options` 或 `OPENSEARCH_JAVA_OPTS` 中指定這些屬性。
+OpenSearch 要求執行它的使用者至少能開啟 65,535 個檔案。設定此限制的方式取決於安裝方法：
+
+- 若您使用 Docker，範例 `docker-compose.yml` 檔案會將 `nofile` ulimits 設為 `65536`。
+- 若您從 RPM 或 Debian 套件安裝 OpenSearch，`opensearch` systemd 服務會設定 `LimitNOFILE=65535`，因此無需採取任何動作。
+- 若您從 tarball 安裝 OpenSearch，請在 `/etc/security/limits.conf` 中設定限制，如[設定 tarball 安裝的限制](#setting-limits-for-tarball-installations)中所述。
+
+### 設定 tarball 安裝的限制
+
+沒有 root 權限的使用者無法使用 `ulimit` 將限制提高到超過其硬性限制，因此請在 `/etc/security/limits.conf` 中為執行 OpenSearch 的使用者設定限制。請加入以下幾行，並將 `opensearch` 替換為該使用者的名稱。僅在您將 `bootstrap.memory_lock` 設為 `true` 時，才需加入 `memlock` 這一行：
+
+```
+opensearch  -  nofile   65535
+opensearch  -  memlock  unlimited
+```
+{% include copy.html %}
+
+這些限制僅適用於新的登入工作階段，因此請在啟動 OpenSearch 之前先登出再重新登入。若要驗證限制，請以該使用者身分執行 `ulimit -n` 與 `ulimit -l`。
+
+## 重要的系統屬性
+
+OpenSearch 有許多系統屬性（列於下表），您可以使用 `-D` 命令列引數表示法，在 `config/jvm.options` 或 `OPENSEARCH_JAVA_OPTS` 中指定這些屬性。
 
 屬性 | 說明
 :---------- | :-------- 
-`opensearch.xcontent.string.length.max=<value>` | 預設情況下，OpenSearch 不對 JSON/YAML/CBOR/Smile 字串欄位的最大長度設定任何限制。為了保護您的叢集免於潛在的分散式阻斷服務 (DDoS) 或記憶體問題，您可以將 `opensearch.xcontent.string.length.max` 系統屬性設定為合理的限制（最大值為 2,147,483,647），例如 `-Dopensearch.xcontent.string.length.max=5000000`。 | 
-`opensearch.xcontent.fast_double_writer=[true|false]` | 預設情況下，OpenSearch 使用 Java Runtime Environment 提供的預設實作來序列化浮點數。將此值設定為 `true` 以使用 Schubfach 演算法，該演算法速度較快，但可能會導致微小的精度差異。預設值為 `false`。 |
-`opensearch.xcontent.name.length.max=<value>` | 預設情況下，OpenSearch 不對 JSON/YAML/CBOR/Smile 欄位名稱的最大長度設定任何限制。為了保護您的叢集免於潛在的 DDoS 或記憶體問題，您可以將 `opensearch.xcontent.name.length.max` 系統屬性設定為合理的限制（最大值為 2,147,483,647），例如 `-Dopensearch.xcontent.name.length.max=50000`。 |
-`opensearch.xcontent.depth.max=<value>` | 預設情況下，OpenSearch 不對 JSON/YAML/CBOR/Smile 文件的最大巢狀深度設定任何限制。為了保護您的叢集免於潛在的 DDoS 或記憶體問題，您可以將 `opensearch.xcontent.depth.max` 系統屬性設定為合理的限制（最大值為 2,147,483,647），例如 `-Dopensearch.xcontent.depth.max=1000`。 |
-`opensearch.xcontent.codepoint.max=<value>` | 預設情況下，OpenSearch 對 YAML 文件的最大大小（以碼點為單位）設定 `52428800` 的限制。為了保護您的叢集免於潛在的 DDoS 或記憶體問題，您可以將 `opensearch.xcontent.codepoint.max` 系統屬性更改為合理的限制（最大值為 2,147,483,647）。例如 `-Dopensearch.xcontent.codepoint.max=5000000`。 |
+`opensearch.xcontent.string.length.max=<value>` | OpenSearch 預設不會限制 JSON/YAML/CBOR/Smile 字串欄位的最大長度。為保護您的叢集免於潛在的分散式阻斷服務（DDoS）攻擊或記憶體問題，您可以將 `opensearch.xcontent.string.length.max` 系統屬性設為合理的限制值（最大值為 2,147,483,647），例如 `-Dopensearch.xcontent.string.length.max=5000000`。  | 
+`opensearch.xcontent.fast_double_writer=[true|false]` | OpenSearch 預設使用 Java Runtime Environment 提供的預設實作來序列化浮點數。將此值設為 `true` 即可改用 Schubfach 演算法，此演算法速度較快，但可能導致精確度上的些微差異。預設值為 `false`。 |
+`opensearch.xcontent.name.length.max=<value>` | OpenSearch 預設不會限制 JSON/YAML/CBOR/Smile 欄位名稱的最大長度。為保護您的叢集免於潛在的 DDoS 攻擊或記憶體問題，您可以將 `opensearch.xcontent.name.length.max` 系統屬性設為合理的限制值（最大值為 2,147,483,647），例如 `-Dopensearch.xcontent.name.length.max=50000`。 |
+`opensearch.xcontent.depth.max=<value>` | OpenSearch 預設不會限制 JSON/YAML/CBOR/Smile 文件的最大巢狀深度。為保護您的叢集免於潛在的 DDoS 攻擊或記憶體問題，您可以將 `opensearch.xcontent.depth.max` 系統屬性設為合理的限制值（最大值為 2,147,483,647），例如 `-Dopensearch.xcontent.depth.max=1000`。 |
+`opensearch.xcontent.codepoint.max=<value>` | OpenSearch 預設將 YAML 文件的最大大小（以碼點計算）限制為 `52428800`。為保護您的叢集免於潛在的 DDoS 攻擊或記憶體問題，您可以將 `opensearch.xcontent.codepoint.max` 系統屬性變更為合理的限制值（最大值為 2,147,483,647），例如 `-Dopensearch.xcontent.codepoint.max=5000000`。 |
+`opensearch.xcontent.recycler.pool=<value>` | 控制用於 XContent 剖析與序列化的 Jackson 緩衝區回收器集區。請在啟動前，於 `config/jvm.options` 或 `OPENSEARCH_JAVA_OPTS` 中將此屬性設為 JVM 選項（例如 `-Dopensearch.xcontent.recycler.pool=thread_local`）。OpenSearch 只會在類別初始化期間讀取此值一次。有效值如下：<br> - `thread_local`（預設）：使用執行緒區域集區，以避免跨執行緒爭用。<br> - `default` 或 `concurrent_deque`：使用 Jackson 3 預設的並行雙端佇列集區。<br> - `shared_concurrent_deque`：使用整個 JVM 共用的單一並行雙端佇列集區。 |
 
 ## 常見問題
 
-下列問題可能會發生在任何安裝方法中。
+無論使用哪種安裝方法，都可能發生下列問題。
 
 ### 錯誤訊息：「max virtual memory areas vm.max_map_count [65530] is too low」
 
-如果主機的 `vm.max_map_count` 設定過低，OpenSearch 在 Linux 上將無法啟動。OpenSearch 記錄檔會包含以下錯誤：
+如果主機的 `vm.max_map_count` 設定值過低，OpenSearch 在 Linux 上會無法啟動。OpenSearch 記錄檔中會包含下列錯誤：
 
 ```
 ERROR: [1] bootstrap checks failed
 [1]: max virtual memory areas vm.max_map_count [65530] is too low, increase to at least [262144]
 ```
 
-要修正此錯誤，請按照 [重要設定](#important-settings) 中的說明，將 `vm.max_map_count` 設定為至少 `262144`。如果您使用 Docker，請在主機機器上設定此值，而非在容器中設定。
+若要修正此錯誤，請依照[重要設定](#important-settings)中的說明，將 `vm.max_map_count` 設為至少 `262144`。如果您使用 Docker，請在主機上設定此值，而不是在容器中設定。
 
 ### 錯誤訊息：「NotSslRecordException: not an SSL/TLS record」
 
-示範安全性組態透過 HTTPS 提供 REST API 服務。如果用戶端透過 HTTP 發送請求，用戶端將收到空回應，且 OpenSearch 會為每個請求記錄以下錯誤：
+示範安全性組態會透過 HTTPS 提供 REST API。如果用戶端透過 HTTP 傳送請求，用戶端會收到空白回覆，而 OpenSearch 會針對每個請求記錄下列錯誤：
 
 ```
 io.netty.handler.ssl.NotSslRecordException: not an SSL/TLS record: 474554202f20485454502f312e310d0a...
 ```
 
-要修正此錯誤，請將請求發送到 `https://localhost:9200` 而非 `http://localhost:9200`。請檢查每個連接到 OpenSearch 的用戶端，包括監視工具以及主機上定期發送請求的其他服務。
+若要修正此錯誤，請將請求傳送至 `https://localhost:9200`，而不是 `http://localhost:9200`。請檢查每個連線至 OpenSearch 的用戶端，包括監控工具，以及主機上依排程傳送請求的其他服務。
 
 ### 錯誤訊息：「Password failed validation」
 
-如果 `OPENSEARCH_INITIAL_ADMIN_PASSWORD` 的值不是強密碼，OpenSearch 將無法啟動。OpenSearch 記錄檔會包含類似於以下的錯誤：
+如果 `OPENSEARCH_INITIAL_ADMIN_PASSWORD` 的值不是強密碼，OpenSearch 將不會啟動。OpenSearch 記錄檔中會包含類似下列內容的錯誤：
 
 ```
 Password admin failed validation: "Password is too short". Please re-try with a minimum 8 character password and must contain at least one uppercase letter, one lowercase letter, one digit, and one special character that is strong.
 ```
 
-要修正此錯誤，請選擇符合 [管理員密碼要求]({{site.url}}{{site.baseurl}}/security/configuration/demo-configuration/#admin-password-requirements) 的密碼。
+若要修正此錯誤，請選擇符合[管理員密碼要求]({{site.url}}{{site.baseurl}}/security/configuration/demo-configuration/#admin-password-requirements)的密碼。
 
-### 錯誤訊息：「預設探索設定不適合用於正式環境」
+### 錯誤訊息：「the default discovery settings are unsuitable for production use」
 
-當 OpenSearch 繫結至 `localhost` 以外的位址時，例如您將 `network.host` 設為 `0.0.0.0` 以便其他主機存取後，OpenSearch 便會強制執行啟動檢查。如果節點沒有探索設定，OpenSearch 將無法啟動，並記錄下列錯誤：
+當 OpenSearch 繫結至 `localhost` 以外的位址時（例如，您將 `network.host` 設為 `0.0.0.0` 以便其他主機能夠連線至它之後），OpenSearch 會強制執行啟動檢查 (bootstrap check)。如果節點沒有任何探索設定，OpenSearch 會無法啟動，並記錄下列錯誤：
 
 ```
 bound or publishing to a non-loopback address, enforcing bootstrap checks
@@ -205,7 +246,7 @@ ERROR: [1] bootstrap checks failed
 [1]: the default discovery settings are unsuitable for production use; at least one of [discovery.seed_hosts, discovery.seed_providers, cluster.initial_cluster_manager_nodes / cluster.initial_master_nodes] must be configured
 ```
 
-若要修正此錯誤，請在 `opensearch.yml` 中設定探索功能：
+若要修正此錯誤，請在 `opensearch.yml` 中設定探索：
 
-- 對於單一節點叢集，請設定 `discovery.type: single-node`。
-- 對於多節點叢集，請設定 `discovery.seed_hosts` 和 `cluster.initial_cluster_manager_nodes`。如需詳細資訊，請參閱[建立叢集]({{site.url}}{{site.baseurl}}/tuning-your-cluster/creating-a-cluster/)。
+- 若為單一節點叢集，請設定 `discovery.type: single-node`。
+- 若為多節點叢集，請設定 `discovery.seed_hosts` 和 `cluster.initial_cluster_manager_nodes`。如需詳細資訊，請參閱[建立叢集]({{site.url}}{{site.baseurl}}/tuning-your-cluster/creating-a-cluster/)。

@@ -5,18 +5,17 @@ title: "預測"
 parent: Model APIs
 grand_parent: ML APIs
 nav_order: 60
-canonical_url: https://docs.opensearch.org/latest/ml-commons-plugin/api/train-predict/predict/
 ---
 
-# Predict API
+# 預測 API
 
-將輸入傳送至模型並回傳模型的輸出（推論）。請求本文的欄位取決於模型類型：
+將輸入傳送至模型，並傳回模型的輸出（推論）。請求本文欄位取決於模型類型：
 
-- 使用 [Train API]({{site.url}}{{site.baseurl}}/ml-commons-plugin/api/train-predict/train/) 訓練的模型，可從已編製索引的資料或請求中提供的資料框進行預測。
-- 本機模型，例如文字嵌入、稀疏編碼、文字相似度與問答模型，接受文字輸入。
-- 外部託管的模型接受其連接器中定義的輸入欄位。
+- 使用 [Train API]({{site.url}}{{site.baseurl}}/ml-commons-plugin/api/train-predict/train/) 訓練的模型，會根據已編製索引的資料，或請求中提供的資料框進行預測。
+- 本機模型（例如文字嵌入、稀疏編碼、文字相似度與問答模型）接受文字輸入。
+- 外部託管模型接受其連接器所定義的輸入欄位。
 
-如需有關此 API 的使用者存取權資訊，請參閱[模型存取控制注意事項]({{site.url}}{{site.baseurl}}/ml-commons-plugin/api/model-apis/index/#model-access-control-considerations)。
+如需此 API 的使用者存取相關資訊，請參閱[模型存取控制考量]({{site.url}}{{site.baseurl}}/ml-commons-plugin/api/model-apis/index/#model-access-control-considerations)。
 
 ## 端點
 
@@ -32,7 +31,15 @@ POST /_plugins/_ml/models/{model_id}/_predict
 | 參數 | 資料類型 | 說明 |
 | :--- | :--- | :--- |
 | `model_id` | 字串 | 模型 ID。必要。 |
-| `algorithm_name` | 字串 | 演算法名稱，例如 `kmeans`、`text_embedding` 或 `remote`。名稱不區分大小寫。如果您使用 `/_plugins/_ml/models/{model_id}/_predict` 端點，OpenSearch 會使用模型的演算法。 |
+| `algorithm_name` | 字串 | 決定 OpenSearch 如何讀取請求本文的演算法。不區分大小寫。有效值如下：<br>- `remote`：讀取 `parameters` 物件。外部託管模型的預設值。<br>- `text_embedding`、`sparse_encoding` 或 `sparse_tokenize`：讀取 `text_docs` 陣列。<br>- `text_similarity`：讀取 `query_text` 與 `text_docs` 欄位。<br>- `question_answering`：讀取 `question` 與 `context` 欄位。<br>- 對於使用 Train API 訓練的模型，為用來訓練模型的演算法，例如 `kmeans`。如需演算法清單，請參閱[支援的演算法]({{site.url}}{{site.baseurl}}/ml-commons-plugin/algorithms/)。<br>如果您使用 `/_plugins/_ml/models/{model_id}/_predict` 端點，除非您指定 `algorithm` 查詢參數，否則 OpenSearch 會使用模型的演算法。 |
+
+## 查詢參數
+
+下表列出可用的查詢參數。所有查詢參數皆為選用。
+
+| 參數 | 資料類型 | 說明 |
+| :--- | :--- | :--- |
+| `algorithm` | 字串 | 搭配 `/_plugins/_ml/models/{model_id}/_predict` 端點使用。用來剖析請求本文的演算法。會覆寫模型的演算法。等同於 `/_plugins/_ml/_predict/{algorithm_name}/{model_id}` 端點中的 `{algorithm_name}`，並接受相同的值。例如，將 `algorithm` 設為 `text_embedding`，即可使用 `text_docs` 輸入來測試外部託管的嵌入模型，此格式是 `text_embedding` 匯入處理器所傳送的格式。如需詳細資訊，請參閱[以文字文件提供輸入]({{site.url}}{{site.baseurl}}/ml-commons-plugin/remote-models/connector-input-output/#providing-input-as-text-documents)。 |
 
 ## 請求本文欄位
 
@@ -40,20 +47,19 @@ POST /_plugins/_ml/models/{model_id}/_predict
 
 欄位 | 資料類型 | 必要/選用 | 說明
 :---  | :--- | :--- | :---
-`parameters` | 物件 | 選用 | 模型專屬的預測參數。
-`parameters.input_processors` | 陣列 | 選用 | 在將輸入資料傳送給模型之前，用來轉換輸入資料的處理器清單。如需詳細資訊，請參閱[處理器鏈]({{site.url}}{{site.baseurl}}/ml-commons-plugin/processor-chain/)。
+`parameters` | 物件 | 選用 | 預測的模型專屬參數。對於外部託管模型，包含用來取代連接器請求本文中 `${parameters.<parameter_name>}` 預留位置的值。如需詳細資訊，請參閱[以參數提供輸入]({{site.url}}{{site.baseurl}}/ml-commons-plugin/remote-models/connector-input-output/#providing-input-as-parameters)。OpenSearch 會在將字串值插入連接器範本之前，轉義字串值中的特殊字元，例如引號與換行。OpenSearch 會原樣插入有效的 JSON 物件或陣列，以及 `no_escape_params` 中所列參數的值。
+`parameters.no_escape_params` | 字串 | 選用 | 對於外部託管模型，為以逗號分隔的參數名稱清單，OpenSearch 會將這些參數的值插入連接器範本，且不轉義特殊字元。
+`parameters.input_processors` | 陣列 | 選用 | 在將輸入資料傳送至模型之前，用來轉換輸入資料的處理器清單。如需詳細資訊，請參閱[處理器鏈]({{site.url}}{{site.baseurl}}/ml-commons-plugin/processor-chain/)。
 `parameters.output_processors` | 陣列 | 選用 | 用來轉換模型輸出資料的處理器清單。如需詳細資訊，請參閱[處理器鏈]({{site.url}}{{site.baseurl}}/ml-commons-plugin/processor-chain/)。
-`input_index` | 陣列 | 選用 | 對於使用 [Train API]({{site.url}}{{site.baseurl}}/ml-commons-plugin/api/train-predict/train/) 訓練的模型，這是包含要預測之資料的索引清單。
-`input_query` | 物件 | 選用 | 對於使用 Train API 訓練的模型，這是從 `input_index` 中選取文件的搜尋查詢。
-`input_data` | 物件 | 選用 | 對於使用 Train API 訓練的模型，這是要預測的資料，直接以包含 `column_metas` 和 `rows` 的資料框提供。
-`text_docs` | 陣列 | 選用 | 對於本機文字嵌入、稀疏編碼及文字相似度模型，這是輸入文字的清單。
-`query_text` | 字串 | 選用 | 對於文字相似度模型，這是與 `text_docs` 中每個項目比對的查詢文字。
-`return_number` | 布林值 | 選用 | 對於本機文字嵌入模型，指定是否以數字形式傳回嵌入。預設值為 `true`。
-`target_response` | 陣列 | 選用 | 對於本機文字嵌入模型，這是要傳回的模型輸出名稱清單，例如 `sentence_embedding`。
-`question` | 字串 | 選用 | 對於問答模型，這是要回答的問題。
-`context` | 字串 | 選用 | 對於問答模型，這是包含答案的文字。
-
-對於外部託管的模型，實際的輸入欄位取決於模型的連接器組態。如需詳細資訊，請參閱[連接器]({{site.url}}{{site.baseurl}}/ml-commons-plugin/remote-models/connectors/)。
+`input_index` | 陣列 | 選用 | 對於使用 [Train API]({{site.url}}{{site.baseurl}}/ml-commons-plugin/api/train-predict/train/) 訓練的模型，為包含待預測資料的索引清單。
+`input_query` | 物件 | 選用 | 對於使用 Train API 訓練的模型，為從 `input_index` 選取文件的搜尋查詢。
+`input_data` | 物件 | 選用 | 對於使用 Train API 訓練的模型，為待預測的資料，直接以包含 `column_metas` 與 `rows` 的資料框提供。
+`text_docs` | 陣列 | 選用 | 對於文字嵌入、稀疏編碼與文字相似度模型，指定輸入字串清單。若要將 `text_docs` 傳送至外部託管模型，請使用 `algorithm` 查詢參數或 `{algorithm_name}` 路徑參數，將演算法設為 `text_embedding`。連接器的前置處理函式會將字串轉換為連接器所需的參數。如果連接器未定義前置處理函式，OpenSearch 會使用 `connector.pre_process.default.embedding`，將字串轉換為 `input` 參數。如需詳細資訊，請參閱[以文字文件提供輸入]({{site.url}}{{site.baseurl}}/ml-commons-plugin/remote-models/connector-input-output/#providing-input-as-text-documents)。
+`query_text` | 字串 | 選用 | 對於文字相似度模型，為與 `text_docs` 中每個項目比較的查詢文字。
+`return_number` | 布林值 | 選用 | 對於本機文字嵌入模型，是否以數字傳回嵌入。預設為 `true`。
+`target_response` | 陣列 | 選用 | 對於本機文字嵌入模型，要傳回的模型輸出名稱清單，例如 `sentence_embedding`。
+`question` | 字串 | 選用 | 對於問答模型，為要回答的問題。
+`context` | 字串 | 選用 | 對於問答模型，為包含答案的文字。
 
 ## 範例請求
 

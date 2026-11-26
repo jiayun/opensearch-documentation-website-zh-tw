@@ -1,30 +1,31 @@
 ---
 # Modified by the jiayun zh-TW fork: Taiwan Traditional Chinese translation and website adaptations.
 layout: default
-title: "使用後置篩選的混合搜尋"
+title: "搭配後置篩選的混合搜尋"
 parent: Hybrid search
 grand_parent: AI search
 has_children: false
 nav_order: 40
-canonical_url: https://docs.opensearch.org/latest/vector-search/ai-search/hybrid-search/post-filtering/
 ---
 
-# 使用後置篩選的混合搜尋
-**於 2.13 版推出**
+# 搭配後置篩選的混合搜尋
+**2.13 版推出**
 {: .label .label-purple }
 
 您可以在查詢中提供 `post_filter` 參數，對混合搜尋結果執行後置篩選。
 
-`post_filter` 子句會在擷取搜尋結果之後套用。後置篩選適合用來對搜尋結果套用額外的篩選條件。由於正規化處理器會在篩選後的結果上執行，因此這些結果的分數會再次正規化。如需更多資訊，請參閱[後置篩選如何影響搜尋結果與評分](#how-post-filtering-affects-search-results-and-scoring)。
+`post_filter` 子句會在擷取搜尋結果之後套用。後置篩選適合對搜尋結果套用額外的篩選條件。由於正規化處理器會在已篩選的結果上執行，這些結果的分數會再次正規化。如需詳細資訊，請參閱[後置篩選如何影響搜尋結果與分數](#how-post-filtering-affects-search-results-and-scoring)。
+
+當混合查詢以[融合模式]({{site.url}}{{site.baseurl}}/vector-search/ai-search/hybrid-search/fusion-mode/)執行時，後置篩選的運作方式相同：正規化會在後置篩選後的結果上執行。
 
 後置篩選不會影響彙總結果。
 {: .note}
 
-若要在查詢執行期間篩選所有子查詢，而非篩選最終結果，請使用通用篩選條件。如需更多資訊，請參閱[使用前置篩選的混合搜尋]({{site.url}}{{site.baseurl}}/vector-search/ai-search/hybrid-search/pre-filtering/)。
+若要在查詢執行期間篩選所有子查詢，而不是篩選最終結果，請使用通用篩選條件。如需詳細資訊，請參閱[搭配前置篩選的混合搜尋]({{site.url}}{{site.baseurl}}/vector-search/ai-search/hybrid-search/pre-filtering/)。
 
-## 範例：使用後置篩選的多面向搜尋
+## 範例：搭配後置篩選的面向搜尋
 
-後置篩選常用於多面向搜尋，此類搜尋的介面會在搜尋結果旁顯示彙總計數（例如品牌、顏色與尺寸篩選條件）。使用 `post_filter` 可讓彙總計數以未篩選的完整查詢為基礎，同時只篩選顯示的命中結果。
+後置篩選常用於面向搜尋。在此情境中，UI 會在搜尋結果旁顯示彙總計數（例如品牌、顏色與尺寸篩選條件）。使用 `post_filter` 可讓彙總計數以完整的未篩選查詢為依據，同時只篩選所顯示的命中結果。
 
 首先，將產品文件匯入索引：
 
@@ -47,7 +48,7 @@ POST /_bulk
 ```
 {% include copy-curl.html %}
 
-下列搜尋使用名為 `nlp-search-pipeline` 的搜尋管線，其中包含採用 `min_max` 正規化技術與 `arithmetic_mean` 合併技術的 `normalization-processor`。如需詳細資訊，請參閱[設定搜尋管線]({{site.url}}{{site.baseurl}}/vector-search/ai-search/hybrid-search/#step-3-configure-a-search-pipeline)。
+以下搜尋使用名為 `nlp-search-pipeline` 的搜尋管線，其中包含 `normalization-processor`，並採用 `min_max` 正規化技術與 `arithmetic_mean` 組合技術。如需詳細資訊，請參閱[設定搜尋管線]({{site.url}}{{site.baseurl}}/vector-search/ai-search/hybrid-search/#step-3-configure-a-search-pipeline)。
 
 使用者搜尋「running shoes」，應用程式會建構混合查詢，比對 `category` 與 `description` 欄位中的文字。此查詢包含品牌、顏色與尺寸的彙總：
 
@@ -85,13 +86,13 @@ GET /products/_search?search_pipeline=nlp-search-pipeline
 ```
 {% include copy-curl.html %}
 
-回應會傳回符合查詢之所有品牌的命中結果。彙總包含符合文件內每個品牌、顏色與尺寸的計數：
+回應會傳回符合查詢的所有品牌命中結果。彙總包含相符文件中每個品牌、顏色與尺寸的計數：
 
 <details markdown="block">
-  <summary>
+<summary>
     回應
-  </summary>
-  {: .text-delta}
+</summary>
+{: .text-delta}
 
 ```json
 {
@@ -198,9 +199,9 @@ GET /products/_search?search_pipeline=nlp-search-pipeline
 ```
 </details>
 
-彙總通常會以多面向篩選條件的形式顯示在介面中。當使用者選取特定品牌（例如 `Nike`）來篩選結果時，使用前置篩選會在計算彙總之前排除非 Nike 的文件，導致其他品牌從多面向計數中消失。
+彙總通常會在 UI 中顯示為面向篩選條件。當使用者選取特定品牌（例如 `Nike`）來篩選結果時，若使用前置篩選，系統會在計算彙總之前排除非 Nike 的文件，導致其他品牌從面向計數中消失。
 
-使用 `post_filter` 時，查詢與彙總會在完整結果集上執行。篩選條件只會套用至顯示的命中結果：
+使用 `post_filter` 時，查詢與彙總會在完整結果集上執行。篩選條件只會套用至所顯示的命中結果：
 
 ```json
 GET /products/_search?search_pipeline=nlp-search-pipeline
@@ -236,13 +237,13 @@ GET /products/_search?search_pipeline=nlp-search-pipeline
 ```
 {% include copy-curl.html %}
 
-命中結果只包含 Nike 產品，但彙總仍反映未篩選的完整查詢。如[後置篩選如何影響搜尋結果與評分](#how-post-filtering-affects-search-results-and-scoring)所述，命中分數會再次以篩選後的命中結果進行正規化：
+命中結果只包含 Nike 產品，但彙總仍反映完整的未篩選查詢。命中分數會在已篩選的命中結果上再次正規化，如[後置篩選如何影響搜尋結果與分數](#how-post-filtering-affects-search-results-and-scoring)所述：
 
 <details markdown="block">
-  <summary>
+<summary>
     回應
-  </summary>
-  {: .text-delta}
+</summary>
+{: .text-delta}
 
 ```json
 {
@@ -310,44 +311,44 @@ GET /products/_search?search_pipeline=nlp-search-pipeline
 ```
 </details>
 
-所有品牌選項仍會顯示在多面向篩選條件中，讓使用者可以切換品牌或比較計數，而不必移除篩選條件。
+所有品牌選項都會留在面向中，讓使用者切換品牌或比較計數，而不必移除篩選條件。
 
-## 後置篩選對搜尋結果和評分的影響
+## 後置篩選如何影響搜尋結果與分數
 
-後置篩選可能會大幅改變最終搜尋結果和文件分數。請考慮下列情境。
+後置篩選可能大幅改變最終搜尋結果與文件分數。請考慮下列情境。
 
 ### 單一查詢情境
 
-假設有一個查詢會傳回下列結果：
+假設某個查詢傳回下列結果：
 - 正規化前的查詢結果：`[d2: 5.0, d4: 3.0, d1: 2.0]`
-- 正規化分數：`[d2: 1.0, d4: 0.33, d1: 0.0]`
+- 正規化後的分數：`[d2: 1.0, d4: 0.33, d1: 0.0]`
 
 對初始查詢結果套用後置篩選後，結果如下：
-- 後置篩選相符項目 `[d2, d4]`
+- 後置篩選相符項目：`[d2, d4]`
 - 產生的分數：`[d2: 1.0, d4: 0.0]`
 
-請注意，套用後置篩選後，文件 `d4` 的分數如何從 `0.33` 變成 `0.0`。
+請注意，套用後置篩選後，文件 `d4` 的分數如何從 `0.33` 變為 `0.0`。
 
-### 多重查詢情境
+### 多查詢情境
 
-假設有一個包含兩個子查詢的查詢：
-- 查詢 1 結果：`[d2: 5.0, d4: 3.0, d1: 2.0]`
-- 查詢 2 結果：`[d1: 1.0, d5: 0.5, d4: 0.25]`
-- 正規化分數：
+假設某個查詢包含兩個子查詢：
+- 查詢 1 的結果：`[d2: 5.0, d4: 3.0, d1: 2.0]`
+- 查詢 2 的結果：`[d1: 1.0, d5: 0.5, d4: 0.25]`
+- 正規化後的分數：
   - 查詢 1：`[d2: 1.0, d4: 0.33, d1: 0.0]`
   - 查詢 2：`[d1: 1.0, d5: 0.33, d4: 0.0]`
-- 合併的初始分數：`[d2: 1.0, d1: 0.5, d5: 0.33, d4: 0.165]`
+- 合併後的初始分數：`[d2: 1.0, d1: 0.5, d5: 0.33, d4: 0.165]`
 
 對初始查詢結果套用後置篩選後，結果如下：
-- 後置篩選相符項目 `[d2, d4]`
+- 後置篩選相符項目：`[d2, d4]`
 - 產生的分數：
   - 查詢 1：`[d2: 5.0, d4: 3.0]`
   - 查詢 2：`[d4: 0.25]`
-- 正規化分數：
+- 正規化後的分數：
   - 查詢 1：`[d2: 1.0, d4: 0.0]`
   - 查詢 2：`[d4: 1.0]`
-- 合併的最終分數：`[d2: 1.0, d4: 0.5]`
+- 合併後的最終分數：`[d2: 1.0, d4: 0.5]`
 
 請注意：
 - 文件 `d2` 的分數維持不變。
-- 文件 `d4` 的分數已變更。
+- 文件 `d4` 的分數已改變。

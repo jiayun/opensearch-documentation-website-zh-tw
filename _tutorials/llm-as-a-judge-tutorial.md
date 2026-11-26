@@ -4,23 +4,22 @@ layout: default
 title: LLM-as-a-Judge
 has_children: false
 nav_order: 70
-canonical_url: https://docs.opensearch.org/latest/tutorials/llm-as-a-judge-tutorial/
 ---
 
 # 使用 LLM-as-a-Judge 評估搜尋相關性
 
-LLM-as-a-Judge 是一種使用大型語言模型 (LLM) 自動評估搜尋結果相關性的技術。手動標註搜尋結果既耗時，且不同標註者之間也不一致。LLM-as-a-Judge 可將此流程自動化，讓搜尋品質的評估得以頻繁且可重複地進行。
+LLM-as-a-Judge 是一種使用大型語言模型（LLM）自動評估搜尋結果相關性的技術。手動標註搜尋結果既耗時，不同標註人員之間的結果也不一致。LLM-as-a-Judge 將此流程自動化，讓您能經常且可重複地評估搜尋品質。
 
-完成本教學後，您可以使用 LLM 產生的判斷，[執行實驗來評估搜尋品質]({{site.url}}{{site.baseurl}}/search-plugins/search-relevance/evaluate-search-quality/#creating-a-pointwise-experiment)。
+完成本教學後，您可以使用 LLM 產生的判斷結果[執行實驗以評估搜尋品質]({{site.url}}{{site.baseurl}}/search-plugins/search-relevance/evaluate-search-quality/#creating-a-pointwise-experiment)。
 
 ## 先決條件
 
-本教學需要外部 LLM 供應商（OpenAI、Amazon Bedrock）的 API 金鑰。
+本教學需要外部 LLM 提供者（OpenAI、Amazon Bedrock）的 API 金鑰。
 
-使用外部 LLM 會依評估的查詢與結果數量產生 API 費用。
+使用外部 LLM 會依所評估的查詢與結果數量產生 API 費用。
 {: .note}
 
-啟用 Search Relevance Workbench 並設定下列設定：
+啟用 Search Relevance Workbench，並設定下列設定：
 
 ```json
 PUT /_cluster/settings
@@ -35,7 +34,7 @@ PUT /_cluster/settings
 
 ## 步驟 1：設定模型
 
-首先，建立連接器以連線至外部託管的 LLM。本教學使用 OpenAI，但您可以調整為適用於其他供應商，例如 Amazon Bedrock。如需可用藍圖的清單，請參閱 [OpenSearch 提供的連接器藍圖]({{site.url}}{{site.baseurl}}/ml-commons-plugin/remote-models/supported-connectors/#llm-judgment-blueprints-for-search-relevance-workbench)。將 `<YOUR_API_KEY>` 替換為您的 OpenAI API 金鑰：
+首先，建立連至外部託管 LLM 的連接器。本教學使用 OpenAI，但您可以調整以適用其他提供者，例如 Amazon Bedrock。可用的藍圖清單，請參閱 [OpenSearch 提供的連接器藍圖]({{site.url}}{{site.baseurl}}/ml-commons-plugin/remote-models/supported-connectors/#llm-judgment-blueprints-for-search-relevance-workbench)。請將 `<YOUR_API_KEY>` 替換為您的 OpenAI API 金鑰：
 
 ```json
 POST /_plugins/_ml/connectors/_create
@@ -72,11 +71,11 @@ POST /_plugins/_ml/connectors/_create
 ```
 {% include copy-curl.html %}
 
-`client_config` 區塊會針對暫時性的速率限制或伺服器錯誤，啟用採用指數退避與隨機抖動的自動重試。如果文件在重試後仍然失敗，評判執行作業會回報該文件，而不會將其捨棄。如需詳細資訊，請參閱[檢視評判清單]({{site.url}}{{site.baseurl}}/search-plugins/search-relevance/judgments/#viewing-a-judgment-list)。
+`client_config` 區塊會針對暫時性的速率限制或伺服器錯誤，啟用具有指數退避與抖動的自動重試。若文件在重試後仍然失敗，判斷執行會回報該文件，而不會將其捨棄。詳細資訊請參閱 [檢視判斷清單]({{site.url}}{{site.baseurl}}/search-plugins/search-relevance/judgments/#viewing-a-judgment-list)。
 
-`request_body` 和 `post_process_function` 會將 `system_prompt`、`user_prompt` 和 `response` 參數對應至各供應商的請求與回應格式，讓評判 API 呼叫在不同供應商之間保持一致。如需這些欄位的相關資訊，請參閱[連接器藍圖]({{site.url}}{{site.baseurl}}/ml-commons-plugin/remote-models/blueprints/#request-body-fields)。
+`request_body` 與 `post_process_function` 會將 `system_prompt`、`user_prompt` 與 `response` 參數對應到各提供者的請求與回應格式，因此各提供者的判斷 API 呼叫維持相同。關於這些欄位的資訊，請參閱 [actions 物件]({{site.url}}{{site.baseurl}}/ml-commons-plugin/api/connector-apis/create-connector/#the-actions-object)。
 
-接著，註冊並部署模型。將 `{connector_id}` 替換為上一個回應傳回的 ID：
+接著註冊並部署模型。請將 `{connector_id}` 替換為前一個回應所傳回的 ID：
 
 ```json
 POST /_plugins/_ml/models/_register?deploy=true
@@ -89,11 +88,11 @@ POST /_plugins/_ml/models/_register?deploy=true
 ```
 {% include copy-curl.html %}
 
-回應包含您將在後續步驟中使用的 `model_id`。註冊是非同步作業。若要確認任務狀態，請使用回應中的 `task_id` 呼叫 [Get ML task]({{site.url}}{{site.baseurl}}/ml-commons-plugin/api/tasks-apis/get-task/) API。當 `state` 為 `COMPLETED` 時，模型即可使用。
+回應包含後續步驟會用到的 `model_id`。註冊是非同步作業。若要確認工作狀態，請使用 [Get ML task]({{site.url}}{{site.baseurl}}/ml-commons-plugin/api/tasks-apis/get-task/) API，並傳入回應中的 `task_id`。當 `state` 為 `COMPLETED` 時，模型即可使用。
 
 ## 步驟 2：建立搜尋索引
 
-建立一個 `products` 索引：
+建立 `products` 索引：
 
 ```json
 PUT /products
@@ -111,7 +110,7 @@ PUT /products
 ```
 {% include copy-curl.html %}
 
-將範例文件編製索引到該索引中：
+將範例文件編製索引至此索引：
 
 ```json
 POST /products/_bulk
@@ -130,13 +129,13 @@ POST /products/_bulk
 
 ## 步驟 3：建立搜尋組態
 
-_搜尋組態_ 會定義要評估的搜尋策略。評估期間，`%SearchText%` 預留位置會替換為查詢集中的每個查詢：
+_搜尋組態_會定義要評估的搜尋策略。評估期間，`%queryText%` 預留位置會被查詢集中的每個查詢取代：
 
 ```json
 PUT /_plugins/_search_relevance/search_configurations
 {
   "name": "baseline",
-  "query": "{\"query\":{\"multi_match\":{\"query\":\"%SearchText%\",\"fields\":[\"title\",\"description\",\"category\",\"brand\"]}}}",
+  "query": "{\"query\":{\"multi_match\":{\"query\":\"%queryText%\",\"fields\":[\"title\",\"description\",\"category\",\"brand\"]}}}",
   "index": "products"
 }
 ```
@@ -144,7 +143,7 @@ PUT /_plugins/_search_relevance/search_configurations
 
 ## 步驟 4：建立查詢集
 
-建立包含用於評估之測試查詢的查詢集：
+建立包含評估用測試查詢的查詢集：
 
 ```json
 PUT /_plugins/_search_relevance/query_sets
@@ -161,9 +160,9 @@ PUT /_plugins/_search_relevance/query_sets
 ```
 {% include copy-curl.html %}
 
-## 步驟 5：產生 LLM 評判
+## 步驟 5：產生 LLM 判斷
 
-建立 LLM 評判，使用您已部署的模型來評估搜尋結果。將 `{model_id}`、`{query_set_id}` 和 `{search_configuration_id}` 替換為先前步驟傳回的 ID：
+建立使用已部署模型來評估搜尋結果的 LLM 判斷。請將 `{model_id}`、`{query_set_id}` 與 `{search_configuration_id}` 替換為先前步驟傳回的 ID：
 
 ```json
 PUT /_plugins/_search_relevance/judgments
@@ -184,23 +183,23 @@ PUT /_plugins/_search_relevance/judgments
 ```
 {% include copy-curl.html %}
 
-如需所有請求本文參數的說明，請參閱 [Judgments]({{site.url}}{{site.baseurl}}/search-plugins/search-relevance/judgments/#request-body-fields)。
+所有請求本文參數的說明，請參閱 [判斷]({{site.url}}{{site.baseurl}}/search-plugins/search-relevance/judgments/#request-body-fields)。
 
-評判程序會以非同步方式執行。如要確認狀態，請依 ID 擷取評判：
+判斷程序會以非同步方式執行。若要確認狀態，請以其 ID 擷取判斷：
 
 ```json
 GET /search-relevance-judgment/_doc/{judgment_id}
 ```
 {% include copy-curl.html %}
 
-當 `status` 欄位為 `COMPLETED` 時，`judgmentRatings` 陣列會包含為每個查詢-文件配對產生的相關性分數。
+當 `status` 欄位為 `COMPLETED` 時，`judgmentRatings` 陣列會包含每個查詢與文件配對所產生的相關性分數。
 
 ## 後續步驟
 
-您現在已準備好使用 LLM 產生的判斷，[執行實驗來評估搜尋品質]({{site.url}}{{site.baseurl}}/search-plugins/search-relevance/evaluate-search-quality/#creating-a-pointwise-experiment)。您在本教學期間建立的搜尋組態與查詢集，可作為您第一次評估的輸入。
+您現在可以使用 LLM 產生的判斷結果[執行實驗以評估搜尋品質]({{site.url}}{{site.baseurl}}/search-plugins/search-relevance/evaluate-search-quality/#creating-a-pointwise-experiment)。您在本教學中建立的搜尋組態與查詢集，可作為第一次評估的輸入。
 
 ## 相關文件
 
 - [Search Relevance Workbench]({{site.url}}{{site.baseurl}}/search-plugins/search-relevance/using-search-relevance-workbench/)
 - [使用 LLM-as-a-Judge]({{site.url}}{{site.baseurl}}/search-plugins/search-relevance/judgments/#using-llm-as-a-judge)
-- [連線至外部託管的模型]({{site.url}}{{site.baseurl}}/ml-commons-plugin/remote-models/index/)
+- [連接到外部託管的模型]({{site.url}}{{site.baseurl}}/ml-commons-plugin/remote-models/index/)

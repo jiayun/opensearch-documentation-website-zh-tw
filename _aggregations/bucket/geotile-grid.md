@@ -6,7 +6,6 @@ parent: Bucket aggregations
 nav_order: 87
 redirect_from:
   - /query-dsl/aggregations/bucket/geotile-grid/
-canonical_url: https://docs.opensearch.org/latest/aggregations/bucket/geotile-grid/
 ---
 
 # Geotile 網格彙總

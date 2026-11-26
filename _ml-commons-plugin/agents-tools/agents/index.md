@@ -8,7 +8,6 @@ has_toc: false
 nav_order: 10
 redirect_from: 
   - /ml-commons-plugin/agents-tools/agents/
-canonical_url: https://docs.opensearch.org/latest/ml-commons-plugin/agents-tools/agents/index/
 ---
 
 # 代理程式

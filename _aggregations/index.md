@@ -11,7 +11,6 @@ redirect_from:
   - /opensearch/aggregations/
   - /query-dsl/aggregations/
   - /aggregations/index/
-canonical_url: https://docs.opensearch.org/latest/aggregations/
 ---
 
 # 彙總

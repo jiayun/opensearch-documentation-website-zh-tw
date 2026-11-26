@@ -4,7 +4,6 @@ title: OpenSearch Assistant Toolkit
 has_children: false
 has_toc: false
 nav_order: 50
-canonical_url: https://docs.opensearch.org/latest/ml-commons-plugin/opensearch-assistant/
 ---
 
 # OpenSearch Assistant Toolkit

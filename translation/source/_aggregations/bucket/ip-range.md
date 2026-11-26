@@ -3,7 +3,6 @@ layout: default
 title: IP range
 parent: Bucket aggregations
 nav_order: 110
-canonical_url: https://docs.opensearch.org/latest/aggregations/bucket/ip-range/
 redirect_from:
   - /query-dsl/aggregations/bucket/ip-range/
 ---

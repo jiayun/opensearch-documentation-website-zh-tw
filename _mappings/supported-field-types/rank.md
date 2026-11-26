@@ -10,7 +10,6 @@ redirect_from:
   - /field-types/supported-field-types/rank/
   - /opensearch/supported-field-types/rank/
   - /field-types/rank/
-canonical_url: https://docs.opensearch.org/latest/mappings/supported-field-types/rank/
 ---
 
 # Rank 欄位類型

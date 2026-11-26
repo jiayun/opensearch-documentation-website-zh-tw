@@ -3,7 +3,6 @@ layout: default
 title: Thai
 parent: Tokenizers
 nav_order: 140
-canonical_url: https://docs.opensearch.org/latest/analyzers/tokenizers/thai/
 ---
 
 # Thai tokenizer

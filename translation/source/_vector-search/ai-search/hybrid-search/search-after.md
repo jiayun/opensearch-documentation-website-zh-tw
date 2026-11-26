@@ -5,7 +5,6 @@ parent: Hybrid search
 grand_parent: AI search
 has_children: false
 nav_order: 30
-canonical_url: https://docs.opensearch.org/latest/vector-search/ai-search/hybrid-search/search-after/
 ---
 
 # Hybrid search with search_after
@@ -15,6 +14,8 @@ canonical_url: https://docs.opensearch.org/latest/vector-search/ai-search/hybrid
 You can control sorting results by applying a `search_after` condition that provides a live cursor and uses the previous page's results to obtain the next page's results. For more information about `search_after`, see [The search_after parameter]({{site.url}}{{site.baseurl}}/search-plugins/searching-data/paginate/#the-search_after-parameter).
 
 You can paginate the sorted results by applying a `search_after` condition in the sort queries.
+
+The `search_after` parameter is also supported when the hybrid query runs in [fusion mode]({{site.url}}{{site.baseurl}}/vector-search/ai-search/hybrid-search/fusion-mode/).
 
 In the following example, sorting is applied by `doc_price` with a `search_after` condition:
 

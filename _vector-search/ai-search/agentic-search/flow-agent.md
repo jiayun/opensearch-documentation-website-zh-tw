@@ -6,65 +6,26 @@ parent: Agentic search
 grand_parent: AI search
 nav_order: 20
 has_children: false
-canonical_url: https://docs.opensearch.org/latest/vector-search/ai-search/agentic-search/flow-agent/
 ---
 
 # 使用流程代理程式進行代理式搜尋
 
-流程代理程式提供了一種比對話式代理程式更精簡的替代方案。對話式代理程式使用多種工具進行靈活、具情境感知的搜尋，而流程代理程式則僅專注於查詢規劃。這可減少大型語言模型 (LLM) 呼叫次數、縮短回應時間並降低成本。
+流程代理程式（flow agent）提供比對話式代理程式更精簡的替代方案。對話式代理程式使用多種工具進行彈性且具備脈絡感知的搜尋，而流程代理程式僅專注於查詢規劃。這可減少大型語言模型 (LLM) 呼叫次數、縮短回應時間並降低成本。
 
-流程代理程式已足以因應大多數使用案例。當低延遲與成本效益是優先考量、查詢很簡單，且不需要對話記憶時，請使用流程代理程式。若需要複雜搜尋、多工具工作流程、持續性情境或最高查詢品質，請使用對話式代理程式。
+流程代理程式足以應付大多數使用情境。當低延遲與成本效益為優先考量、查詢較簡單，且不需要對話記憶時，請使用流程代理程式。若需複雜搜尋、多工具工作流程、持續的脈絡，或最高的查詢品質，請使用對話式代理程式。
 
 流程代理程式與對話式代理程式的差異如下：
 
-- 流程代理程式只使用一種工具---`QueryPlanningTool`。
+- 流程代理程式只使用一種工具——`QueryPlanningTool`。
 - 您必須在搜尋請求中明確指定目標索引名稱。
-- 流程代理程式不提供代理程式步驟摘要或推理追蹤 (使用 `agentic_context` 回應處理器時，只會提供產生的查詢領域特定語言 [DSL] 查詢)。
-- 流程代理程式沒有對話記憶，無法在多次互動之間維持情境。
+- 流程代理程式不提供代理程式步驟摘要或推理追蹤（只有在使用 `agentic_context` 回應處理器時，才能取得產生的查詢領域特定語言 [DSL] 查詢）。
+- 流程代理程式沒有對話記憶，無法在多次互動之間維持脈絡。
 
-使用流程代理程式設定代理式搜尋有兩種方式：
-
-- [**自動化工作流程**](#automated-workflow) (建議用於快速設定)：使用單一 API 呼叫自動建立索引以外的所有代理式搜尋資源。
-- [**手動設定**](#manual-setup) (建議用於自訂組態)：手動設定每個元件，以獲得更大的靈活性與控制權。
-
-## 自動化工作流程
-
-OpenSearch 提供一個[工作流程範本]({{site.url}}{{site.baseurl}}/vector-search/ai-search/workflows/workflow-templates#agentic-search-with-a-flow-agent)，會自動建立 Amazon Bedrock 連接器、遠端聊天模型、`QueryPlanningTool`、流程代理程式及搜尋管線。請檢閱工作流程範本的[預設值](https://github.com/opensearch-project/flow-framework/blob/main/src/main/resources/defaults/agentic-search-with-flow-agent-defaults.json)，以判斷您是否需要更新任何參數。若要使用流程代理程式建立預設的代理式搜尋工作流程，請傳送下列請求：
-
-```json
-POST /_plugins/_flow_framework/workflow?use_case=agentic_search_with_flow_agent&provision=true
-{
-  "create_connector.credential.access_key": "<your-aws-access-key>",
-  "create_connector.credential.secret_key": "<your-aws-secret-key>",
-  "create_connector.credential.session_token": "<your-aws-session-token>"
-}
-```
-{% include copy-curl.html %}
-
-OpenSearch 會回應所建立工作流程的工作流程 ID：
-
-```json
-{
-  "workflow_id" : "abc123"
-}
-```
-
-若要檢查工作流程狀態，請傳送下列請求：
-
-```json
-GET /_plugins/_flow_framework/workflow/abc123/_status
-```
-{% include copy-curl.html %}
-
-工作流程完成後，`state` 會變更為 `COMPLETED`。工作流程會建立代理式搜尋資源，但不會建立索引。您可以使用佈建的搜尋管線查詢任何現有索引。如需查詢範例，請參閱[步驟 6](#step-6-run-an-agentic-search)。
-
-## 手動設定
-
-請使用下列步驟手動設定代理式搜尋流程。
+若要使用流程代理程式設定代理式搜尋，請依照下列步驟進行。
 
 ## 步驟 1：建立產品索引
 
-建立包含產品資料的範例索引，其中包含名稱、價格、顏色及類別等各種屬性：
+建立包含產品資料的範例索引，其中包含名稱、價格、顏色與類別等各種屬性：
 
 ```json
 PUT /products-index
@@ -112,7 +73,7 @@ POST _bulk
 
 ## 步驟 3：為代理程式與 QueryPlanningTool 建立模型
 
-註冊一個同時供對話式代理程式與 `QueryPlanningTool` 使用的模型。此模型會分析自然語言問題、協調工具使用情形，並產生 OpenSearch DSL。如需可用的模型選項，請參閱[模型組態]({{site.url}}{{site.baseurl}}/vector-search/ai-search/agentic-search/agent-customization/#model-configuration)：
+註冊單一模型，供對話式代理程式與 `QueryPlanningTool` 共用。此模型會分析自然語言問題、協調工具使用，並產生 OpenSearch DSL。可用的模型選項請參閱[模型組態]({{site.url}}{{site.baseurl}}/vector-search/ai-search/agentic-search/agent-customization/#model-configuration)：
 
 ```json
 POST /_plugins/_ml/models/_register
@@ -149,7 +110,7 @@ POST /_plugins/_ml/models/_register
 
 ## 步驟 4：註冊流程代理程式
 
-接著，註冊流程代理程式。您必須在 `QueryPlanningTool` 參數中包含 `response_filter`，代理程式才能從您的模型供應商回應中正確擷取產生的 DSL：
+接著，註冊流程代理程式。您必須在 `QueryPlanningTool` 參數中加入 `response_filter`，讓代理程式能從模型提供者的回應中正確擷取產生的 DSL：
 
 ```json
 POST /_plugins/_ml/agents/_register
@@ -170,14 +131,14 @@ POST /_plugins/_ml/agents/_register
 ```
 {% include copy-curl.html %}
 
-請根據您的模型供應商使用下列回應篩選條件：
+請依模型提供者使用下列回應篩選器：
 
 - **OpenAI**：`"response_filter": "$.choices[0].message.content"`
 - **Anthropic Claude (Amazon Bedrock Converse API)**：`"response_filter": "$.output.message.content[0].text"`
 
 ## 步驟 5：使用流程代理程式建立代理式管線
 
-建立使用您流程代理程式將自然語言查詢轉譯為 DSL 的搜尋管線。您可以選擇性加入回應處理器，以檢視產生的 DSL 查詢：
+建立搜尋管線，使用流程代理程式將自然語言查詢轉譯為 DSL。您可以選擇加入回應處理器，以檢視產生的 DSL 查詢：
 
 ```json
 PUT _search/pipeline/agentic-pipeline
@@ -202,7 +163,7 @@ PUT _search/pipeline/agentic-pipeline
 
 ## 步驟 6：執行代理式搜尋
 
-若要執行代理式搜尋，請使用 `agentic` 查詢子句。流程代理程式*要求索引名稱*，因此您必須在搜尋請求中包含該名稱。流程代理程式不支援對話記憶，因此您不能包含 `memory_id` 參數：
+若要執行代理式搜尋，請使用 `agentic` 查詢子句。流程代理程式*需要索引名稱*，因此您必須在搜尋請求中加入索引名稱。流程代理程式不支援對話記憶，因此無法加入 `memory_id` 參數：
 
 ```json
 GET products-index/_search?search_pipeline=agentic-pipeline
@@ -270,3 +231,5 @@ GET products-index/_search?search_pipeline=agentic-pipeline
 }
 ```
 
+若要一次建立連接器、模型、工具、代理程式與搜尋管線，可以使用[流程代理程式工作流程範本]({{site.url}}{{site.baseurl}}/vector-search/ai-search/workflows/workflow-templates/#agentic-search-with-a-flow-agent)。
+{: .tip}

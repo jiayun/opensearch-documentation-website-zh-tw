@@ -1,7 +1,7 @@
 ---
 # Modified by the jiayun zh-TW fork: Taiwan Traditional Chinese translation and website adaptations.
 layout: default
-title: CAT APIs
+title: "CAT API"
 nav_order: 10
 has_children: true
 has_toc: false
@@ -9,16 +9,15 @@ redirect_from:
   - /opensearch/catapis/
   - /opensearch/rest-api/cat/index/
   - /api-reference/cat/
-canonical_url: https://docs.opensearch.org/latest/api-reference/cat/index/
 ---
 
-# CAT APIs
-**於 1.0 版導入**
+# CAT API
+**1.0 版推出**
 {: .label .label-purple }
 
-您可以使用精簡且對齊的文字 (CAT) API，以易於理解的表格格式取得叢集的重要統計資料。CAT API 是一種人類可讀的介面，會傳回純文字而非傳統的 JSON。
+您可以使用緊湊對齊文字（compact and aligned text，CAT）API，以容易理解的表格格式取得叢集的重要統計資料。CAT API 是一種方便人類閱讀的介面，會傳回純文字，而非傳統的 JSON。
 
-使用 CAT API，您可以回答諸如哪個節點是當選的叢集管理員節點、叢集目前處於什麼狀態、每個索引中有多少文件等問題。
+使用 CAT API，您可以解答諸如哪個節點是選出的叢集管理員、叢集處於何種狀態、每個索引中有多少文件等問題。
 
 ## 範例
 
@@ -42,7 +41,7 @@ response = client.cat.help()
     python=step1_python %}
 <!-- spec_insert_end -->
 
-回應是一隻 ASCII 貓 (`=^.^=`) 以及一份操作清單：
+回應是一隻 ASCII 貓（`=^.^=`）以及操作清單：
 
 ```
 =^.^=
@@ -81,25 +80,26 @@ response = client.cat.help()
 
 ## 選用查詢參數
 
-根 `_cat` API 不接受任何參數，但個別 API（例如 `/_cat/nodes`）接受下列查詢參數。
+根 `_cat` API 不接受任何參數，但個別 API（例如 `/_cat/nodes`）可接受下列查詢參數。
 
 參數 | 說明
 :--- | :--- |
-`v` |  在欄上加入標頭，以提供詳細輸出。
+`v` |  為欄加上標頭，提供詳細輸出。
 `help` | 列出指定操作的預設標頭及其他可用標頭。
-`h`  |  將輸出限制為特定標頭。接受欄名稱、欄別名及萬用字元（例如 `routing.*`）。
+`h`  |  將輸出限制為特定標頭。可接受欄名稱、欄別名及萬用字元（例如 `routing.*`）。
 `format` |  傳回結果的格式。有效值為 `text`（預設）、`json`、`yaml`、`cbor` 及 `smile`。
-`s` | 依指定的欄排序輸出。接受欄名稱及欄別名，每個名稱後面可選擇性加上 `:asc` 或 `:desc`（例如 `s=a:desc`）。每個排序鍵都必須是現有的欄名稱或別名。
+`s` | 依指定的欄排序輸出。可接受欄名稱及欄別名，每一項後方可選擇性加上 `:asc` 或 `:desc`（例如 `s=a:desc`）。每個排序鍵都必須是現有的欄名稱或別名。
+`limit` | 要傳回的最大列數。必須大於 0。會在排序（`s`）之後套用。如需詳細資訊，請參閱[限制列數](#limit-the-number-of-rows)。
 `bytes` | 用於顯示位元組值的單位。有效值為 `b`、`kb`、`mb`、`gb`、`tb` 及 `pb`。如需詳細資訊，請參閱[支援的單位]({{site.url}}{{site.baseurl}}/api-reference/units/)。
 `time` | 用於顯示時間值的單位。有效值為 `nanos`、`micros`、`ms`、`s`、`m`、`h` 及 `d`。如需詳細資訊，請參閱[支援的單位]({{site.url}}{{site.baseurl}}/api-reference/units/)。
 `ts` | 布林值。是否在提供時間戳記欄的操作（例如 `_cat/health`）中包含這些欄。預設為 `true`。
-`pri` | 布林值。是否在提供主要分片統計資料的操作（例如 `_cat/indices`）中加入這些統計資料。對於 `h` 參數中指定且具有對應主要分片欄的每一欄，都會加入一個 `pri.` 欄。例如，`h=i,ss` 搭配 `pri` 會傳回 `i`、`ss` 及 `pri.ss` 欄。
+`pri` | 布林值。是否在提供主要分片統計資料的操作（例如 `_cat/indices`）中加入這些統計資料。對於 `h` 參數中指定、且有對應主要分片欄的每一欄，都會加入一個 `pri.` 欄。例如，`h=i,ss` 搭配 `pri` 會傳回 `i`、`ss` 及 `pri.ss` 欄。
 
-在任何 CAT 操作中指定這些查詢參數，即可取得更具體的結果。下列範例使用 CAT aliases 操作。
+您可以在任何 CAT 操作中指定這些查詢參數，以取得更具體的結果。下列範例使用 CAT aliases 操作。
 
 ### 取得詳細輸出
 
-若要查詢別名，並在回應中取得包含所有欄標題的詳細輸出，請使用 `v` 查詢參數。
+若要查詢別名，並取得回應中包含所有欄標題的詳細輸出，請使用 `v` 查詢參數。
 
 <!-- spec_insert_start
 component: example_code
@@ -123,7 +123,7 @@ response = client.cat.aliases(
     python=step1_python %}
 <!-- spec_insert_end -->
 
-回應會提供更多詳細資訊，例如回應中每一欄的名稱。
+回應會提供更多詳細資料，例如回應中每一欄的名稱。
 
 ```
 alias         index          filter routing.index routing.search is_write_index
@@ -132,7 +132,7 @@ sample-alias1 sample-index-1 -      -             -              -
 sample-alias2 sample-index-2 -      -             -              -
 ```
 
-若未使用詳細輸出參數 `v`，回應會包含相同的欄，但不含標題列：
+若不使用詳細參數 `v`，回應會包含相同的欄，但不含標頭列：
 
 ```
 .kibana       .kibana_1      - - - -
@@ -140,15 +140,15 @@ sample-alias1 sample-index-1 - - - -
 sample-alias2 sample-index-2 - - - -
 ```
 
-### 取得所有可用的標頭
+### 取得所有可用標頭
 
-若要查看所有可用的標頭，請使用 `help` 參數：
+若要查看所有可用標頭，請使用 `help` 參數：
 
 ```
 GET _cat/{operation_name}?help
 ```
 
-例如，若要查看 CAT aliases 操作可用的標頭，請傳送下列請求：
+例如，若要查看 CAT aliases 操作的可用標頭，請傳送下列請求：
 
 <!-- spec_insert_start
 component: example_code
@@ -172,7 +172,7 @@ response = client.cat.aliases(
     python=step1_python %}
 <!-- spec_insert_end -->
 
-回應包含可用的標頭：
+回應包含可用標頭：
 
 ```
 alias          | a                | alias name
@@ -191,7 +191,7 @@ is_write_index | w,isWriteIndex   | write index
 GET _cat/{operation_name}?h={header_name_1},{header_name_2}
 ```
 
-例如，若要將別名的輸出限制為僅包含別名名稱和索引，請傳送下列請求：
+例如，若要將別名輸出限制為僅包含別名名稱和索引，請傳送下列請求：
 
 <!-- spec_insert_start
 component: example_code
@@ -223,7 +223,7 @@ sample-alias1 sample-index-1
 sample-alias2 sample-index-2
 ```
 
-一般而言，對於任何操作，您都可以使用 `help` 參數找出可用的標頭，然後使用 `h` 參數將輸出限制為僅包含您關注的標頭。
+一般而言，對於任何操作，您都可以使用 `help` 參數找出有哪些可用標頭，再使用 `h` 參數將輸出限制為僅包含您關注的標頭。
 
 ### 依標頭排序
 
@@ -265,6 +265,39 @@ sample-alias1 sample-index-1 - - - -
 sample-alias2 sample-index-2 - - - -
 ```
 
+### 限制列數
+
+**於 3.10 版引入**
+{: .label .label-purple }
+
+若要限制傳回的列數上限，請使用 `limit` 參數：
+
+```
+GET _cat/{operation_name}?limit={number_of_rows}
+```
+
+`limit` 的值必須是正整數。若值為 `0`、負數或非數值，請求會失敗並傳回 `400` 錯誤。若省略 `limit`，API 會傳回所有列。
+
+`limit` 參數會在排序（`s`）之後套用，因此同時使用兩者時，會依排序鍵傳回前 N 列。例如，下列請求會傳回最大的五個分片：
+
+```
+GET _cat/shards?s=store:desc&limit=5&v
+```
+
+下列請求會傳回執行時間最長的 10 個工作：
+
+```
+GET _cat/tasks?s=running_time:desc&limit=10&v
+```
+
+若未指定 `s`，則會依該操作的預設順序傳回各列，而 `limit` 會傳回其中的前 N 列。
+
+`limit` 參數的行為如下：
+
+- 所有 CAT 操作都會驗證此參數，但只有非分頁的 CAT API 會套用此參數。分頁的 [List API]({{site.url}}{{site.baseurl}}/api-reference/list/index/)（`_list/*`）會忽略 `limit`，改用 `size` 和 `next_token` 參數，因為截斷頁面會略過介於限制與頁面邊界之間的列。
+- 此參數只會縮減回應的大小與轉譯工作量。OpenSearch 在套用限制之前，仍會收集所有列的資料，因此 `limit` 不會降低建立表格的成本。若要降低該成本，請將請求限定於特定索引，例如 `GET _cat/shards/my-index-*`。
+- `limit` 參數會截斷回應，且不會傳回錯誤。若要拒絕會傳回過多列的請求，請使用[叢集層級的 CAT 回應限制設定]({{site.url}}{{site.baseurl}}/install-and-configure/configuring-opensearch/cluster-settings/#cluster-level-cat-response-limit-settings)，超過限制時會傳回 `429` 錯誤。
+
 ### 以 JSON 格式擷取資料
 
 CAT API 預設會以 `text/plain` 格式傳回資料。
@@ -299,7 +332,7 @@ response = client.cat.aliases(
     python=step1_python %}
 <!-- spec_insert_end -->
 
-回應包含 JSON 格式的資料：
+回應會包含 JSON 格式的資料：
 
 ```json
 [
@@ -313,7 +346,7 @@ response = client.cat.aliases(
 
 ## CAT API 操作
 
-下列 CAT API 操作可供使用。
+可使用下列 CAT API 操作。
 
 ### 叢集與節點資訊
 - [CAT aliases]({{site.url}}{{site.baseurl}}/api-reference/cat/cat-aliases/)
@@ -342,5 +375,5 @@ response = client.cat.aliases(
 ### 快照資訊
 - [CAT snapshots]({{site.url}}{{site.baseurl}}/api-reference/cat/cat-snapshots/)
 
-如果您使用 Security 外掛程式，請確認您具備適當的權限。
+若您使用 Security 外掛程式，請確認您具有適當的權限。
 {: .note }

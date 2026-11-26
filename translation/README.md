@@ -1,10 +1,10 @@
 # zh-TW translation pipeline
 
 This directory holds the state of the Taiwan Traditional Chinese (zh-TW)
-translation of the OpenSearch documentation on branch `3.9-zh-tw`. The
+translation of the OpenSearch documentation on branch `3.10-zh-tw`. The
 pipeline is `scripts/translation.py`.
 
-The source inventory contains 1,886 pages. Translation and independent review run in batches; use
+The source inventory contains 1,915 pages. Translation and independent review run in batches; use
 `python3 scripts/translation.py status` for live completion, pending work and errors.
 
 ## Layout
@@ -20,7 +20,7 @@ The source inventory contains 1,886 pages. Translation and independent review ru
 | `translation/schemas/*.json` | yes | JSON Schemas for the model request/result formats |
 | `.translation-cache/` | no (ignored) | Validated chunk results, approved reviews, commit journal, run logs |
 
-Baseline commit: `9cb6dcdcf0a962671e397d17837901f9a89e3961`. Pages are all
+Baseline commit: `ae441e4b2f0c4912dd5387817adda5291f099ef5`. Pages are all
 `output: true` collections in the baseline `_config.yml` (files with front
 matter) plus `index.md`, `search.md` and `404.md`. `translation/` (including
 the inventory and source store) is excluded from the Jekyll build by
@@ -333,9 +333,9 @@ model calls.
 
 ## 已完成中文與英文回退的公開預覽
 
-使用者已授權先發布部分完成的 3.9 預覽。`SITE_MODE=preview ./scripts/build-site.sh` 會建立獨立建置快照：僅使用 `reviewed`、通過獨立校對且雜湊一致的中文，其餘文件使用 `translation/source/` 的固定上游英文。工作中的譯文及進度清單不被覆寫，網站標示預覽狀態與快照完成數。
+使用者已授權先發布部分完成的 3.10 預覽。`SITE_MODE=preview ./scripts/build-site.sh` 會建立獨立建置快照：僅使用 `reviewed`、通過獨立校對且雜湊一致的中文，其餘文件使用 `translation/source/` 的固定上游英文。工作中的譯文及進度清單不被覆寫，網站標示預覽狀態與快照完成數。
 
-GitHub Actions 以 repo 變數 `PUBLISH_39_PREVIEW=true` 啟用此預覽部署，仍檢查快照完整性、連結、搜尋及授權。正式全文中文版維持 `SITE_MODE=complete`／`PUBLISH_39=true` 的全部校對要求；`check --complete` 不因預覽模式而放寬。
+GitHub Actions 以 repo 變數 `PUBLISH_310_PREVIEW=true` 啟用此預覽部署，仍檢查快照完整性、連結、搜尋及授權。正式全文中文版維持 `SITE_MODE=complete`／`PUBLISH_310=true` 的全部校對要求；`check --complete` 不因預覽模式而放寬。
 
 ## 配額切換與 Codex 分攤工作
 
@@ -362,6 +362,10 @@ Claude 的 `You've hit your session limit · resets 3am (Asia/Taipei)` 會歸類
 無可用獨立校對模型的頁面保存為 `translated`，後續續跑只需補校對；原有 `reviewed` 頁面不會重做。
 # 夜間續跑與配額保留
 
+本次 3.10 升級使用 `python3 -u scripts/translation-overnight.py --claude-only`。啟動時先實際驗證 Claude，翻譯與語意修補均透過公司帳號的 Claude CLI，由其他模型家族獨立校對。Claude 遇到登入、配額、服務或連線錯誤時立即停止派工與發布。續跑時使用相同參數。
+
+2026-11-26 本次同步亦已授權使用 `python3 -u scripts/translation-overnight.py --grok-agy` 接手。Grok 與 agy 的 Gemini Argon 分攤翻譯。Argon 額度用完時，agy 的 Gemini Flash 可接手翻譯，再由 Grok 等不同家族的核准模型審校。若 Grok 與 agy 暫時無法互審，依原週用量規則由 Codex 分攤獨立審校。若仍無獨立審校來源，譯文僅存為待審草稿。原 Claude CLI 的配額冷卻繼續保留。
+
 `python3 -u scripts/translation-overnight.py` 使用持續補工排程，最多 4 頁同時處理，待校對與新翻譯交錯派發；任一頁完成即補入下一頁，避免校對佇列讓 Cloud 翻譯一直閒置。Claude、agy、Ollama、Codex 立即分攤工作，翻譯與校對維持不同模型，沿用完整發布門檻。執行期間不要另開 `translation.py run` 或手動改寫 manifest；兩種 runner 使用同一個排他鎖。
 
 Claude 配額在服務明示的重置時間後重新探測；其他未知重置時間每 5 小時最多探測一次。品質失敗保留待處理，冷卻後再試，不降低校對要求。
@@ -372,7 +376,7 @@ Codex 每次工作前透過 app-server 讀取已登入帳號的實際週用量�
 
 即時記錄：`.translation-cache/overnight-console.log`、`.translation-cache/overnight-state.json`、`.translation-cache/overnight.pid`。停止時可向 pid 傳送 SIGTERM，讓正在處理的頁面完成存檔。全部頁面完成時排程停止，仍需執行網站、搜尋、導覽與授權的最終驗證才能發布。
 
-使用者要求立即重試退件文件時，先讓現有 runner 完成停機並釋放排他鎖，再執行 `python3 -u scripts/translation-overnight.py --retry-now`。這只重設未完成頁面的有限嘗試與品質重試等待，不清除 Claude、agy、Ollama 或 Codex 的實際配額限制，也不降低獨立審查要求。
+使用者要求立即重試退件文件時，先讓現有 runner 完成停機並釋放排他鎖，再執行 `python3 -u scripts/translation-overnight.py --claude-only --retry-now`。這只重設未完成頁面的有限嘗試與品質重試等待，不清除 Claude、agy、Ollama 或 Codex 的實際配額限制，也不降低獨立審查要求。
 
 退件草稿會另外保存於 `.translation-cache/pending-repairs/`，包含來源雜湊、譯文、完整模型來源與審查問題；它不表示審查通過。續跑先驗證草稿的結構與來源，再進行局部修補和整頁獨立審查。提示版本改變時先以新規則重審草稿，避免套用失效的段落編號。缺少可信模型來源、程式碼有變動或來源不同的草稿不會被採用。
 

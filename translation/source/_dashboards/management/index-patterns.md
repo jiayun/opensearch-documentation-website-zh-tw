@@ -3,7 +3,6 @@ layout: default
 title: Index patterns
 parent: Connecting data sources
 nav_order: 10
-canonical_url: https://docs.opensearch.org/latest/dashboards/management/index-patterns/
 ---
 
 # Index patterns

@@ -54,5 +54,14 @@
     }
    ]
   }
+ },
+ "migration_assistant_banners": {
+  "baseline_commit": "ae441e4b2f0c4912dd5387817adda5291f099ef5",
+  "reviewed_at": "2026-11-26T15:55:56+00:00",
+  "reviewer": "gpt-6-sol",
+  "reviewer_family": "codex:gpt-6-sol",
+  "source_sha256": "94b7deb28b79082154d71cd6579f7ea502711a3585a5014fa8a0dd3f29c1b038",
+  "target_sha256": "3291928ccfd7e49a04bee2b3165e62882bda1b2c3836f26c9c57e4e2f2af26af",
+  "translator": "grok-4.7-build-fast"
  }
 }

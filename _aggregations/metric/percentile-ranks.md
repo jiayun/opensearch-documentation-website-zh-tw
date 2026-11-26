@@ -6,7 +6,6 @@ parent: Metric aggregations
 nav_order: 80
 redirect_from:
   - /query-dsl/aggregations/metric/percentile-ranks/
-canonical_url: https://docs.opensearch.org/latest/aggregations/metric/percentile-ranks/
 ---
 
 # 百分位數排名彙總

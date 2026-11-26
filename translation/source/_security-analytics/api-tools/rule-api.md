@@ -3,7 +3,6 @@ layout: default
 title: Rule APIs
 parent: Security Analytics APIs
 nav_order: 40
-canonical_url: https://docs.opensearch.org/latest/security-analytics/api-tools/rule-api/
 ---
 
 # Rule APIs

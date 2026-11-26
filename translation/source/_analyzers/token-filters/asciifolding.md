@@ -3,7 +3,6 @@ layout: default
 title: ASCII folding
 parent: Token filters
 nav_order: 20
-canonical_url: https://docs.opensearch.org/latest/analyzers/token-filters/asciifolding/
 ---
 
 # ASCII folding token filter

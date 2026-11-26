@@ -3,7 +3,6 @@ layout: default
 title: Template
 parent: AI and vector search queries
 nav_order: 70
-canonical_url: https://docs.opensearch.org/latest/query-dsl/specialized/template/
 ---
 
 # Template query

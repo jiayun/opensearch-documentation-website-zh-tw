@@ -4,7 +4,6 @@ title: Patch users
 parent: Internal user APIs
 grand_parent: Security APIs
 nav_order: 20
-canonical_url: https://docs.opensearch.org/latest/security/api/users/patch-users/
 ---
 
 # Patch Users API
@@ -39,6 +38,14 @@ The following table lists the available path parameters.
 | Parameter | Data type | Required | Description |
 | :--- | :--- | :--- | :--- |
 | `username` | String | No | The name of the user to update. If omitted, the request can modify multiple users. |
+
+## Query parameters
+
+The following table lists the available query parameters. All query parameters are optional.
+
+| Parameter | Data type | Description |
+| :--- | :--- | :--- |
+| `wait_for_completion` | Boolean | Whether to wait for the configuration write and reload to complete. When `false`, the API returns a task ID after validation. Default is `true`. |
 
 ## Request body fields
 
@@ -120,3 +127,13 @@ When you update multiple users, the response appears as follows:
   "message": "Resource updated."
 }
 ```
+
+If you set `wait_for_completion` to `false`, a successful submission returns HTTP status `200`, and the response contains a task ID instead of the completed result:
+
+```json
+{
+  "task": "oTUltX4IQMOUUVeiohTt8A:1234"
+}
+```
+
+Use the [Get Task API]({{site.url}}{{site.baseurl}}/api-reference/tasks/get-tasks/) to retrieve the task's status and result. For more information, see [Using wait_for_completion for configuration changes]({{site.url}}{{site.baseurl}}/security/api/index/#using-wait_for_completion-for-configuration-changes).

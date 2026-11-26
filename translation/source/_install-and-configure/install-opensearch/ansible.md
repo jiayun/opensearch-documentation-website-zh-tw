@@ -3,7 +3,6 @@ layout: default
 title: Ansible playbook
 parent: Installing OpenSearch
 nav_order: 35
-canonical_url: https://docs.opensearch.org/latest/install-and-configure/install-opensearch/ansible/
 redirect_from:
   - /opensearch/install/ansible/
 ---

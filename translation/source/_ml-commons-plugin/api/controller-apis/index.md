@@ -4,8 +4,7 @@ title: Controller APIs
 parent: ML APIs
 has_children: true
 has_toc: false
-nav_order: 60
-canonical_url: https://docs.opensearch.org/latest/ml-commons-plugin/api/controller-apis/index/
+nav_order: 40
 redirect_from:
   - /ml-commons-plugin/api/controller-apis/
 ---

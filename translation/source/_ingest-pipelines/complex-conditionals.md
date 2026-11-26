@@ -3,7 +3,6 @@ layout: default
 title: Complex conditionals
 parent: Conditional execution
 nav_order: 50
-canonical_url: https://docs.opensearch.org/latest/ingest-pipelines/complex-conditionals/
 ---
 
 # Complex conditionals

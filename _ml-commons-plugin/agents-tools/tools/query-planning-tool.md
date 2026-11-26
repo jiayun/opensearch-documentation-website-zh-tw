@@ -7,24 +7,23 @@ has_toc: false
 nav_order: 50
 parent: Tools
 grand_parent: Agents and tools
-canonical_url: https://docs.opensearch.org/latest/ml-commons-plugin/agents-tools/tools/query-planning-tool/
 ---
 
 <!-- vale off -->
 # 查詢規劃工具
-**於 3.3 版推出**
+**3.3 版導入**
 {: .label .label-purple }
 <!-- vale on -->
 
-`QueryPlanningTool` 會從自然語言問題產生 OpenSearch 查詢領域特定語言 (DSL) 查詢。它是 [代理式搜尋]({{site.url}}{{site.baseurl}}/vector-search/ai-search/agentic-search/index/) 的核心元件，可透過代理程式驅動的工作流程進行自然語言查詢處理。
+`QueryPlanningTool` 會從自然語言問題產生 OpenSearch 查詢領域特定語言（DSL）查詢。它是 [代理式搜尋]({{site.url}}{{site.baseurl}}/vector-search/ai-search/agentic-search/index/) 的核心元件，可透過代理程式驅動的工作流程處理自然語言查詢。
 
 `QueryPlanningTool` 支援兩種從自然語言問題產生 DSL 查詢的方法：
 
-- **僅使用 LLM 知識 (預設)**：大型語言模型 (LLM) 僅使用其訓練知識以及您提供的任何系統/使用者提示來產生查詢。此方法完全仰賴模型對 DSL 語法的理解以及您特定的提示指示。
+- **僅使用 LLM 知識（預設）**：大型語言模型（LLM）只使用其訓練知識，以及您提供的任何系統／使用者提示來產生查詢。此方法完全仰賴模型對 DSL 語法的理解，以及您具體的提示指示。
 
-- **使用搜尋範本**：LLM 在產生查詢時，會使用預先定義的搜尋範本作為額外的上下文。您提供一組附有說明的搜尋範本，LLM 會將這些範本當作範例和指引，以建立更精確的查詢。如果 LLM 判斷提供的範本都不適合使用者的問題，LLM 會嘗試自行產生查詢。
+- **使用搜尋範本**：LLM 在產生查詢時，會將預先定義的搜尋範本作為額外脈絡。您提供一組附有說明的搜尋範本，LLM 會將這些範本作為範例與指引，以建立更準確的查詢。如果 LLM 判定所提供的範本都不適合使用者的問題，LLM 會嘗試自行產生查詢。
 
-當您已為特定使用案例或領域建立查詢模式時，使用搜尋範本特別有用：它有助於 LLM 產生遵循您偏好結構的查詢，並使用您索引對應中適當的欄位名稱。
+當您已為特定使用案例或領域建立查詢模式時，使用搜尋範本特別有用：它能協助 LLM 產生符合您偏好結構的查詢，並使用索引對應中適當的欄位名稱。
 
 ## 步驟 1：建立索引並匯入範例資料
 
@@ -77,9 +76,9 @@ POST _bulk
 
 ## 步驟 2：註冊並部署模型
 
-下列請求會從 Amazon Bedrock 註冊遠端模型，並將其部署到您的叢集。此 API 呼叫會一步建立連接器與模型。請將 `region`、`access_key`、`secret_key` 和 `session_token` 替換為您自己的值。您可以使用任何支援 `converse` API 的模型，例如 [Anthropic Claude 4](https://www.anthropic.com/news/claude-4) 或 [GPT 5](https://openai.com/index/introducing-gpt-5)。您也可以為此模型建立連接器，以使用其他模型供應商（請參閱[連接器藍圖]({{site.url}}{{site.baseurl}}/ml-commons-plugin/remote-models/blueprints/)）。
+下列請求會註冊來自 Amazon Bedrock 的遠端模型，並將其部署到您的叢集。此 API 呼叫會在單一步驟中建立連接器與模型。請將 `region`、`access_key`、`secret_key` 與 `session_token` 替換為您自己的值。您可以使用任何支援 `converse` API 的模型，例如 [Anthropic Claude 4](https://www.anthropic.com/news/claude-4) 或 [GPT 5](https://openai.com/index/introducing-gpt-5)。您可以為此模型建立連接器，以使用其他模型提供者（請參閱 [OpenSearch 提供的連接器藍圖]({{site.url}}{{site.baseurl}}/ml-commons-plugin/remote-models/supported-connectors/)）。
 
-**重要**：為 `QueryPlanningTool` 建立連接器時，請求本文必須包含 `system_prompt` 和 `user_prompt` 參數。此工具需要這些參數，才能將系統提示與使用者提示正確注入模型的請求中。
+**重要**：為 `QueryPlanningTool` 建立連接器時，請求本文必須包含 `system_prompt` 與 `user_prompt` 參數。這些參數是必要的，工具才能正確地將系統與使用者提示注入模型的請求。
 
 下列範例會註冊並部署 Anthropic Claude 4 模型：
 
@@ -155,7 +154,7 @@ POST /_plugins/_ml/models/_register?deploy=true
 ```
 {% include copy-curl.html %}
 
-OpenSearch 會回應模型 ID：
+OpenSearch 會以模型 ID 回應：
 
 ```json
 {
@@ -167,11 +166,11 @@ OpenSearch 會回應模型 ID：
 
 ## 步驟 3：註冊代理程式
 
-您可以使用任何 [OpenSearch 代理程式類型]({{site.url}}{{site.baseurl}}/ml-commons-plugin/agents-tools/agents/) 來執行 `QueryPlanningTool`。下列範例使用 `flow` 代理程式，它會依序執行一連串工具，並傳回最後一個工具的輸出。
+您可以使用任何 [OpenSearch 代理程式類型]({{site.url}}{{site.baseurl}}/ml-commons-plugin/agents-tools/agents/) 來執行 `QueryPlanningTool`。下列範例使用 `flow` 代理程式，它會依序執行一系列工具，並傳回最後一個工具的輸出。
 
 ### 僅使用 LLM 知識
 
-若要僅使用提示，請勿指定 `generation_type`，使其預設為 `llmGenerated`：
+若只要使用提示，請不要指定 `generation_type`，這樣它就會預設為 `llmGenerated`：
 
 ```json
 POST /_plugins/_ml/agents/_register
@@ -192,13 +191,16 @@ POST /_plugins/_ml/agents/_register
 ```
 {% include copy-curl.html %}
 
-`response_filter` 參數會從模型回應中擷取產生的查詢。若未指定此參數，工具會傳回完整的模型回應，而搜尋管線無法將其作為查詢使用。此範例使用的篩選器適用於透過 Amazon Bedrock Converse API 呼叫的 Anthropic Claude 模型。若為 OpenAI 模型，請使用 `$.choices[0].message.content`。如需更多資訊，請參閱[回應篩選器組態](#response-filter-configuration)。
+`response_filter` 參數會從模型回應中擷取所產生的查詢。若沒有此參數，工具會傳回完整的模型回應，搜尋管線無法將其用作查詢。此範例使用的篩選器適用於透過 Amazon Bedrock Converse API 呼叫的 Anthropic Claude 模型。若為 OpenAI 模型，請使用 `$.choices[0].message.content`。如需詳細資訊，請參閱 [回應篩選器組態](#response-filter-configuration)。
 
-工具會自行設定 `system_prompt` 和 `user_prompt` 參數，因此在註冊代理程式時為這些參數提供的值不會被使用。若要自訂提示，請指定 `query_planner_system_prompt` 和 `query_planner_user_prompt`。如需更多資訊，請參閱[自訂提示](#customizing-the-prompts)。
+此工具會自行設定 `system_prompt` 與 `user_prompt` 參數，因此在代理程式註冊期間為這些參數提供的值不會被使用。若要自訂提示，請指定 `query_planner_system_prompt` 與 `query_planner_user_prompt`。如需詳細資訊，請參閱 [自訂提示](#customizing-the-prompts)。
 
 ### 使用搜尋範本
 
-您可以新增[搜尋範本]({{site.url}}{{site.baseurl}}/api-reference/search-apis/search-template/index/)作為額外的上下文，協助 LLM 產生 OpenSearch DSL。
+您可以將 [搜尋範本]({{site.url}}{{site.baseurl}}/api-reference/search-apis/search-template/index/) 新增為額外脈絡，以協助 LLM 產生 OpenSearch DSL。
+
+採用此做法時，LLM 仍會撰寫完整的查詢。若要讓 LLM 只填入範本參數，而由 OpenSearch 呈現查詢，請參閱 [填入搜尋範本]({{site.url}}{{site.baseurl}}/vector-search/ai-search/agentic-search/agentic-search-templates/index/)。
+{: .tip}
 
 首先，建立搜尋範本：
 
@@ -243,7 +245,7 @@ POST /_scripts/flower_petal_length_range_template
 ```
 {% include copy-curl.html %}
 
-接著，註冊一個代理程式，將 `generation_type` 設定為 `user_templates`，並在 `search_templates` 參數中為每個範本提供 `template_id` 與 `template_description`：
+接著，註冊代理程式，將 `generation_type` 設為 `user_templates`，並在 `search_templates` 參數中為每個範本提供 `template_id` 與 `template_description`：
 
 ```json
 POST /_plugins/_ml/agents/_register
@@ -276,11 +278,11 @@ POST /_plugins/_ml/agents/_register
 ```
 {% include copy-curl.html %}
 
-LLM 會使用 `template_description` 作為唯一的上下文，協助它在根據使用者提供的 `question` 產生 OpenSearch DSL 查詢時，選擇最合適的範本。請務必提供範本的詳細描述，以協助 LLM 做出適當的選擇。請注意，LLM 不會直接填入範本變數或渲染範本；而是分析範本的查詢結構，並將其作為指引，產生新的、符合上下文的 OpenSearch DSL 查詢。
+LLM 會將 `template_description` 作為唯一脈絡，以便根據使用者提供的 `question` 產生 OpenSearch DSL 查詢時，選擇最合適的範本。請務必提供良好的範本描述，以協助 LLM 做出適當的選擇。請注意，LLM 不會直接填入範本變數或呈現範本；而是分析範本的查詢結構，並以其作為指引，產生新的、符合脈絡的 OpenSearch DSL 查詢。
 
-參數描述請參閱[註冊參數](#register-parameters)。
+如需參數說明，請參閱 [註冊參數](#register-parameters)。
 
-OpenSearch 會回應一個代理程式 ID：
+OpenSearch 會以代理程式 ID 回應：
 
 ```json
 {
@@ -290,7 +292,7 @@ OpenSearch 會回應一個代理程式 ID：
 
 ## 步驟 4：執行代理程式
 
-傳送下列請求以執行代理程式：
+請傳送下列請求以執行代理程式：
 
 ```json
 POST /_plugins/_ml/agents/RNjQi5gBOh0h20Y9-RX1/_execute
@@ -303,7 +305,7 @@ POST /_plugins/_ml/agents/RNjQi5gBOh0h20Y9-RX1/_execute
 ```
 {% include copy-curl.html %}
 
-OpenSearch 會傳回推論結果，其中包含產生的 query DSL：
+OpenSearch 會傳回推論結果，其中包含所產生的查詢 DSL：
 
 ```json
 {
@@ -326,22 +328,22 @@ OpenSearch 會傳回推論結果，其中包含產生的 query DSL：
 
 參數	| 類型 | 必要/選用 | 說明	
 :--- | :--- | :--- | :---
-`model_id` | 字串 | 必要 | 用於產生查詢 DSL 的 LLM 模型 ID。當在 `conversational` 代理程式中使用時，若未提供此值，預設會使用代理程式自己的 `llm.model_id`。
-`response_filter` | 字串 | 選用 | 用於從 LLM 回應中擷取所產生查詢的 JSONPath 運算式。若未指定，工具會傳回完整的 LLM 回應。在 `flow` 代理程式中執行工具時，請指定此參數。請參閱[回應篩選器組態](#response-filter-configuration)。
-`generation_type` | 字串 | 選用 | 決定查詢的產生方式。使用 `llmGenerated` 時僅依賴 LLM 內建知識；使用 `user_templates` 時則提供預先定義的搜尋範本，引導查詢產生以獲得一致的結果。預設為 `llmGenerated`。
-`query_planner_system_prompt` | 字串 | 選用 | 為 LLM 提供高階指示的系統提示。
-`query_planner_user_prompt` | 字串 | 選用 | 使用者提示範本，定義自然語言問題與上下文如何呈現給 LLM 以進行查詢產生。
-`search_templates` | 陣列 | 選用 | 僅在 `generation_type` 為 `user_templates` 時適用。一份搜尋範本清單，為 LLM 提供預先定義的查詢模式以產生查詢 DSL。每個範本必須包含 `template_id`（唯一識別碼）與 `template_description`（說明範本的用途與使用情境，協助 LLM 做出適當選擇）。
-`template_selection_system_prompt` | 字串 | 選用 | 僅在 `generation_type` 為 `user_templates` 時適用。指示 LLM 如何從 `search_templates` 中選擇搜尋範本的系統提示。若未指定，工具會使用預設的範本選擇提示。
-`template_selection_user_prompt` | 字串 | 選用 | 僅在 `generation_type` 為 `user_templates` 時適用。將問題與可用的搜尋範本呈現給 LLM 以進行範本選擇的使用者提示。若未指定，工具會使用預設的範本選擇提示。
-`fallback_query` | 字串 | 選用 | 當 LLM 無法為指定的查詢文字產生有效的 DSL 查詢時所使用的 OpenSearch 查詢 DSL 查詢。請參閱[備援行為](#fallback-behavior)。
+`model_id` | 字串 | 必要 | 用來產生查詢 DSL 的 LLM 模型 ID。在 `conversational` 代理程式中使用時，若未提供此值，預設會使用該代理程式自身的 `llm.model_id`。
+`response_filter` | 字串 | 選用 | 用來從 LLM 回應擷取所產生查詢的 JSONPath 運算式。若未指定，此工具會傳回完整的 LLM 回應。在 `flow` 代理程式中執行此工具時，請指定此參數。請參閱 [回應篩選器組態](#response-filter-configuration)。
+`generation_type` | 字串 | 選用 | 決定查詢的產生方式。使用 `llmGenerated` 可僅依賴 LLM 的內建知識；使用 `user_templates` 則可提供預先定義的搜尋範本，引導查詢產生以獲得一致的結果。預設為 `llmGenerated`。
+`query_planner_system_prompt` | 字串 | 選用 | 提供 LLM 高階指示的系統提示。
+`query_planner_user_prompt` | 字串 | 選用 | 定義如何將自然語言問題與脈絡呈現給 LLM 以產生查詢的使用者提示範本。
+`search_templates` | 陣列 | 選用 | 僅適用於 `generation_type` 為 `user_templates` 時。提供 LLM 預先定義查詢模式以產生查詢 DSL 的搜尋範本清單。每個範本都必須包含 `template_id`（唯一識別碼）與 `template_description`（說明範本的用途與使用案例，以協助 LLM 做出適當選擇）。
+`template_selection_system_prompt` | 字串 | 選用 | 僅適用於 `generation_type` 為 `user_templates` 時。指示 LLM 如何從 `search_templates` 選擇搜尋範本的系統提示。若未指定，此工具會使用預設的範本選擇提示。
+`template_selection_user_prompt` | 字串 | 選用 | 僅適用於 `generation_type` 為 `user_templates` 時。將問題與可用搜尋範本呈現給 LLM 以選擇範本的使用者提示。若未指定，此工具會使用預設的範本選擇提示。
+`fallback_query` | 字串 | 選用 | 當 LLM 無法針對給定的查詢文字產生有效的 DSL 查詢時所使用的 OpenSearch 查詢 DSL 查詢。請參閱 [備援行為](#fallback-behavior)。
 
-所有在連接器或代理程式註冊中設定的參數，都可以在代理程式執行期間覆寫。
+在連接器或代理程式註冊中設定的所有參數，都可以在執行代理程式時覆寫。
 {: .note}
 
 ## 回應篩選器組態
 
-`response_filter` 參數使用 JSONPath 運算式，從 LLM 回應中擷取所產生的查詢。不同模型提供者傳回的回應格式不同，因此您需要為您的模型類型指定適當的篩選器。
+`response_filter` 參數使用 JSONPath 運算式，從 LLM 回應中擷取所產生的查詢。不同的模型供應商會以不同格式傳回回應，因此您需要依模型類型指定適當的篩選器。
 
 **OpenAI 模型**：
 
@@ -363,20 +365,20 @@ OpenSearch 會傳回推論結果，其中包含產生的 query DSL：
 
 參數 | 類型 | 必要/選用 | 說明
 :--- | :--- | :--- | :---
-`question` | 字串 | 必要 | 完整的自然語言查詢，包含產生 OpenSearch DSL 所需的所有必要脈絡。請包含問題、任何特定需求、篩選條件或限制。範例：`Find all products with price greater than 100 dollars`、`Show me documents about machine learning published in 2023`、`Search for users with status active and age between 25 and 35`。
+`question` | 字串 | 必要 | 包含產生 OpenSearch DSL 所需全部必要脈絡的完整自然語言查詢。請包含問題，以及任何特定需求、篩選條件或限制。範例：`Find all products with price greater than 100 dollars`、`Show me documents about machine learning published in 2023`、`Search for users with status active and age between 25 and 35`。
 `index_name` | 字串 | 必要 | 需要為其產生查詢的索引名稱。
-`embedding_model_id` | 字串 | 選用 | 用於執行語意搜尋的模型 ID。
-`query_fields` | 字串 | 選用 | LLM 產生查詢時應優先考量的欄位。透過預設使用者提示中的 `${parameters.query_fields}` 預留位置傳遞給 LLM。
+`embedding_model_id` | 字串 | 選用 | 用來執行語意搜尋的模型 ID。
+`query_fields` | 字串 | 選用 | LLM 產生查詢時應優先考慮的欄位。會透過預設使用者提示中的 `${parameters.query_fields}` 預留位置傳遞給 LLM。
 
-## 自訂提示
+## 自訂提示詞
 
-您可以提供自己的 `query_planner_system_prompt` 和 `query_planner_user_prompt`，自訂 LLM 產生 OpenSearch DSL 查詢的方式。
+您可以提供自己的 `query_planner_system_prompt` 與 `query_planner_user_prompt`，以自訂 LLM 產生 OpenSearch DSL 查詢的方式。
 
-建立自訂提示時，請確保其中包含明確的輸出格式規則，讓提示能與代理式搜尋正常搭配運作。系統提示應指定 LLM 必須僅傳回有效的 JSON 物件，不得包含任何額外文字、程式碼圍欄或說明。
+建立自訂提示詞時，請確保其中包含清楚的輸出格式規則，以便與代理式搜尋正常搭配運作。系統提示詞應指定 LLM 只能傳回有效的 JSON 物件，不得包含任何額外文字、程式碼區塊或說明。
 {: .important}
 
-**自訂提示組態**：
-在代理程式中註冊工具時，請依下列方式提供您的自訂提示：
+**自訂提示詞組態**：
+在代理程式中註冊工具時，請如下提供您的自訂提示詞：
 ```json
 POST /_plugins/_ml/agents/_register
 {
@@ -398,16 +400,16 @@ POST /_plugins/_ml/agents/_register
 ```
 {% include copy-curl.html %}
 
-請根據您的模型類型使用適當的 `response_filter`。如需更多資訊與範例，請參閱[回應篩選器組態](#response-filter-configuration)。
+請依據您的模型類型使用適當的 `response_filter`。如需更多資訊與範例，請參閱[回應篩選器組態](#response-filter-configuration)。
 {: .note}
 
-以下是預設的系統提示：
+以下是預設的系統提示詞：
 
 <details open markdown="block">
-<summary>
-    提示
-</summary>
-{: .text-delta}
+  <summary>
+    提示詞
+  </summary>
+  {: .text-delta}
 
 ```json
 ==== PURPOSE ====
@@ -536,10 +538,11 @@ Note that this template might contain terms that are not relevant to the questio
 
 </details>
 
-以下是預設的使用者提示：
+以下是預設的使用者提示詞：
 
 ```json
 Question: ${parameters.question}
+Index: ${parameters.index_name}
 Mapping: ${parameters.index_mapping:-}
 Query Fields: ${parameters.query_fields:-}
 Sample Document from index: ${parameters.sample_document:-}
@@ -551,21 +554,21 @@ GIVE THE OUTPUT PART ONLY IN YOUR RESPONSE (a single JSON object)
 Output:
 ```
 
-## 備援行為
+## 後援行為
 
-當 LLM 無法產生有效的 Query DSL 時，`QueryPlanningTool` 會使用備援查詢。根據預設，備援查詢為 `{"size":10,"query":{"match_all":{}}}`。您可以在註冊代理程式時指定自訂的 `fallback_query` 參數，以覆寫此預設值。
+當 LLM 無法產生有效的 query DSL 時，`QueryPlanningTool` 會使用後援查詢。預設的後援查詢是 `{"size":10,"query":{"match_all":{}}}`。您可以在註冊代理程式時指定自訂的 `fallback_query` 參數，以覆寫此預設值。
 
-此工具會自動從 LLM 回應中擷取第一個有效的 JSON 物件，即使該 JSON 周圍有其他文字、Markdown 程式碼區塊標記、說明或其他內容也是如此。但是，如果無法從回應中擷取任何有效的 JSON（例如，回應完全空白、只包含非 JSON 文字，或只包含格式錯誤的 JSON），此工具會傳回備援查詢（預設查詢或您的自訂查詢）。
+此工具會自動從 LLM 回應中擷取第一個有效的 JSON 物件，即使該 JSON 前後有額外文字、Markdown 程式碼區塊、說明或其他內容亦然。不過，如果無法從回應中擷取有效的 JSON（例如回應完全空白、只包含非 JSON 文字，或只包含格式錯誤的 JSON），工具會傳回後援查詢（預設查詢或您的自訂查詢）。
 
-觸發備援時不會擲回錯誤，而是在系統記錄檔中顯示一筆偵錯記錄。這可確保即使 LLM 提供非預期的輸出，查詢規劃作業仍可繼續運作。
+觸發後援時不會擲出錯誤，而是在系統記錄檔中顯示除錯記錄。這可確保即使 LLM 提供非預期的輸出，查詢規劃作業仍能繼續運作。
 
-### 覆寫預設的備援查詢
+### 覆寫預設備援查詢
 
-下列範例示範備援查詢的運作方式。 
+下列範例示範備援查詢如何運作。
 
-若要依照此範例操作，請先完成[代理式搜尋教學]({{site.url}}{{site.baseurl}}/vector-search/ai-search/agentic-search/index/)中的步驟 1--3：建立索引、匯入資料及註冊模型。
+若要依照此範例操作，請先完成 [代理搜尋教學]({{site.url}}{{site.baseurl}}/vector-search/ai-search/agentic-search/index/) 的步驟 1--3：建立索引、匯入資料，以及註冊模型。
 
-接著，使用步驟 3 的模型 ID 註冊代理程式。加入自訂的 `fallback_query` 參數以示範備援行為，並針對您的模型類型設定 `response_filter`（請參閱[回應篩選器組態](#response-filter-configuration)）：
+接著，使用步驟 3 的模型 ID 註冊代理程式。加入自訂的 `fallback_query` 參數以示範備援行為，並為您的模型類型設定 `response_filter`（請參閱 [回應篩選器組態](#response-filter-configuration)）：
 
 ```json
 POST _plugins/_ml/agents/_register
@@ -586,7 +589,7 @@ POST _plugins/_ml/agents/_register
 ```
 {% include copy-curl.html %}
 
-接著，使用上一步的代理程式 ID 建立搜尋管線：
+接著，使用上一個步驟的代理程式 ID 建立搜尋管線：
 
 ```json
 PUT _search/pipeline/agentic_search_pipeline
@@ -609,7 +612,7 @@ PUT _search/pipeline/agentic_search_pipeline
 ```
 {% include copy-curl.html %}
 
-若要測試備援行為，請傳送搜尋請求，其中包含與 `iris-index` 無關的問題：
+若要測試備援行為，請傳送一筆問題與 `iris-index` 無關的搜尋請求：
 
 ```json
 POST /iris-index/_search?search_pipeline=agentic_search_pipeline&pretty
@@ -623,7 +626,7 @@ POST /iris-index/_search?search_pipeline=agentic_search_pipeline&pretty
 ```
 {% include copy-curl.html %}
 
-回應的 `ext` 區段中包含 `dsl_query` 欄位，其中含有備援查詢：
+回應會在 `ext` 區段中包含 `dsl_query` 欄位，其中含有備援查詢：
 
 ```json
 {
@@ -674,7 +677,7 @@ POST /iris-index/_search?search_pipeline=agentic_search_pipeline&pretty
 }
 ```
 
-接著，提出與 `iris-index` 相關的問題：
+接著，提出一個與 `iris-index` 相關的問題：
 
 ```json
 POST /iris-index/_search?search_pipeline=agentic_search_pipeline
@@ -688,7 +691,7 @@ POST /iris-index/_search?search_pipeline=agentic_search_pipeline
 ```
 {% include copy-curl.html %}
 
-回應包含 LLM 產生的適當查詢，而非使用備援查詢：
+回應會包含正確的 LLM 產生查詢，而不使用備援查詢：
 
 ```json
 {
@@ -729,8 +732,8 @@ POST /iris-index/_search?search_pipeline=agentic_search_pipeline
 
 ## 測試工具
 
-您可以在代理程式工作流程中執行此工具，也可以使用 [Execute Tool API]({{site.url}}{{site.baseurl}}/ml-commons-plugin/api/execute-tool/) 獨立執行。Execute Tool API 適合用來測試個別工具或執行獨立作業。
+您可以將此工具作為代理程式工作流程的一部分執行，也可以使用 [Execute Tool API]({{site.url}}{{site.baseurl}}/ml-commons-plugin/api/execute-tool/) 獨立執行。Execute Tool API 適合用來測試個別工具或執行獨立作業。
 
 ## 相關文件
 
-- [代理式搜尋]({{site.url}}{{site.baseurl}}/vector-search/ai-search/agentic-search/index)
+- [代理搜尋]({{site.url}}{{site.baseurl}}/vector-search/ai-search/agentic-search/index)

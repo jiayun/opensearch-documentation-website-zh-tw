@@ -4,7 +4,6 @@ title: Metrics
 parent: Telemetry
 grand_parent: Monitoring your cluster
 nav_order: 10
-canonical_url: https://docs.opensearch.org/latest/tuning-your-cluster/monitoring/telemetry/metrics/
 redirect_from:
   - /monitoring-your-cluster/metrics/
   - /monitoring-your-cluster/metrics/getting-started/
@@ -52,8 +51,26 @@ Type | Description
 :--- | :---
 Counter | Records a value that only increases, such as the number of errors, the number of bytes processed, or the total number of requests.
 UpDown counter | Records a value that can increase or decrease, such as the number of open connections or active requests.
-Histogram | Records the distribution of values, such as request latencies, so that you can calculate percentiles and find outliers.
+Histogram | Records the distribution of values, such as request latencies, so that you can calculate percentiles and find outliers. To choose how histograms are exported, see [Histogram aggregation](#histogram-aggregation).
 Asynchronous gauge | Records the current value each time the metric is read, such as CPU or memory utilization.
+
+## Histogram aggregation
+**Introduced 3.10**
+{: .label .label-purple }
+
+By default, the `telemetry-otel` plugin exports histograms as OpenTelemetry exponential histograms (`ExponentialHistogram` in OTLP). Some metric receivers do not accept exponential histograms. To export histograms with explicit bucket boundaries (`Histogram` in OTLP), configure the `telemetry.otel.metrics.histogram.aggregation.default` static setting in the `opensearch.yml` file:
+
+```yaml
+telemetry.otel.metrics.histogram.aggregation.default: explicit_bucket_histogram
+```
+{% include copy.html %}
+
+The setting accepts the following case-insensitive values:
+
+- `base2_exponential_bucket_histogram`: Exports histograms as exponential histograms.
+- `explicit_bucket_histogram`: Exports histograms with explicit bucket boundaries, using the default boundaries of the OpenTelemetry SDK.
+
+The default value is `base2_exponential_bucket_histogram`. The setting applies to all histograms, regardless of the configured exporter. Because this is a static setting, OpenSearch applies it when the node starts, and you cannot change it on a running cluster. If the value is not one of the allowed values, the node fails to start. Changing the setting changes the metric type sent to receivers, so you might need to update dashboards and queries that use the previous metric type.
 
 ## Monitoring machine learning workflows
 **Introduced 3.1**

@@ -3,7 +3,6 @@ layout: default
 title: Histogram
 parent: Bucket aggregations
 nav_order: 100
-canonical_url: https://docs.opensearch.org/latest/aggregations/bucket/histogram/
 redirect_from:
   - /query-dsl/aggregations/bucket/histogram/
 ---

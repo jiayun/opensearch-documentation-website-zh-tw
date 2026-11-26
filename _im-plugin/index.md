@@ -7,87 +7,61 @@ has_children: false
 nav_exclude: true
 permalink: /im-plugin/
 redirect_from:
-  - /opensearch/index-data/
   - /im-plugin/index/
-canonical_url: https://docs.opensearch.org/latest/im-plugin/
 ---
 
 # 管理索引
 
-索引是 OpenSearch 中資料儲存的基本單位：一組 JSON 文件，每份文件以唯一 ID 識別，分散於一或多個分片。本節說明資料進入索引後您可以執行的操作——建立與刪除索引、以別名和資料串流將索引分組、自動化其生命週期，以及調整索引儲存與擷取資料的方式。
+索引是 OpenSearch 中資料儲存的基本單位：由 JSON 文件組成的集合，每份文件都以唯一的 ID 識別，並分散在一個或多個分片上。您可以使用 OpenSearch API 或 OpenSearch Dashboards 管理索引。
 
-如果您是 OpenSearch 新手，請先參閱[新增及管理您的資料]({{site.url}}{{site.baseurl}}/getting-started/manage-data/)，其中會逐步說明建立索引、將文件新增至索引，以及讀取文件。
+如果您是 OpenSearch 新手，請從[新增與管理資料]({{site.url}}{{site.baseurl}}/getting-started/manage-data/)開始。該主題會逐步說明如何建立索引、將文件新增至索引，以及讀回這些文件。
 
-## 將文件編製索引
+## 使用索引
 
-當您將文件新增至尚不存在的名稱時，OpenSearch 會自動建立索引，並在您未提供文件 ID 時產生一個。下列請求會建立 `movies` 索引，並將一份文件編製索引至其中：
-
-```json
-POST movies/_doc
-{ "title": "Spirited Away" }
-```
-{% include copy-curl.html %}
-
-當您預期之後會更新或擷取文件時，請自行指定 ID。重複傳送下列請求會在索引中留下單一文件並遞增其 `_version` 欄位，而重複傳送前述請求則每次都會建立新文件：
-
-```json
-PUT movies/_doc/1
-{ "title": "Spirited Away" }
-```
-{% include copy-curl.html %}
-
-文件 ID 必須為 512 位元組或更小。
-
-若要在單一請求中將多份文件編製索引，請使用 [Bulk API]({{site.url}}{{site.baseurl}}/api-reference/document-apis/bulk/)。每個動作由一行中繼資料描述，後接文件本身，且每一行都必須以換行字元 (`\n`) 結尾，包括最後一行：
-
-```json
-POST _bulk
-{ "index": { "_index": "movies", "_id": "2" } }
-{ "title": "My Neighbor Totoro" }
-{ "index": { "_index": "movies", "_id": "3" } }
-{ "title": "Princess Mononoke" }
-```
-{% include copy-curl.html %}
-
-對於大量文件，批次請求的輸送量優於個別請求。如果批次請求中的某個動作失敗，OpenSearch 會執行其餘動作，並在回應的 `items` 陣列中依您指定動作的順序報告每個動作的結果。
-
-如需其他文件操作，包括擷取、更新和刪除文件，請參閱[Document APIs]({{site.url}}{{site.baseurl}}/api-reference/document-apis/index/)。
-
-## 索引的命名限制
-
-OpenSearch 索引有下列命名限制：
-
-- 所有字母必須為小寫。
-- 索引名稱不能以底線 (`_`) 或連字號 (`-`) 開頭。
-- 索引名稱不能包含空格、逗號或下列字元：
-
-  `:`、`"`、`*`、`+`、`/`、`\`、`|`、`?`、`#`、`>` 或 `<`
-
-以句點 (`.`) 開頭的名稱保留給 OpenSearch 系統索引。
-
-## 本節內容
-
-本節的每個頁面都會說明某項操作的功能，以及如何使用 OpenSearch API 執行該操作，接著說明 OpenSearch Dashboards 中的對應步驟。
+請參考下列主題來新增文件、建立及維護索引，以及在索引之間複製資料。
 
 | 主題 | 說明 |
 | :--- | :--- |
+| [將資料編製索引]({{site.url}}{{site.baseurl}}/im-plugin/indexing-data/) | 將一份或多份文件新增至索引，可自行指定文件 ID，也可不指定。 |
 | [索引操作]({{site.url}}{{site.baseurl}}/im-plugin/index-operations/) | 建立、檢查、關閉、開啟及刪除索引。 |
-| [索引維護]({{site.url}}{{site.baseurl}}/im-plugin/index-maintenance/) | 重新整理、排清、清除快取、強制合併、縮小、分割、複製及輪替索引。 |
-| [索引範本]({{site.url}}{{site.baseurl}}/im-plugin/index-templates/) | 將相同的設定和對應套用至名稱符合模式的每個索引。 |
-| [索引別名]({{site.url}}{{site.baseurl}}/im-plugin/index-alias/) | 以單一名稱查詢一組索引，並在索引之間切換該名稱，而無須變更您的用戶端。 |
-| [資料串流]({{site.url}}{{site.baseurl}}/im-plugin/data-streams/) | 將僅附加的時間序列資料管理為由輪替索引支援的單一具名串流。 |
-| [僅附加索引]({{site.url}}{{site.baseurl}}/im-plugin/append-only-index/) | 防止對索引進行更新和刪除，以降低編製索引的額外負荷。 |
-| [重新索引資料]({{site.url}}{{site.baseurl}}/im-plugin/reindex-data/) | 將文件從一個索引複製到另一個索引，並套用新的對應或轉換。 |
-| [Index State Management]({{site.url}}{{site.baseurl}}/im-plugin/ism/index/) | 根據索引存留期、大小或文件數，自動執行生命週期操作，例如輪替和刪除。 |
-| [索引 rollup]({{site.url}}{{site.baseurl}}/im-plugin/index-rollups/index/) | 將歷史資料彙總成較小的索引，以降低儲存成本。 |
-| [索引轉換]({{site.url}}{{site.baseurl}}/im-plugin/index-transforms/index/) | 建立資料的具體化摘要，並依您最常查詢的欄位分組。 |
-| [長時間執行操作通知]({{site.url}}{{site.baseurl}}/im-plugin/notifications-settings/) | 在重新索引、強制合併、縮小、分割或開啟操作完成或失敗時收到通知。 |
-| [調整索引]({{site.url}}{{site.baseurl}}/im-plugin/index-tuning/) | 設定轉碼器、索引排序、相似度及其他儲存與擷取選項。 |
-| [索引管理安全性]({{site.url}}{{site.baseurl}}/im-plugin/security/) | 控制誰可以執行索引管理操作。 |
+| [索引維護]({{site.url}}{{site.baseurl}}/im-plugin/index-maintenance/) | 對索引執行重新整理、排清、清除快取、強制合併、縮減、分割、複製及輪替。 |
+| [索引範本]({{site.url}}{{site.baseurl}}/im-plugin/index-templates/) | 對名稱符合特定模式的每個索引套用相同的設定與對應。 |
+| [索引別名]({{site.url}}{{site.baseurl}}/im-plugin/index-alias/) | 以單一名稱查詢一組索引，並可在不變更用戶端的情況下，將該名稱切換至其他索引。 |
+| [重新編製資料索引]({{site.url}}{{site.baseurl}}/im-plugin/reindex-data/) | 將文件從一個索引複製到另一個索引，並套用新的對應或轉換。 |
+
+## 控制資料寫入方式
+
+OpenSearch 提供下列標準索引的替代方案，您可以根據資料的送達方式，以及資料寫入後是否會變更來選擇。
+
+| 主題 | 說明 |
+| :--- | :--- |
+| [資料串流]({{site.url}}{{site.baseurl}}/im-plugin/data-streams/) | 將僅附加的時間序列資料作為單一具名串流來管理，並以輪替的索引作為後端。 |
+| [僅附加索引]({{site.url}}{{site.baseurl}}/im-plugin/append-only-index/) | 禁止對索引進行更新與刪除，以降低編製索引的負擔。 |
+| [拉取式匯入（Pull-based ingestion）]({{site.url}}{{site.baseurl}}/im-plugin/pull-based-ingestion/index/) | 建立可直接從 Apache Kafka、Amazon Kinesis 或物件儲存空間拉取資料的索引。 |
+
+## 自動化與摘要資料
+
+請使用下列功能來自動執行索引操作、摘要歷史資料，並在長時間執行的操作完成時收到通知。
+
+| 主題 | 說明 |
+| :--- | :--- |
+| [索引狀態管理（Index State Management）]({{site.url}}{{site.baseurl}}/im-plugin/ism/index/) | 根據索引存在時間、大小或文件數量，自動執行生命週期操作，例如輪替與刪除。 |
+| [索引彙總（Index rollups）]({{site.url}}{{site.baseurl}}/im-plugin/index-rollups/index/) | 將歷史資料摘要至較小的索引，以降低儲存成本。 |
+| [索引轉換]({{site.url}}{{site.baseurl}}/im-plugin/index-transforms/index/) | 依您最常查詢的欄位分組，建立資料的具體化摘要。 |
+| [長時間執行操作的通知]({{site.url}}{{site.baseurl}}/im-plugin/notifications-settings/) | 在重新編製索引、強制合併、縮減、分割或開啟操作完成或失敗時收到通知。 |
+
+## 調整與保護索引
+
+請參考下列主題來最佳化索引儲存及擷取資料的方式，並控制哪些人可以管理索引。
+
+| 主題 | 說明 |
+| :--- | :--- |
+| [調整索引]({{site.url}}{{site.baseurl}}/im-plugin/index-tuning/) | 設定編碼器（codec）、索引排序、相似度，以及其他儲存與擷取選項。 |
+| [索引管理安全性]({{site.url}}{{site.baseurl}}/im-plugin/security/) | 控制哪些人可以執行索引管理操作。 |
 
 ## 相關文件
 
-- [Index APIs]({{site.url}}{{site.baseurl}}/api-reference/index-apis/index/)
-- [OpenSearch Dashboards 中的 Index Management]({{site.url}}{{site.baseurl}}/dashboards/im-dashboards/index/)
-- [將您的資料匯入 OpenSearch]({{site.url}}{{site.baseurl}}/getting-started/ingest-data/)
+- [索引 API]({{site.url}}{{site.baseurl}}/api-reference/index-apis/index/)
+- [OpenSearch Dashboards 中的索引管理]({{site.url}}{{site.baseurl}}/dashboards/im-dashboards/index/)
+- [將資料匯入 OpenSearch]({{site.url}}{{site.baseurl}}/getting-started/ingest-data/)
 - [索引設定]({{site.url}}{{site.baseurl}}/install-and-configure/configuring-opensearch/index-settings/)

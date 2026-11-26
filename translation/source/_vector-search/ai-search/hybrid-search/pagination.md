@@ -5,7 +5,6 @@ parent: Hybrid search
 grand_parent: AI search
 has_children: false
 nav_order: 20
-canonical_url: https://docs.opensearch.org/latest/vector-search/ai-search/hybrid-search/pagination/
 ---
 
 # Paginating hybrid query results
@@ -15,6 +14,8 @@ canonical_url: https://docs.opensearch.org/latest/vector-search/ai-search/hybrid
 You can apply pagination to hybrid query results by using the `pagination_depth` parameter in the hybrid query clause, along with the standard `from` and `size` parameters. The `pagination_depth` parameter defines the maximum number of search results that can be retrieved from each shard per subquery. For example, setting `pagination_depth` to `50` allows up to 50 results per subquery to be maintained in memory from each shard.
 
 A hybrid query with a `from` value greater than `0` must specify `pagination_depth`. The `pagination_depth` value cannot exceed the `index.max_result_window` index setting.
+
+When the hybrid query runs in [fusion mode]({{site.url}}{{site.baseurl}}/vector-search/ai-search/hybrid-search/fusion-mode/), `pagination_depth` is optional even if `from` is greater than `0`. If you specify it, it raises the number of results that each subquery contributes to fusion, unless the query also sets `fusion.window_size`. For a top-level hybrid query sorted by `_score` (the default), a page that starts past the end of the candidate window is empty. For more information, see [Candidate window size]({{site.url}}{{site.baseurl}}/vector-search/ai-search/hybrid-search/fusion-mode/#candidate-window-size).
 
 To navigate through the results, use the `from` and `size` parameters:
 

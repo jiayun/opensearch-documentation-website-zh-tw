@@ -7,16 +7,15 @@ nav_order: 70
 redirect_from:
   - /security/configuration/client-auth/
   - /security-plugin/configuration/client-auth/
-canonical_url: https://docs.opensearch.org/latest/security/authentication-backends/client-auth/
 ---
 
 # 用戶端憑證驗證
 
-在從憑證授權單位 (CA) 取得您自己的憑證，或[使用 OpenSSL 產生您自己的憑證]({{site.url}}{{site.baseurl}}/security/configuration/generate-certificates/)之後，您就可以開始設定 OpenSearch，以使用用戶端憑證來驗證使用者。
+在您從憑證授權單位 (CA) 取得自己的憑證，或透過[使用 OpenSSL 產生自己的憑證]({{site.url}}{{site.baseurl}}/security/configuration/generate-certificates/) 之後，即可開始設定 OpenSearch，以使用用戶端憑證驗證使用者。
 
-用戶端憑證驗證比單純使用基本驗證 (使用者名稱與密碼) 提供更多安全性優勢。由於用戶端憑證驗證同時需要用戶端憑證及其私密金鑰，而這些通常由使用者持有，因此較不易受到暴力破解攻擊的影響，這類攻擊是惡意人士試圖猜測使用者的密碼。
+相較於僅使用基本驗證（使用者名稱與密碼），用戶端憑證驗證提供更多安全性優勢。由於用戶端憑證驗證同時需要用戶端憑證及其私密金鑰，而這兩者通常由使用者持有，因此較不容易受到暴力破解攻擊，也就是惡意人士試圖猜出使用者密碼的攻擊。
 
-用戶端憑證驗證的另一個優點是您可以將它與基本驗證搭配使用，提供兩層安全性。
+用戶端憑證驗證的另一項好處是，您可以將它與基本驗證一併使用，提供兩層安全性。
 
 ## 啟用用戶端憑證驗證
 
@@ -26,13 +25,12 @@ canonical_url: https://docs.opensearch.org/latest/security/authentication-backen
 plugins.security.ssl.http.clientauth_mode: OPTIONAL
 ```
 
-接著，在 `config.yml` 的 `clientcert_auth_domain` 區段中啟用用戶端憑證驗證。此檔案的位置請參閱 [設定安全後端]({{site.url}}{{site.baseurl}}/security/configuration/configuration/)。
+接著，在 `config.yml` 的 `clientcert_auth_domain` 區段中啟用用戶端憑證驗證。關於此檔案的位置，請參閱[設定安全性後端]({{site.url}}{{site.baseurl}}/security/configuration/configuration/)。
 
 ```yml
 clientcert_auth_domain:
   description: "Authenticate via SSL client certificates"
   http_enabled: true
-  transport_enabled: true
   order: 1
   http_authenticator:
     type: clientcert
@@ -45,11 +43,11 @@ clientcert_auth_domain:
     type: noop
 ```
 
-## 將角色指派給憑證的一般名稱
+## 將角色指派給憑證的通用名稱
 
-您現在可以將憑證的一般名稱 (CN) 指派給角色。此步驟需要您識別憑證的 CN 以及您要指派給它的角色。若要檢視所有預先定義的 OpenSearch 角色清單，請參閱[預先定義的角色]({{site.url}}{{site.baseurl}}/security/access-control/users-roles/#predefined-roles)。若要開始，請先[定義角色]({{site.url}}{{site.baseurl}}/security/access-control/users-roles/#defining-roles)，然後將憑證的 CN 對應到該角色。
+您現在可以將憑證的通用名稱 (CN) 指派給某個角色。此步驟需要您識別憑證的 CN，以及要指派的角色。若要檢視所有預先定義的 OpenSearch 角色清單，請參閱[預先定義的角色]({{site.url}}{{site.baseurl}}/security/access-control/users-roles/#predefined-roles)。若要開始，請先[定義角色]({{site.url}}{{site.baseurl}}/security/access-control/users-roles/#defining-roles)，然後將憑證的 CN 對應到該角色。
 
-在決定要對應到憑證 CN 的角色之後，您可以使用 [OpenSearch Dashboards]({{site.url}}{{site.baseurl}}/security/access-control/users-roles/#mapping-users-to-roles)、[`roles_mapping.yml`]({{site.url}}{{site.baseurl}}/security/configuration/yaml/#roles_mappingyml) 或 [REST API]({{site.url}}{{site.baseurl}}/security/api/role-mappings/create-role-mapping/) 來對應角色。下列範例使用 `REST API` 將 CN `CLIENT1` 對應到角色 `readall`。
+決定要將哪個角色對應到憑證的 CN 之後，您可以使用 [OpenSearch Dashboards]({{site.url}}{{site.baseurl}}/security/access-control/users-roles/#mapping-users-to-roles)、[`roles_mapping.yml`]({{site.url}}{{site.baseurl}}/security/configuration/yaml/#roles_mappingyml) 或 [REST API]({{site.url}}{{site.baseurl}}/security/api/role-mappings/create-role-mapping/) 來對應角色。下列範例使用 `REST API`，將 CN `CLIENT1` 對應到角色 `readall`。
 
 **範例請求**
 
@@ -71,9 +69,9 @@ PUT _plugins/_security/api/rolesmapping/readall
 }
 ```
 
-將角色對應到用戶端憑證的 CN 之後，您就可以使用這些認證資訊連線到您的叢集。
+將角色對應到用戶端憑證的 CN 之後，您就可以使用這些認證資訊連線到叢集。
 
-下列程式碼範例使用 Python `requests` 程式庫連線到本機 OpenSearch 叢集，並將 GET 請求傳送到 `movies` 索引。
+下列程式碼範例使用 Python `requests` 程式庫連線到本機 OpenSearch 叢集，並向 `movies` 索引傳送 GET 請求。
 
 ```python
 import requests
@@ -132,4 +130,4 @@ output.opensearch:
 
 ## 搭配 Docker 使用憑證
 
-雖然我們建議使用 ODFE 的[封存檔]({{site.url}}{{site.baseurl}}/install-and-configure/install-opensearch/tar/)安裝來測試用戶端憑證驗證組態，您也可以使用任何其他安裝類型。如需使用 Docker 安全性的指示，請參閱[設定基本安全性設定]({{site.url}}{{site.baseurl}}/install-and-configure/install-opensearch/docker/#configuring-basic-security-settings)。
+雖然我們建議使用 ODFE 的 [tarball]({{site.url}}{{site.baseurl}}/install-and-configure/install-opensearch/tar/) 安裝方式來測試用戶端憑證驗證組態，您也可以使用任何其他安裝類型。如需使用 Docker 安全性的說明，請參閱[設定基本安全性設定]({{site.url}}{{site.baseurl}}/install-and-configure/install-opensearch/docker/#configuring-basic-security-settings)。

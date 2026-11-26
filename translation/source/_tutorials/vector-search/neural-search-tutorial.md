@@ -4,7 +4,6 @@ title: Getting started with semantic and hybrid search
 has_children: false
 parent: Vector search
 nav_order: 3
-canonical_url: https://docs.opensearch.org/latest/tutorials/vector-search/neural-search-tutorial/
 redirect_from:
   - /ml-commons-plugin/semantic-search/
   - /search-plugins/neural-search-tutorial/
@@ -613,6 +612,9 @@ This time, the response not only contains all five documents, but the document o
 ### Search using a hybrid search
 
 Hybrid search combines keyword and semantic search to improve search relevance. To implement hybrid search, you need to set up a [search pipeline]({{site.url}}{{site.baseurl}}/search-plugins/search-pipelines/index/) that runs at search time. The search pipeline you'll configure intercepts search results at an intermediate stage and applies the [`normalization-processor`]({{site.url}}{{site.baseurl}}/search-plugins/search-pipelines/normalization-processor/) to them. The `normalization-processor` normalizes and combines the document scores from multiple query clauses, rescoring the documents according to the chosen normalization and combination techniques. 
+
+You can skip the search pipeline and configure the normalization and combination directly in the query by using [fusion mode]({{site.url}}{{site.baseurl}}/vector-search/ai-search/hybrid-search/fusion-mode/). This tutorial uses the search pipeline approach.
+{: .tip}
 
 #### Step 1: Configure a search pipeline
 

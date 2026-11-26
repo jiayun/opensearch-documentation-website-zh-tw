@@ -4,7 +4,6 @@ title: Create or update distinguished name
 parent: Distinguished name APIs
 grand_parent: Security APIs
 nav_order: 10
-canonical_url: https://docs.opensearch.org/latest/security/api/distinguished-names/update-distinguished-name/
 ---
 
 # Create or Update Distinguished Name API

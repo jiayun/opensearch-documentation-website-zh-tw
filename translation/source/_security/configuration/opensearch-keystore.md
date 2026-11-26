@@ -3,7 +3,6 @@ layout: default
 title: OpenSearch keystore
 parent: Configuration
 nav_order: 40
-canonical_url: https://docs.opensearch.org/latest/security/configuration/opensearch-keystore/
 ---
 
 # OpenSearch keystore

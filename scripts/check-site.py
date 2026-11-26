@@ -10,7 +10,7 @@ import re
 import sys
 from urllib.parse import unquote, urljoin, urlsplit
 
-BASE = '/opensearch-documentation-website-zh-tw/3.9'
+BASE = '/opensearch-documentation-website-zh-tw/3.10'
 ORIGIN = 'https://jiayun.github.io'
 
 
@@ -149,7 +149,7 @@ def check(site: Path, base=BASE, require_search=True, enforce_metadata=True):
             failures.append(('/', str(path.relative_to(site)), 'official search API dependency'))
     if require_search and not (site / 'pagefind/pagefind.js').is_file():
         failures.append(('/', 'pagefind', 'static search bundle missing'))
-    output_root = site.parent if site.name == '3.9' else site
+    output_root = site.parent if site.name == '3.10' else site
     total = sum(path.stat().st_size for path in output_root.rglob('*') if path.is_file())
     if total >= 1_000_000_000: failures.append(('/', 'size', 'published website must be smaller than 1 GB'))
     print(f'Checked {len(pages)} HTML pages; artifact {total / 1_000_000:.1f} MB; {len(failures)} findings.')
@@ -158,7 +158,7 @@ def check(site: Path, base=BASE, require_search=True, enforce_metadata=True):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--site', type=Path, default=Path('_site/3.9'))
+    parser.add_argument('--site', type=Path, default=Path('_site/3.10'))
     parser.add_argument('--baseline', type=Path)
     parser.add_argument('--record-baseline', type=Path)
     parser.add_argument('--baseline-build', action='store_true', help='collect genuine upstream link failures without localized metadata/search requirements')

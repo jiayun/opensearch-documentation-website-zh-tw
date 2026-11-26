@@ -4,7 +4,6 @@ title: Create memory container
 parent: Agentic memory APIs
 grand_parent: ML APIs
 nav_order: 10
-canonical_url: https://docs.opensearch.org/latest/ml-commons-plugin/api/agentic-memory-apis/create-memory-container/
 ---
 
 # Create Memory Container API
@@ -144,7 +143,7 @@ POST /_plugins/_ml/models/_register
 The `system_prompt` parameter is required for Claude models.
 {: .note}
 
-To make the LLM return extracted facts in a fixed JSON schema, set `supports_structured_output` to `true` in the connector's `predict` action. For more information, see [Connector blueprints]({{site.url}}{{site.baseurl}}/ml-commons-plugin/remote-models/blueprints/#request-body-fields).
+To make the LLM return extracted facts in a fixed JSON schema, set `supports_structured_output` to `true` in the connector's `predict` action. For more information, see [The actions object]({{site.url}}{{site.baseurl}}/ml-commons-plugin/api/connector-apis/create-connector/#the-actions-object).
 
 For more information about using externally hosted models, see [Connecting to externally hosted models]({{site.url}}{{site.baseurl}}/ml-commons-plugin/remote-models/index/).
 

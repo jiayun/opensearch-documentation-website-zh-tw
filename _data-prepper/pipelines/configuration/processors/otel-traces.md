@@ -7,8 +7,6 @@ grand_parent: Pipelines
 nav_order: 260
 redirect_from:
   - /data-prepper/pipelines/configuration/processors/otel-trace-raw/
-canonical_url: https://docs.opensearch.org/latest/data-prepper/pipelines/configuration/processors/otel-traces/
-redirect_to: https://docs.opensearch.org/latest/data-prepper/pipelines/configuration/processors/otel-traces/
 ---
 
 # OTel 追蹤處理器

@@ -1,27 +1,26 @@
 ---
 # Modified by the jiayun zh-TW fork: Taiwan Traditional Chinese translation and website adaptations.
 layout: default
-title: "在 Amazon SageMaker 中進行語意搜尋"
+title: "Amazon SageMaker 中的語意搜尋"
 parent: Semantic search
 grand_parent: Vector search
 nav_order: 60
 redirect_from:
   - /vector-search/tutorials/semantic-search/semantic-search-sagemaker/
-canonical_url: https://docs.opensearch.org/latest/tutorials/vector-search/semantic-search/semantic-search-sagemaker/
 ---
 
-# 使用 Amazon SageMaker 中的模型進行語意搜尋 
+# 使用 Amazon SageMaker 中的模型進行語意搜尋
 
-本教學說明如何在 [Amazon OpenSearch Service](https://docs.aws.amazon.com/opensearch-service/) 中使用 Amazon SageMaker 的嵌入模型來實作語意搜尋。如需更多資訊，請參閱[語意搜尋]({{site.url}}{{site.baseurl}}/vector-search/ai-search/semantic-search/)。
+本教學說明如何使用 Amazon SageMaker 中的嵌入模型，在 [Amazon OpenSearch Service](https://docs.aws.amazon.com/opensearch-service/) 實作語意搜尋。如需詳細資訊，請參閱 [語意搜尋]({{site.url}}{{site.baseurl}}/vector-search/ai-search/semantic-search/)。
 
-如果使用 Python，您可以透過 [`opensearch-py-ml`](https://github.com/opensearch-project/opensearch-py-ml) 用戶端 CLI 建立 Amazon SageMaker 連接器並測試模型。此 CLI 會自動化許多組態步驟，讓設定更快速並降低出錯的機會。如需使用 CLI 的更多資訊，請參閱 [CLI 文件](https://opensearch-project.github.io/opensearch-py-ml/cli/index.html#)。
+若使用 Python，您可以使用 [`opensearch-py-ml`](https://github.com/opensearch-project/opensearch-py-ml) 用戶端 CLI 建立 Amazon SageMaker 連接器並測試模型。CLI 會自動完成許多組態步驟，讓設定更快，並降低出錯的機會。如需使用 CLI 的詳細資訊，請參閱 [CLI 文件](https://opensearch-project.github.io/opensearch-py-ml/cli/index.html#)。
 {: .tip}
 
-如果使用自我管理的 OpenSearch 而非 Amazon OpenSearch Service，請使用[該藍圖](https://github.com/opensearch-project/ml-commons/blob/main/docs/remote_inference_blueprints/sagemaker_connector_blueprint.md)建立連至 Amazon SageMaker 中模型的連接器。如需建立連接器的更多資訊，請參閱[連接器]({{site.url}}{{site.baseurl}}/ml-commons-plugin/remote-models/connectors/)。
+若使用自行管理的 OpenSearch，而不是 Amazon OpenSearch Service，請使用 [藍圖](https://github.com/opensearch-project/ml-commons/blob/main/docs/remote_inference_blueprints/sagemaker_connector_blueprint.md) 建立連至 Amazon SageMaker 中模型的連接器。如需建立連接器的詳細資訊，請參閱 [連接器]({{site.url}}{{site.baseurl}}/ml-commons-plugin/remote-models/connectors/)。
 
-本教學不涵蓋如何將模型部署至 Amazon SageMaker。如需部署的更多資訊，請參閱[即時推論](https://docs.aws.amazon.com/sagemaker/latest/dg/realtime-endpoints.html)。
+本教學不涵蓋如何將模型部署到 Amazon SageMaker。如需部署的詳細資訊，請參閱 [即時推論](https://docs.aws.amazon.com/sagemaker/latest/dg/realtime-endpoints.html)。
 
-在 Amazon OpenSearch Service 中設定嵌入模型最簡單的方式是使用 [AWS CloudFormation](https://docs.aws.amazon.com/opensearch-service/latest/developerguide/cfn-template.html)。或者，您也可以使用 [AIConnectorHelper notebook](https://github.com/opensearch-project/ml-commons/blob/main/docs/tutorials/aws/AIConnectorHelper.ipynb) 來設定嵌入模型。
+在 Amazon OpenSearch Service 中設定嵌入模型最簡單的方式是使用 [AWS CloudFormation](https://docs.aws.amazon.com/opensearch-service/latest/developerguide/cfn-template.html)。您也可以使用 [AIConnectorHelper 筆記本](https://github.com/opensearch-project/ml-commons/blob/main/docs/tutorials/aws/AIConnectorHelper.ipynb) 來設定嵌入模型。
 {: .tip}
 
 請將以 `your_` 前綴開頭的預留位置替換為您自己的值。
@@ -29,7 +28,7 @@ canonical_url: https://docs.opensearch.org/latest/tutorials/vector-search/semant
 
 ## 模型輸入與輸出需求
 
-請確保 Amazon SageMaker 中模型的輸入符合[預設前處理函式]({{site.url}}{{site.baseurl}}/ml-commons-plugin/remote-models/blueprints/#preprocessing-function)所需的格式。
+請確認您在 Amazon SageMaker 中的模型輸入符合 [預設前置處理函式]({{site.url}}{{site.baseurl}}/ml-commons-plugin/remote-models/connector-input-output/#preprocessing-function) 所要求的格式。
 
 模型輸入必須是字串陣列：
 
@@ -37,7 +36,7 @@ canonical_url: https://docs.opensearch.org/latest/tutorials/vector-search/semant
 ["hello world", "how are you"]
 ```
 
-此外，請確保模型輸出符合[預設後處理函式]({{site.url}}{{site.baseurl}}/ml-commons-plugin/remote-models/blueprints/#post-processing-function)所需的格式。模型輸出必須是陣列的陣列，其中每個內部陣列對應一個輸入字串的嵌入：
+此外，請確認模型輸出符合 [預設後置處理函式]({{site.url}}{{site.baseurl}}/ml-commons-plugin/remote-models/connector-input-output/#post-processing-function) 所要求的格式。模型輸出必須是由陣列組成的陣列，其中每個內層陣列對應一個輸入字串的嵌入：
 
 ```json
 [
@@ -54,11 +53,11 @@ canonical_url: https://docs.opensearch.org/latest/tutorials/vector-search/semant
 ]
 ```
 
-如果您的模型輸入/輸出與所需的預設值不同，您可以使用 [Painless 指令碼]({{site.url}}{{site.baseurl}}/scripting/painless/)建立自己的前處理/後處理函式。
+若模型的輸入／輸出與必要的預設格式不同，您可以使用 [Painless 指令碼]({{site.url}}{{site.baseurl}}/scripting/painless/) 自行建立前置／後置處理函式。
 
 ### 範例：Amazon Bedrock Titan 嵌入模型
 
-例如，Amazon Bedrock Titan 嵌入模型（[藍圖](https://github.com/opensearch-project/ml-commons/blob/2.x/docs/remote_inference_blueprints/bedrock_connector_titan_embedding_blueprint.md#2-create-connector-for-amazon-bedrock)）的輸入如下：
+例如，Amazon Bedrock Titan 嵌入模型（[藍圖](https://github.com/opensearch-project/ml-commons/blob/main/docs/remote_inference_blueprints/bedrock_connector_titan_embedding_blueprint.md#2-create-connector-for-amazon-bedrock)）的輸入如下：
 
 ```json
 { "inputText": "your_input_text" }
@@ -70,7 +69,7 @@ OpenSearch 預期的輸入格式如下：
 { "text_docs": [ "your_input_text1", "your_input_text2"] }
 ```
 
-若要將 `text_docs` 轉換為 `inputText`，您必須定義下列前處理函式：
+若要將 `text_docs` 轉換為 `inputText`，您必須定義下列前置處理函式：
 
 ```json
 "pre_process_function": """
@@ -84,7 +83,7 @@ OpenSearch 預期的輸入格式如下：
 ```
 {% include copy.html %}
 
-Amazon Bedrock Titan 嵌入模型的預設輸出格式如下：
+預設的 Amazon Bedrock Titan 嵌入模型輸出格式如下：
 
 ```json
 {
@@ -92,7 +91,7 @@ Amazon Bedrock Titan 嵌入模型的預設輸出格式如下：
 }
 ```
 
-然而，OpenSearch 預期的格式如下：
+不過，OpenSearch 預期的格式如下：
 
 ```json
 {
@@ -103,7 +102,7 @@ Amazon Bedrock Titan 嵌入模型的預設輸出格式如下：
 }
 ```
 
-若要將 Amazon Bedrock Titan 嵌入模型的輸出轉換為 OpenSearch 預期的格式，您必須定義下列後處理函式：
+若要將 Amazon Bedrock Titan 嵌入模型的輸出轉換為 OpenSearch 預期的格式，您必須定義下列後置處理函式：
 
 ```json
 "post_process_function": """
@@ -126,15 +125,15 @@ Amazon Bedrock Titan 嵌入模型的預設輸出格式如下：
 
 ## 先決條件：建立 OpenSearch 叢集
 
-前往 [Amazon OpenSearch Service 主控台](https://console.aws.amazon.com/aos/home)並建立 OpenSearch 網域。
+前往 [Amazon OpenSearch Service 主控台](https://console.aws.amazon.com/aos/home) 並建立 OpenSearch 網域。
 
-請記下網域的 Amazon Resource Name (ARN)；您將在後續步驟中使用它。
+請記下網域的 Amazon Resource Name (ARN)；後續步驟會用到它。
 
 ## 步驟 1：建立 IAM 角色以叫用 Amazon SageMaker 中的模型
 
-若要叫用 Amazon SageMaker 中的模型，您必須建立具有適當權限的 AWS Identity and Access Management (IAM) 角色。連接器將使用此角色來叫用模型。
+若要叫用 Amazon SageMaker 中的模型，您必須建立具備適當權限的 AWS Identity and Access Management (IAM) 角色。連接器會使用此角色來叫用模型。
 
-前往 IAM 主控台，建立名為 `my_invoke_sagemaker_model_role` 的新 IAM 角色，並新增下列信任政策和權限：
+前往 IAM 主控台，建立名為 `my_invoke_sagemaker_model_role` 的新 IAM 角色，並新增下列信任政策與權限：
 
 - 自訂信任政策：
 
@@ -174,17 +173,17 @@ Amazon Bedrock Titan 嵌入模型的預設輸出格式如下：
 ```
 {% include copy.html %}
 
-請記下角色 ARN；您將在後續步驟中使用它。
+請記下角色 ARN；後續步驟會用到它。
 
 ## 步驟 2：在 Amazon OpenSearch Service 中設定 IAM 角色
 
-請依照下列步驟在 Amazon OpenSearch Service 中設定 IAM 角色。
+請依照下列步驟，在 Amazon OpenSearch Service 中設定 IAM 角色。
 
 ### 步驟 2.1：建立用於簽署連接器請求的 IAM 角色
 
-產生一個專用於簽署 Create Connector API 請求的新 IAM 角色。
+請產生一個專門用來簽署 Create Connector API 請求的新 IAM 角色。
 
-建立名為 `my_create_sagemaker_connector_role` 的 IAM 角色，並套用下列信任政策和權限：
+建立名為 `my_create_sagemaker_connector_role` 的 IAM 角色，並設定下列信任政策與權限：
 
 - 自訂信任政策：
 
@@ -204,7 +203,7 @@ Amazon Bedrock Titan 嵌入模型的預設輸出格式如下：
 ```
 {% include copy.html %}
 
-您將在步驟 3 中使用 `your_iam_user_arn` IAM 使用者來擔任該角色。
+您會在步驟 3 使用 `your_iam_user_arn` IAM 使用者來擔任此角色。
 
 - 權限：
 
@@ -227,26 +226,26 @@ Amazon Bedrock Titan 嵌入模型的預設輸出格式如下：
 ```
 {% include copy.html %}
 
-請記下此角色的 ARN；您將在後續步驟中使用它。
+請記下此角色 ARN；後續步驟會用到它。
 
 ### 步驟 2.2：對應後端角色
 
-依照下列步驟對應後端角色：
+請依照下列步驟對應後端角色：
 
 1. 登入 OpenSearch Dashboards，並在頂端選單選取 **Security**。
 2. 選取 **Roles**，然後選取 **ml_full_access** 角色。
-3. 在 **ml_full_access** 角色詳細資料頁面上，選取 **Mapped users**，然後選取 **Manage mapping**。
-4. 在 **Backend roles** 欄位中輸入在步驟 2.1 建立的 IAM 角色 ARN，如下圖所示。
+3. 在 **ml_full_access** 角色詳細資料頁面中，選取 **Mapped users**，然後選取 **Manage mapping**。
+4. 在 **Backend roles** 欄位中輸入步驟 2.1 建立的 IAM 角色 ARN，如下圖所示。
     ![對應後端角色]({{site.url}}{{site.baseurl}}/images/vector-search-tutorials/mapping_iam_role_arn.png)
 5. 選取 **Map**。
 
-IAM 角色現已成功設定在您的 OpenSearch 叢集中。
+IAM 角色現已成功設定於您的 OpenSearch 叢集中。
 
 ## 步驟 3：建立連接器
 
-依照下列步驟為模型建立連接器。如需建立連接器的更多資訊，請參閱 [連接器]({{site.url}}{{site.baseurl}}/ml-commons-plugin/remote-models/connectors/)。
+請依照下列步驟為模型建立連接器。如需建立連接器的詳細資訊，請參閱[連接器]({{site.url}}{{site.baseurl}}/ml-commons-plugin/remote-models/connectors/)。
 
-使用從 AWS 取得的暫時認證資訊執行下列 Python 程式碼。
+使用從 AWS 取得的暫時認證資訊，執行下列 Python 程式碼。
  
 ```python
 import boto3
@@ -302,17 +301,17 @@ print(r.text)
 ```
 {% include copy.html %}
 
-指令碼會輸出連接器 ID：
+此指令碼會輸出連接器 ID：
 
 ```json
 {"connector_id":"tZ09Qo0BWbTmLN9FM44V"}
 ```
 
-請記下連接器 ID；您會在下一個步驟中使用它。
+請記下連接器 ID；下一步會用到它。
 
 ## 步驟 4：建立並測試模型
 
-登入 OpenSearch Dashboards，開啟 DevTools 主控台，並執行下列請求來建立及測試模型。
+登入 OpenSearch Dashboards，開啟 Dev Tools 主控台，然後執行下列請求以建立並測試模型。
 
 1. 建立模型群組：
 
@@ -365,7 +364,7 @@ print(r.text)
     ```
     {% include copy-curl.html %}
 
-    回應包含部署作業的工作 ID：
+    回應包含部署作業的任務 ID：
 
     ```json
     {
@@ -427,11 +426,11 @@ print(r.text)
 
 ## 步驟 5：設定語意搜尋
 
-依照下列步驟設定語意搜尋。
+請依照下列步驟設定語意搜尋。
 
 ### 步驟 5.1：建立資料匯入管線
 
-首先，建立使用 Amazon SageMaker 中模型從輸入文字產生嵌入的[資料匯入管線]({{site.url}}{{site.baseurl}}/ingest-pipelines/)：
+首先，建立[資料匯入管線]({{site.url}}{{site.baseurl}}/ingest-pipelines/)，使用 Amazon SageMaker 中的模型從輸入文字建立嵌入：
 
 ```json
 PUT /_ingest/pipeline/my_sagemaker_embedding_pipeline
@@ -453,7 +452,7 @@ PUT /_ingest/pipeline/my_sagemaker_embedding_pipeline
 
 ### 步驟 5.2：建立向量索引
 
-接下來，建立一個向量索引來儲存輸入文字與產生的嵌入：
+接著，建立向量索引，用以儲存輸入文字與產生的嵌入：
 
 ```json
 PUT my_index
@@ -516,4 +515,4 @@ POST /my_index/_search
 - [語意搜尋]({{site.url}}{{site.baseurl}}/vector-search/ai-search/semantic-search/)
 - [第三方機器學習平台的連接器]({{site.url}}{{site.baseurl}}/ml-commons-plugin/remote-models/connectors/)
 - [文字嵌入處理器]({{site.url}}{{site.baseurl}}/ingest-pipelines/processors/text-embedding/)
-- [Neural 查詢]({{site.url}}{{site.baseurl}}/query-dsl/specialized/neural/)
+- [神經查詢]({{site.url}}{{site.baseurl}}/query-dsl/specialized/neural/)

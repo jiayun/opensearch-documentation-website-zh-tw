@@ -1,20 +1,19 @@
 ---
 # Modified by the jiayun zh-TW fork: Taiwan Traditional Chinese translation and website adaptations.
 layout: default
-title: CAT segments
+title: "CAT 分段"
 parent: CAT APIs
 nav_order: 55
 has_children: false
 redirect_from:
 - /opensearch/rest-api/cat/cat-segments/
-canonical_url: https://docs.opensearch.org/latest/api-reference/cat/cat-segments/
 ---
 
-# CAT Segments API
+# CAT 分段 API
 **於 1.0 版推出**
 {: .label .label-purple }
 
-cat segments 操作會列出每個索引的 Lucene 區段層級資訊。
+CAT 分段操作會列出每個索引的 Lucene 分段層級資訊。
 
 
 <!-- spec_insert_start
@@ -42,12 +41,13 @@ include_deprecated: false
 | 參數 | 資料類型 | 說明 | 預設 |
 | :--- | :--- | :--- | :--- |
 | `bytes` | 字串 | 用於顯示位元組值的單位。<br> 有效值為：`b`、`kb`、`k`、`mb`、`m`、`gb`、`g`、`tb`、`t`、`pb` 和 `p`。 | N/A |
-| `cluster_manager_timeout` | 字串 | 允許用於建立與叢集管理員節點連線的時間。 | N/A |
-| `format` | 字串 | `Accept` 標頭的簡短版本，例如 `json` 或 `yaml`。 | N/A |
-| `h` | 清單 | 要顯示的資料行名稱清單，以逗號分隔。 | N/A |
+| `cluster_manager_timeout` | 字串 | 允許與叢集管理員節點建立連線的時間長度。 | N/A |
+| `format` | 字串 | `Accept` 標頭的簡短版本，例如 `json` 或 `yaml`。<br> 有效值為：`cbor`、`json`、`smile`、`text` 和 `yaml`。 | `text` |
+| `h` | 清單 | 要顯示的欄名稱清單，以逗號分隔。 | N/A |
 | `help` | 布林值 | 傳回說明資訊。 | `false` |
-| `s` | 清單 | 用於排序的資料行名稱或資料行別名清單，以逗號分隔。 | N/A |
-| `v` | 布林值 | 啟用詳細模式，以顯示資料行標頭。 | `false` |
+| `limit` | 整數 | 要傳回的最大列數。必須大於 0。於排序（`s`）之後套用。 | N/A |
+| `s` | 清單 | 用於排序的欄名稱或欄別名清單，以逗號分隔。 | N/A |
+| `v` | 布林值 | 啟用詳細模式，此模式會顯示欄標頭。 | `false` |
 
 <!-- spec_insert_end -->
 
@@ -75,7 +75,7 @@ response = client.cat.segments(
     python=step1_python %}
 <!-- spec_insert_end -->
 
-若要僅查看特定索引的區段資訊，請在您的查詢後面加上索引名稱。
+若只要查看特定索引的分段資訊，請在查詢後加上索引名稱。
 
 <!-- spec_insert_start
 component: example_code
@@ -100,7 +100,7 @@ response = client.cat.segments(
     python=step1_python %}
 <!-- spec_insert_end -->
 
-如果您想取得多個索引的資訊，請以逗號分隔索引：
+若要取得多個索引的資訊，請以逗號分隔各個索引：
 
 <!-- spec_insert_start
 component: example_code
@@ -138,4 +138,4 @@ movies | 0 | r | 172.18.0.3 | _0 | 0 | 1 | 0 | 3.5kb | 1364 | true | true | 8.7.
 
 ## 必要權限
 
-如果您使用 Security 外掛程式，請確認您具備適當的權限：`indices:monitor/segments`。
+如果您使用 Security 外掛程式，請確認您具有適當的權限：`indices:monitor/segments`。

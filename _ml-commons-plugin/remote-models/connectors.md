@@ -9,48 +9,43 @@ parent: Connecting to externally hosted models
 grand_parent: Integrating ML models
 redirect_from: 
   - /ml-commons-plugin/extensibility/connectors/
-canonical_url: https://docs.opensearch.org/latest/ml-commons-plugin/remote-models/connectors/
 ---
 
-# 第三方 ML 平台的連接器
-**推出於 2.9**
+# 第三方機器學習平台的連接器
+**2.9 版推出**
 {: .label .label-purple }
 
-連接器可協助存取託管於第三方機器學習 (ML) 平台上的模型。
-
-OpenSearch 為多個平台提供連接器，例如：
-
-- [Amazon SageMaker](https://aws.amazon.com/sagemaker/) 可讓您託管文字嵌入模型並管理其生命週期，為 OpenSearch 中的語意搜尋查詢提供支援。連線後，Amazon SageMaker 會託管您的模型，而 OpenSearch 則用來查詢推論。這對重視 Amazon SageMaker 功能 (例如模型監控、無伺服器託管，以及持續訓練與部署的工作流程自動化) 的使用者很有幫助。
-- [OpenAI ChatGPT](https://platform.openai.com/docs/introduction) 可讓您從 OpenSearch 叢集內部叫用 OpenAI 聊天模型。
-- [Cohere](https://cohere.com/) 可讓您使用 OpenSearch 的資料來支援 Cohere 大型語言模型。
-- [Amazon Bedrock](https://aws.amazon.com/bedrock/) 支援 [Bedrock Titan Embeddings](https://aws.amazon.com/bedrock/titan/) 等模型，可在 OpenSearch 中帶動語意搜尋與檢索增強生成。
-- [Google Cloud Vertex AI](https://cloud.google.com/vertex-ai) 可讓您從 OpenSearch 叢集內部叫用 Vertex AI 模型，例如 Gemini 與文字嵌入模型。
+連接器定義 OpenSearch 如何呼叫託管於外部平台的模型，例如 Amazon Bedrock、Amazon SageMaker、OpenAI、Cohere 或 Google Cloud Vertex AI。連接器包含模型端點 URL、認證資訊，以及 OpenSearch 傳送給模型的請求本文範本。
 
 ## 連接器藍圖
 
-建立連接器需要兩項資訊：模型的請求與回應格式，以及平台的驗證方法：
+若要建立連接器，請從 _連接器藍圖_ 開始。連接器藍圖是特定模型的連接器定義，您可以複製並填入自己的值。您可以使用下列其中一種藍圖：
 
-- 請求與回應格式在 _連接器藍圖_ 中指定，其中定義了為特定平台與模型建立連接器時要提供的欄位集 (請求本文)。若要尋找適用於您平台與模型的預先建置藍圖，請參閱 [OpenSearch 提供的連接器藍圖]({{site.url}}{{site.baseurl}}/ml-commons-plugin/remote-models/supported-connectors/)。如需所有連接器欄位的說明，或要為 OpenSearch 未提供的平台或模型建立藍圖，請參閱[連接器藍圖]({{site.url}}{{site.baseurl}}/ml-commons-plugin/remote-models/blueprints/)。
+- OpenSearch 提供的藍圖。若要尋找模型的藍圖，請參閱 [OpenSearch 提供的連接器藍圖]({{site.url}}{{site.baseurl}}/ml-commons-plugin/remote-models/supported-connectors/)。
+- 如果 OpenSearch 未提供模型的藍圖，則使用您自己的藍圖。如需詳細資訊，請參閱 [建立自訂藍圖]({{site.url}}{{site.baseurl}}/ml-commons-plugin/remote-models/blueprints/)。
 
-- 驗證方法定義於連接器的 `protocol` 欄位中，並由平台決定。如需詳細資訊，請參閱[連接器驗證]({{site.url}}{{site.baseurl}}/ml-commons-plugin/remote-models/connector-authentication/)。
+連接器 `protocol` 欄位決定 OpenSearch 如何向模型平台進行驗證。如需詳細資訊，請參閱 [連接器驗證]({{site.url}}{{site.baseurl}}/ml-commons-plugin/remote-models/connector-authentication/)。
 
 ## 建立連接器
 
-您可以用兩種方式佈建連接器：
+您可以使用下列其中一種方式建立連接器。
 
-1. [建立獨立連接器](#creating-a-standalone-connector)：獨立連接器可供 OpenSearch 中多個共用相同外部端點與組態的模型註冊重複使用。獨立連接器需要同時存取 OpenSearch 中的連接器與模型，以及第三方平台。獨立連接器會儲存在連接器索引中。
+| 連接器類型 | 建立方式 | 可以使用它的模型 | 使用時所需的存取權 |
+| :--- | :--- | :--- | :--- |
+| [獨立連接器](#creating-a-standalone-connector) | 傳送 Create Connector API 請求。 | 使用相同組態呼叫相同模型端點的任意數量模型。 | 連接器與模型的存取權。 |
+| [特定模型的連接器](#creating-a-connector-for-a-specific-model) | 在 Register Model API 請求的 `connector` 物件中提供連接器定義。 | 僅限於同一請求中註冊的模型。 | 模型的存取權。 |
 
-2. [為特定外部託管模型建立連接器](#creating-a-connector-for-a-specific-model)：或者，您可以建立僅能與其建立時所指定模型搭配使用的連接器。若要存取這類連接器，您只需要存取模型本身，因為連線是在模型內部建立。這些連接器會儲存在模型索引中。
+這些存取需求適用於已啟用連接器存取控制和模型存取控制時。如需詳細資訊，請參閱 [設定連接器存取控制]({{site.url}}{{site.baseurl}}/ml-commons-plugin/remote-models/index/#configuring-connector-access-control)。
 
-如果您需要連線至不同的外部模型 (例如從 `gpt-4o-mini` 切換為 `gpt-4o`)，建議您建立個別的獨立連接器。或者，如果連接器藍圖使用預留位置，進階使用者可以在預測時覆寫連接器 `parameters`。如需詳細資訊，請參閱[連接器藍圖]({{site.url}}{{site.baseurl}}/ml-commons-plugin/remote-models/blueprints/)。
+如果您需要連線到不同的外部模型（例如從 `gpt-4o-mini` 切換到 `gpt-4o`），建議建立另一個獨立連接器。或者，如果連接器請求本文範本使用模型名稱的預留位置，您可以在每個 Predict 請求中覆寫模型名稱。如需詳細資訊，請參閱 [以參數提供輸入]({{site.url}}{{site.baseurl}}/ml-commons-plugin/remote-models/connector-input-output/#providing-input-as-parameters)。
 {: .note}
 
-如果使用 Python，您可以使用 [`opensearch-py-ml`](https://github.com/opensearch-project/opensearch-py-ml) 用戶端 CLI 建立連接器。CLI 會自動執行許多組態步驟，讓設定更快速並降低出錯的機會。如需使用 CLI 的詳細資訊，請參閱 [CLI 文件](https://opensearch-project.github.io/opensearch-py-ml/cli/index.html#)。
+如果使用 Python，您可以使用 [`opensearch-py-ml`](https://github.com/opensearch-project/opensearch-py-ml) 用戶端 CLI 建立連接器。CLI 會自動執行許多組態步驟，加快設定並降低發生錯誤的機率。如需使用 CLI 的詳細資訊，請參閱 [CLI 文件](https://opensearch-project.github.io/opensearch-py-ml/cli/index.html#)。
 {: .tip}
 
-## 建立獨立連接器
+### 建立獨立連接器
 
-若要建立獨立連接器，請將請求傳送至 `connectors/_create` 端點，並提供[連接器藍圖]({{site.url}}{{site.baseurl}}/ml-commons-plugin/remote-models/blueprints/)中所述的所有參數：
+若要建立獨立連接器，請向 `connectors/_create` 端點傳送請求，並提供 [Create Connector API]({{site.url}}{{site.baseurl}}/ml-commons-plugin/api/connector-apis/create-connector/#request-body-fields) 中說明的所有參數：
 
 ```json
 POST /_plugins/_ml/connectors/_create
@@ -81,26 +76,23 @@ POST /_plugins/_ml/connectors/_create
 ```
 {% include copy-curl.html %}
 
-## 為特定模型建立連接器
+### 建立特定模型的連接器
 
-若要為特定模型建立連接器，請在傳送至 `models/_register` 端點的請求之 `connector` 物件內，提供[連接器藍圖]({{site.url}}{{site.baseurl}}/ml-commons-plugin/remote-models/blueprints/)中所述的所有參數：
+若要建立特定模型的連接器，請在傳送至 `models/_register` 端點的請求中，於 `connector` 物件內提供 [Create Connector API]({{site.url}}{{site.baseurl}}/ml-commons-plugin/api/connector-apis/create-connector/#request-body-fields) 所說明的所有參數：
 
 ```json
 POST /_plugins/_ml/models/_register
 {
-    "name": "openAI-gpt-4o-mini model with a connector",
+    "name": "openAI-gpt-4o-mini",
     "function_name": "remote",
-    "model_group_id": "lEFGL4kB4ubqQRzegPo2",
-    "description": "test model",
+    "description": "OpenAI gpt-4o-mini model with a connector",
     "connector": {
-        "name": "OpenAI Connector",
+        "name": "OpenAI Chat Connector",
         "description": "The connector to public OpenAI model service for gpt-4o-mini",
         "version": 1,
         "protocol": "http",
         "parameters": {
             "endpoint": "api.openai.com",
-            "max_tokens": 7,
-            "temperature": 0,
             "model": "gpt-4o-mini"
         },
         "credential": {
@@ -114,7 +106,7 @@ POST /_plugins/_ml/models/_register
                 "headers": {
                     "Authorization": "Bearer ${credential.openAI_key}"
                 },
-                "request_body": "{ \"model\": \"${parameters.model}\", \"messages\": [{\"role\": \"user\", \"content\": \"${parameters.prompt}\"}], \"max_tokens\": ${parameters.max_tokens}, \"temperature\": ${parameters.temperature} }"
+                "request_body": "{ \"model\": \"${parameters.model}\", \"messages\": ${parameters.messages} }"
             }
         ]
     }
@@ -124,11 +116,11 @@ POST /_plugins/_ml/models/_register
 
 ## 更新連接器認證資訊
 
-在某些情況下，您可能需要更新用來連線至外部託管模型的認證資訊，例如即將到期的 API 金鑰。若要在不取消部署模型的情況下執行此操作，請在更新請求中提供新的認證資訊。
+在某些情況下，您可能需要更新用來連線到外部託管模型的認證資訊，例如即將到期的 API 金鑰。若要在不解除部署模型的情況下執行此操作，請在更新請求中提供新的認證資訊。
 
 ### 特定模型的連接器
 
-若要更新連結至特定模型之連接器的認證資訊，請在下列請求中提供新的認證資訊：
+若要更新連結至特定模型的連接器認證資訊，請在下列請求中提供新的認證資訊：
 
 ```json
 PUT /_plugins/_ml/models/{model_id}
@@ -158,7 +150,8 @@ PUT /_plugins/_ml/connectors/{connector_id}
 
 ## 後續步驟
 
-- 若要尋找適用於您平台與模型的藍圖與通訊協定，請參閱 [OpenSearch 提供的連接器藍圖]({{site.url}}{{site.baseurl}}/ml-commons-plugin/remote-models/supported-connectors/)。
-- 若要在連接器標頭中傳遞各請求的值，請參閱[動態標頭替換]({{site.url}}{{site.baseurl}}/ml-commons-plugin/remote-models/dynamic-header-substitution/)。
-- 若要進一步瞭解如何連線至外部模型，請參閱[連線至外部託管模型]({{site.url}}{{site.baseurl}}/ml-commons-plugin/remote-models/index/)。
-- 若要進一步瞭解模型存取控制與模型群組，請參閱[模型存取控制]({{site.url}}{{site.baseurl}}/ml-commons-plugin/model-access-control/)。
+- 若要了解連接器如何建立傳送給模型的請求並處理模型回應，請參閱 [連接器輸入與輸出]({{site.url}}{{site.baseurl}}/ml-commons-plugin/remote-models/connector-input-output/)。
+- 若要尋找平台與模型的藍圖和通訊協定，請參閱 [OpenSearch 提供的連接器藍圖]({{site.url}}{{site.baseurl}}/ml-commons-plugin/remote-models/supported-connectors/)。
+- 若要在連接器標頭中傳遞每個請求的值，請參閱 [動態標頭替換]({{site.url}}{{site.baseurl}}/ml-commons-plugin/remote-models/dynamic-header-substitution/)。
+- 若要進一步了解如何連線到外部模型，請參閱 [連線到外部託管的模型]({{site.url}}{{site.baseurl}}/ml-commons-plugin/remote-models/index/)。
+- 若要進一步了解模型存取控制與模型群組，請參閱 [模型存取控制]({{site.url}}{{site.baseurl}}/ml-commons-plugin/model-access-control/)。

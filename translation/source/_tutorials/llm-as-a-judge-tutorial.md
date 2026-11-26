@@ -3,7 +3,6 @@ layout: default
 title: LLM-as-a-Judge
 has_children: false
 nav_order: 70
-canonical_url: https://docs.opensearch.org/latest/tutorials/llm-as-a-judge-tutorial/
 ---
 
 # Using LLM-as-a-Judge for search relevance
@@ -73,7 +72,7 @@ POST /_plugins/_ml/connectors/_create
 
 The `client_config` block enables automatic retries with exponential backoff and jitter for temporary rate limits or server errors. If a document still fails after the retries, the judgment run reports it instead of dropping it. For more information, see [Viewing a judgment list]({{site.url}}{{site.baseurl}}/search-plugins/search-relevance/judgments/#viewing-a-judgment-list).
 
-The `request_body` and `post_process_function` map the `system_prompt`, `user_prompt`, and `response` parameters into each provider's request and response format, so the judgment API call stays the same across providers. For information about these fields, see [Connector blueprints]({{site.url}}{{site.baseurl}}/ml-commons-plugin/remote-models/blueprints/#request-body-fields).
+The `request_body` and `post_process_function` map the `system_prompt`, `user_prompt`, and `response` parameters into each provider's request and response format, so the judgment API call stays the same across providers. For information about these fields, see [The actions object]({{site.url}}{{site.baseurl}}/ml-commons-plugin/api/connector-apis/create-connector/#the-actions-object).
 
 Then register and deploy the model. Replace `{connector_id}` with the ID returned in the previous response:
 
@@ -129,13 +128,13 @@ POST /products/_bulk
 
 ## Step 3: Create a search configuration
 
-A _search configuration_ defines a search strategy to evaluate. The `%SearchText%` placeholder is replaced with each query from the query set during evaluation:
+A _search configuration_ defines a search strategy to evaluate. The `%queryText%` placeholder is replaced with each query from the query set during evaluation:
 
 ```json
 PUT /_plugins/_search_relevance/search_configurations
 {
   "name": "baseline",
-  "query": "{\"query\":{\"multi_match\":{\"query\":\"%SearchText%\",\"fields\":[\"title\",\"description\",\"category\",\"brand\"]}}}",
+  "query": "{\"query\":{\"multi_match\":{\"query\":\"%queryText%\",\"fields\":[\"title\",\"description\",\"category\",\"brand\"]}}}",
   "index": "products"
 }
 ```

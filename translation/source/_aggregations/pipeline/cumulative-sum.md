@@ -4,7 +4,6 @@ title: Cumulative sum
 parent: Pipeline aggregations
 has_children: false
 nav_order: 60
-canonical_url: https://docs.opensearch.org/latest/aggregations/pipeline/cumulative-sum/
 ---
 
 # Cumulative sum aggregation

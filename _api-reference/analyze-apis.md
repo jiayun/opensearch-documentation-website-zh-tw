@@ -8,7 +8,6 @@ redirect_from:
   - /opensearch/rest-api/analyze-apis/
   - /api-reference/analyze-apis/terminology/
   - /api-reference/analyze-apis/index/
-canonical_url: https://docs.opensearch.org/latest/api-reference/analyze-apis/
 ---
 
 # Analyze API

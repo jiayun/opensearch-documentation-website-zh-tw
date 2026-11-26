@@ -54,8 +54,8 @@ class SourceErrataFileTests(unittest.TestCase):
             self.assertEqual(split_document(repaired).raw, split_document(text).raw)
 
     def test_sha_pin_leaves_changed_or_unrelated_input_alone(self):
-        text = source(LDAP)
-        for other in (text + "\n", text.replace("Timeouts", "Time-outs", 1), text.replace("\n", "\r\n")):
+        text = source(REPLACE)
+        for other in (text + "\n", text.replace("age", "year", 1), text.replace("\n", "\r\n")):
             self.assertEqual(apply_source_errata(other), other)
         unrelated = "  follow_referrals: false\n\nAdd this setting to the LDAP section.\n"
         self.assertEqual(apply_source_errata(unrelated), unrelated)
@@ -99,22 +99,12 @@ class SourceErrataFileTests(unittest.TestCase):
 
 
 class SourceErrataRepairTests(unittest.TestCase):
-    def test_ldap_closing_fence_exposes_prose_and_timeouts_heading(self):
+    def test_upstream_ldap_fence_needs_no_erratum(self):
         text = source(LDAP)
-        repaired = apply_source_errata(text)
-        self.assertNotIn("Add this setting", prose_only(text))
-        self.assertNotIn("Timeouts", prose_only(text))
-        self.assertIn("Add this setting", prose_only(repaired))
-        self.assertIn("### Timeouts", prose_only(repaired))
-        self.assertEqual(len(headings(repaired)), len(headings(text)) + 1)
-        blocks = fenced_blocks(repaired)
-        self.assertIn("```yml\nconfig:\n  follow_referrals: false\n```", blocks)
-        self.assertIn("```yml\nconfig:\n  connect_timeout: 5000\n  response_timeout: 0\n```", blocks)
-        # Every other code block is unchanged.
-        swallowed = [b for b in fenced_blocks(text) if "follow_referrals: false" in b]
-        self.assertEqual(len(swallowed), 1)
-        self.assertEqual([b for b in fenced_blocks(text) if b not in swallowed],
-                         [b for b in blocks if "follow_referrals: false" not in b and "connect_timeout" not in b])
+        self.assertEqual(apply_source_errata(text), text)
+        self.assertIn("Add this setting", prose_only(text))
+        self.assertIn("### Timeouts", prose_only(text))
+        self.assertIn("```yml\nconfig:\n  follow_referrals: false\n```", fenced_blocks(text))
 
     def test_key_value_backtick_repair_keeps_literals_and_exposes_prose(self):
         text = source(KEY_VALUE)
@@ -147,7 +137,7 @@ class CompareTranslationErrataTests(unittest.TestCase):
     rules = TermRules.load(REPO / "translation/banned-terms.yml")
 
     def test_baseline_is_repaired_before_comparison(self):
-        for page in (LDAP, KEY_VALUE, REPLACE):
+        for page in (KEY_VALUE, REPLACE):
             text = source(page)
             repaired = apply_source_errata(text)
             problems = compare_translation(text, add_modification_notice(repaired), self.rules)
@@ -159,7 +149,7 @@ class CompareTranslationErrataTests(unittest.TestCase):
     def test_current_text_is_never_repaired(self):
         # A current file byte-identical to the pinned baseline has the pinned
         # hash too; only the baseline side is repaired.
-        text = source(LDAP)
+        text = source(REPLACE)
         problems = compare_translation(text, text, self.rules)
         self.assertTrue(any("fenced code blocks differ" in p for p in problems), problems)
 

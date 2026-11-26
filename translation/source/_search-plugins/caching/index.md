@@ -4,7 +4,6 @@ title: Caching
 parent: Improving search performance
 has_children: true
 nav_order: 10
-canonical_url: https://docs.opensearch.org/latest/search-plugins/caching/index/
 redirect_from:
   - /search-plugins/caching/
 ---

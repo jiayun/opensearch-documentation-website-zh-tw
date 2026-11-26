@@ -35,7 +35,7 @@ Jekyll::Hooks.register [:pages, :documents], :post_render do |doc|
           next
         end
         
-        if val =~ %r{^https?://docs\.opensearch\.org/(?:docs/)?(latest|3\.9)(/[^#?]*)?([#?].*)?$}
+        if val =~ %r{^https?://docs\.opensearch\.org/(?:docs/)?(latest|3\.10)(/[^#?]*)?([#?].*)?$}
           path = $2 || "/"
           path = "/" if path.empty?
           fragment_or_query = $3 || ""

@@ -4,7 +4,6 @@ title: Retrieve inner hits
 parent: Customizing search results
 has_children: false
 nav_order: 60
-canonical_url: https://docs.opensearch.org/latest/search-plugins/searching-data/inner-hits/
 ---
 
 # Retrieve inner hits

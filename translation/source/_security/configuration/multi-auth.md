@@ -3,7 +3,6 @@ layout: default
 title: Configuring sign-in options
 parent: Configuration
 nav_order: 45
-canonical_url: https://docs.opensearch.org/latest/security/configuration/multi-auth/
 ---
 
 # Configuring Dashboards sign-in for multiple authentication options

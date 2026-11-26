@@ -10,7 +10,6 @@ redirect_from:
   - /field-types/supported-field-types/xy/
   - /opensearch/supported-field-types/xy/
   - /field-types/xy/
-canonical_url: https://docs.opensearch.org/latest/mappings/supported-field-types/xy/
 ---
 
 # 笛卡兒欄位類型

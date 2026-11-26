@@ -5,7 +5,6 @@ parent: Hybrid search
 grand_parent: AI search
 has_children: false
 nav_order: 38
-canonical_url: https://docs.opensearch.org/latest/vector-search/ai-search/hybrid-search/pre-filtering/
 ---
 
 # Hybrid search with pre-filtering
@@ -15,6 +14,8 @@ canonical_url: https://docs.opensearch.org/latest/vector-search/ai-search/hybrid
 You can perform pre-filtering on hybrid search results by providing a top-level `filter` parameter in the `hybrid` query.
 
 The `filter` is applied during query execution to each subquery, so only documents that match the filter are scored. Pre-filtering is useful for applying the same filter to all subqueries without duplicating it in each one.
+
+Pre-filtering works the same way when the hybrid query runs in [fusion mode]({{site.url}}{{site.baseurl}}/vector-search/ai-search/hybrid-search/fusion-mode/): the `filter` applies to every subquery before the scores are normalized and combined.
 
 The `filter` must be a single query object.
 {: .note}

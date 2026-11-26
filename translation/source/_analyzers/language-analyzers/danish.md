@@ -4,7 +4,6 @@ title: Danish
 parent: Language analyzers
 grand_parent: Analyzers
 nav_order: 100
-canonical_url: https://docs.opensearch.org/latest/analyzers/language-analyzers/danish/
 ---
 
 # Danish analyzer

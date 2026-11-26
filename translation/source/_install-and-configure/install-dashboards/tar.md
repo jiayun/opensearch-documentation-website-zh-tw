@@ -3,12 +3,13 @@ layout: default
 title: Tarball
 parent: Installing OpenSearch Dashboards
 nav_order: 30
-canonical_url: https://docs.opensearch.org/latest/install-and-configure/install-dashboards/tar/
 redirect_from: 
   - /dashboards/install/tar/
 ---
 
 # Installing OpenSearch Dashboards from a tarball
+
+You can install OpenSearch Dashboards on any Linux distribution by extracting a tarball archive on x64 or arm64 hosts. The tarball is a self-contained directory that includes everything you need to run OpenSearch Dashboards, including the configuration files in the `config` directory. The tarball does not create a system service, so you start OpenSearch Dashboards manually from the extracted directory.
 
 ## Prerequisites
 

@@ -3,7 +3,6 @@ layout: default
 title: Circuit breaker settings
 parent: Configuring OpenSearch
 nav_order: 120
-canonical_url: https://docs.opensearch.org/latest/install-and-configure/configuring-opensearch/circuit-breaker/
 ---
 
 # Circuit breaker settings

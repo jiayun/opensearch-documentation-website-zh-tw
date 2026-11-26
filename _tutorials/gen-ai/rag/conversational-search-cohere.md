@@ -9,19 +9,18 @@ redirect_from:
   - /ml-commons-plugin/tutorials/conversational-search-cohere/
   - /vector-search/tutorials/conversational-search/conversational-search-cohere/
   - /tutorials/vector-search/rag/conversational-search/conversational-search-cohere/
-canonical_url: https://docs.opensearch.org/latest/tutorials/gen-ai/rag/conversational-search-cohere/
 ---
 
 # 使用 Cohere Command 的對話式搜尋
 
-本教學說明如何使用 Cohere Command 模型設定具備 RAG 的對話式搜尋。如需更多資訊，請參閱[對話式搜尋]({{site.url}}{{site.baseurl}}/search-plugins/conversational-search/)。
+本教學說明如何使用 Cohere Command 模型，設定搭配 RAG 的對話式搜尋。如需詳細資訊，請參閱 [對話式搜尋]({{site.url}}{{site.baseurl}}/search-plugins/conversational-search/)。
 
-請將以 `your_` 前綴開頭的佔位符替換為您自己的值。
+請將以 `your_` 前綴開頭的預留位置替換為您自己的值。
 {: .note}
 
-或者，您也可以使用代理程式與工具來建立 RAG／對話式搜尋。如需更多資訊，請參閱[擷取增強生成聊天機器人]({{site.url}}{{site.baseurl}}/ml-commons-plugin/tutorials/rag-conversational-agent/)。
+您也可以使用代理程式與工具來建立 RAG／對話式搜尋。如需詳細資訊，請參閱 [檢索增強生成聊天機器人]({{site.url}}{{site.baseurl}}/ml-commons-plugin/tutorials/rag-conversational-agent/)。
 
-## 必要條件
+## 先決條件
 
 匯入測試資料：
 
@@ -44,12 +43,12 @@ POST _bulk
 
 ## 步驟 1：建立連接器並註冊模型
 
-RAG 處理器會依據搜尋請求中 `llm_model` 參數的前置字串，格式化模型輸入並讀取模型輸出。如需詳細資訊，請參閱[步驟 6：使用管線進行 RAG]({{site.url}}{{site.baseurl}}/vector-search/ai-search/conversational-search/#step-6-use-the-pipeline-for-rag)。
+RAG 處理器會根據搜尋請求中 `llm_model` 參數的前綴，格式化模型輸入並讀取模型輸出。如需詳細資訊，請參閱 [步驟 6：使用管線進行 RAG]({{site.url}}{{site.baseurl}}/vector-search/ai-search/conversational-search/#step-6-use-the-pipeline-for-rag)。
 {: .important}
 
-本教學採用 [Amazon Bedrock Claude](https://github.com/opensearch-project/ml-commons/blob/2.x/docs/remote_inference_blueprints/bedrock_connector_anthropic_claude_blueprint.md) 的模型輸入/輸出風格（`bedrock/` 前置字串），做法如下：
-- 將 Cohere Command 的 `message` 輸入參數對應至 `inputs` 參數，以符合 Claude 模型的輸入風格。
-- 使用後處理函式，將 Cohere Command 模型的輸出轉換為 Claude 模型的輸出風格。
+本教學遵循 [Amazon Bedrock Claude](https://github.com/opensearch-project/ml-commons/blob/main/docs/remote_inference_blueprints/bedrock_connector_anthropic_claude_blueprint.md) 模型的輸入／輸出風格（`bedrock/` 前綴），做法如下：
+- 將 Cohere Command 的 `message` 輸入參數對應到 `inputs` 參數，以符合 Claude 模型的輸入風格。
+- 使用後處理函式，將 Cohere Command 模型輸出轉換為 Claude 模型的輸出風格。
 
 為 Cohere Command 模型建立連接器：
 
@@ -90,7 +89,7 @@ POST _plugins/_ml/connectors/_create
 ```
 {% include copy-curl.html %}
 
-請記下連接器 ID；您將用它來註冊模型。
+請記下連接器 ID；註冊模型時會用到。
 
 註冊 Cohere Command 模型：
 
@@ -105,7 +104,7 @@ POST /_plugins/_ml/models/_register?deploy=true
 ```
 {% include copy-curl.html %}
 
-請記下模型 ID；您將在後續步驟中使用它。
+請記下模型 ID；後續步驟會用到。
 
 測試模型：
 
@@ -119,7 +118,7 @@ POST /_plugins/_ml/models/your_model_id/_predict
 ```
 {% include copy-curl.html %}
 
-回應中包含 LLM 的完成結果：
+回應包含 LLM 的完成內容：
 
 ```json
 {
@@ -235,7 +234,7 @@ GET /qa_demo/_search?search_pipeline=my-conversation-search-pipeline-cohere
 
 ## 相關文件
 
-- [使用 RAG 進行對話式搜尋]({{site.url}}{{site.baseurl}}/vector-search/ai-search/conversational-search/)
+- [使用 RAG 的對話式搜尋]({{site.url}}{{site.baseurl}}/vector-search/ai-search/conversational-search/)
 - [檢索增強生成處理器]({{site.url}}{{site.baseurl}}/search-plugins/search-pipelines/rag-processor/)
-- [第三方機器學習平台的連接器]({{site.url}}{{site.baseurl}}/ml-commons-plugin/remote-models/connectors/)
+- [第三方 ML 平台的連接器]({{site.url}}{{site.baseurl}}/ml-commons-plugin/remote-models/connectors/)
 - [記憶 API]({{site.url}}{{site.baseurl}}/ml-commons-plugin/api/memory-apis/)

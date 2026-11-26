@@ -4,7 +4,6 @@ layout: default
 title: Linux
 parent: Supported log types
 nav_order: 50 
-canonical_url: https://docs.opensearch.org/latest/security-analytics/log-types-reference/linux/
 ---
 
 # Linux 記錄檔類型

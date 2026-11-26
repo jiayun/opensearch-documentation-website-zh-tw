@@ -3,7 +3,6 @@ layout: default
 title: Sort
 parent: Ingest processors
 nav_order: 250
-canonical_url: https://docs.opensearch.org/latest/ingest-pipelines/processors/sort/
 ---
 
 # Sort ingest processor

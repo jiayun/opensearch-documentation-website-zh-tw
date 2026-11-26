@@ -3,7 +3,6 @@ layout: default
 title: Term vectors
 parent: Document APIs
 nav_order: 70
-canonical_url: https://docs.opensearch.org/latest/api-reference/document-apis/termvector/
 ---
 
 # Term Vectors API

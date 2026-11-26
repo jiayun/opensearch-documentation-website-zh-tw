@@ -2,7 +2,6 @@
 layout: default
 title: Getting started with log analytics
 nav_order: 10
-canonical_url: https://docs.opensearch.org/latest/observing-your-data/log-ingestion/
 redirect_from:
   - /observability-plugin/log-analytics/
 ---

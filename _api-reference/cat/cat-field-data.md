@@ -7,14 +7,13 @@ nav_order: 15
 has_children: false
 redirect_from:
 - /opensearch/rest-api/cat/cat-field-data/
-canonical_url: https://docs.opensearch.org/latest/api-reference/cat/cat-field-data/
 ---
 
 # CAT Field Data API
-**於 1.0 版推出**
+**1.0 版引入**
 {: .label .label-purple }
 
-CAT Field Data 操作會列出每個節點上各欄位使用的記憶體大小。
+CAT Field Data 操作會列出每個節點上各欄位所使用的記憶體大小。
 
 <!-- spec_insert_start
 api: cat.fielddata
@@ -40,13 +39,14 @@ include_deprecated: false
 
 | 參數 | 資料類型 | 說明 | 預設 |
 | :--- | :--- | :--- | :--- |
-| `bytes` | 字串 | 用於顯示位元組值的單位。<br> 有效值為：`b`、`kb`、`k`、`mb`、`m`、`gb`、`g`、`tb`、`t`、`pb` 和 `p`。 | N/A |
+| `bytes` | 字串 | 用於顯示位元組值的單位。<br> 有效值為：`b`、`kb`、`k`、`mb`、`m`、`gb`、`g`、`tb`、`t`、`pb` 及 `p`。 | N/A |
 | `fields` | 清單或字串 | 以逗號分隔的欄位清單，用於限制傳回的資訊量。 | N/A |
-| `format` | 字串 | `Accept` 標頭的簡短版本，例如 `json` 或 `yaml`。 | N/A |
-| `h` | 清單 | 以逗號分隔的欄名稱清單，指定要顯示的欄。 | N/A |
+| `format` | 字串 | `Accept` 標頭的簡短版本，例如 `json` 或 `yaml`。<br> 有效值為：`cbor`、`json`、`smile`、`text` 及 `yaml`。 | `text` |
+| `h` | 清單 | 以逗號分隔的要顯示的欄名清單。 | N/A |
 | `help` | 布林值 | 傳回說明資訊。 | `false` |
-| `s` | 清單 | 以逗號分隔的欄名稱或欄別名清單，用於指定排序依據。 | N/A |
-| `v` | 布林值 | 啟用詳細模式，以顯示欄標頭。 | `false` |
+| `limit` | 整數 | 要傳回的最大列數。必須大於 0。在排序（`s`）之後套用。 | N/A |
+| `s` | 清單 | 以逗號分隔的欄名或欄別名清單，用於排序。 | N/A |
+| `v` | 布林值 | 啟用詳細模式，以顯示欄標題。 | `false` |
 
 <!-- spec_insert_end -->
 
@@ -74,7 +74,7 @@ response = client.cat.fielddata(
     python=step1_python %}
 <!-- spec_insert_end -->
 
-若要將資訊限制為特定欄位，請在您的查詢後加上欄位名稱：
+若要將資訊限制為特定欄位，請在查詢後方加上欄位名稱：
 
 <!-- spec_insert_start
 component: example_code
@@ -99,7 +99,7 @@ response = client.cat.fielddata(
     python=step1_python %}
 <!-- spec_insert_end -->
 
-若您想取得多個欄位的資訊，請以逗號分隔欄位名稱：
+若要取得多個欄位的資訊，請以逗號分隔欄位名稱：
 
 <!-- spec_insert_start
 component: example_code

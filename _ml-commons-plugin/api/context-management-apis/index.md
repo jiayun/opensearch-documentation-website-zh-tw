@@ -5,17 +5,16 @@ title: "脈絡管理 API"
 parent: ML APIs
 has_children: true
 has_toc: false
-nav_order: 45
+nav_order: 90
 redirect_from: 
   - /ml-commons-plugin/api/context-management-apis/
-canonical_url: https://docs.opensearch.org/latest/ml-commons-plugin/api/context-management-apis/index/
 ---
 
 # 脈絡管理 API
-**推出於 3.5**
+**於 3.5 版推出**
 {: .label .label-purple }
 
-脈絡管理 API 為 AI 代理程式提供動態脈絡最佳化。如需概念、使用案例及入門資訊的概觀，請參閱[脈絡管理]({{site.url}}{{site.baseurl}}/ml-commons-plugin/context-management/)。
+脈絡管理 API 為 AI 代理程式提供動態脈絡最佳化。如需概念、使用案例與入門資訊的概觀，請參閱[脈絡管理]({{site.url}}{{site.baseurl}}/ml-commons-plugin/context-management/)。
 
 OpenSearch 支援下列脈絡管理 API：
 

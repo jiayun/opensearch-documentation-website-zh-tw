@@ -4,10 +4,10 @@ on:
   workflow_dispatch:
   push:
     branches:
-      - 3.9-zh-tw
+      - 3.10-zh-tw
   pull_request:
     branches:
-      - 3.9-zh-tw
+      - 3.10-zh-tw
 
 jobs:
   build:
@@ -19,7 +19,7 @@ jobs:
       complete: ${{ steps.check_translation.outputs.complete }}
       preview_ready: ${{ steps.check_translation.outputs.preview_ready }}
     env:
-      SITE_MODE: ${{ vars.PUBLISH_39_PREVIEW == 'true' && 'preview' || 'complete' }}
+      SITE_MODE: ${{ vars.PUBLISH_310_PREVIEW == 'true' && 'preview' || 'complete' }}
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -63,10 +63,10 @@ jobs:
         run: ./scripts/build-site.sh
 
       - name: Check site
-        run: python scripts/check-site.py --site _site/3.9
+        run: python scripts/check-site.py --site _site/3.10
 
       - name: Check licenses
-        run: python scripts/license_check.py --require-modified-notices --site _site/3.9
+        run: python scripts/license_check.py --require-modified-notices --site _site/3.10
 
       - name: Check Translation Completion
         id: check_translation
@@ -95,10 +95,10 @@ jobs:
           path: _site
 
   deploy:
-    if: (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && github.ref == 'refs/heads/3.9-zh-tw' && ((needs.build.outputs.complete == 'true' && vars.PUBLISH_39 == 'true') || (needs.build.outputs.preview_ready == 'true' && vars.PUBLISH_39_PREVIEW == 'true'))
+    if: (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && github.ref == 'refs/heads/3.10-zh-tw' && ((needs.build.outputs.complete == 'true' && vars.PUBLISH_310 == 'true') || (needs.build.outputs.preview_ready == 'true' && vars.PUBLISH_310_PREVIEW == 'true'))
     needs: build
     concurrency:
-      group: pages-3.9-zh-tw
+      group: pages-3.10-zh-tw
       cancel-in-progress: false
     runs-on: ubuntu-latest
     environment:

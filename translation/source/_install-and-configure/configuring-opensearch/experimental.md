@@ -3,7 +3,6 @@ layout: default
 title: Experimental feature flags
 parent: Configuring OpenSearch
 nav_order: 180
-canonical_url: https://docs.opensearch.org/latest/install-and-configure/configuring-opensearch/experimental/
 ---
 
 # Experimental feature flags

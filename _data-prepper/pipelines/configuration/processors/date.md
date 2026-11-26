@@ -5,8 +5,6 @@ title: "日期"
 parent: Processors
 grand_parent: Pipelines
 nav_order: 80
-canonical_url: https://docs.opensearch.org/latest/data-prepper/pipelines/configuration/processors/date/
-redirect_to: https://docs.opensearch.org/latest/data-prepper/pipelines/configuration/processors/date/
 ---
 
 # 日期處理器

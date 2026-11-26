@@ -3,7 +3,6 @@ layout: default
 title: Pattern replace
 parent: Character filters
 nav_order: 130
-canonical_url: https://docs.opensearch.org/latest/analyzers/character-filters/pattern-replace-character-filter/
 ---
 
 # Pattern replace character filter

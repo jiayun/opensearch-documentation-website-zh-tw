@@ -8,7 +8,6 @@ has_children: false
 redirect_from:
   - /search-plugins/querqy/
 nav_order: 60
-canonical_url: https://docs.opensearch.org/latest/search-plugins/querqy/index/
 ---
 
 # Querqy

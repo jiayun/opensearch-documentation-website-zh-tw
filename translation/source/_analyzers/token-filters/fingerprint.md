@@ -3,7 +3,6 @@ layout: default
 title: Fingerprint
 parent: Token filters
 nav_order: 140
-canonical_url: https://docs.opensearch.org/latest/analyzers/token-filters/fingerprint/
 ---
 
 # Fingerprint token filter

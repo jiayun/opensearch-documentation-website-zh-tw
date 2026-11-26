@@ -6,16 +6,15 @@ nav_order: 5
 parent: Search Relevance Workbench
 grand_parent: Optimizing search quality
 has_children: false
-canonical_url: https://docs.opensearch.org/latest/search-plugins/search-relevance/search-configurations/
 ---
 
 # 搜尋組態
 
-搜尋組態會定義用於執行實驗的查詢模式，指定查詢應如何建構與執行。
+搜尋組態定義用來執行實驗的查詢模式，並指定應如何建構與執行查詢。
 
 ## 建立搜尋組態
 
-您可以定義搜尋組態，描述查詢集中每個查詢的執行方式。每個搜尋組態都有一個名稱，並由查詢本文 (OpenSearch 查詢領域特定語言 [DSL] 中的查詢) 與目標索引組成。您也可以選擇為搜尋組態定義搜尋管線。
+您可以定義搜尋組態，描述查詢集中每個查詢的執行方式。每個搜尋組態都有名稱，並由查詢本文（以 OpenSearch 查詢領域特定語言 [DSL] 撰寫的查詢）與目標索引組成。您也可以選擇性地為搜尋組態定義搜尋管線。
 
 ### 端點
 
@@ -31,9 +30,9 @@ PUT _plugins/_search_relevance/search_configurations
 :---  | :--- | :---
 `name` | 字串 | 搜尋組態的名稱。
 `description` | 字串 | 搜尋組態的說明。
-`query` | 物件 | 以 OpenSearch query DSL 定義查詢，並以逸出內部引號的 JSON 字串提供（例如 `"query": "{\"query\":{\"multi_match\":{...}}}"`）。使用 `%SearchText%` 預留位置或 [Mustache](https://mustache.github.io/) 範本變數（例如 {% raw %}`{{queryText}}`{% endraw %}），在執行階段替代查詢集的值。如需更多資訊，請參閱[使用 Mustache 範本](#using-mustache-templates)。
+`query` | 物件 | 以 OpenSearch query DSL 定義查詢，並以 JSON 字串提供，內部引號需跳脫（例如 `"query": "{\"query\":{\"multi_match\":{...}}}"`）。使用 `%queryText%` 預留位置或 [Mustache](https://mustache.github.io/) 範本變數（例如 {% raw %}`{{queryText}}`{% endraw %}），在執行階段替換查詢集的值。如需詳細資訊，請參閱[使用 Mustache 範本](#using-mustache-templates)。
 `index` | 字串 | 此搜尋組態所查詢的目標索引。
-`searchPipeline` | 字串 | 指定現有的搜尋管線。選用。
+`searchPipeline` | 字串 | 指定既有的搜尋管線。選用。
 
 ### 範例請求：建立搜尋組態
 
@@ -41,7 +40,7 @@ PUT _plugins/_search_relevance/search_configurations
 PUT _plugins/_search_relevance/search_configurations
 {
   "name": "baseline",
-  "query": "{\"query\":{\"multi_match\":{\"query\":\"%SearchText%\",\"fields\":[\"id\",\"title\",\"category\",\"bullets\",\"description\",\"attrs.Brand\",\"attrs.Color\"]}}}",
+  "query": "{\"query\":{\"multi_match\":{\"query\":\"%queryText%\",\"fields\":[\"id\",\"title\",\"category\",\"bullets\",\"description\",\"attrs.Brand\",\"attrs.Color\"]}}}",
   "description": "Current production algorithm",
   "index": "ecommerce"
 }
@@ -49,19 +48,19 @@ PUT _plugins/_search_relevance/search_configurations
 
 ### 使用 Mustache 範本
 
-您可以在查詢中使用 [Mustache](https://mustache.github.io/) 範本變數，而不使用 `%SearchText%` 預留位置。如果 `query` 參數包含雙大括號 ({% raw %}`{{}}`{% endraw %})，OpenSearch 會將 `query` 轉譯為 Mustache 範本；否則，OpenSearch 會替代 `%SearchText%` 預留位置。現有的 `%SearchText%` 組態會繼續運作，不會有任何變更。
+您可以在查詢中使用 [Mustache](https://mustache.github.io/) 範本變數，而不使用 `%queryText%` 預留位置。如果 `query` 參數包含雙大括號（{% raw %}`{{}}`{% endraw %}），OpenSearch 會將 `query` 轉譯為 Mustache 範本；否則，OpenSearch 會替換 `%queryText%` 預留位置。既有的 `%queryText%` 組態會繼續照原樣運作。
 
-當 OpenSearch 轉譯範本時，可以使用下列變數：
+OpenSearch 轉譯範本時，可使用下列變數：
 
 - {% raw %}`{{queryText}}`{% endraw %}：目前查詢集項目中的 `queryText` 值。
-- {% raw %}`{{<field_name>}}`{% endraw %}：查詢集項目中的任何自訂欄位，以其欄位名稱參照 (例如 {% raw %}`{{category}}`{% endraw %})。如需更多資訊，請參閱[查詢集]({{site.url}}{{site.baseurl}}/search-plugins/search-relevance/query-sets/)。
+- {% raw %}`{{<field_name>}}`{% endraw %}：查詢集項目中的任何自訂欄位，以其欄位名稱參照（例如 {% raw %}`{{category}}`{% endraw %}）。如需詳細資訊，請參閱[查詢集]({{site.url}}{{site.baseurl}}/search-plugins/search-relevance/query-sets/)。
 
-OpenSearch 會自動逸出替代的值，因此包含引號或其他特殊字元的查詢文字在 JSON 中仍保持有效。
+OpenSearch 會自動跳脫替換後的值，因此包含引號或其他特殊字元的查詢文字在 JSON 中仍保持有效。
 
-不支援 Mustache 部分範本 ({% raw %}`{{>...}}`{% endraw %})，且會導致查詢遭到拒絕。
+不支援 Mustache 部分範本（{% raw %}`{{>...}}`{% endraw %}），且會導致查詢遭到拒絕。
 {: .note}
 
-例如，下列請求會建立搜尋組態，將使用者查詢與 `title` 欄位進行比對，並依每個查詢集項目中的 `category` 自訂欄位篩選結果：
+例如，下列請求會建立搜尋組態，將使用者查詢與 `title` 欄位比對，並依每個查詢集項目的 `category` 自訂欄位篩選結果：
 
 ```json
 PUT _plugins/_search_relevance/search_configurations
@@ -118,7 +117,7 @@ GET _plugins/_search_relevance/search_configurations/{search_configuration_id}
           "description": "Current production algorithm",
           "timestamp": "2025-06-12T08:23:03.305Z",
           "index": "ecommerce",
-          "query": """{"query":{"multi_match":{"query":"%SearchText%","fields":["id","title","category","bullets","description","attrs.Brand","attrs.Color"]}}}""",
+          "query": """{"query":{"multi_match":{"query":"%queryText%","fields":["id","title","category","bullets","description","attrs.Brand","attrs.Color"]}}}""",
           "searchPipeline": ""
         },
         "sort": [
@@ -136,7 +135,7 @@ GET _plugins/_search_relevance/search_configurations/{search_configuration_id}
 
 | 參數 | 資料類型 | 說明 |
 | :--- | :--- | :--- |
-| `search_configuration_id` | 字串 | 要擷取的搜尋組態 ID。若為空，則擷取所有搜尋組態。 |
+| `search_configuration_id` | 字串 | 要擷取的搜尋組態 ID。為空時會擷取所有搜尋組態。 |
 
 ### 刪除搜尋組態
 
@@ -212,7 +211,7 @@ GET _plugins/_search_relevance/search_configurations/_search
 ```
 {% include copy-curl.html %}
 
-請注意，儲存搜尋組態的索引包含數個 `keyword` 類型的欄位，需要完全相符。
+請注意，儲存搜尋組態的索引包含數個類型為 `keyword` 的欄位，這些欄位需要精確比對。
 {: .note}
 
 #### 範例請求：使用多個條件搜尋搜尋組態
@@ -272,7 +271,7 @@ GET _plugins/_search_relevance/search_configurations/_search
           "description": "Current production algorithm",
           "timestamp": "2026-01-26T12:11:47.657Z",
           "index": "ecommerce",
-          "query": """{"query":{"multi_match":{"query":"%SearchText%","fields":["asin","title","category","bullet_points","description","brand","color"]}}}""",
+          "query": """{"query":{"multi_match":{"query":"%queryText%","fields":["asin","title","category","bullet_points","description","brand","color"]}}}""",
           "searchPipeline": ""
         }
       },
@@ -285,7 +284,7 @@ GET _plugins/_search_relevance/search_configurations/_search
           "name": "baseline with title weight",
           "timestamp": "2026-01-26T12:11:48.199Z",
           "index": "ecommerce",
-          "query": """{"query":{"multi_match":{"query":"%SearchText%","fields":["asin","title^25","category","bullet_points","description","brand","color"]}}}""",
+          "query": """{"query":{"multi_match":{"query":"%queryText%","fields":["asin","title^25","category","bullet_points","description","brand","color"]}}}""",
           "searchPipeline": ""
         }
       }

@@ -2,10 +2,8 @@
 layout: default
 title: Migrating from Open Distro
 nav_order: 30
-canonical_url: https://docs.opensearch.org/latest/data-prepper/migrate-open-distro/
 redirect_from:
   - /clients/data-prepper/migrate-open-distro/
-redirect_to: https://docs.opensearch.org/latest/data-prepper/migrate-open-distro/
 ---
 
 # Migrating from Open Distro

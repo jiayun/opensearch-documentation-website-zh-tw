@@ -4,7 +4,6 @@ layout: default
 title: Standard
 parent: Tokenizers
 nav_order: 130
-canonical_url: https://docs.opensearch.org/latest/analyzers/tokenizers/standard/
 ---
 
 # Standard 斷詞器

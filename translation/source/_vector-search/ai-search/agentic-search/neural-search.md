@@ -5,7 +5,6 @@ parent: Agentic search
 grand_parent: AI search
 nav_order: 90
 has_children: false
-canonical_url: https://docs.opensearch.org/latest/vector-search/ai-search/agentic-search/neural-search/
 ---
 
 # Configuring agents for semantic search

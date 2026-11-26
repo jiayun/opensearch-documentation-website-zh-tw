@@ -7,14 +7,13 @@ nav_order: 52
 has_children: false
 redirect_from:
  - /opensearch/rest-api/cat/cat-repositories/
-canonical_url: https://docs.opensearch.org/latest/api-reference/cat/cat-repositories/
 ---
 
-# CAT Repositories API
-**於 1.0 版引入**
+# CAT 儲存庫 API
+**1.0 版推出**
 {: .label .label-purple }
 
-CAT repositories 操作會列出叢集的所有快照儲存庫。
+CAT 儲存庫操作會列出叢集的所有快照儲存庫。
 
 <!-- spec_insert_start
 api: cat.repositories
@@ -39,13 +38,14 @@ include_deprecated: false
 
 | 參數 | 資料類型 | 說明 | 預設 |
 | :--- | :--- | :--- | :--- |
-| `cluster_manager_timeout` | 字串 | 允許用於建立與叢集管理員節點連線的時間長度。 | N/A |
-| `format` | 字串 | `Accept` 標頭的簡短版本，例如 `json` 或 `yaml`。 | N/A |
+| `cluster_manager_timeout` | 字串 | 允許與叢集管理員節點建立連線的時間長度。 | N/A |
+| `format` | 字串 | `Accept` 標頭的簡短版本，例如 `json` 或 `yaml`。<br> 有效值為：`cbor`、`json`、`smile`、`text` 及 `yaml`。 | `text` |
 | `h` | 清單 | 要顯示的欄名稱清單，以逗號分隔。 | N/A |
 | `help` | 布林值 | 傳回說明資訊。 | `false` |
+| `limit` | 整數 | 要傳回的最大列數。必須大於 0。於排序（`s`）之後套用。 | N/A |
 | `local` | 布林值 | 傳回本機資訊，但不從叢集管理員節點擷取狀態。 | `false` |
 | `s` | 清單 | 用於排序的欄名稱或欄別名清單，以逗號分隔。 | N/A |
-| `v` | 布林值 | 啟用詳細模式，以顯示欄標題。 | `false` |
+| `v` | 布林值 | 啟用詳細模式，以顯示欄標頭。 | `false` |
 
 <!-- spec_insert_end -->
 

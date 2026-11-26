@@ -5,8 +5,6 @@ title: "剖析 XML"
 parent: Processors
 grand_parent: Pipelines
 nav_order: 300
-canonical_url: https://docs.opensearch.org/latest/data-prepper/pipelines/configuration/processors/parse-xml/
-redirect_to: https://docs.opensearch.org/latest/data-prepper/pipelines/configuration/processors/parse-xml/
 ---
 
 # 剖析 XML 處理器

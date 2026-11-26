@@ -5,14 +5,13 @@ title: "自訂模型"
 parent: Using ML models within OpenSearch
 grand_parent: Integrating ML models
 nav_order: 20
-canonical_url: https://docs.opensearch.org/latest/ml-commons-plugin/custom-local-models/
 ---
 
 # 自訂本機模型
-**於 2.9 版推出**
+**2.9 版導入**
 {: .label .label-purple }
 
-若要在本機使用自訂模型，您可以將其上傳至 OpenSearch 叢集。
+若要在本機使用自訂模型，您可以將模型上傳至 OpenSearch 叢集。
 
 ## 模型支援
 
@@ -23,24 +22,24 @@ OpenSearch 支援下列類型的本機模型：
 - 交叉編碼器模型
 - 問答模型
 
-不支援在 CentOS 7 作業系統上執行本機模型。此外，並非所有本機模型都能在所有硬體和作業系統上執行。
+不支援在 CentOS 7 作業系統上執行本機模型。此外，並非所有本機模型都能在所有硬體與作業系統上執行。
 {: .important}
 
 ## 準備模型
 
 對於所有模型，您必須在模型 zip 檔案中提供斷詞器 JSON 檔案。
 
-對於稀疏編碼模型，請確認您的輸出格式為 `{"output":<sparse_vector>}`，以便 ML Commons 能後處理稀疏向量。
+對於稀疏編碼模型，請確認輸出格式為 `{"output":<sparse_vector>}`，以便 ML Commons 能對稀疏向量進行後處理。
 
-如果您在自己的資料集上微調稀疏模型，您可能也會想使用自己的稀疏斷詞器模型。建議您在斷詞器模型 zip 檔案中提供自己的 [IDF](https://en.wikipedia.org/wiki/Tf%E2%80%93idf) JSON 檔案，因為當您在查詢中使用斷詞器模型時，這能提升查詢效能。或者，您也可以使用 OpenSearch 提供的通用 [MSMARCO IDF](https://artifacts.opensearch.org/models/ml-models/amazon/neural-sparse/opensearch-neural-sparse-tokenizer-v1/1.0.0/torch_script/opensearch-neural-sparse-tokenizer-v1-1.0.0.zip)。若未提供 IDF 檔案，每個詞元的預設權重會設為 1，這可能會影響神經稀疏搜尋的效能。  
+若您以自己的資料集微調稀疏模型，您可能也會想使用自己的稀疏斷詞器模型。建議在斷詞器模型 zip 檔案中提供您自己的 [IDF](https://en.wikipedia.org/wiki/Tf%E2%80%93idf) JSON 檔案，因為當您在查詢中使用斷詞器模型時，這能提升查詢效能。或者，您可以使用 OpenSearch 提供的通用 [MSMARCO 的 IDF](https://artifacts.opensearch.org/models/ml-models/amazon/neural-sparse/opensearch-neural-sparse-tokenizer-v1/1.0.0/torch_script/opensearch-neural-sparse-tokenizer-v1-1.0.0.zip)。若未提供 IDF 檔案，每個詞元的預設權重會設為 1，這可能影響神經稀疏搜尋效能。  
 
 ### 模型格式
 
-若要在 OpenSearch 中使用模型，您必須將模型匯出為可攜式格式。OpenSearch 僅支援 [TorchScript](https://pytorch.org/docs/stable/jit.html) 和 [ONNX](https://onnx.ai/) 格式。
+若要在 OpenSearch 中使用模型，您必須將模型匯出為可攜式格式。OpenSearch 僅支援 [TorchScript](https://pytorch.org/docs/stable/jit.html) 與 [ONNX](https://onnx.ai/) 格式。
 
-您必須先將模型檔案儲存為 zip，才能將其上傳至 OpenSearch。為確保 ML Commons 能夠上傳您的模型，請先壓縮 TorchScript 檔案再上傳。如需範例，請下載 TorchScript [模型檔案](https://github.com/opensearch-project/ml-commons/blob/2.x/ml-algorithms/src/test/resources/org/opensearch/ml/engine/algorithms/text_embedding/all-MiniLM-L6-v2_torchscript_sentence-transformer.zip)。
+上傳至 OpenSearch 之前，您必須將模型檔案儲存為 zip。為確保 ML Commons 能上傳您的模型，請在上傳前壓縮 TorchScript 檔案。如需範例，請下載 TorchScript [模型檔案](https://github.com/opensearch-project/ml-commons/blob/main/ml-algorithms/src/test/resources/org/opensearch/ml/engine/algorithms/text_embedding/all-MiniLM-L6-v2_torchscript_sentence-transformer.zip)。
 
-此外，您必須為模型 zip 檔案計算 SHA256 總和檢查碼，並在註冊模型時提供。例如，在 UNIX 上，使用下列命令取得總和檢查碼：
+此外，您必須計算模型 zip 檔案的 SHA256 總和檢查碼，註冊模型時需要提供此值。例如，在 UNIX 上使用下列命令取得總和檢查碼：
 
 ```bash
 shasum -a 256 sentence-transformers_paraphrase-mpnet-base-v2-1.0.0-onnx.zip
@@ -48,11 +47,11 @@ shasum -a 256 sentence-transformers_paraphrase-mpnet-base-v2-1.0.0-onnx.zip
 
 ### 模型大小
 
-大多數深度學習模型都超過 100 MB，因此難以放入單一文件中。OpenSearch 會將模型檔案分割成較小的區塊，以儲存在模型索引中。為您的 OpenSearch 叢集配置 ML 節點或資料節點時，請務必正確調整 ML 節點的大小，以便在進行 ML 推論時有足夠的記憶體。
+大多數深度學習模型都超過 100 MB，難以放入單一文件。OpenSearch 會將模型檔案分割成較小的區塊，儲存在模型索引中。為 OpenSearch 叢集配置 ML 或資料節點時，請確認您正確調整 ML 節點的大小，以便在進行 ML 推論時有足夠的記憶體。
 
 ## 先決條件 
 
-若要將自訂模型上傳至 OpenSearch，您需要在 OpenSearch 叢集外部準備該模型。您可以使用預先訓練的模型 (例如來自 [Hugging Face](https://huggingface.co/) 的模型)，或依照您的需求訓練新模型。
+若要將自訂模型上傳至 OpenSearch，您需要在 OpenSearch 叢集之外準備模型。您可以使用預先訓練的模型，例如來自 [Hugging Face](https://huggingface.co/) 的模型，或依您的需求訓練新模型。
 
 ### 叢集設定
 
@@ -60,7 +59,7 @@ shasum -a 256 sentence-transformers_paraphrase-mpnet-base-v2-1.0.0-onnx.zip
 
 在具有專用 ML 節點的叢集上，請指定 `"only_run_on_ml_node": "true"` 以提升效能。如需詳細資訊，請參閱 [ML Commons 叢集設定]({{site.url}}{{site.baseurl}}/ml-commons-plugin/cluster-settings/)。
 
-為確保此基本本機設定能夠運作，請指定下列叢集設定：
+為確保此基本本機設定能正常運作，請指定下列叢集設定：
 
 ```json
 PUT _cluster/settings
@@ -75,7 +74,7 @@ PUT _cluster/settings
 ```
 {% include copy-curl.html %}
 
-從 URL 註冊模型時，請確認來源受信任。從不受信任的來源載入模型可能會造成安全性風險。如需詳細資訊，請參閱 [PyTorch 不受信任模型的安全性指導方針](https://github.com/pytorch/pytorch/blob/main/SECURITY.md#untrusted-models)。
+從 URL 註冊模型時，請確認來源可信。從不受信任的來源載入模型可能造成安全性風險。如需詳細資訊，請參閱 [不受信任模型的 PyTorch 安全性指引](https://github.com/pytorch/pytorch/blob/main/SECURITY.md#untrusted-models)。
 {: .warning}
 
 ## 步驟 1：註冊模型群組
@@ -83,7 +82,7 @@ PUT _cluster/settings
 若要註冊模型，您有下列選項：
 
 - 您可以使用 `model_group_id` 將模型版本註冊至現有的模型群組。
-- 如果您不使用 `model_group_id`，ML Commons 會建立具有新模型群組的模型。
+- 若您不使用 `model_group_id`，ML Commons 會建立具有新模型群組的模型。
 
 若要註冊模型群組，請傳送下列請求：
 
@@ -96,7 +95,7 @@ POST /_plugins/_ml/model_groups/_register
 ```
 {% include copy-curl.html %}
 
-回應包含模型群組 ID，您將使用該 ID 將模型註冊至此模型群組：
+回應包含模型群組 ID，您會用它將模型註冊至此模型群組：
 
 ```json
 {
@@ -105,15 +104,15 @@ POST /_plugins/_ml/model_groups/_register
 }
 ```
 
-若要進一步了解模型群組，請參閱[模型存取控制]({{site.url}}{{site.baseurl}}/ml-commons-plugin/model-access-control/)。
+若要進一步了解模型群組，請參閱 [模型存取控制]({{site.url}}{{site.baseurl}}/ml-commons-plugin/model-access-control/)。
 
 ## 步驟 2：註冊本機模型
 
-若要將本機模型註冊至步驟 1 中建立的模型群組，請傳送 Register Model API 請求。如需 Register Model API 參數的說明，請參閱[註冊模型]({{site.url}}{{site.baseurl}}/ml-commons-plugin/api/model-apis/register-model/)。 
+若要將本機模型註冊至步驟 1 建立的模型群組，請傳送 Register Model API 請求。如需 Register Model API 參數的說明，請參閱 [註冊模型]({{site.url}}{{site.baseurl}}/ml-commons-plugin/api/model-apis/register-model/)。 
 
-`function_name` 對應至模型類型。對於文字嵌入模型，請將此參數設為 `TEXT_EMBEDDING`。對於稀疏編碼模型，請將此參數設為 `SPARSE_ENCODING` 或 `SPARSE_TOKENIZE`。對於交叉編碼器模型，請將此參數設為 `TEXT_SIMILARITY`。對於問答模型，請將此參數設為 `QUESTION_ANSWERING`。在此範例中，請將 `function_name` 設為 `TEXT_EMBEDDING`，因為您要註冊的是文字嵌入模型。 
+`function_name` 對應模型類型。對於文字嵌入模型，請將此參數設為 `TEXT_EMBEDDING`。對於稀疏編碼模型，請將此參數設為 `SPARSE_ENCODING` 或 `SPARSE_TOKENIZE`。對於交叉編碼器模型，請將此參數設為 `TEXT_SIMILARITY`。對於問答模型，請將此參數設為 `QUESTION_ANSWERING`。在此範例中，請將 `function_name` 設為 `TEXT_EMBEDDING`，因為您要註冊文字嵌入模型。 
 
-提供步驟 1 中的模型群組 ID，並傳送下列請求：
+請提供步驟 1 的模型群組 ID，並傳送下列請求：
 
 ```json
 POST /_plugins/_ml/models/_register
@@ -147,7 +146,7 @@ OpenSearch 會傳回註冊作業的任務 ID：
 }
 ```
 
-若要檢查作業狀態，請將任務 ID 提供給[取得任務]({{site.url}}{{site.baseurl}}/ml-commons-plugin/api/tasks-apis/get-task/)：
+若要檢查作業狀態，請將任務 ID 提供給 [取得任務]({{site.url}}{{site.baseurl}}/ml-commons-plugin/api/tasks-apis/get-task/)：
 
 ```json
 GET /_plugins/_ml/tasks/cVeMb4kBJ1eYAeTMFFgj
@@ -171,20 +170,20 @@ GET /_plugins/_ml/tasks/cVeMb4kBJ1eYAeTMFFgj
 }
 ```
 
-請記下傳回的 `model_id`，因為您部署模型時會需要用到它。
+請記下傳回的 `model_id`，因為部署模型時會需要它。
 
 ## 步驟 3：部署模型
 
-部署作業會從模型索引讀取模型的區塊，然後建立模型執行個體並載入記憶體。模型越大，分割成的區塊就越多，載入記憶體所需的時間也越長。
+部署作業會從模型索引讀取模型的區塊，然後建立模型的執行個體並載入記憶體。模型越大，分割成的區塊就越多，載入記憶體所需的時間也越長。
 
-若要部署已註冊的模型，請在下列請求中提供步驟 2 取得的模型 ID：
+若要部署已註冊的模型，請在下列請求中提供步驟 2 的 model ID：
 
 ```json
 POST /_plugins/_ml/models/cleMb4kBJ1eYAeTMFFg4/_deploy
 ```
 {% include copy-curl.html %}
 
-回應會包含任務 ID，您可以用來檢查部署作業的狀態：
+回應包含 task ID，您可以用它來檢查部署作業的狀態：
 
 ```json
 {
@@ -194,14 +193,14 @@ POST /_plugins/_ml/models/cleMb4kBJ1eYAeTMFFg4/_deploy
 }
 ```
 
-如同上一個步驟，請呼叫 [Get ML Task API]({{site.url}}{{site.baseurl}}/ml-commons-plugin/api/tasks-apis/get-task/) 來檢查作業狀態：
+與上一個步驟相同，請呼叫 [Get ML Task API]({{site.url}}{{site.baseurl}}/ml-commons-plugin/api/tasks-apis/get-task/) 來檢查作業狀態：
 
 ```json
 GET /_plugins/_ml/tasks/vVePb4kBJ1eYAeTM7ljG
 ```
 {% include copy-curl.html %}
 
-作業完成後，狀態會變更為 `COMPLETED`：
+作業完成時，狀態會變更為 `COMPLETED`：
 
 ```json
 {
@@ -218,14 +217,14 @@ GET /_plugins/_ml/tasks/vVePb4kBJ1eYAeTM7ljG
 }
 ```
 
-如果叢集或節點重新啟動，您需要重新部署模型。若要瞭解如何設定自動重新部署，請參閱[模型部署設定]({{site.url}}{{site.baseurl}}/ml-commons-plugin/cluster-settings/#model-deployment-settings)。
+如果叢集或節點重新啟動，您需要重新部署模型。若要了解如何設定自動重新部署，請參閱 [模型部署設定]({{site.url}}{{site.baseurl}}/ml-commons-plugin/cluster-settings/#model-deployment-settings)。
 {: .tip} 
 
 ## 步驟 4（選用）：測試模型
 
-使用 [Predict API]({{site.url}}{{site.baseurl}}/ml-commons-plugin/api/train-predict/predict/) 來測試模型。
+使用 [Predict API]({{site.url}}{{site.baseurl}}/ml-commons-plugin/api/train-predict/predict/) 測試模型。
 
-對於文字嵌入模型，請傳送下列請求：
+若為文字嵌入模型，請傳送下列請求：
 
 ```json
 POST /_plugins/_ml/_predict/text_embedding/cleMb4kBJ1eYAeTMFFg4
@@ -263,7 +262,7 @@ POST /_plugins/_ml/_predict/text_embedding/cleMb4kBJ1eYAeTMFFg4
 }
 ```
 
-對於稀疏編碼模型，請傳送下列請求：
+若為稀疏編碼模型，請傳送下列請求：
 
 ```json
 POST /_plugins/_ml/_predict/sparse_encoding/cleMb4kBJ1eYAeTMFFg4
@@ -303,7 +302,7 @@ POST /_plugins/_ml/_predict/sparse_encoding/cleMb4kBJ1eYAeTMFFg4
 
 ## 步驟 5：使用模型進行搜尋
 
-若要瞭解如何使用模型進行向量搜尋，請參閱 [AI 搜尋方法]({{site.url}}{{site.baseurl}}/vector-search/ai-search/#ai-search-methods)。
+若要了解如何使用模型進行向量搜尋，請參閱 [AI 搜尋方法]({{site.url}}{{site.baseurl}}/vector-search/ai-search/#ai-search-methods)。
 
 ## 問答模型
 
@@ -337,7 +336,7 @@ POST _plugins/_ml/models/{model_id}/_deploy
 ```
 {% include copy-curl.html %}
 
-若要測試問答模型，請傳送下列請求。此請求需要 `question` 以及相關的 `context`，答案將從中產生：
+若要測試問答模型，請傳送下列請求。此請求需要 `question`，以及用來產生答案的相關 `context`：
 
 ```json
 POST /_plugins/_ml/_predict/question_answering/{model_id}

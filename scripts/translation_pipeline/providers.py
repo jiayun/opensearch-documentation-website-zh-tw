@@ -39,7 +39,7 @@ QUOTA, AUTH, UNAVAILABLE, TRANSPORT, INVALID, TRUNCATED = (
 SWITCH_KINDS = frozenset({QUOTA, AUTH, UNAVAILABLE})
 
 _QUOTA_RE = re.compile(
-    r"usage limit|limit reached|hit your (?:session |usage |weekly |daily |monthly |message |token )?limit|reached your .*limit|quota|resource[_ ]exhausted|"
+    r"usage limit|limit reached|hit your (?:(?:session|usage|weekly|daily|monthly|message|token|\d+[- ]hour) )?limit|reached your .*limit|quota|resource[_ ]exhausted|"
     r"rate[_ ]?limit|too many requests|\b429\b|\b402\b|insufficient (credit|balance|funds)|"
     r"credit balance|out of credits|exceeded your|weekly limit|daily limit", re.I)
 _AUTH_RE = re.compile(
@@ -648,6 +648,7 @@ class ProviderPool:
                  log: Callable[..., None] | None = None, sleep: Callable[[float], None] = time.sleep,
                  clock: Callable[[], float] = time.time, balance_calls: bool = False) -> None:
         self.providers = providers
+        self.required_provider = None
         self.stop_on_quota = stop_on_quota
         self.disabled: dict[str, str] = {}
         self.stopped = threading.Event()
@@ -774,6 +775,10 @@ class ProviderPool:
                     self._log("model_call", provider=name, model=provider.model, purpose=purpose,
                               ok=False, kind=exc.kind, detail=exc.detail,
                               seconds=round(time.monotonic() - started, 1))
+                    if name == self.required_provider and (exc.kind in SWITCH_KINDS or exc.kind == TRANSPORT):
+                        self.stopped.set()
+                        self.disable(name, exc)
+                        raise NoProviderAvailable(f"required provider {name}: {exc.kind}") from exc
                     if exc.kind in SWITCH_KINDS:
                         self.disable(name, exc)
                         break

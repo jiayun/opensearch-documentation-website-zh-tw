@@ -1,23 +1,22 @@
 ---
 # Modified by the jiayun zh-TW fork: Taiwan Traditional Chinese translation and website adaptations.
 layout: default
-title: "使用 Ollama 進行對話式搜尋"
+title: "使用 Ollama 的對話式搜尋"
 parent: RAG
 grand_parent: Generative AI
 nav_order: 180
-canonical_url: https://docs.opensearch.org/latest/tutorials/gen-ai/rag/conversational-search-ollama/
 ---
 
-# 使用 Ollama 進行對話式搜尋
+# 使用 Ollama 的對話式搜尋
 
-本教學說明如何使用在 [Ollama](https://ollama.com/) 中於本機託管的大型語言模型（LLM），設定結合檢索增強生成（RAG）的對話式搜尋。本教學使用 `qwen3:4b` 模型。如需詳細資訊，請參閱[對話式搜尋]({{site.url}}{{site.baseurl}}/vector-search/ai-search/conversational-search/)。
+本教學說明如何使用本機代管於 [Ollama](https://ollama.com/) 的大型語言模型 (LLM)，設定搭配檢索增強生成 (RAG) 的對話式搜尋。本教學使用 `qwen3:4b` 模型。如需詳細資訊，請參閱 [對話式搜尋]({{site.url}}{{site.baseurl}}/vector-search/ai-search/conversational-search/)。
 
-本教學中的連接器會呼叫 Ollama 提供、與 OpenAI 相容的 Chat Completions API。同一個連接器也適用於其他提供 OpenAI 相容 API 的本機或自行託管伺服器，例如 llama.cpp 或 vLLM。若要使用這些伺服器之一，請變更 `endpoint` 和 `model` 連接器參數，以及信任的端點模式，使其符合您的伺服器。
+本教學中的連接器會呼叫 Ollama 提供的 OpenAI 相容 Chat Completions API。相同的連接器也適用於其他提供 OpenAI 相容 API 的本機或自行代管伺服器，例如 llama.cpp 或 vLLM。若要使用其中一種伺服器，請變更 `endpoint` 與 `model` 連接器參數，以及受信任端點模式，使其符合您的伺服器。
 
 請將以 `your_` 為前綴的預留位置替換為您自己的值。
 {: .note}
 
-或者，您也可以使用代理程式與工具建構 RAG／對話式搜尋。如需詳細資訊，請參閱[使用對話流程代理程式的 RAG 聊天機器人]({{site.url}}{{site.baseurl}}/tutorials/gen-ai/chatbots/rag-conversational-agent/)。
+或者，您也可以使用代理程式與工具建立 RAG／對話式搜尋。如需詳細資訊，請參閱 [使用對話式流程代理程式 (conversational flow agent) 的 RAG 聊天機器人]({{site.url}}{{site.baseurl}}/tutorials/gen-ai/chatbots/rag-conversational-agent/)。
 
 ## 先決條件
 
@@ -32,16 +31,16 @@ ollama pull qwen3:4b
 ```
 {% include copy.html %}
 
-根據預設，Ollama 會在 `127.0.0.1:11434` 上接聽，本教學使用此位址作為連接器端點。
+依預設，Ollama 會在 `127.0.0.1:11434` 上接聽，本教學將其用作連接器端點。
 
-如果 OpenSearch 在 Docker 容器中執行，`127.0.0.1` 指的是 OpenSearch 容器，而非執行 Ollama 的主機或容器。在此情況下，請在連接器端點和信任的端點模式中，使用 OpenSearch 容器可連線的 Ollama 位址。如果 Ollama 在與 OpenSearch 相同的 Docker 網路中的容器內執行，請使用 Ollama 容器名稱，例如 `ollama:11434`。如果 Ollama 在主機上執行，請設定 `OLLAMA_HOST` 環境變數，將 Ollama 設定為在容器可連線的位址上接聽。
+如果 OpenSearch 在 Docker 容器中執行，`127.0.0.1` 指的是 OpenSearch 容器，而不是執行 Ollama 的主機或容器。在此情況下，請在連接器端點與受信任端點模式中，使用 OpenSearch 容器可以連線的 Ollama 位址。如果 Ollama 在與 OpenSearch 相同的 Docker 網路上的容器中執行，請使用 Ollama 容器名稱，例如 `ollama:11434`。如果 Ollama 在主機上執行，請設定 `OLLAMA_HOST` 環境變數，讓 Ollama 在容器可以連線的位址上接聽。
 {: .note}
 
 ### 設定叢集設定
 
-根據預設，ML Commons 會拒絕傳送至解析為私有或回送 IP 位址（例如 `127.0.0.1`）之主機的連接器請求。此外，連接器 URL 必須符合 `plugins.ml_commons.trusted_connector_endpoints_regex` 設定中的模式，而預設模式不包含本機 `http://` 端點。
+依預設，ML Commons 會拒絕連接器對解析為私人或迴路 IP 位址的主機所提出的請求，例如 `127.0.0.1`。此外，連接器 URL 必須符合 `plugins.ml_commons.trusted_connector_endpoints_regex` 設定中的模式，而預設模式不包含本機 `http://` 端點。
 
-若要允許連接器傳送請求至本機 Ollama 伺服器，請啟用連接器使用私有 IP 位址的功能，並將 Ollama 端點新增至信任的端點：
+若要允許連接器向本機 Ollama 伺服器傳送請求，請為連接器啟用私人 IP 位址，並將 Ollama 端點加入受信任端點：
 
 ```json
 PUT /_cluster/settings
@@ -56,10 +55,10 @@ PUT /_cluster/settings
 ```
 {% include copy-curl.html %}
 
-`plugins.ml_commons.trusted_connector_endpoints_regex` 設定會取代整份信任的端點清單，包括預設模式。如果您的叢集使用連接器連線至其他端點，也請將這些端點的模式納入清單中。如需詳細資訊，請參閱[新增信任的端點]({{site.url}}{{site.baseurl}}/ml-commons-plugin/remote-models/index/#adding-trusted-endpoints)。
+`plugins.ml_commons.trusted_connector_endpoints_regex` 設定會取代整份受信任端點清單，包括預設模式。如果您的叢集將連接器用於其他端點，也請將其模式納入清單。如需詳細資訊，請參閱 [新增受信任端點]({{site.url}}{{site.baseurl}}/ml-commons-plugin/remote-models/index/#adding-trusted-endpoints)。
 {: .important}
 
-若要檢視目前的信任端點清單（包括預設模式），請傳送下列請求：
+若要檢視目前的受信任端點清單（包括預設模式），請傳送下列請求：
 
 ```json
 GET /_cluster/settings?include_defaults=true&filter_path=*.plugins.ml_commons.trusted_connector_endpoints_regex
@@ -89,7 +88,7 @@ POST _bulk
 
 ## 步驟 1：建立連接器並註冊模型
 
-首先，為託管在 Ollama 中的 `qwen3:4b` 模型建立連接器：
+首先，為託管於 Ollama 的 `qwen3:4b` 模型建立連接器：
 
 ```json
 POST /_plugins/_ml/connectors/_create
@@ -120,14 +119,14 @@ POST /_plugins/_ml/connectors/_create
 ```
 {% include copy-curl.html %}
 
-Ollama 不會檢查 API 金鑰，因此您可以在 `openAI_key` 中提供任何值。如果您的模型伺服器需要 API 金鑰，請在 `openAI_key` 中提供該金鑰；連接器會以 `Authorization` 標頭將其作為 bearer 權杖傳送。如需更多資訊，請參閱[此藍圖](https://github.com/opensearch-project/ml-commons/blob/main/docs/remote_inference_blueprints/ollama_connector_chat_blueprint.md)。
+Ollama 不會檢查 API 金鑰，因此您可以在 `openAI_key` 中提供任何值。如果您的模型伺服器需要 API 金鑰，請在 `openAI_key` 中提供金鑰；連接器會在 `Authorization` 標頭中以 Bearer 權杖的形式傳送該金鑰。如需詳細資訊，請參閱[此藍圖](https://github.com/opensearch-project/ml-commons/blob/main/docs/remote_inference_blueprints/ollama_connector_chat_blueprint.md)。
 
-`qwen3:4b` 模型會在答案之前產生其推理過程，因此在沒有 GPU 的主機上，回應可能需要數分鐘。如果對模型的請求因逾時而失敗，請新增一個 `client_config` 物件並設定較大的 `read_timeout` 值（單位為秒），以提高連接器的讀取逾時時間（預設為 30 秒），例如 `"client_config": {"read_timeout": 300}`。如需更多資訊，請參閱[請求本文欄位]({{site.url}}{{site.baseurl}}/ml-commons-plugin/remote-models/blueprints/#request-body-fields)。
+`qwen3:4b` 模型會在回答之前先產生推理內容，因此在沒有 GPU 的主機上，回應可能需要數分鐘。如果對模型的請求因逾時而失敗，請增加連接器的讀取逾時（預設為 30 秒）。做法是新增一個 `client_config` 物件，並設定較大的 `read_timeout` 值（單位為秒），例如 `"client_config": {"read_timeout": 300}`。如需詳細資訊，請參閱 [client_config 物件]({{site.url}}{{site.baseurl}}/ml-commons-plugin/api/connector-apis/create-connector/#the-client_config-object)。
 {: .note}
 
-記下連接器 ID；您將使用它來註冊模型。
+請記下連接器 ID；您會在註冊模型時使用它。
 
-接下來，註冊並部署模型：
+接著，註冊並部署模型：
 
 ```json
 POST /_plugins/_ml/models/_register?deploy=true
@@ -140,7 +139,7 @@ POST /_plugins/_ml/models/_register?deploy=true
 ```
 {% include copy-curl.html %}
 
-記下模型 ID；您將在後續步驟中使用它。
+請記下模型 ID；您會在後續步驟中使用它。
 
 測試模型：
 
@@ -163,7 +162,7 @@ POST /_plugins/_ml/models/your_model_id/_predict
 ```
 {% include copy-curl.html %}
 
-回應包含模型產生的文字。Ollama 會在 `content` 欄位中傳回答案，並將模型的推理過程放在另一個 `reasoning` 欄位中。以下回應已經過刪減：
+回應包含模型產生的文字。Ollama 會在 `content` 欄位中傳回答案，並在另一個 `reasoning` 欄位中傳回模型的推理內容。以下回應已經過縮短：
 
 ```json
 {
@@ -203,11 +202,11 @@ POST /_plugins/_ml/models/your_model_id/_predict
 }
 ```
 
-RAG 處理器在後續步驟中傳回的答案只包含 `content` 文字，不包含推理過程。
+RAG 處理器在後續步驟中傳回的答案只包含 `content` 文字，不含推理內容。
 
 ## 步驟 2：設定 RAG
 
-若要設定 RAG，請建立一個包含 RAG 處理器的搜尋管線：
+若要設定 RAG，請建立包含 RAG 處理器的搜尋管線：
 
 ```json
 PUT /_search/pipeline/my-conversation-search-pipeline-ollama
@@ -230,7 +229,7 @@ PUT /_search/pipeline/my-conversation-search-pipeline-ollama
 ```
 {% include copy-curl.html %}
 
-執行基本的 RAG 搜尋，不儲存對話歷史。RAG 處理器會將 `llm_model` 值作為 `model` 參數傳遞給連接器，因此請將 `llm_model` 設定為 Ollama 中的模型名稱：
+執行基本的 RAG 搜尋，且不儲存對話歷程。RAG 處理器會將 `llm_model` 值以 `model` 參數傳遞給連接器，因此請將 `llm_model` 設為 Ollama 中的模型名稱：
 
 ```json
 GET /qa_demo/_search?search_pipeline=my-conversation-search-pipeline-ollama
@@ -295,9 +294,9 @@ GET /qa_demo/_search?search_pipeline=my-conversation-search-pipeline-ollama
 
 ## 步驟 3：設定對話式搜尋
 
-請依照下列步驟，透過將對話歷史儲存在記憶體中來設定對話式搜尋。
+請依照下列步驟，透過將對話歷程儲存在記憶中來設定對話式搜尋。
 
-1. 建立記憶體：
+1. 建立記憶：
 
     ```json
     POST /_plugins/_ml/memory/
@@ -307,7 +306,7 @@ GET /qa_demo/_search?search_pipeline=my-conversation-search-pipeline-ollama
     ```
     {% include copy-curl.html %}
 
-    回應包含記憶體 ID：
+    回應包含記憶 ID：
 
     ```json
     {
@@ -315,7 +314,7 @@ GET /qa_demo/_search?search_pipeline=my-conversation-search-pipeline-ollama
     }
     ```
 
-2. 若要儲存對話歷史，請在搜尋請求中包含記憶體 ID：
+2. 若要儲存對話歷程，請在搜尋請求中加入記憶 ID：
 
     ```json
     GET /qa_demo/_search?search_pipeline=my-conversation-search-pipeline-ollama
@@ -342,7 +341,7 @@ GET /qa_demo/_search?search_pipeline=my-conversation-search-pipeline-ollama
     ```
     {% include copy-curl.html %}
 
-    回應包含模型答案、相關文件，以及儲存在記憶體中的訊息 ID：
+    回應包含模型答案、相關文件，以及儲存在記憶中的訊息 ID：
 
     ```json
     {
@@ -380,7 +379,7 @@ GET /qa_demo/_search?search_pipeline=my-conversation-search-pipeline-ollama
     }
     ```
 
-3. 若要繼續對話，請在下一次搜尋中提供相同的記憶體 ID：
+3. 若要繼續對話，請在下一次搜尋中提供相同的記憶 ID：
 
     ```json
     GET /qa_demo/_search?search_pipeline=my-conversation-search-pipeline-ollama
@@ -407,7 +406,7 @@ GET /qa_demo/_search?search_pipeline=my-conversation-search-pipeline-ollama
     ```
     {% include copy-curl.html %}
 
-    模型會利用記憶體中的對話歷史，將邁阿密的人口資料與先前討論過的紐約市統計數據進行比較：
+    模型會使用記憶中的對話歷程，將邁阿密的人口資料與先前討論的紐約市統計資料進行比較：
 
     ```json
     {
@@ -448,5 +447,5 @@ GET /qa_demo/_search?search_pipeline=my-conversation-search-pipeline-ollama
 ## 相關文件
 
 - [搭配 RAG 的對話式搜尋]({{site.url}}{{site.baseurl}}/vector-search/ai-search/conversational-search/)
-- [擷取增強生成處理器]({{site.url}}{{site.baseurl}}/search-plugins/search-pipelines/rag-processor/)
-- [第三方 ML 平台的連接器]({{site.url}}{{site.baseurl}}/ml-commons-plugin/remote-models/connectors/)
+- [檢索增強生成處理器]({{site.url}}{{site.baseurl}}/search-plugins/search-pipelines/rag-processor/)
+- [第三方機器學習平台的連接器]({{site.url}}{{site.baseurl}}/ml-commons-plugin/remote-models/connectors/)

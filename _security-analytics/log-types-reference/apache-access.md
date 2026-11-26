@@ -4,7 +4,6 @@ layout: default
 title: Apache Access
 parent: Supported log types
 nav_order: 25
-canonical_url: https://docs.opensearch.org/latest/security-analytics/log-types-reference/apache-access/
 ---
 
 # Apache Access 記錄類型

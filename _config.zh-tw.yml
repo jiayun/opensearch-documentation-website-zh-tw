@@ -1,6 +1,6 @@
 url: "https://jiayun.github.io"
-baseurl: "/opensearch-documentation-website-zh-tw/3.9"
-latesturl: "/opensearch-documentation-website-zh-tw/3.9"
+baseurl: "/opensearch-documentation-website-zh-tw/3.10"
+latesturl: "/opensearch-documentation-website-zh-tw/3.10"
 translation_archive: true
 
 # Overriding GA tracking
@@ -121,7 +121,7 @@ exclude:
 
 gh_edit_link_text: "在 GitHub 上編輯此頁面 (Edit this page on GitHub)"
 gh_edit_repository: "https://github.com/jiayun/opensearch-documentation-website-zh-tw"
-gh_edit_branch: "3.9-zh-tw"
+gh_edit_branch: "3.10-zh-tw"
 
 # Use the same pinned theme gem, without a remote download at build time.
 theme: just-the-docs

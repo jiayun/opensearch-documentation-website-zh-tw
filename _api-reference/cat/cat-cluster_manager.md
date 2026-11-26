@@ -7,14 +7,13 @@ redirect_from:
  - /opensearch/rest-api/cat/cat-master/
 nav_order: 30
 has_children: false
-canonical_url: https://docs.opensearch.org/latest/api-reference/cat/cat-cluster_manager/
 ---
 
-# CAT Cluster Manager API
-**於 1.0 版推出**
+# CAT 叢集管理員 API
+**1.0 版推出**
 {: .label .label-purple }
 
-CAT 叢集管理員操作會列出有助於識別已選出的叢集管理員節點的資訊。
+CAT 叢集管理員操作會列出有助於識別已選出之叢集管理員節點的資訊。
 
 
 <!-- spec_insert_start
@@ -38,20 +37,21 @@ include_deprecated: false
 
 下表列出可用的查詢參數。所有查詢參數皆為選用。
 
-| 參數 | 資料類型 | 說明 | 預設 |
+| 參數 | 資料類型 | 說明 | 預設值 |
 | :--- | :--- | :--- | :--- |
 | `cluster_manager_timeout` | 字串 | 連線至叢集管理員節點的逾時時間。 | N/A |
-| `format` | 字串 | HTTP `Accept` 標頭的簡短版本，例如 `json` 或 `yaml`。 | N/A |
-| `h` | 清單 | 以逗號分隔的要顯示的欄名稱清單。 | N/A |
+| `format` | 字串 | HTTP `Accept` 標頭的簡短版本，例如 `json` 或 `yaml`。<br> 有效值為：`cbor`、`json`、`smile`、`text` 及 `yaml`。 | `text` |
+| `h` | 清單 | 要顯示的欄名稱清單，以逗號分隔。 | N/A |
 | `help` | 布林值 | 傳回說明資訊。 | `false` |
+| `limit` | 整數 | 要傳回的最大列數。必須大於 0。於排序（`s`）之後套用。 | N/A |
 | `local` | 布林值 | 傳回本機資訊，但不會從叢集管理員節點擷取狀態。 | `false` |
-| `s` | 清單 | 以逗號分隔的排序依據欄名稱或欄別名清單。 | N/A |
-| `v` | 布林值 | 啟用詳細模式，此模式會顯示欄標頭。 | `false` |
+| `s` | 清單 | 用於排序的欄名稱或欄別名清單，以逗號分隔。 | N/A |
+| `v` | 布林值 | 啟用詳細模式，此模式會顯示欄標題。 | `false` |
 
 <!-- spec_insert_end -->
 
 
-## 請求範例
+## 範例請求
 
 <!-- spec_insert_start
 component: example_code
@@ -75,7 +75,7 @@ response = client.cat.cluster_manager(
     python=step1_python %}
 <!-- spec_insert_end -->
 
-## 回應範例
+## 範例回應
 
 ```json
 id                     |   host     |     ip     |   node
@@ -84,4 +84,4 @@ ZaIkkUd4TEiAihqJGkp5CA | 172.18.0.3 | 172.18.0.3 | opensearch-node2
 
 ## 必要權限
 
-如果您使用 Security 外掛程式，請確保您具備適當的權限：`cluster:monitor/state`。
+如果您使用 Security 外掛程式，請確認您具備適當的權限：`cluster:monitor/state`。

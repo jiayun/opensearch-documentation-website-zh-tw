@@ -3,7 +3,6 @@ layout: default
 title: Google Workspace
 parent: Supported log types
 nav_order: 45
-canonical_url: https://docs.opensearch.org/latest/security-analytics/log-types-reference/gworkspace/
 ---
 
 # Google Workspace log type

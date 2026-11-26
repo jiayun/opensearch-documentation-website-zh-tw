@@ -5,7 +5,6 @@ title: "設定"
 nav_order: 77
 redirect_from:
   - /search-plugins/sql/settings/
-canonical_url: https://docs.opensearch.org/latest/sql-and-ppl/settings/
 ---
 
 # SQL 設定

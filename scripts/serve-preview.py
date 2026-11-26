@@ -24,6 +24,6 @@ if __name__ == '__main__':
     parser.add_argument('--site', type=Path, default=Path('_site'))
     parser.add_argument('--port', type=int, default=4000)
     args = parser.parse_args()
-    if not (args.site / '3.9/index.html').is_file(): parser.error('build the website first')
-    print(f'Preview: http://127.0.0.1:{args.port}{PREFIX}/3.9/', flush=True)
+    if not (args.site / '3.10/index.html').is_file(): parser.error('build the website first')
+    print(f'Preview: http://127.0.0.1:{args.port}{PREFIX}/3.10/', flush=True)
     ThreadingHTTPServer(('127.0.0.1', args.port), partial(Handler, directory=str(args.site.resolve()))).serve_forever()

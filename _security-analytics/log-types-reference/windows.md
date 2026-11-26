@@ -4,7 +4,6 @@ layout: default
 title: Windows
 parent: Supported log types
 nav_order: 100
-canonical_url: https://docs.opensearch.org/latest/security-analytics/log-types-reference/windows/
 ---
 
 # Windows 記錄檔類型

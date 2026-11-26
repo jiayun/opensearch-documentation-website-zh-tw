@@ -4,7 +4,6 @@ layout: default
 title: "Fingerprint 分析器"
 parent: Analyzers
 nav_order: 60
-canonical_url: https://docs.opensearch.org/latest/analyzers/supported-analyzers/fingerprint/
 ---
 
 # Fingerprint 分析器

@@ -5,7 +5,7 @@ import hashlib
 from pathlib import Path
 import re
 
-BASE = '/opensearch-documentation-website-zh-tw/3.9'
+BASE = '/opensearch-documentation-website-zh-tw/3.10'
 NAV = re.compile(r'(<nav\b[^>]*id="site-nav"[^>]*>)(.*?)(</nav>)', re.S)
 
 
@@ -48,5 +48,5 @@ def share(site):
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--site', type=Path, default=Path('_site/3.9'))
+    parser.add_argument('--site', type=Path, default=Path('_site/3.10'))
     share(parser.parse_args().site)

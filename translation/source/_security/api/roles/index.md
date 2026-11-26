@@ -5,7 +5,6 @@ parent: Security APIs
 nav_order: 40
 has_children: true
 has_toc: false
-canonical_url: https://docs.opensearch.org/latest/security/api/roles/index/
 redirect_from:
   - /security/api/roles/
 ---
@@ -18,7 +17,7 @@ OpenSearch supports the following role APIs.
 
 | API | Description |
 | :--- | :--- |
-| [Create or Update Role API]({{site.url}}{{site.baseurl}}/security/api/roles/create-role/) | Creates or replaces the specified role. |
+| [Create or Update Roles API]({{site.url}}{{site.baseurl}}/security/api/roles/create-role/) | Creates or replaces one role or multiple roles. |
 | [Patch Roles API]({{site.url}}{{site.baseurl}}/security/api/roles/patch-roles/) | Updates individual attributes of one role, or creates, updates, or deletes multiple roles in a single call. |
 | [Get Roles API]({{site.url}}{{site.baseurl}}/security/api/roles/get-roles/) | Retrieves one role or all roles. |
 | [Delete Role API]({{site.url}}{{site.baseurl}}/security/api/roles/delete-role/) | Deletes the specified role. |

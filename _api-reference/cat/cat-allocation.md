@@ -1,20 +1,19 @@
 ---
 # Modified by the jiayun zh-TW fork: Taiwan Traditional Chinese translation and website adaptations.
 layout: default
-title: CAT allocation
+title: "CAT 配置"
 parent: CAT APIs
 redirect_from:
 - /opensearch/rest-api/cat/cat-allocation/
 nav_order: 5
 has_children: false
-canonical_url: https://docs.opensearch.org/latest/api-reference/cat/cat-allocation/
 ---
 
 # CAT Allocation API
-**Introduced 1.0**
+**1.0 版推出**
 {: .label .label-purple }
 
-CAT allocation 作業會列出索引的磁碟空間配置，以及每個節點上的分片數量。
+CAT allocation 操作會列出各節點上索引的磁碟空間配置情形，以及每個節點上的分片數量。
 
 
 
@@ -42,18 +41,19 @@ include_deprecated: false
 
 | 參數 | 資料類型 | 說明 | 預設 |
 | :--- | :--- | :--- | :--- |
-| `bytes` | String | 用來顯示位元組值的單位。<br> 有效值為：`b`、`kb`、`k`、`mb`、`m`、`gb`、`g`、`tb`、`t`、`pb` 及 `p`。 | N/A |
-| `cluster_manager_timeout` | String | 連線至叢集管理員節點的逾時時間。 | N/A |
-| `format` | String | HTTP `Accept` 標頭的簡短版本，例如 `json` 或 `yaml`。 | N/A |
-| `h` | List | 以逗號分隔的欄位名稱清單，用於指定要顯示的欄位。 | N/A |
-| `help` | Boolean | 傳回說明資訊。 | `false` |
-| `local` | Boolean | 傳回本機資訊，但不會從叢集管理員節點擷取狀態。 | `false` |
-| `s` | List | 以逗號分隔的欄位名稱或欄位別名清單，用於指定排序依據。 | N/A |
-| `v` | Boolean | 啟用詳細模式，會顯示欄位標頭。 | `false` |
+| `bytes` | 字串 | 用於顯示位元組值的單位。<br> 有效值為：`b`、`kb`、`k`、`mb`、`m`、`gb`、`g`、`tb`、`t`、`pb` 和 `p`。 | N/A |
+| `cluster_manager_timeout` | 字串 | 連線至叢集管理員節點的逾時時間。 | N/A |
+| `format` | 字串 | HTTP `Accept` 標頭的簡短版本，例如 `json` 或 `yaml`。<br> 有效值為：`cbor`、`json`、`smile`、`text` 和 `yaml`。 | `text` |
+| `h` | 清單 | 要顯示的欄名稱，以逗號分隔。 | N/A |
+| `help` | 布林值 | 傳回說明資訊。 | `false` |
+| `limit` | 整數 | 要傳回的最大列數。必須大於 0。於排序（`s`）之後套用。 | N/A |
+| `local` | 布林值 | 傳回本機資訊，但不從叢集管理員節點擷取狀態。 | `false` |
+| `s` | 清單 | 用於排序的欄名稱或欄別名，以逗號分隔。 | N/A |
+| `v` | 布林值 | 啟用詳細模式，會顯示欄標題。 | `false` |
 
 <!-- spec_insert_end -->
 
-## 範例請求
+## 請求範例
 
 <!-- spec_insert_start
 component: example_code
@@ -77,7 +77,7 @@ response = client.cat.allocation(
     python=step1_python %}
 <!-- spec_insert_end -->
 
-若要將資訊限制在特定節點，請在查詢後加上節點名稱：
+若要將資訊限定於特定節點，請在查詢後方加上節點名稱：
 
 <!-- spec_insert_start
 component: example_code
@@ -101,7 +101,7 @@ response = client.cat.allocation(
     python=step1_python %}
 <!-- spec_insert_end -->
 
-如果您想取得多個節點的資訊，請以逗號分隔節點名稱：
+若您想取得多個節點的資訊，請以逗號分隔節點名稱：
 
 <!-- spec_insert_start
 component: example_code
@@ -125,9 +125,9 @@ response = client.cat.allocation(
     python=step1_python %}
 <!-- spec_insert_end -->
 
-## 範例回應
+## 回應範例
 
-下列回應顯示兩個可用節點各配置了八個分片：
+下列回應顯示，兩個可用節點各配置了八個分片：
 
 ```json
 shards | disk.indices | disk.used | disk.avail | disk.total | disk.percent | host         | ip          | node
@@ -137,4 +137,4 @@ shards | disk.indices | disk.used | disk.avail | disk.total | disk.percent | hos
 
 ## 必要權限
 
-如果您使用 Security 外掛程式，請確認您具有適當的權限：`cluster:monitor/allocation/explain`。
+若您使用 Security 外掛程式，請確認您具備適當的權限：`cluster:monitor/allocation/explain`。

@@ -3,7 +3,6 @@ layout: default
 title: Discovery and cluster formation settings
 parent: Discovery and cluster formation
 nav_order: 100
-canonical_url: https://docs.opensearch.org/latest/tuning-your-cluster/discovery-cluster-formation/settings/
 ---
 
 # Discovery and cluster formation settings

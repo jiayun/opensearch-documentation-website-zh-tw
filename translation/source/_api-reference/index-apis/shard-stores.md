@@ -4,7 +4,6 @@ title: Index shard stores
 parent: Index operations
 grand_parent: Index APIs
 nav_order: 95
-canonical_url: https://docs.opensearch.org/latest/api-reference/index-apis/shard-stores/
 redirect_from:
   - /api-reference/cluster-api/shard-stores/
 ---

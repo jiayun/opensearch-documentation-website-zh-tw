@@ -1,19 +1,20 @@
 ---
 # Modified by the jiayun zh-TW fork: Taiwan Traditional Chinese translation and website adaptations.
 layout: default
-title: "分數排名器"
+title: "分數排名"
 has_children: false
 parent: User-defined search processors
 grand_parent: Search pipelines
 nav_order: 117
-canonical_url: https://docs.opensearch.org/latest/search-plugins/search-pipelines/score-ranker-processor/
 ---
 
-# 分數排名器處理器
-於 2.19 版推出
+# 分數排名處理器
+自 2.19 版起提供
 {: .label .label-purple }
 
-`score-ranker-processor` 是以排名為基礎的搜尋階段結果處理器，會在搜尋執行的查詢階段與擷取階段之間執行。它會攔截查詢階段的結果，然後使用倒數排名融合 (RRF) 演算法，將 [`hybrid` 查詢]({{site.url}}{{site.baseurl}}/query-dsl/compound/hybrid/) 的查詢子句合併成最終的搜尋結果排名清單。RRF 會依據每份文件在各查詢子句結果中的排名倒數來為其評分，然後將這些分數相加，因此個別查詢子句的相關性分數永遠不需要位於可比較的尺度上。如需更多資訊，請參閱[倒數排名融合]({{site.url}}{{site.baseurl}}/vector-search/ai-search/hybrid-search/rrf/)。
+`score-ranker-processor` 是以排名為基礎的搜尋階段結果處理器，會在搜尋執行的查詢階段與擷取階段之間執行。它會攔截查詢階段的結果，再使用倒數排名融合（reciprocal rank fusion，RRF）演算法，將 [`hybrid` 查詢]({{site.url}}{{site.baseurl}}/query-dsl/compound/hybrid/) 的查詢子句合併為最終排名的搜尋結果清單。RRF 會依據每份文件在各查詢子句結果中的排名倒數來評分，然後將這些分數加總，因此個別查詢子句的相關性分數不必處於可比較的尺度。詳情請參閱 [倒數排名融合]({{site.url}}{{site.baseurl}}/vector-search/ai-search/hybrid-search/rrf/)。
+
+您也可以不使用搜尋管線，改以 RRF 合併查詢子句：以 [融合模式]({{site.url}}{{site.baseurl}}/vector-search/ai-search/hybrid-search/fusion-mode/) 執行 `hybrid` 查詢，並將正規化與合併技術都設為 `rrf`。
 
 ## 請求本文欄位
 
@@ -22,12 +23,12 @@ canonical_url: https://docs.opensearch.org/latest/search-plugins/search-pipeline
 欄位 | 資料類型 | 說明
 :--- | :--- | :---
 `combination.technique` | 字串 | 用於合併分數的技術。有效值為 `rrf`。選用。預設為 `rrf`。
-`combination.rank_constant` | 整數 | 在計算倒數分數之前，加到每份文件排名上的常數。有效值位於 [1, 10000] 範圍內。較大的排名常數會讓分數更為一致，降低排名最高結果的影響力。較小的排名常數會讓各排名之間的分數差距更大，使排名最高的項目獲得更高的權重。選用。預設為 `60`。
-`combination.parameters.weights` | 浮點數值陣列 | 指定要用於每個查詢子句的權重。有效值位於 [0.0, 1.0] 範圍內，代表十進位百分比。權重越接近 1.0，賦予該查詢子句的權重就越高。`weights` 陣列中的值數量必須等於查詢子句的數量。陣列中的值總和必須等於 1.0。選用。若未提供，則所有查詢子句會獲得相同的權重。
+`combination.rank_constant` | 整數 | 在計算倒數分數之前，加到每份文件排名的常數。有效值範圍為 [1, 10000]。較大的排名常數會使分數更趨均勻，降低排名靠前結果的影響。較小的排名常數會加大各排名之間的分數差距，讓排名靠前的項目獲得更高權重。選用。預設為 `60`。
+`combination.parameters.weights` | 浮點數值陣列 | 指定每個查詢子句要使用的權重。有效值範圍為 [0.0, 1.0]，代表小數百分比。權重越接近 1.0，給予該查詢子句的權重就越高。`weights` 陣列中的值數量必須等於查詢子句數量。陣列中各值的總和必須等於 1.0。選用。若未提供，所有查詢子句會獲得相等的權重。若要針對單一請求覆寫這些權重，請在 [`hybrid` 查詢]({{site.url}}{{site.baseurl}}/query-dsl/compound/hybrid/#weighting-subqueries) 中指定 `weights` 參數。
 
 ## 範例
 
-下列請求會建立一個搜尋管線，其中包含使用 `rrf` 合併技術且排名常數為預設值 `60` 的 `score-ranker-processor`：
+下列請求會建立搜尋管線，其中包含使用 `rrf` 合併技術、且排名常數為預設值 `60` 的 `score-ranker-processor`：
 
 ```json
 PUT /_search/pipeline/rrf-pipeline

@@ -1,21 +1,20 @@
 ---
 # Modified by the jiayun zh-TW fork: Taiwan Traditional Chinese translation and website adaptations.
 layout: default
-title: "代理記憶（agentic memory）API"
+title: "代理記憶 API"
 parent: ML APIs
 has_children: true
 has_toc: false
-nav_order: 35
+nav_order: 70
 redirect_from: 
   - /ml-commons-plugin/api/agentic-memory-apis/
-canonical_url: https://docs.opensearch.org/latest/ml-commons-plugin/api/agentic-memory-apis/index/
 ---
 
-# 代理記憶（agentic memory）API
-**3.3 版推出**
+# 代理記憶 API
+**於 3.3 版引入**
 {: .label .label-purple }
 
-代理記憶 API 為 AI 代理程式提供持久性記憶管理。如需概念概觀、使用案例及入門資訊，請參閱[代理記憶]({{site.url}}{{site.baseurl}}/ml-commons-plugin/agentic-memory/)。
+代理記憶（agentic memory）API 為 AI 代理程式提供持久化記憶管理。如需概念、使用案例與入門資訊的總覽，請參閱[代理記憶]({{site.url}}{{site.baseurl}}/ml-commons-plugin/agentic-memory/)。
 
 ## 停用代理記憶 API
 

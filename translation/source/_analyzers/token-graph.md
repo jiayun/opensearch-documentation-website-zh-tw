@@ -2,7 +2,6 @@
 layout: default
 title: Token graphs
 nav_order: 150
-canonical_url: https://docs.opensearch.org/latest/analyzers/token-graph/
 ---
 
 # Token graphs

@@ -5,7 +5,6 @@ parent: ML APIs
 has_children: true
 nav_order: 10
 has_toc: false
-canonical_url: https://docs.opensearch.org/latest/ml-commons-plugin/api/model-apis/index/
 redirect_from:
   - /ml-commons-plugin/api/model-apis/
 ---
@@ -47,6 +46,12 @@ To train tasks through the API, three inputs are required:
 The Train and Predict API lets you train and invoke the model using the same dataset:
 
 - [Train and Predict]({{site.url}}{{site.baseurl}}/ml-commons-plugin/api/train-predict/train-and-predict/)
+
+# Execute Algorithm API
+
+Use the Execute Algorithm API to run algorithms that don't require a trained model, such as localization:
+
+- [Execute Algorithm]({{site.url}}{{site.baseurl}}/ml-commons-plugin/api/execute-algorithm/)
 
 ## Model access control considerations
 

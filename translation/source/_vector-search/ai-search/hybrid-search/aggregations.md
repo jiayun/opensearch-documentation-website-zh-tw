@@ -5,7 +5,6 @@ parent: Hybrid search
 grand_parent: AI search
 has_children: false
 nav_order: 50
-canonical_url: https://docs.opensearch.org/latest/vector-search/ai-search/hybrid-search/aggregations/
 ---
 
 # Combining hybrid search and aggregations
@@ -15,6 +14,8 @@ canonical_url: https://docs.opensearch.org/latest/vector-search/ai-search/hybrid
 You can enhance search results by combining a hybrid query clause with any aggregation that OpenSearch supports. Aggregations allow you to use OpenSearch as an analytics engine. For more information about aggregations, see [Aggregations]({{site.url}}{{site.baseurl}}/aggregations/).
 
 Most aggregations are performed on the subset of documents that is returned by a hybrid query. The only aggregation that operates on all documents is the [`global`]({{site.url}}{{site.baseurl}}/aggregations/bucket/global/) aggregation.
+
+Aggregations are also supported when the hybrid query runs in [fusion mode]({{site.url}}{{site.baseurl}}/vector-search/ai-search/hybrid-search/fusion-mode/). They require additional processing in that mode. For more information, see [Performance considerations]({{site.url}}{{site.baseurl}}/vector-search/ai-search/hybrid-search/fusion-mode/#performance-considerations).
 
 To use aggregations with a hybrid query, first create an index. Aggregations are typically used on fields of special types, like `keyword` or `integer`. The following example creates an index with several such fields:
 

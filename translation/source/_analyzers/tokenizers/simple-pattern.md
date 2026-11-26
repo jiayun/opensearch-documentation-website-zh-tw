@@ -3,7 +3,6 @@ layout: default
 title: Simple pattern
 parent: Tokenizers
 nav_order: 110
-canonical_url: https://docs.opensearch.org/latest/analyzers/tokenizers/simple-pattern/
 ---
 
 # Simple pattern tokenizer

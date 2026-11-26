@@ -3,7 +3,6 @@ layout: default
 title: Nested
 parent: Bucket aggregations
 nav_order: 140
-canonical_url: https://docs.opensearch.org/latest/aggregations/bucket/nested/
 redirect_from:
   - /query-dsl/aggregations/bucket/nested/
 ---

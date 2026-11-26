@@ -5,7 +5,6 @@ parent: User Behavior Insights
 grand_parent: Optimizing search quality
 has_children: false
 nav_order: 10
-canonical_url: https://docs.opensearch.org/latest/search-plugins/ubi/ubi-javascript-collector/
 ---
 
 # How to use UBI JavaScript collector

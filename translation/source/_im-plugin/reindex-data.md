@@ -1,8 +1,7 @@
 ---
 layout: default
 title: Reindexing data
-nav_order: 35
-canonical_url: https://docs.opensearch.org/latest/im-plugin/reindex-data/
+nav_order: 22
 redirect_from:
   - /im-plugin/reindex-data/index/
 ---

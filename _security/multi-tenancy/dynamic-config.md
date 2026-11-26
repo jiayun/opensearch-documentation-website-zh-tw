@@ -4,7 +4,6 @@ layout: default
 title: "OpenSearch Dashboards 中的動態組態"
 parent: OpenSearch Dashboards multi-tenancy
 nav_order: 147
-canonical_url: https://docs.opensearch.org/latest/security/multi-tenancy/dynamic-config/
 ---
 
 

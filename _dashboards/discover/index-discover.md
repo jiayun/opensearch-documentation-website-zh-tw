@@ -6,7 +6,6 @@ parent: Exploring data
 nav_order: 10
 has_children: true
 has_toc: false
-canonical_url: https://docs.opensearch.org/latest/dashboards/discover/index-discover/
 ---
 
 # 使用 Discover 探索資料

@@ -1,23 +1,24 @@
 ---
 # Modified by the jiayun zh-TW fork: Taiwan Traditional Chinese translation and website adaptations.
 layout: default
-title: "使用 search_after 的混合搜尋"
+title: "搭配 search_after 的混合搜尋"
 parent: Hybrid search
 grand_parent: AI search
 has_children: false
 nav_order: 30
-canonical_url: https://docs.opensearch.org/latest/vector-search/ai-search/hybrid-search/search-after/
 ---
 
-# 使用 search_after 的混合搜尋
-**於 2.16 版引入**
+# 搭配 search_after 的混合搜尋
+**自 2.16 版導入**
 {: .label .label-purple }
 
-您可以套用 `search_after` 條件來控制結果排序，此條件提供即時游標，並使用上一頁的結果來取得下一頁的結果。如需 `search_after` 的詳細資訊，請參閱 [search_after 參數]({{site.url}}{{site.baseurl}}/search-plugins/searching-data/paginate/#the-search_after-parameter)。
+您可以套用 `search_after` 條件來控制結果排序。該條件會提供即時游標，並使用前一頁的結果取得下一頁的結果。如需 `search_after` 的詳細資訊，請參閱 [search_after 參數]({{site.url}}{{site.baseurl}}/search-plugins/searching-data/paginate/#the-search_after-parameter)。
 
-您可以在排序查詢中套用 `search_after` 條件，將排序後的結果分頁。
+您可以在排序查詢中套用 `search_after` 條件，對已排序的結果進行分頁。
 
-在下列範例中，使用 `doc_price` 進行排序，並套用 `search_after` 條件：
+當混合查詢以 [融合模式]({{site.url}}{{site.baseurl}}/vector-search/ai-search/hybrid-search/fusion-mode/) 執行時，也支援 `search_after` 參數。
+
+在下列範例中，排序是透過 `doc_price` 搭配 `search_after` 條件套用：
 
 ```json
 GET /my-nlp-index/_search?search_pipeline=nlp-search-pipeline
@@ -61,7 +62,7 @@ GET /my-nlp-index/_search?search_pipeline=nlp-search-pipeline
 ```
 {% include copy-curl.html %}
 
-回應包含列於 `200` 排序值之後的相符文件，並依 `doc_price` 遞減排序：
+回應包含排序值位於 `200` 之後的相符文件，並依 `doc_price` 遞減排序：
 
 ```json
 {
@@ -112,7 +113,7 @@ GET /my-nlp-index/_search?search_pipeline=nlp-search-pipeline
 }
 ```
 
-在下列範例中，使用 `id` 進行排序，並套用 `search_after` 條件：
+在下列範例中，排序是透過 `id` 搭配 `search_after` 條件套用：
 
 ```json
 GET /my-nlp-index/_search?search_pipeline=nlp-search-pipeline
@@ -156,7 +157,7 @@ GET /my-nlp-index/_search?search_pipeline=nlp-search-pipeline
 ```
 {% include copy-curl.html %}
 
-回應包含列於 `7yaM4JABZkI1FQv8AwoN` 排序值之後的相符文件，並依 `id` 遞減排序：
+回應包含排序值位於 `7yaM4JABZkI1FQv8AwoN` 之後的相符文件，並依 `id` 遞減排序：
 
 ```json
 {

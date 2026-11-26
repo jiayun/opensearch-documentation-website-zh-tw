@@ -1,9 +1,9 @@
 ---
 layout: default
 title: Execute algorithm 
-parent: ML APIs
-nav_order: 90
-canonical_url: https://docs.opensearch.org/latest/ml-commons-plugin/api/execute-algorithm/
+parent: Model APIs
+grand_parent: ML APIs
+nav_order: 80
 ---
 
 # Execute Algorithm API

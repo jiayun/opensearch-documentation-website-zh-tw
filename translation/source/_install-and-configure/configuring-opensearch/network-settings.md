@@ -3,7 +3,6 @@ layout: default
 title: Network settings
 parent: Configuring OpenSearch
 nav_order: 20
-canonical_url: https://docs.opensearch.org/latest/install-and-configure/configuring-opensearch/network-settings/
 ---
 
 # Network settings
@@ -164,7 +163,6 @@ OpenSearch supports the following experimental HTTP settings:
     - Linux/Aarch64
     - Linux/x86_64
     - OSX/Aarch64
-    - OSX/x86_64
     - Windows/x86_64
 
 ## Advanced transport settings

@@ -7,8 +7,6 @@ parent: Command reference
 grand_parent: Reference
 redirect_from:
   - /benchmark/commands/list/
-canonical_url: https://docs.opensearch.org/latest/benchmark/reference/commands/list/
-redirect_to: https://docs.opensearch.org/latest/benchmark/reference/commands/list/
 ---
 
 <!-- vale off -->

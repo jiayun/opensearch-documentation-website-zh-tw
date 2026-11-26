@@ -4,7 +4,6 @@ layout: default
 title: KStem
 parent: Token filters
 nav_order: 220
-canonical_url: https://docs.opensearch.org/latest/analyzers/token-filters/kstem/
 ---
 
 # KStem 詞元篩選器

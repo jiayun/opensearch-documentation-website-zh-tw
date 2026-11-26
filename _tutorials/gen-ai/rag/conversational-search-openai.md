@@ -1,24 +1,23 @@
 ---
 # Modified by the jiayun zh-TW fork: Taiwan Traditional Chinese translation and website adaptations.
 layout: default
-title: "使用 OpenAI 進行對話式搜尋"
+title: "使用 OpenAI 的對話式搜尋"
 parent: RAG
 grand_parent: Generative AI
 nav_order: 170
 redirect_from:
   - /vector-search/tutorials/conversational-search/conversational-search-openai/
   - /tutorials/vector-search/rag/conversational-search/conversational-search-openai/
-canonical_url: https://docs.opensearch.org/latest/tutorials/gen-ai/rag/conversational-search-openai/
 ---
 
-# 使用 OpenAI 進行對話式搜尋
+# 使用 OpenAI 的對話式搜尋
 
-本教學說明如何使用 OpenAI `gpt-4o` 模型，設定搭配檢索增強生成 (RAG) 的對話式搜尋。如需更多資訊，請參閱[對話式搜尋]({{site.url}}{{site.baseurl}}/search-plugins/conversational-search/)。
+本教學說明如何使用 OpenAI `gpt-4o` 模型，設定具備檢索增強生成 (RAG) 的對話式搜尋。如需詳細資訊，請參閱 [對話式搜尋]({{site.url}}{{site.baseurl}}/search-plugins/conversational-search/)。
 
-請將開頭為前綴 `your_` 的預留位置替換為您自己的值。
+請將以 `your_` 前綴開頭的預留位置替換為您自己的值。
 {: .note}
 
-或者，您可以使用代理程式與工具來建置 RAG／對話式搜尋。如需更多資訊，請參閱[檢索增強生成聊天機器人]({{site.url}}{{site.baseurl}}/ml-commons-plugin/tutorials/rag-conversational-agent/)。
+您也可以使用代理程式與工具建立 RAG／對話式搜尋。如需詳細資訊，請參閱 [檢索增強生成聊天機器人]({{site.url}}{{site.baseurl}}/ml-commons-plugin/tutorials/rag-conversational-agent/)。
 
 ## 先決條件
 
@@ -74,7 +73,7 @@ POST _plugins/_ml/connectors/_create
 ```
 {% include copy-curl.html %}
 
-如需更多資訊，請參閱[此藍圖](https://github.com/opensearch-project/ml-commons/blob/2.x/docs/remote_inference_blueprints/open_ai_connector_chat_blueprint.md)。
+如需詳細資訊，請參閱 [此藍圖](https://github.com/opensearch-project/ml-commons/blob/main/docs/remote_inference_blueprints/open_ai_connector_chat_blueprint.md)。
 
 請記下連接器 ID；您將使用它來註冊模型。
 
@@ -114,7 +113,7 @@ POST /_plugins/_ml/models/your_model_id/_predict
 ```
 {% include copy-curl.html %}
 
-回應中包含模型所生成的文字：
+回應包含模型產生的文字：
 
 ```json
 {
@@ -160,7 +159,7 @@ POST /_plugins/_ml/models/your_model_id/_predict
 
 ## 步驟 2：設定 RAG
 
-若要設定 RAG，請建立一個包含 RAG 處理器的搜尋管線：
+若要設定 RAG，請建立包含 RAG 處理器的搜尋管線：
 
 ```json
 PUT /_search/pipeline/my-conversation-search-pipeline-openai
@@ -209,7 +208,7 @@ GET /qa_demo/_search?search_pipeline=my-conversation-search-pipeline-openai
 ```
 {% include copy-curl.html %}
 
-回應包含模型答案與相關文件：
+回應包含模型回答與相關文件：
 
 ```json
 {
@@ -248,7 +247,7 @@ GET /qa_demo/_search?search_pipeline=my-conversation-search-pipeline-openai
 
 ## 步驟 3：設定對話式搜尋
 
-請依照下列步驟，將對話歷程儲存在記憶中，以設定對話式搜尋。
+請依照下列步驟設定對話式搜尋，將對話歷程儲存在記憶中。
 
 1. 建立記憶：
 
@@ -260,7 +259,7 @@ GET /qa_demo/_search?search_pipeline=my-conversation-search-pipeline-openai
     ```
     {% include copy-curl.html %}
 
-    回應中包含記憶 ID：
+    回應包含記憶 ID：
 
     ```json
     {
@@ -268,7 +267,7 @@ GET /qa_demo/_search?search_pipeline=my-conversation-search-pipeline-openai
     }
     ```
 
-2. 若要儲存對話歷程，請在搜尋請求中加入記憶 ID：
+2. 若要儲存對話歷程，請在搜尋請求中包含記憶 ID：
 
     ```json
     GET /qa_demo/_search?search_pipeline=my-conversation-search-pipeline-openai
@@ -295,7 +294,7 @@ GET /qa_demo/_search?search_pipeline=my-conversation-search-pipeline-openai
     ```
     {% include copy-curl.html %}
 
-    回應中包含模型答案及相關文件：
+    回應包含模型回答與相關文件：
 
     ```json
     {
@@ -360,7 +359,7 @@ GET /qa_demo/_search?search_pipeline=my-conversation-search-pipeline-openai
     ```
     {% include copy-curl.html %}
 
-    模型會利用記憶中的對話歷程，將 Miami 的人口資料與先前討論的 New York City 統計資料進行比較：
+    模型會使用記憶中的對話歷程，比較邁阿密的人口資料與先前討論的紐約市統計資料：
 
     ```json
     {
@@ -400,7 +399,7 @@ GET /qa_demo/_search?search_pipeline=my-conversation-search-pipeline-openai
 
 ## 相關文件
 
-- [搭配 RAG 的對話式搜尋]({{site.url}}{{site.baseurl}}/vector-search/ai-search/conversational-search/)
+- [使用 RAG 的對話式搜尋]({{site.url}}{{site.baseurl}}/vector-search/ai-search/conversational-search/)
 - [檢索增強生成處理器]({{site.url}}{{site.baseurl}}/search-plugins/search-pipelines/rag-processor/)
-- [第三方 ML 平台的連接器]({{site.url}}{{site.baseurl}}/ml-commons-plugin/remote-models/connectors/)
-- [Memory API]({{site.url}}{{site.baseurl}}/ml-commons-plugin/api/memory-apis/)
+- [第三方機器學習平台的連接器]({{site.url}}{{site.baseurl}}/ml-commons-plugin/remote-models/connectors/)
+- [記憶 API]({{site.url}}{{site.baseurl}}/ml-commons-plugin/api/memory-apis/)

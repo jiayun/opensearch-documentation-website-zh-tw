@@ -1,17 +1,16 @@
 ---
 # Modified by the jiayun zh-TW fork: Taiwan Traditional Chinese translation and website adaptations.
 layout: default
-title: "CAT PIT 區段"
+title: "CAT PIT 分段"
 parent: CAT APIs
 nav_order: 46
-canonical_url: https://docs.opensearch.org/latest/api-reference/cat/cat-pit-segments/
 ---
 
-# CAT Pit Segments API
+# CAT PIT 分段 API
 **於 2.4 版引入**
 {: .label .label-purple }
 
-CAT 時間點（PIT）區段操作透過描述 PIT 的 Lucene 區段，提供該 PIT 磁碟使用情況的底層資訊。PIT Segments API 支援依 ID 列出特定 PIT 的區段資訊，或一次列出所有 PIT 的區段資訊。
+CAT 時間點（Point in Time，PIT）分段操作會描述 PIT 的 Lucene 分段（segment），藉此提供該 PIT 磁碟使用量的低階資訊。PIT Segments API 支援依 ID 列出特定 PIT 的分段資訊，或一次列出所有 PIT 的分段資訊。
 
 ## 端點
 
@@ -48,11 +47,12 @@ include_deprecated: false
 | 參數 | 資料類型 | 說明 | 預設 |
 | :--- | :--- | :--- | :--- |
 | `bytes` | 字串 | 用於顯示位元組值的單位。<br> 有效值為：`b`、`kb`、`k`、`mb`、`m`、`gb`、`g`、`tb`、`t`、`pb` 和 `p`。 | N/A |
-| `format` | 字串 | `Accept` 標頭的簡短版本，例如 `json` 或 `yaml`。 | N/A |
-| `h` | 清單 | 要顯示的欄名稱清單，以逗號分隔。 | N/A |
+| `format` | 字串 | `Accept` 標頭的簡短版本，例如 `json` 或 `yaml`。<br> 有效值為：`cbor`、`json`、`smile`、`text` 和 `yaml`。 | `text` |
+| `h` | 清單 | 要顯示的欄位名稱清單，以逗號分隔。 | N/A |
 | `help` | 布林值 | 傳回說明資訊。 | `false` |
-| `s` | 清單 | 用於排序的欄名稱或欄別名清單，以逗號分隔。 | N/A |
-| `v` | 布林值 | 啟用詳細模式，此模式會顯示欄標題。 | `false` |
+| `limit` | 整數 | 要傳回的最大列數。必須大於 0。於排序（`s`）之後套用。 | N/A |
+| `s` | 清單 | 用於排序的欄位名稱或欄位別名清單，以逗號分隔。 | N/A |
+| `v` | 布林值 | 啟用詳細模式，此模式會顯示欄位標頭。 | `false` |
 
 <!-- spec_insert_end -->
 
@@ -60,9 +60,9 @@ include_deprecated: false
 
 欄位 | 資料類型 | 說明  
 :--- | :--- | :---
-`pit_id` | [Base64 編碼的二進位資料]({{site.url}}{{site.baseurl}}/opensearch/supported-field-types/binary/) 或二進位資料陣列 | 要列出區段的 PIT 所對應的 PIT ID。必要。
+`pit_id` | [Base64 編碼的二進位資料]({{site.url}}{{site.baseurl}}/opensearch/supported-field-types/binary/)或二進位資料陣列 | 要列出其分段之 PIT 的 PIT ID。必要。
 
-## 請求範例：所有 PIT 的 PIT 區段
+## 請求範例：所有 PIT 的 PIT 分段
 
 <!-- spec_insert_start
 component: example_code
@@ -82,11 +82,11 @@ response = client.cat.all_pit_segments()
     python=step1_python %}
 <!-- spec_insert_end -->
 
-如果沒有區段（未儲存任何資料），API 不會傳回任何資訊。
+如果沒有任何分段（未儲存任何資料），API 不會傳回任何資訊。
 
-## 請求範例：依 ID 列出 PIT 的 PIT 區段
+## 請求範例：依 ID 指定 PIT 的 PIT 分段
 
-若要列出一個或多個 PIT 的區段，請在請求本文中指定其 PIT ID：
+若要列出一個或多個 PIT 的分段，請在請求本文中指定其 PIT ID：
 
 <!-- spec_insert_start
 component: example_code

@@ -3,7 +3,6 @@ layout: default
 title: Client certificate authentication
 parent: Authentication backends
 nav_order: 70
-canonical_url: https://docs.opensearch.org/latest/security/authentication-backends/client-auth/
 redirect_from:
   - /security/configuration/client-auth/
   - /security-plugin/configuration/client-auth/
@@ -31,7 +30,6 @@ Next, enable client certificate authentication in the `clientcert_auth_domain` s
 clientcert_auth_domain:
   description: "Authenticate via SSL client certificates"
   http_enabled: true
-  transport_enabled: true
   order: 1
   http_authenticator:
     type: clientcert

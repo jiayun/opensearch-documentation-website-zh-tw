@@ -3,7 +3,6 @@ layout: default
 title: Working with log types
 parent: Setting up Security Analytics
 nav_order: 14
-canonical_url: https://docs.opensearch.org/latest/security-analytics/sec-analytics-config/log-types/
 redirect_from: 
    - /security-analytics/sec-analytics-config/custom-log-type/
 ---

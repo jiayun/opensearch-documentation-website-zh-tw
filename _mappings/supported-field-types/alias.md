@@ -9,7 +9,6 @@ redirect_from:
   - /field-types/supported-field-types/alias/
   - /opensearch/supported-field-types/alias/
   - /field-types/alias/
-canonical_url: https://docs.opensearch.org/latest/mappings/supported-field-types/alias/
 ---
 
 # Alias 欄位類型

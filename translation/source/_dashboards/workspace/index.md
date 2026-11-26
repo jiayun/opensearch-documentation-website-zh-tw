@@ -3,7 +3,6 @@ layout: default
 title: Getting started with workspaces
 parent: Workspaces
 nav_order: 0
-canonical_url: https://docs.opensearch.org/latest/dashboards/workspace/index/
 redirect_from:
   - /dashboards/workspace/
 ---

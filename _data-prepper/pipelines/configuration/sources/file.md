@@ -5,8 +5,6 @@ title: "檔案"
 parent: Sources
 grand_parent: Pipelines
 nav_order: 24
-canonical_url: https://docs.opensearch.org/latest/data-prepper/pipelines/configuration/sources/file/
-redirect_to: https://docs.opensearch.org/latest/data-prepper/pipelines/configuration/sources/file/
 ---
 
 # 檔案來源

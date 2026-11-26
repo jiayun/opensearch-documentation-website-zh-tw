@@ -3,7 +3,6 @@ layout: default
 title: Workspaces
 nav_order: 120
 has_children: true
-canonical_url: https://docs.opensearch.org/latest/dashboards/workspace/workspace/
 ---
 
 # Workspaces

@@ -4,7 +4,6 @@ title: Execute agent
 parent: Agent APIs
 grand_parent: ML APIs
 nav_order: 20
-canonical_url: https://docs.opensearch.org/latest/ml-commons-plugin/api/agent-apis/execute-agent/
 ---
 
 # Execute Agent API

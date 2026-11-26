@@ -8,6 +8,7 @@ Ctrl-C/SIGTERM stops dispatch; in-flight pages finish with atomic checkpoints.
 from __future__ import annotations
 
 from collections import Counter
+from datetime import datetime
 import argparse
 import fcntl
 import json
@@ -16,11 +17,12 @@ from pathlib import Path
 import signal
 import threading
 import time
+from zlib import crc32
 
 from translation_pipeline import config
 from translation_pipeline.pipeline import Runner, RunOptions
 from translation_pipeline.prompts import PromptContext
-from translation_pipeline.providers import ProviderPool, ProviderError, QUOTA, build_providers
+from translation_pipeline.providers import NoProviderAvailable, ProviderPool, ProviderError, QUOTA, TRANSPORT, build_providers
 from translation_pipeline.store import Manifest, RunLog, atomic_write_json, now
 from translation_pipeline.terms import TermRules
 from translation_pipeline.scheduling import RollingScheduler, is_review, mixed_batch, review_turn, review_can_run
@@ -33,7 +35,7 @@ PAGE_COOLDOWN_SECONDS = 3600
 QUALITY_RETRY_SECONDS = 5 * 3600
 
 
-def main(*, retry_now=False):
+def main(*, retry_now=False, claude_only=False, grok_agy=False):
     root = Path(__file__).resolve().parents[1]
     os.chdir(root)
     cache = root / config.CACHE_DIR
@@ -48,14 +50,51 @@ def main(*, retry_now=False):
     stop = threading.Event()
     pool = ProviderPool(build_providers(), log=log, balance_calls=True)
     manifest = Manifest.load(root)
+    translator_names = ["claude"] if claude_only else list(config.DEFAULT_TRANSLATORS)
+    reviewer_names = list(config.DEFAULT_REVIEWERS)
+    if grok_agy:
+        translator_names = ["grok", "agy", "agy-flash"]
+        reviewer_names = ["agy", "grok", "agy-sonnet", "agy-opus"]
+    if claude_only:
+        pool.required_provider = "claude"
 
-    def make_runner(prompts, rules):
+    def review_chain():
+        if grok_agy:
+            primary = pool.available(reviewer_names)
+            if not any(pool.providers[t].family != pool.providers[r].family
+                       for t in pool.available(translator_names) for r in primary):
+                return reviewer_names + ["codex-review"]
+        return reviewer_names
+
+    def available_translators():
+        available = pool.available(translator_names)
+        if grok_agy:
+            if "agy" in available and "agy-flash" in available:
+                available.remove("agy-flash")
+            # Flash can translate, but only an approved independent family
+            # can review. Prefer a pair; otherwise save unreviewed drafts.
+            families = {pool.providers[r].family for r in pool.available(review_chain())}
+            paired = [t for t in available if families - {pool.providers[t].family}]
+            return paired or available
+        return available
+
+    def make_runner(prompts, rules, page=None):
         # Fresh options per task: concurrent pages never share mutable settings.
-        return Runner(root, manifest, pool, prompts, rules,
-                      RunOptions(list(config.DEFAULT_TRANSLATORS), list(config.DEFAULT_REVIEWERS), 1), log)
+        translators = translator_names
+        if grok_agy and page:
+            available = available_translators()
+            if available:
+                translators = [available[crc32(page.encode()) % len(available)]]
+        runner = Runner(root, manifest, pool, prompts, rules,
+                      RunOptions(translators, review_chain(), 1), log)
+        if claude_only:
+            runner.cache.dir = cache / "claude-only" / config.BASELINE_COMMIT
+        elif grok_agy:
+            runner.cache.dir = cache / "grok-agy" / config.BASELINE_COMMIT / translators[0]
+        return runner
 
     def run_page(page, prompts, rules):
-        return make_runner(prompts, rules)._guarded(page)
+        return make_runner(prompts, rules, page)._guarded(page)
 
     scheduler = RollingScheduler(run_page, MAX_ACTIVE)
     def shutdown(*args):
@@ -69,8 +108,13 @@ def main(*, retry_now=False):
     state = json.loads(previous.read_text()) if previous.exists() else {}
     for name, kind in state.get("disabled", {}).items():
         if name in pool.providers:
+            # Explicit restart after a transport failure must probe the service.
+            # Keep service-provided cooldowns and all quota restrictions.
+            if name == pool.required_provider and kind == TRANSPORT and name not in state.get("disabled_until", {}):
+                continue
             pool.disabled[name] = kind
-            pool.disabled_until[name] = state.get("disabled_until", {}).get(name, time.time() + 5 * 3600)
+            last_checkpoint = datetime.fromisoformat(state["updated_at"]).timestamp() if state.get("updated_at") else time.time()
+            pool.disabled_until[name] = state.get("disabled_until", {}).get(name, last_checkpoint + 5 * 3600)
             if name in config.OLLAMA_CLOUD_MODELS and kind == QUOTA:
                 for cloud_name in config.OLLAMA_CLOUD_MODELS:
                     pool.disabled[cloud_name] = kind
@@ -122,6 +166,18 @@ def main(*, retry_now=False):
                  "log": str(log.path.relative_to(root))}
         atomic_write_json(previous, state)
 
+    if claude_only:
+        # Restore any real quota cooldown before probing the signed-in session.
+        try:
+            probe = pool.call(["claude"], "Reply with exactly READY.", "READY", "probe")
+            if probe.text.strip() != "READY":
+                raise NoProviderAvailable("Claude readiness check returned an unexpected reply")
+        except (NoProviderAvailable, ProviderError) as error:
+            runner = make_runner(prompts, rules)
+            remaining = sum(not runner.is_up_to_date(page) for page in pages)
+            checkpoint("stopped_claude_unavailable")
+            raise SystemExit(f"Claude readiness check failed: {error}") from error
+
     while True:
         timeout = checkpoint_at - time.time()
         if scheduler.free_slots():
@@ -137,6 +193,8 @@ def main(*, retry_now=False):
                 continue  # shut down before doing any work; not a failed attempt
             if not make_runner(prompts, rules).is_up_to_date(page):
                 retry_after[page] = time.time() + PAGE_COOLDOWN_SECONDS
+        if claude_only and pool.stopped.is_set() and not stop.is_set():
+            shutdown()
         if "claude" in pool.disabled:
             claude_was_disabled = True
 
@@ -153,8 +211,8 @@ def main(*, retry_now=False):
                 context_loaded_at = time.time()
             runner = make_runner(prompts, rules)
             # Evaluate all providers so elapsed reset times reactivate them.
-            translators = pool.available(list(config.DEFAULT_TRANSLATORS))
-            reviewers = pool.available(list(config.DEFAULT_REVIEWERS))
+            translators = available_translators()
+            reviewers = pool.available(review_chain())
             active = set(scheduler.active)
             if retry_version != prompts.version:
                 # A changed glossary/repair policy gives exhausted pages one
@@ -192,6 +250,7 @@ def main(*, retry_now=False):
             if not translators:
                 eligible = [p for p in eligible if is_review(manifest.pages[p])]
             eligible = [page for page in eligible if can_pair or (
+                grok_agy and translators and not is_review(manifest.pages[page])) or (
                 is_review(manifest.pages[page]) and review_can_run(manifest.pages[page], pool.providers, reviewers))]
             candidates = runner.select(eligible, None)
             order = mixed_batch(candidates, manifest.pages, scheduler.free_slots(),
@@ -221,7 +280,7 @@ def main(*, retry_now=False):
         last_completed.append({"page": page, "outcome": outcome})
     remaining = sum(not make_runner(prompts, rules).is_up_to_date(page) for page in pages)
     if stop.is_set():
-        checkpoint("stopped")
+        checkpoint("stopped_claude_unavailable" if claude_only and "claude" in pool.disabled else "stopped")
         print(json.dumps(state, ensure_ascii=False), flush=True)
     lock.close()
 
@@ -230,4 +289,10 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--retry-now", action="store_true",
                         help="immediately retry unfinished pages once with available providers; preserve quota cooldowns")
-    main(retry_now=parser.parse_args().retry_now)
+    modes = parser.add_mutually_exclusive_group()
+    modes.add_argument("--claude-only", action="store_true",
+                        help="Use signed-in Claude for translation and repairs; stop if unavailable")
+    modes.add_argument("--grok-agy", action="store_true",
+                       help="Use signed-in Grok and agy for translation and independent review")
+    args = parser.parse_args()
+    main(retry_now=args.retry_now, claude_only=args.claude_only, grok_agy=args.grok_agy)

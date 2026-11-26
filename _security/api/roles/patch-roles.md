@@ -5,14 +5,13 @@ title: "修補角色"
 parent: Role APIs
 grand_parent: Security APIs
 nav_order: 20
-canonical_url: https://docs.opensearch.org/latest/security/api/roles/patch-roles/
 ---
 
-# Patch Roles API
-**於 1.0 版推出**
+# 修補角色 API
+**導入於 1.0**
 {: .label .label-purple }
 
-更新角色而不取代角色。指定角色名稱可更新單一角色的個別屬性；省略角色名稱則可在單次呼叫中建立、更新或刪除多個角色。
+更新角色而不加以取代。指定角色名稱即可更新單一角色的個別屬性，或省略角色名稱，以便在單一次呼叫中建立、更新或刪除多個角色。
 
 <!-- spec_insert_start
 api: security.patch_roles
@@ -39,19 +38,27 @@ PATCH /_plugins/_security/api/roles/{role}
 
 | 參數 | 資料類型 | 必要 | 說明 |
 | :--- | :--- | :--- | :--- |
-| `role` | 字串 | 否 | 要更新的角色名稱。若省略，請求可修改多個角色。 |
+| `role` | 字串 | 否 | 要更新的角色名稱。若省略，此請求可修改多個角色。 |
+
+## 查詢參數
+
+下表列出可用的查詢參數。所有查詢參數皆為選用。
+
+| 參數 | 資料類型 | 說明 |
+| :--- | :--- | :--- |
+| `wait_for_completion` | 布林值 | 是否等候組態寫入與重新載入完成。當為 `false` 時，API 會在驗證後傳回工作 ID。預設為 `true`。 |
 
 ## 請求本文欄位
 
-請求本文為必要項目。請求本文是 JSON 物件的陣列。每個物件包含下列欄位。
+請求本文為必要。它是 JSON 物件的陣列。每個物件包含下列欄位。
 
 | 欄位 | 資料類型 | 說明 | 必要 |
 | :--- | :--- | :--- | :--- |
-| `op` | 字串 | 要執行的操作。有效值為 `add`、`remove`、`replace`、`move`、`copy` 和 `test`。 | 是 |
-| `path` | 字串 | 要修改的路徑。指定角色名稱時，路徑是相對於該角色，例如 `/index_permissions/0/fls`。省略角色名稱時，路徑以角色名稱開頭，例如 `/reporting-role/cluster_permissions`。 | 是 |
-| `value` | 物件 | 新的值。`add`、`replace` 和 `test` 操作為必要。 | 否 |
+| `op` | 字串 | 要執行的操作。有效值為 `add`、`remove`、`replace`、`move`、`copy` 與 `test`。 | 是 |
+| `path` | 字串 | 要修改的路徑。當您指定角色名稱時，路徑相對於該角色，例如 `/index_permissions/0/fls`。當您省略角色名稱時，路徑以角色名稱開頭，例如 `/reporting-role/cluster_permissions`。 | 是 |
+| `value` | 物件 | 新值。`add`、`replace` 與 `test` 操作需要此欄位。 | 否 |
 
-使用 `-` 作為陣列索引，可將新權限附加至權限陣列的結尾。
+使用 `-` 作為陣列索引，可將新的權限附加到權限陣列的末端。
 {: .note}
 
 ## 請求範例
@@ -71,7 +78,7 @@ PATCH _plugins/_security/api/roles/test-role
 ```
 {% include copy-curl.html security=true %}
 
-下列請求會新增 `reporting-role` 角色並移除 `test-role-2` 角色：
+下列請求會新增 `reporting-role` 角色，並移除 `test-role-2` 角色：
 
 ```json
 PATCH _plugins/_security/api/roles
@@ -95,7 +102,7 @@ PATCH _plugins/_security/api/roles
 
 ## 回應範例
 
-更新單一角色的請求會在回應中列出該角色的名稱：
+更新單一角色的請求會在回應中指出該角色名稱：
 
 ```json
 {
@@ -104,7 +111,7 @@ PATCH _plugins/_security/api/roles
 }
 ```
 
-大量請求不會列出其所變更角色的名稱：
+批次請求不會指出所變更的角色名稱：
 
 ```json
 {
@@ -112,3 +119,13 @@ PATCH _plugins/_security/api/roles
   "message": "Resource updated."
 }
 ```
+
+若您將 `wait_for_completion` 設為 `false`，成功提交會傳回 HTTP 狀態 `200`，且回應包含工作 ID，而非已完成的結果：
+
+```json
+{
+  "task": "oTUltX4IQMOUUVeiohTt8A:1234"
+}
+```
+
+使用 [取得工作 API]({{site.url}}{{site.baseurl}}/api-reference/tasks/get-tasks/) 來擷取工作的狀態與結果。如需詳細資訊，請參閱 [使用 wait_for_completion 進行組態變更]({{site.url}}{{site.baseurl}}/security/api/index/#using-wait_for_completion-for-configuration-changes)。

@@ -4,7 +4,6 @@ title: Distributed tracing
 parent: Telemetry
 grand_parent: Monitoring your cluster
 nav_order: 20
-canonical_url: https://docs.opensearch.org/latest/tuning-your-cluster/monitoring/telemetry/distributed-tracing/
 redirect_from:
   - /observing-your-data/trace/distributed-tracing/
 ---
@@ -60,6 +59,21 @@ To send spans to an OpenTelemetry Collector, run the collector on each node and 
 telemetry.otel.tracer.span.exporter.class: io.opentelemetry.exporter.otlp.trace.OtlpGrpcSpanExporter
 ```
 {% include copy.html %}
+
+## Identifying traces from a specific cluster
+**Introduced 3.10**
+{: .label .label-purple }
+
+Spans include the OpenTelemetry resource attribute `service.name`, which most tracing backends use as the primary dimension for grouping and filtering traces. By default, `service.name` is set to `OpenSearch`, so when several clusters export to the same backend, their traces cannot be distinguished from one another.
+
+To identify traces from a specific cluster, configure the `telemetry.otel.service.name` static setting in the `opensearch.yml` file:
+
+```yaml
+telemetry.otel.service.name: my-service
+```
+{% include copy.html %}
+
+Because this is a static setting, it is applied when the node starts and cannot be updated on a running cluster. If the setting is not configured, spans continue to be exported with `service.name` set to `OpenSearch`.
 
 ## Sampling
 

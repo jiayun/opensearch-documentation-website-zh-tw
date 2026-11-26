@@ -8,7 +8,6 @@ nav_order: 1
 redirect_from:
   - /observability-plugin/trace/get-started/
   - /monitoring-plugins/trace/get-started/
-canonical_url: https://docs.opensearch.org/latest/observing-your-data/trace/getting-started/
 ---
 
 # 追蹤分析入門

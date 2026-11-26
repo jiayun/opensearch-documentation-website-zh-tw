@@ -5,16 +5,15 @@ title: "更新模型"
 parent: Model APIs
 grand_parent: ML APIs
 nav_order: 40
-canonical_url: https://docs.opensearch.org/latest/ml-commons-plugin/api/model-apis/update-model/
 ---
 
-# 更新模型 API
-**於 2.12 版推出**
+# Update Model API
+**2.12 版新增**
 {: .label .label-purple }
 
 根據模型 ID 更新模型。
 
-如需此 API 使用者存取權限的相關資訊，請參閱[模型存取控制考量]({{site.url}}{{site.baseurl}}/ml-commons-plugin/api/model-apis/index/#model-access-control-considerations)。
+如需此 API 的使用者存取權限相關資訊，請參閱[模型存取控制考量事項]({{site.url}}{{site.baseurl}}/ml-commons-plugin/api/model-apis/index/#model-access-control-considerations)。
 
 ## 端點
 
@@ -24,26 +23,26 @@ PUT /_plugins/_ml/models/{model_id}
 
 ## 請求本文欄位
 
-下表列出可更新的欄位。並非所有請求欄位都適用於所有模型。若要判斷欄位是否適用於您的模型類型，請參閱 [Register Model API]({{site.url}}{{site.baseurl}}/ml-commons-plugin/api/model-apis/register-model/)。
+下表列出可更新的欄位。並非所有請求欄位皆適用於所有模型。若要判斷某個欄位是否適用於您的模型類型，請參閱 [Register Model API]({{site.url}}{{site.baseurl}}/ml-commons-plugin/api/model-apis/register-model/)。
 
-欄位 | 資料類型 |  說明
+欄位 | 資料類型 | 說明
 :---  | :--- | :--- 
-`batch_inference_config` | 物件 | 為外部託管的模型設定批次推論。如需詳細資訊，請參閱 [`batch_inference_config` 參數]({{site.url}}{{site.baseurl}}/ml-commons-plugin/api/model-apis/register-model/#the-batch_inference_config-parameter)。
-`connector` | 物件 | 包含託管於第三方平台之模型的連接器規格。如需詳細資訊，請參閱[為特定模型建立連接器]({{site.url}}{{site.baseurl}}/ml-commons-plugin/remote-models/connectors/#creating-a-connector-for-a-specific-model)。如需連接器中可更新欄位的相關資訊，請參閱 [Update Connector API 請求欄位]({{site.url}}{{site.baseurl}}/ml-commons-plugin/api/connector-apis/update-connector/#request-body-fields)。
-`connector_id` | 字串 | 託管於第三方平台之模型所使用的獨立連接器 ID。如需詳細資訊，請參閱[獨立連接器]({{site.url}}{{site.baseurl}}/ml-commons-plugin/remote-models/connectors/#creating-a-standalone-connector)。若要更新獨立連接器，您必須先解除部署模型、更新連接器，然後重新部署模型。
-`deploy_setting` | 物件 | 模型的部署設定，包含 `model_ttl_minutes` 和 `is_auto_deploy_enabled`。如需詳細資訊，請參閱[存取控制與部署欄位]({{site.url}}{{site.baseurl}}/ml-commons-plugin/api/model-apis/register-model/#access-control-and-deployment-fields)。
-`description` | 字串 | 模型說明。 
-`is_enabled`| 布林值 | 指定是否啟用模型。停用模型後，無論模型的部署狀態為何，Predict API 請求都無法使用該模型。預設值為 `true`。
-`model_config` | 物件 | 模型的組態，包括 `model_type`、`embedding_dimension` 和 `framework_type`。`all_config` 是選用的 JSON 字串，包含所有模型組態。如需詳細資訊，請參閱 [`model_config` 物件]({{site.url}}{{site.baseurl}}/ml-commons-plugin/api/model-apis/register-model#the-model_config-object)。 |
-`model_group_id` | 字串 | 要將此模型註冊至其中之模型群組的模型群組 ID。 
-`name`| 字串 | 模型名稱。 
-`rate_limiter` | 物件 | 限制任何使用者可對該模型呼叫 Predict API 的次數。如需詳細資訊，請參閱[限制推論呼叫的速率]({{site.url}}{{site.baseurl}}/ml-commons-plugin/integrating-ml-models/#rate-limiting-inference-calls)。
-`rate_limiter.limit` | 整數 | 任何使用者在每個 `unit` 時間內可對該模型呼叫 Predict API 的最大次數。預設情況下，Predict API 呼叫次數沒有限制。一旦設定限制，就無法將其重設為無限制。您可以改為指定較高的限制值和較小的時間單位，例如每奈秒 1 個請求。
-`rate_limiter.unit` | 字串 | 速率限制器的時間單位。有效值為 `DAYS`、`HOURS`、`MICROSECONDS`、`MILLISECONDS`、`MINUTES`、`NANOSECONDS` 和 `SECONDS`。
-`guardrails`| 物件 | 模型的防護機制（guardrails）。
+`batch_inference_config` | 物件 | 為外部託管的模型設定批次推論。如需更多資訊，請參閱 [`batch_inference_config` 參數]({{site.url}}{{site.baseurl}}/ml-commons-plugin/api/model-apis/register-model/#the-batch_inference_config-parameter)。
+`connector` | 物件 | 包含第三方平台上託管模型的連接器規格。如需更多資訊，請參閱[為特定模型建立連接器]({{site.url}}{{site.baseurl}}/ml-commons-plugin/remote-models/connectors/#creating-a-connector-for-a-specific-model)。如需連接器內可更新欄位的相關資訊，請參閱 [Update Connector API 請求欄位]({{site.url}}{{site.baseurl}}/ml-commons-plugin/api/connector-apis/update-connector/#request-body-fields)。
+`connector_id` | 字串 | 第三方平台上託管模型之獨立連接器的連接器 ID。如需更多資訊，請參閱[獨立連接器]({{site.url}}{{site.baseurl}}/ml-commons-plugin/remote-models/connectors/#creating-a-standalone-connector)。若要更新獨立連接器，您必須先取消部署模型、更新連接器，然後重新部署模型。
+`deploy_setting` | 物件 | 模型的部署設定，包含 `model_ttl_minutes` 與 `is_auto_deploy_enabled`。如需更多資訊，請參閱[存取控制與部署欄位]({{site.url}}{{site.baseurl}}/ml-commons-plugin/api/model-apis/register-model/#access-control-and-deployment-fields)。
+`description` | 字串 | 模型說明。
+`is_enabled`| 布林值 | 指定是否啟用模型。停用模型會使其無法用於 Predict API 請求，無論模型的部署狀態為何。預設為 `true`。
+`model_config` | 物件 | 模型的組態，包含 `model_type`、`embedding_dimension` 與 `framework_type`。`all_config` 是包含所有模型組態的選用 JSON 字串。如需更多資訊，請參閱 [`model_config` 物件]({{site.url}}{{site.baseurl}}/ml-commons-plugin/api/model-apis/register-model#the-model_config-object)。 |
+`model_group_id` | 字串 | 要註冊此模型的模型群組之模型群組 ID。
+`name`| 字串 | 模型名稱。
+`rate_limiter` | 物件 | 限制任何使用者對此模型呼叫 Predict API 的次數。如需更多資訊，請參閱[限制推論呼叫速率]({{site.url}}{{site.baseurl}}/ml-commons-plugin/integrating-ml-models/#rate-limiting-inference-calls)。
+`rate_limiter.limit` | 整數 | 任何使用者在每個時間單位（`unit`）內可對此模型呼叫 Predict API 的最大次數。預設情況下，Predict API 的呼叫次數沒有上限。一旦設定上限後，便無法將其重設為無上限。作為替代方案，您可以指定較高的上限值與較小的時間單位，例如每奈秒 1 次請求。
+`rate_limiter.unit` | 字串 | 速率限制器的時間單位。有效值為 `DAYS`、`HOURS`、`MICROSECONDS`、`MILLISECONDS`、`MINUTES`、`NANOSECONDS` 及 `SECONDS`。
+`guardrails`| 物件 | 模型的護欄。
 `interface`| 物件 | 模型的介面。
 
-## 範例請求：停用模型
+## 請求範例：停用模型
 
 ```json
 PUT /_plugins/_ml/models/MzcIJX8BA7mbufL6DOwl
@@ -53,9 +52,9 @@ PUT /_plugins/_ml/models/MzcIJX8BA7mbufL6DOwl
 ```
 {% include copy-curl.html %}
 
-## 範例請求：限制模型的推論呼叫速率
+## 請求範例：限制模型的推論呼叫速率
 
-下列請求將您可對模型呼叫 Predict API 的次數限制為每分鐘 4 次 Predict API 呼叫：
+以下請求將您可對此模型呼叫 Predict API 的次數限制為每分鐘 4 次 Predict API 呼叫：
 
 ```json
 PUT /_plugins/_ml/models/T_S-cY0BKCJ3ot9qr0aP
@@ -68,7 +67,7 @@ PUT /_plugins/_ml/models/T_S-cY0BKCJ3ot9qr0aP
 ```
 {% include copy-curl.html %}
 
-## 範例請求：更新防護機制
+## 請求範例：更新護欄
 
 ```json
 PUT /_plugins/_ml/models/MzcIJX8BA7mbufL6DOwl
@@ -116,7 +115,7 @@ PUT /_plugins/_ml/models/9uGdCJABjaMXYrp14YRj
 ```
 {% include copy-curl.html %}
 
-## 範例回應
+## 回應範例
 
 ```json
 {
@@ -135,11 +134,11 @@ PUT /_plugins/_ml/models/9uGdCJABjaMXYrp14YRj
 }
 ```
 
-## 範例請求：更新模型介面
+## 請求範例：更新模型介面
 
-您可以更新模型的介面以定義輸入和輸出結構描述。這在處理缺少預設介面或需要自訂的模型時非常有用。如需模型介面的更多資訊，請參閱[`Interface` 參數]({{site.url}}{{site.baseurl}}/ml-commons-plugin/api/model-apis/register-model/#the-interface-parameter)。
+您可以更新模型的介面以定義輸入與輸出結構描述。這在處理缺乏預設介面或需要自訂的模型時非常實用。如需模型介面的更多資訊，請參閱 [`Interface` 參數]({{site.url}}{{site.baseurl}}/ml-commons-plugin/api/model-apis/register-model/#the-interface-parameter)。
 
-下列範例請求為註冊時未包含後處理函式的 [AI21 Labs Jurassic 模型](https://aws.amazon.com/bedrock/ai21/)指定輸出結構描述：
+以下請求範例為註冊時未設定後處理函式的 [AI21 Labs Jurassic 模型](https://aws.amazon.com/bedrock/ai21/)指定輸出結構描述：
 
 ```json
 PUT /_plugins/_ml/models/IMcNB5UB7judm8f45nXo
@@ -151,10 +150,10 @@ PUT /_plugins/_ml/models/IMcNB5UB7judm8f45nXo
 ```
 {% include copy-curl.html %}
 
-如果模型是使用 [Amazon Bedrock AI21 Labs Jurassic 藍圖](https://github.com/opensearch-project/ml-commons/blob/2.x/docs/remote_inference_blueprints/bedrock_connector_ai21labs_jurassic_blueprint.md)註冊的，則會自動套用預設介面。
+如果模型是使用 [Amazon Bedrock AI21 Labs Jurassic 藍圖](https://github.com/opensearch-project/ml-commons/blob/main/docs/remote_inference_blueprints/bedrock_connector_ai21labs_jurassic_blueprint.md)註冊，系統會自動套用預設介面。
 {: .note}
 
-如果不再需要模型介面，您可以移除輸入和輸出結構描述，以略過模型結構描述驗證：
+如果不再需要模型介面，您可以同時移除輸入與輸出結構描述，以略過模型結構描述驗證：
 
 ```json
 PUT /_plugins/_ml/models/IMcNB5UB7judm8f45nXo
@@ -167,7 +166,7 @@ PUT /_plugins/_ml/models/IMcNB5UB7judm8f45nXo
 ```
 {% include copy-curl.html %}
 
-## 範例回應
+## 回應範例
 
 ```json
 {

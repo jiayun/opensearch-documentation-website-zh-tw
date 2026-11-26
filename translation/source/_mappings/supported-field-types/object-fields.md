@@ -5,7 +5,6 @@ nav_order: 75
 has_children: true
 has_toc: false
 parent: Supported field types
-canonical_url: https://docs.opensearch.org/latest/mappings/supported-field-types/object-fields/
 redirect_from:
   - /field-types/supported-field-types/object-fields/
   - /opensearch/supported-field-types/object-fields/

@@ -1,7 +1,7 @@
 const { test } = require('node:test');
 const assert = require('node:assert/strict');
 const { createController, safeResultURL } = require('../../assets/js/search.js');
-const base = '/opensearch-documentation-website-zh-tw/3.9';
+const base = '/opensearch-documentation-website-zh-tw/3.10';
 
 test('Chinese, English API names and section filters reach the local engine unchanged', async () => {
   const seen = [];

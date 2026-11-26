@@ -4,7 +4,6 @@ layout: default
 title: Parent ID
 parent: Joining queries
 nav_order: 40
-canonical_url: https://docs.opensearch.org/latest/query-dsl/joining/parent-id/
 ---
 
 # Parent ID 查詢

@@ -6,22 +6,21 @@ parent: Configuration
 nav_order: 15
 redirect_from: 
   - /security-plugin/configuration/yaml/
-canonical_url: https://docs.opensearch.org/latest/security/configuration/yaml/
 ---
 
 # 修改安全性 YAML 檔案
 
-Security 安裝提供多個 YAML 組態檔案，用來儲存必要的設定，這些設定定義了 Security 外掛程式如何管理叢集內的使用者、角色和活動。這些設定涵蓋範圍從驗證後端的組態，到允許的端點和 HTTP 請求清單。
+Security 的安裝會提供多個 YAML 組態檔案，用來儲存必要的設定，這些設定定義 Security 外掛程式如何管理叢集中的使用者、角色與活動。這些設定的範圍從驗證後端的組態，到允許的端點與 HTTP 請求清單。
 
-在執行 [`securityadmin.sh`]({{site.url}}{{site.baseurl}}/security/configuration/security-admin/) 將設定載入 `.opendistro_security` 索引之前，請先對 YAML 檔案進行初始組態。這些檔案位於 `config/opensearch-security` 目錄中。備份這些檔案也是良好的做法，如此一來，您就能在其他叢集中重複使用這些檔案。
+在執行 [`securityadmin.sh`]({{site.url}}{{site.baseurl}}/security/configuration/security-admin/) 將設定載入 `.opendistro_security` 索引之前，請先完成 YAML 檔案的初始組態。這些檔案位於 `config/opensearch-security` 目錄。備份這些檔案也是良好做法，以便您在其他叢集重複使用。
 
-我們建議的 YAML 檔案使用方式，是先設定[保留和隱藏的資源]({{site.url}}{{site.baseurl}}/security/access-control/api#reserved-and-hidden-resources)，例如 `admin` 和 `kibanaserver` 使用者。之後，您可以使用 OpenSearch Dashboards 或 REST API 建立其他使用者、角色、對應、動作群組和租用戶。
+我們建議使用 YAML 檔案的做法是，先設定[保留與隱藏的資源]({{site.url}}{{site.baseurl}}/security/access-control/api#reserved-and-hidden-resources)，例如 `admin` 與 `kibanaserver` 使用者。之後您可以使用 OpenSearch Dashboards 或 REST API 建立其他使用者、角色、對應、動作群組與租用戶。
 
 ## action_groups.yml
 
-此檔案包含您的安全性組態所需的任何角色對應。您可以在 `<OPENSEARCH_HOME>/config/opensearch-security/roles_mapping.yml` 中找到 `role_mapping.yml` 檔案。
+此檔案包含您要新增至 Security 外掛程式的任何動作群組。您可以在 `<OPENSEARCH_HOME>/config/opensearch-security/action_groups.yml` 找到此檔案。
 
-除了部分中繼資料之外，預設檔案是空的，因為 Security 外掛程式有許多會自動新增的靜態動作群組。這些靜態動作群組涵蓋各式各樣的使用案例，是開始使用此外掛程式的絕佳方式。
+除了部分中繼資料之外，預設檔案是空的，因為 Security 外掛程式會自動新增多個靜態動作群組。這些靜態動作群組涵蓋各種使用案例，是開始使用此外掛程式的好方法。
 
 ```yml
 ---
@@ -43,11 +42,14 @@ _meta:
 
 ## allowlist.yml
 
-您可以使用 `allowlist.yml` 將任何端點和 HTTP 請求新增至允許的端點和請求清單。若已啟用，除了超級管理員之外，所有使用者都只能存取指定的端點和 HTTP 請求，而與該端點相關的所有其他 HTTP 請求都會遭到拒絕。例如，若將 GET `_cluster/settings` 新增至允許清單，使用者便無法向 `_cluster/settings` 提交 PUT 請求來更新叢集設定。
+您可以使用 `allowlist.yml`，將任何端點與 HTTP 請求加入允許的端點與請求清單。若啟用此功能，除了超級管理員之外，所有使用者都只能存取指定的端點與 HTTP 請求，與該端點相關的所有其他 HTTP 請求都會遭到拒絕。例如，若將 GET `_cluster/settings` 加入允許清單，使用者就無法對 `_cluster/settings` 提交 PUT 請求來更新叢集設定。
 
-您可以在 `<OPENSEARCH_HOME>/config/opensearch-security/allowlist.yml` 中找到 `allowlist.yml` 檔案。
+您可以在 `<OPENSEARCH_HOME>/config/opensearch-security/allowlist.yml` 找到 `allowlist.yml` 檔案。
 
-請注意，雖然您可以透過這種方式設定端點的存取權，但在大多數情況下，最好還是使用 Security 外掛程式的使用者和角色來設定權限，因為它們具有更精細的設定。
+請注意，雖然您可以用這種方式設定端點的存取權，但在大多數情況下，仍最好使用 Security 外掛程式的使用者與角色來設定權限，因為它們提供更細緻的設定。
+
+若您啟用允許清單並計畫執行 [`securityadmin.sh`]({{site.url}}{{site.baseurl}}/security/configuration/security-admin/)，請將對 `/_plugins/_security/whoami` 的 `GET` 請求加入允許清單。`securityadmin.sh` 指令碼會呼叫此端點；若允許清單封鎖該端點，即使您使用管理員憑證，指令碼也會失敗。
+{: .note}
 
 ```yml
 ---
@@ -75,7 +77,7 @@ config:
       - GET
 ```
 
-若要啟用對叢集設定的 PUT 請求，請將 PUT 新增至 `/_cluster/settings` 下的允許操作清單。
+若要允許對叢集設定發出 PUT 請求，請在 `/_cluster/settings` 下方的允許作業清單中加入 PUT。
 
 ```yml
 requests:
@@ -84,7 +86,7 @@ requests:
     - PUT
 ```
 
-您也可以將自訂索引新增至允許清單。`allowlist.yml` 不支援萬用字元，因此您必須手動指定所有要新增的索引。
+您也可以將自訂索引加入允許清單。`allowlist.yml` 不支援萬用字元，因此您必須手動指定要加入的所有索引。
 
 ```yml
 requests: # Only allow GET requests to /sample-index1/_doc/1 and /sample-index2/_doc/1
@@ -96,9 +98,9 @@ requests: # Only allow GET requests to /sample-index1/_doc/1 and /sample-index2/
 
 ## internal_users.yml
 
-此檔案包含您要新增至 Security 外掛程式內部使用者資料庫的任何初始使用者。您可以在 `<OPENSEARCH_HOME>/config/opensearch-security/internal_users.yml` 中找到此檔案。
+此檔案包含您要新增至 Security 外掛程式內部使用者資料庫的任何初始使用者。您可以在 `<OPENSEARCH_HOME>/config/opensearch-security/internal_users.yml` 找到此檔案。
 
-此檔案格式需要雜湊處理過的密碼。若要產生雜湊密碼，請執行 `plugins/opensearch-security/tools/hash.sh -p <new-password>`。若您決定保留任何示範使用者，請*變更其密碼*，並重新執行 [securityadmin.sh]({{site.url}}{{site.baseurl}}/security/configuration/security-admin/) 以套用新密碼。
+檔案格式需要雜湊密碼。若要產生雜湊密碼，請執行 `plugins/opensearch-security/tools/hash.sh -p <new-password>`。若您決定保留任何示範使用者，請*變更其密碼*，並重新執行 [securityadmin.sh]({{site.url}}{{site.baseurl}}/security/configuration/security-admin/) 以套用新密碼。
 
 ```yml
 ---
@@ -172,9 +174,11 @@ snapshotrestore:
 
 ## nodes_dn.yml
 
-`nodes_dn.yml` 可讓您將憑證的[辨別名稱 (DN)]({{site.url}}{{site.baseurl}}/security/configuration/generate-certificates/#add-distinguished-names-to-opensearchyml) 新增至允許清單，以啟用任意數量的節點或叢集之間的通訊。例如，允許清單中具有 DN `CN=node1.example.com` 的節點，會接受來自使用該 DN 的任何其他節點或憑證的通訊。
+`nodes_dn.yml` 可讓您將憑證的[辨別名稱 (DN)]({{site.url}}{{site.baseurl}}/security/configuration/generate-certificates/#add-distinguished-names-to-opensearchyml) 加入允許清單，以便在任意數量的節點或叢集之間進行通訊。例如，允許清單中包含 DN `CN=node1.example.com` 的節點，會接受使用該 DN 的任何其他節點或憑證所發出的通訊。
 
-這些 DN 會編製索引至[系統索引]({{site.url}}{{site.baseurl}}/security/configuration/system-indices/)，只有超級管理員或具有傳輸層安全性 (TLS) 憑證的管理員才能存取。若您想以程式設計方式將 DN 新增至允許清單，請使用 [REST API]({{site.url}}{{site.baseurl}}/security/api/distinguished-names/)。
+這些 DN 會編製索引到[系統索引]({{site.url}}{{site.baseurl}}/security/configuration/system-indices/)，只有超級管理員或持有 Transport Layer Security (TLS) 憑證的管理員可以存取。若您想以程式設計方式將 DN 加入允許清單，請使用 [REST API]({{site.url}}{{site.baseurl}}/security/api/distinguished-names/)。
+
+只有當您在 `opensearch.yml` 中將 `plugins.security.nodes_dn_dynamic_config_enabled` 設為 `true` 時，Security 外掛程式才會使用 `nodes_dn.yml` 中的 DN 來識別節點。此設定預設為 `false`。
 
 ```yml
 ---
@@ -189,6 +193,10 @@ _meta:
 ```
 
 ## roles_mapping.yml
+
+此檔案將角色對應至使用者、後端角色與主機。若使用者符合角色對應，便會取得該角色。後端角色通常來自外部驗證後端（例如 LDAP），或來自內部使用者的 `backend_roles` 欄位。來自外部驗證後端的使用者會透過角色對應取得角色。對於內部使用者，您也可以使用 `internal_users.yml` 中的 `opendistro_security_roles` 欄位直接指派角色。如需詳細資訊，請參閱[將使用者對應至角色]({{site.url}}{{site.baseurl}}/security/access-control/users-roles/#mapping-users-to-roles)。
+
+您可以在 `<OPENSEARCH_HOME>/config/opensearch-security/roles_mapping.yml` 找到此檔案。下列範例顯示 `roles_mapping.yml` 檔案：
 
 ```yml
 ---
@@ -267,7 +275,7 @@ kibana_server:
 
 ## roles.yml
 
-此檔案包含您想新增至 Security 外掛程式的任何初始角色。預設情況下，此檔案包含預先定義的角色，這些角色會授權使用 OpenSearch 預設發行版中的外掛程式。Security 外掛程式也會自動新增多個靜態角色。
+此檔案包含您要新增至 Security 外掛程式的任何初始角色。預設情況下，此檔案包含預先定義的角色，這些角色會授與 OpenSearch 預設發行版本中各外掛程式的使用權限。Security 外掛程式也會自動新增若干靜態角色。
 
 ```yml
 ---
@@ -301,9 +309,9 @@ _meta:
 
 ## tenants.yml
 
-您可以使用此檔案指定並新增任意數量的 OpenSearch Dashboards 租用戶至您的 OpenSearch 叢集。如需租用戶的更多資訊，請參閱 [OpenSearch Dashboards 多租用戶]({{site.url}}{{site.baseurl}}/security/multi-tenancy/tenant-index/)。
+您可以使用此檔案，指定並將任意數量的 OpenSearch Dashboards 租用戶新增至 OpenSearch 叢集。如需租用戶的詳細資訊，請參閱 [OpenSearch Dashboards 多租用戶]({{site.url}}{{site.baseurl}}/security/multi-tenancy/tenant-index/)。
 
-與所有其他 YAML 檔案一樣，我們建議您使用 `tenants.yml` 來新增叢集中必須具備的租用戶，然後在需要進一步設定或建立其他租用戶時，使用 OpenSearch Dashboards 或 [REST API]({{site.url}}{{site.baseurl}}/security/api/tenants/)。
+與其他所有 YAML 檔案一樣，建議您使用 `tenants.yml` 新增叢集中必須具備的任何租用戶，然後在需要進一步設定或建立其他租用戶時，使用 OpenSearch Dashboards 或 [REST API]({{site.url}}{{site.baseurl}}/security/api/tenants/)。
 
 ```yml
 ---
@@ -317,7 +325,9 @@ admin_tenant:
 
 ## opensearch.yml
 
-除了許多 OpenSearch 設定之外，`opensearch.yml` 檔案還包含 TLS 憑證及其屬性的路徑，例如辨別名稱與信任的憑證授權單位。您可以在 `<OPENSEARCH_HOME>/config/` 找到此檔案。
+除了許多 OpenSearch 設定之外，`opensearch.yml` 檔案還包含 TLS 憑證的路徑及其屬性，例如辨別名稱與受信任的憑證授權單位。您可以在 `<OPENSEARCH_HOME>/config/` 找到此檔案。
+
+下列範例包含與示範組態所新增者類似的 Security 外掛程式設定。這些設定使用示範憑證，因此在用於正式環境之前請加以修改：
 
 ```yml
 plugins.security.ssl.transport.pemcert_filepath: esnode.pem
@@ -331,7 +341,7 @@ plugins.security.ssl.http.pemtrustedcas_filepath: root-ca.pem
 plugins.security.allow_unsafe_democertificates: true
 plugins.security.allow_default_init_securityindex: true
 plugins.security.authcz.admin_dn:
-  - CN=kirk,OU=client,O=client,L=test, C=de
+  - CN=kirk,OU=client,O=client,L=test,C=de
 
 plugins.security.audit.type: internal_opensearch
 plugins.security.enable_snapshot_restore_privilege: true
@@ -339,22 +349,21 @@ plugins.security.check_snapshot_restore_write_privileges: true
 plugins.security.cache.ttl_minutes: 60
 plugins.security.restapi.roles_enabled: ["all_access", "security_rest_api_access"]
 plugins.security.system_indices.enabled: true
-plugins.security.system_indices.indices: [".opendistro-alerting-config", ".opendistro-alerting-alert*", ".opendistro-anomaly-results*", ".opendistro-anomaly-detector*", ".opendistro-anomaly-checkpoints", ".opendistro-anomaly-detection-state", ".opendistro-reports-*", ".opendistro-notifications-*", ".opendistro-notebooks", ".opendistro-asynchronous-search-response*"]
 node.max_local_storage_nodes: 3
 ```
 
 如需 `opensearch.yml` Security 外掛程式設定的完整清單，請參閱[安全性設定]({{site.url}}{{site.baseurl}}/install-and-configure/configuring-opensearch/security-settings/)。
 {: .note}
 
-### 微調您的組態
+### 微調組態
 
-`plugins.security.allow_default_init_securityindex` 設定在設為 `true` 時，若 OpenSearch 啟動時建立安全性索引失敗，會將 Security 外掛程式設回其預設安全性設定。預設安全性設定儲存在 `opensearch-project/security/config` 目錄中的 YAML 檔案內。預設情況下，此設定為 `false`。
+當 `plugins.security.allow_default_init_securityindex` 設定為 `true`，且 OpenSearch 啟動時安全性索引尚不存在，Security 外掛程式會建立該索引，並將 `config/opensearch-security` 目錄中的 YAML 檔案載入其中。當設定為 `false` 時，您必須執行 [`securityadmin.sh`]({{site.url}}{{site.baseurl}}/security/configuration/security-admin/) 來初始化安全性索引。預設情況下，此設定為 `false`。
 
 ```yml
 plugins.security.allow_default_init_securityindex: true
 ```
 
-Security 外掛程式具有驗證快取，可透過暫時儲存從後端傳回的使用者物件來加速驗證，讓 Security 外掛程式不必重複請求這些物件。若要判斷快取逾時所需的時間，您可以使用 `plugins.security.cache.ttl_minutes` 屬性以分鐘為單位設定值。預設值為 `60`。您可以將值設為 `0` 來停用快取。
+Security 外掛程式設有驗證快取，會暫時儲存後端傳回的使用者物件，以加快驗證速度，如此 Security 外掛程式便不必重複請求這些物件。若要決定快取逾時所需的時間，您可以使用 `plugins.security.cache.ttl_minutes` 屬性，以分鐘為單位設定值。預設值為 `60`。將此值設為 `0` 即可停用快取。
 
 ```yml
 plugins.security.cache.ttl_minutes: 60
@@ -362,54 +371,54 @@ plugins.security.cache.ttl_minutes: 60
 
 ### 啟用使用者對系統索引的存取
 
-將系統索引權限對應至使用者，可讓該使用者修改權限名稱中指定的系統索引（唯一的例外是 Security 外掛程式的[系統索引]({{site.url}}{{site.baseurl}}/security/configuration/system-indices/)）。`plugins.security.system_indices.permission.enabled` 設定提供一種方式，讓管理員在角色對應中提供或隱藏此權限。
+將系統索引權限對應至使用者後，該使用者便可修改權限名稱中所指定的系統索引（唯一例外是 Security 外掛程式的[系統索引]({{site.url}}{{site.baseurl}}/security/configuration/system-indices/)）。`plugins.security.system_indices.permission.enabled` 設定可讓管理員在角色對應中提供此權限，或對角色對應隱藏此權限。
 
-設為 `true` 時，此功能會啟用，具有修改角色權限的使用者可以建立包含授予系統索引存取權之權限的角色：
+設為 `true` 時，此功能會啟用，具有修改角色權限的使用者可以建立包含授與系統索引存取權之權限的角色：
 
 ```yml
 plugins.security.system_indices.permission.enabled: true
 ```
 
-設為 `false` 時，此權限會停用，只有具備管理員憑證的管理員才能對系統索引進行變更。在新叢集中，此權限預設設為 `false`。
+設為 `false` 時，此權限會停用，只有持有管理員憑證的管理員才能變更系統索引。在新叢集中，此權限預設設為 `false`。
 
-若要進一步了解系統索引權限，請參閱[系統索引權限]({{site.url}}{{site.baseurl}}/security/access-control/permissions/#system-index-permissions)。
+如需進一步了解系統索引權限，請參閱[系統索引權限]({{site.url}}{{site.baseurl}}/security/access-control/permissions/#system-index-permissions)。
 
 
 ### 密碼設定
 
-如果您想對使用者的密碼執行某種驗證，請在此檔案中指定正規表示式 (regex)。您也可以加入密碼未通過驗證時載入的錯誤訊息。下列範例示範如何加入正規表示式，讓 OpenSearch 要求新密碼至少為八個字元，並且至少包含一個大寫字母、一個小寫字母、一個數字與一個特殊字元。
+若您想對使用者的密碼進行某種驗證，請在此檔案中指定規則運算式（regex）。您也可以加入密碼未通過驗證時所載入的錯誤訊息。下列範例示範如何加入 regex，使 OpenSearch 要求新密碼至少為八個字元，且至少包含一個大寫字母、一個小寫字母、一個數字及一個特殊字元。
 
-請注意，OpenSearch 只會驗證透過 OpenSearch Dashboards 或 REST API 建立的使用者與密碼。示範組態安裝程式所需的初始管理員密碼，會依據另一組固定的規則進行驗證。如需更多資訊，請參閱[管理員密碼要求]({{site.url}}{{site.baseurl}}/security/configuration/demo-configuration/#admin-password-requirements)與[管理密碼]({{site.url}}{{site.baseurl}}/security/configuration/passwords/)。
+請注意，OpenSearch 只會驗證透過 OpenSearch Dashboards 或 REST API 建立的使用者與密碼。示範組態安裝程式所要求的初始管理員密碼，會依據另一組固定規則進行驗證。如需詳細資訊，請參閱 [管理員密碼需求]({{site.url}}{{site.baseurl}}/security/configuration/demo-configuration/#admin-password-requirements) 與 [管理密碼]({{site.url}}{{site.baseurl}}/security/configuration/passwords/)。
 
 ```yml
 plugins.security.restapi.password_validation_regex: '(?=.*[A-Z])(?=.*[^a-zA-Z\d])(?=.*[0-9])(?=.*[a-z]).{8,}'
 plugins.security.restapi.password_validation_error_message: "Password must be minimum 8 characters long and must contain at least one uppercase letter, one lowercase letter, one digit, and one special character."
 ```
 
-此外，以分數為基礎的密碼強度估計器可讓您在建立新的內部使用者或更新使用者密碼時，設定密碼強度的門檻。此功能使用 [`zxcvbn` 程式庫](https://github.com/dropbox/zxcvbn)來套用一項政策，強調密碼的複雜度，而非其符合大寫字母、數字與特殊字元等傳統標準的能力。
+此外，以分數為基礎的密碼強度評估器會在您建立新的內部使用者或更新使用者的密碼時檢查密碼強度。預設情況下，密碼必須達到 `strong` 評等。此功能使用 [`zxcvbn` 程式庫](https://github.com/dropbox/zxcvbn) 套用一項原則，該原則著重密碼的複雜度，而不是密碼滿足大寫字母、數字與特殊字元等傳統條件的能力。
 
-如需定義使用者的資訊，請參閱[定義使用者]({{site.url}}{{site.baseurl}}/security/access-control/users-roles/#defining-users)。
+如需定義使用者的資訊，請參閱 [定義使用者]({{site.url}}{{site.baseurl}}/security/access-control/users-roles/#defining-users)。
 
-此功能與指定為保留使用者的帳戶不相容。如需保留資源的資訊，請參閱[保留和隱藏的資源]({{site.url}}{{site.baseurl}}/security/access-control/api#reserved-and-hidden-resources)。
+此功能與指定為保留的使用者不相容。如需保留資源的資訊，請參閱 [保留與隱藏的資源]({{site.url}}{{site.baseurl}}/security/access-control/api#reserved-and-hidden-resources)。
 {: .important }
 
-以分數為基礎的密碼強度需要兩個設定來組態此功能。下表說明這兩個設定。
+下表說明密碼長度與以分數為基礎的密碼強度設定。
 
 | 設定 | 說明 |
 | :--- | :--- |
-| `plugins.security.restapi.password_min_length` | 設定密碼長度的最小字元數。預設值為 `8`。這也是最小值。 |
-| `plugins.security.restapi.password_score_based_validation_strength` | 設定判斷密碼為強或弱的門檻。有四個值代表門檻的複雜度遞增。<br>`fair`--非常「容易猜測」的密碼：可防範受節流的線上攻擊。<br>`good`--稍微容易猜測的密碼：可防範未受節流的線上攻擊。<br>`strong`--安全地「難以猜測」的密碼：可對離線慢雜湊情境提供適度防護。<br>`very_strong`--非常難以猜測的密碼：可對離線慢雜湊情境提供強力防護。 |
+| `plugins.security.restapi.password_min_length` | 設定密碼長度的最少字元數。預設不會強制執行最短長度。 |
+| `plugins.security.restapi.password_score_based_validation_strength` | 設定用來判斷密碼為強或弱的閾值。有四個值代表閾值遞增的複雜度。<br>`fair`--非常「可猜測」的密碼：可防禦有節流的線上攻擊。<br>`good`--有些可猜測的密碼：可防禦無節流的線上攻擊。<br>`strong`--安全地「不可猜測」的密碼：可在離線、慢速雜湊情境中提供中等保護。<br>`very_strong`--非常不可猜測的密碼：可在離線、慢速雜湊情境中提供強大保護。<br>預設為 `strong`。 |
 
-下列範例顯示為 `opensearch.yml` 檔案設定的組態，以及啟用最少 10 個字元且門檻要求最高強度的密碼：
+下列範例顯示針對 `opensearch.yml` 檔案所做的設定，以及啟用最少 10 個字元、且閾值要求最高強度的密碼：
 
 ```yml
 plugins.security.restapi.password_min_length: 10
 plugins.security.restapi.password_score_based_validation_strength: very_strong
 ```
 
-當您嘗試建立密碼未達指定門檻的使用者時，系統會產生「弱密碼」警告，指出必須先修改密碼才能儲存該使用者。
+當您嘗試建立使用者，而密碼未達到指定閾值時，系統會產生「弱密碼」警告，表示必須先修改密碼，才能儲存該使用者。
 
-下列範例顯示密碼過弱時 [Create user]({{site.url}}{{site.baseurl}}/security/api/users/create-user/) API 的回應：
+下列範例顯示密碼較弱時，[建立使用者]({{site.url}}{{site.baseurl}}/security/api/users/create-user/) API 的回應：
 
 ```json
 {

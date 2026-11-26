@@ -3,7 +3,6 @@ layout: default
 title: Verify snaphot repository
 parent: Snapshot APIs
 nav_order: 40
-canonical_url: https://docs.opensearch.org/latest/api-reference/snapshots/verify-snapshot-repository/
 ---
 
 # Verify Snapshot Repository API

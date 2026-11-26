@@ -4,7 +4,6 @@ title: Index recovery
 parent: Index operations
 grand_parent: Index APIs
 nav_order: 50
-canonical_url: https://docs.opensearch.org/latest/api-reference/index-apis/recover/
 ---
 
 # Index Recovery API

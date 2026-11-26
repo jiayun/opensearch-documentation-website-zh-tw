@@ -6,39 +6,39 @@ parent: Hybrid search
 grand_parent: AI search
 has_children: false
 nav_order: 60
-canonical_url: https://docs.opensearch.org/latest/vector-search/ai-search/hybrid-search/inner-hits/
 ---
 
 # 在混合查詢中使用內部命中
-**於 3.0 版導入**
+**3.0 版推出**
 {: .label .label-purple }
 
-執行混合搜尋時，您可以在搜尋請求中加入 `inner_hits` 子句，以擷取相符的巢狀物件或子文件。這項資訊可讓您探索文件中與查詢相符的特定部分。
+執行混合搜尋時，您可以在搜尋請求中加入 `inner_hits` 子句，以擷取符合的巢狀物件或子文件。這些資訊可讓您檢視文件中符合查詢的特定部分。
 
 若要進一步了解 `inner_hits` 的運作方式，請參閱[擷取內部命中]({{site.url}}{{site.baseurl}}/search-plugins/searching-data/inner-hits/)。
 
+如需在不使用搜尋管線的情況下執行混合查詢的相關資訊，請參閱[融合模式]({{site.url}}{{site.baseurl}}/vector-search/ai-search/hybrid-search/fusion-mode/)。
 
-混合查詢執行時，文件的評分與擷取方式如下：
+混合查詢執行期間，文件的評分與擷取方式如下：
 
-1. 每個子查詢會根據內部命中的相關性選取父文件。
-1. 來自所有子查詢的已選取父文件會被合併，其分數會經過標準化以產生混合分數。
-1. 針對每個父文件，相關的 `inner_hits` 會從分片中擷取，並包含在最終回應中。
+1. 每個子查詢會根據其內部命中的相關性選取父文件。
+1. 系統會合併所有子查詢選取的父文件，並將其分數正規化，以產生混合分數。
+1. 對於每份父文件，系統會從分片擷取相關的 `inner_hits`，並將其納入最終回應。
 
-混合查詢在決定最終搜尋結果時，處理內部命中的方式與傳統查詢不同：
+決定最終搜尋結果時，混合查詢處理內部命中的方式與傳統查詢不同：
 
 - 在**傳統查詢**中，父文件的最終排名直接由 `inner_hits` 分數決定。
-- 在**混合查詢**中，最終排名由**混合分數**（所有子查詢分數經標準化後的組合）決定。不過，父文件仍會根據其 `inner_hits` 的相關性從分片中擷取。
+- 在**混合查詢**中，最終排名由**混合分數**（所有子查詢分數的正規化組合）決定。不過，系統仍會根據其 `inner_hits` 的相關性，從分片擷取父文件。
 
-回應中的 `inner_hits` 區段會顯示標準化之前的原始分數。父文件則顯示最終的混合分數。
+回應中的 `inner_hits` 區段會顯示正規化前的原始分數。父文件則顯示最終的混合分數。
 {: .note}
 
 ## 範例
 
-下列範例示範如何在混合查詢中使用 `inner_hits`。
+下列範例示範如何在混合查詢中使用 `inner_hits`。 
 
 ### 步驟 1：建立索引
 
-建立一個包含兩個巢狀欄位（`user` 與 `location`）的索引：
+建立具有兩個巢狀欄位（`user` 與 `location`）的索引：
 
 ```json
 PUT /my-nlp-index
@@ -77,9 +77,9 @@ PUT /my-nlp-index
 ```
 {% include copy-curl.html %}
 
-### 步驟 2：建立搜尋管線
+### 步驟 2：建立搜尋管線 
 
-使用 `min_max` 標準化技術與 `arithmetic_mean` 組合技術，設定一個包含 `normalization-processor` 的搜尋管線：
+設定包含 `normalization-processor` 的搜尋管線，並使用 `min_max` 正規化技術與 `arithmetic_mean` 組合技術：
 
 ```json
 PUT /_search/pipeline/nlp-search-pipeline
@@ -115,9 +115,9 @@ POST /my-nlp-index/_bulk
 ```
 {% include copy-curl.html %}
 
-### 步驟 4：使用混合搜尋搜尋索引並擷取內部命中
+### 步驟 4：使用混合搜尋來搜尋索引並擷取內部命中
 
-下列請求會執行混合查詢，在兩個巢狀欄位中搜尋相符項目：`user` 和 `location`。它會將各欄位的結果合併成一份父文件的單一排名清單，同時使用 `inner_hits` 擷取相符的巢狀物件：
+下列請求會執行混合查詢，在兩個巢狀欄位中搜尋相符項目：`user` 與 `location`。它會將每個欄位的結果合併為單一的父文件排名清單，同時使用 `inner_hits` 擷取符合的巢狀物件：
 
 ```json
 GET /my-nlp-index/_search?search_pipeline=nlp-search-pipeline
@@ -155,7 +155,7 @@ GET /my-nlp-index/_search?search_pipeline=nlp-search-pipeline
 ```
 {% include copy-curl.html %}
 
-回應會包含相符的父文件，以及 `user` 和 `location` 巢狀欄位中相關的巢狀 `inner_hits`。每個內部命中都會顯示哪個巢狀物件相符，以及它對整體混合分數的貢獻程度：
+回應包含符合的父文件，以及 `user` 與 `location` 這兩個巢狀欄位的相關巢狀 `inner_hits`。每個內部命中都會顯示哪個巢狀物件符合，以及它對整體混合分數的貢獻程度：
 
 ```json
 ...
@@ -250,9 +250,9 @@ GET /my-nlp-index/_search?search_pipeline=nlp-search-pipeline
 
 ## 使用 explain 參數
 
-若要了解內部命中如何影響混合分數，您可以啟用 explain。回應將包含詳細的評分資訊。如需在混合查詢中使用 `explain` 的更多資訊，請參閱[混合搜尋說明]({{site.url}}{{site.baseurl}}/vector-search/ai-search/hybrid-search/explain/)。
+若要了解內部命中如何貢獻於混合分數，您可以啟用說明。回應會包含詳細的評分資訊。如需在混合查詢中使用 `explain` 的詳細資訊，請參閱[混合搜尋說明]({{site.url}}{{site.baseurl}}/vector-search/ai-search/hybrid-search/explain/)。
 
-`explain` 在資源與時間上的成本都很高。對於正式環境的叢集，我們建議僅在疑難排解時謹慎使用。
+`explain` 在資源與時間方面都是高成本的操作。對於生產叢集，建議僅在疑難排解時節制使用。
 {: .warning}
 
 首先，將 `hybrid_score_explanation` 處理器加入您在步驟 2 建立的搜尋管線：
@@ -282,9 +282,9 @@ PUT /_search/pipeline/nlp-search-pipeline
 ```
 {% include copy-curl.html %}
 
-如需更多資訊，請參閱[混合分數說明處理器]({{site.url}}{{site.baseurl}}/search-plugins/search-pipelines/explanation-processor/)與[混合搜尋說明]({{site.url}}{{site.baseurl}}/vector-search/ai-search/hybrid-search/explain/)。
+如需詳細資訊，請參閱[混合分數說明處理器]({{site.url}}{{site.baseurl}}/search-plugins/search-pipelines/explanation-processor/)與[混合搜尋說明]({{site.url}}{{site.baseurl}}/vector-search/ai-search/hybrid-search/explain/)。
 
-接著，執行您在步驟 4 執行過的相同查詢，並在搜尋請求中加入 `explain` 參數：
+接著，執行您在步驟 4 執行的相同查詢，並在搜尋請求中加入 `explain` 參數：
 
 ```json
 GET /my-nlp-index/_search?search_pipeline=nlp-search-pipeline&explain=true
@@ -322,7 +322,7 @@ GET /my-nlp-index/_search?search_pipeline=nlp-search-pipeline&explain=true
 ```
 {% include copy-curl.html %}
 
-回應包含一個 `_explanation` 物件，其中含有詳細的評分資訊。巢狀的 `details` 陣列提供以下相關資訊：所使用的分數模式、對父文件分數有貢獻的子文件數量，以及分數如何標準化與合併：
+回應包含 `_explanation` 物件，其中有詳細的評分資訊。巢狀的 `details` 陣列會提供所用分數模式、對父文件分數有貢獻的子文件數量，以及分數如何正規化與組合的相關資訊：
 
 ```json
 {
@@ -371,9 +371,9 @@ GET /my-nlp-index/_search?search_pipeline=nlp-search-pipeline&explain=true
 ...
 ```
 
-## 使用內部命中進行排序
+## 使用內部命中排序
 
-若要套用排序，請在 `inner_hits` 子句中新增 `sort` 子子句。例如，若要依 `user.age` 排序，請在 `inner_hits` 子句中指定此排序條件：
+若要套用排序，請在 `inner_hits` 子句中加入 `sort` 子子句。例如，若要依 `user.age` 排序，請在 `inner_hits` 子句中指定下列排序條件：
 
 ```json
 GET /my-nlp-index/_search?search_pipeline=nlp-search-pipeline
@@ -419,7 +419,7 @@ GET /my-nlp-index/_search?search_pipeline=nlp-search-pipeline
 ```
 {% include copy-curl.html %}
 
-在回應中，`user` 內部命中會依年齡遞減排序，而非依相關性排序，這就是為什麼 `_score` 欄位為 `null`（套用自訂排序時不會計算分數）：
+在回應中，`user` 內部命中是依年齡遞減排序，而不是依相關性排序，因此 `_score` 欄位為 `null`（套用自訂排序時不會計算分數）：
 
 ```json
 ...
@@ -469,9 +469,9 @@ GET /my-nlp-index/_search?search_pipeline=nlp-search-pipeline
 ...
 ```
 
-## 使用內部命中進行分頁
+## 使用內部命中分頁
 
-若要對內部命中結果進行分頁，請在 `inner_hits` 子句中指定 `from` 參數（起始位置）與 `size` 參數（結果數量）。下列範例請求僅從 `user` 欄位擷取第三個與第四個巢狀物件，其方式是將 `from` 設為 `2`（略過前兩個），並將 `size` 設為 `2`（傳回兩個結果）：
+若要對內部命中結果分頁，請在 `inner_hits` 子句中指定 `from` 參數（起始位置）與 `size` 參數（結果數量）。下列範例請求只擷取 `user` 欄位中的第三個與第四個巢狀物件，方法是將 `from` 設為 `2`（略過前兩個），並將 `size` 設為 `2`（傳回兩個結果）：
 
 ```json
 GET /my-nlp-index/_search?search_pipeline=nlp-search-pipeline
@@ -555,7 +555,7 @@ GET /my-nlp-index/_search?search_pipeline=nlp-search-pipeline
 
 ## 為 inner_hits 欄位定義自訂名稱
 
-若要區分單一查詢中的多個內部命中，您可以為搜尋回應中的內部命中定義自訂名稱。例如，您可以為 `location` 欄位的內部命中提供自訂名稱 `coordinates`，如下所示：
+若要在單一查詢中區分多個內部命中，您可以在搜尋回應中為內部命中定義自訂名稱。例如，您可以如下為 `location` 欄位的內部命中提供自訂名稱 `coordinates`：
 
 ```json
 GET /my-nlp-index/_search?search_pipeline=nlp-search-pipeline
@@ -592,7 +592,7 @@ GET /my-nlp-index/_search?search_pipeline=nlp-search-pipeline
 ```
 {% include copy-curl.html %}
 
-在回應中，`location` 欄位的內部命中會顯示在自訂名稱 `coordinates` 之下：
+在回應中，`location` 欄位的內部命中會出現在自訂名稱 `coordinates` 之下：
 
 ```json
 ...

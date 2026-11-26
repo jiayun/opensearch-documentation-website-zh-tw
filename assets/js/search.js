@@ -1,7 +1,7 @@
 /* Modified by the jiayun zh-TW fork: Taiwan Traditional Chinese translation and website adaptations. */
 (function () {
   'use strict';
-  const defaultBase = '/opensearch-documentation-website-zh-tw/3.9';
+  const defaultBase = '/opensearch-documentation-website-zh-tw/3.10';
   const base = typeof document === 'undefined' ? defaultBase : (document.querySelector('meta[name="docs-baseurl"]')?.content || defaultBase);
   let modulePromise;
   function loadPagefind() {

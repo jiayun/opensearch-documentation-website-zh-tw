@@ -4,7 +4,6 @@ layout: default
 title: "取得資料串流"
 parent: Data stream APIs
 nav_order: 20
-canonical_url: https://docs.opensearch.org/latest/api-reference/data-stream/data-stream-info/
 ---
 
 # Get Data Stream API

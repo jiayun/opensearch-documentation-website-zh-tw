@@ -5,11 +5,10 @@ title: "刪除租用戶"
 parent: Tenant APIs
 grand_parent: Security APIs
 nav_order: 40
-canonical_url: https://docs.opensearch.org/latest/security/api/tenants/delete-tenant/
 ---
 
 # 刪除租用戶 API
-**1.0 版新增**
+**1.0 版導入**
 {: .label .label-purple }
 
 刪除指定的租用戶。
@@ -24,14 +23,22 @@ DELETE /_plugins/_security/api/tenants/{tenant}
 ```
 <!-- spec_insert_end -->
 
-## 範例請求
+## 查詢參數
+
+下表列出可用的查詢參數。所有查詢參數皆為選用。
+
+| 參數 | 資料類型 | 說明 |
+| :--- | :--- | :--- |
+| `wait_for_completion` | 布林值 | 是否等待組態寫入與重新載入完成。當 `false` 時，API 會在驗證後傳回工作 ID。預設為 `true`。 |
+
+## 請求範例
 
 ```json
 DELETE _plugins/_security/api/tenants/test-tenant
 ```
 {% include copy-curl.html security=true %}
 
-## 範例回應
+## 回應範例
 
 ```json
 {
@@ -39,3 +46,13 @@ DELETE _plugins/_security/api/tenants/test-tenant
   "message": "'test-tenant' deleted."
 }
 ```
+
+若您將 `wait_for_completion` 設為 `false`，成功提交會傳回 HTTP 狀態 `200`，且回應包含工作 ID，而不是已完成的結果：
+
+```json
+{
+  "task": "oTUltX4IQMOUUVeiohTt8A:1234"
+}
+```
+
+使用 [取得工作 API]({{site.url}}{{site.baseurl}}/api-reference/tasks/get-tasks/) 擷取工作的狀態與結果。如需詳細資訊，請參閱 [使用 wait_for_completion 處理組態變更]({{site.url}}{{site.baseurl}}/security/api/index/#using-wait_for_completion-for-configuration-changes)。

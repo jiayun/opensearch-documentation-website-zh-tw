@@ -3,7 +3,6 @@ layout: default
 title: Convert
 parent: Ingest processors
 nav_order: 30
-canonical_url: https://docs.opensearch.org/latest/ingest-pipelines/processors/convert/
 redirect_from:
    - /api-reference/ingest-apis/processors/convert/
 ---

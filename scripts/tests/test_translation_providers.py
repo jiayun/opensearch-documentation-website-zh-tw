@@ -25,6 +25,7 @@ class ClassificationTests(unittest.TestCase):
     def test_classify_failure(self):
         cases = {
             "Claude AI usage limit reached|1760000000": QUOTA,
+            "You've hit your 5-hour limit · resets 2:20am (Asia/Taipei)": QUOTA,
             "You've hit your limit · resets 3pm": QUOTA,
             "You've hit your session limit · resets 3am (Asia/Taipei)": QUOTA,
             "You’ve hit your session limit · resets 3am (Asia/Taipei)": QUOTA,
@@ -316,6 +317,20 @@ class PoolTests(unittest.TestCase):
         self.assertEqual(pool.disabled, {"claude": QUOTA})
         pool.call(["claude", "ollama-cloud"], "s", "p", "t")
         self.assertEqual(len(a.calls), 1, "a disabled provider is not called again")
+
+    def test_required_claude_failure_stops_translation_and_review(self):
+        for kind in (AUTH, QUOTA, UNAVAILABLE, TRANSPORT):
+            with self.subTest(kind=kind):
+                claude = FakeProvider("claude", "claude", lambda p, n: ProviderError(kind, "unavailable"))
+                other = FakeProvider("agy", "gemini", lambda p, n: "ok")
+                pool = self.pool([claude, other])
+                pool.required_provider = "claude"
+                with self.assertRaises(NoProviderAvailable):
+                    pool.call(["claude", "agy"], "system", "source", "translate")
+                with self.assertRaises(NoProviderAvailable):
+                    pool.call(["agy"], "system", "candidate", "review")
+                self.assertEqual(len(claude.calls), 1)
+                self.assertFalse(other.calls)
 
     def test_actual_claude_session_limit_switches_without_any_transport_retry(self):
         message = "You've hit your session limit · resets 3am (Asia/Taipei)"

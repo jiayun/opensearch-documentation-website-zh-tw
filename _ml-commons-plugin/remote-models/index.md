@@ -9,29 +9,25 @@ nav_order: 60
 redirect_from: 
   - /ml-commons-plugin/extensibility/index/
   - /ml-commons-plugin/remote-models/
-canonical_url: https://docs.opensearch.org/latest/ml-commons-plugin/remote-models/index/
 ---
 
 # 連線至外部託管的模型
-**於 2.9 版推出**
+**自 2.9 版導入**
 {: .label .label-purple }
 
-與託管於第三方平台的機器學習 (ML) 模型整合，可讓系統管理員與資料科學家在 OpenSearch 叢集之外執行 ML 工作負載。連線至外部託管的模型，可讓 ML 開發人員建立與其他 ML 服務的整合，例如 Amazon SageMaker 或 OpenAI。
+OpenSearch 可以使用託管在叢集外部的機器學習 (ML) 模型，例如 Amazon Bedrock、Amazon SageMaker、OpenAI 或 Cohere 上的嵌入模型與大型語言模型 (LLM)。每當 OpenSearch 需要結果時，就會呼叫模型 API，例如在匯入期間為文件產生嵌入、為語意搜尋查詢產生嵌入、重新排名搜尋結果，或在對話式搜尋與代理程式中產生回答。
 
-若要整合託管於第三方平台的模型，請從下列選項中選擇：
+若要呼叫模型，OpenSearch 會使用 _連接器_，其中儲存模型端點 URL、認證資訊，以及請求本文的範本。建立連接器之後，您可以註冊模型，並在搜尋請求、資料匯入管線與代理程式中使用它。如需詳細資訊，請參閱 [連接器]({{site.url}}{{site.baseurl}}/ml-commons-plugin/remote-models/connectors/)。 
 
-- 如果您是想與特定 ML 服務建立整合的 ML 開發人員，請參閱[連接器藍圖]({{site.url}}{{site.baseurl}}/ml-commons-plugin/remote-models/blueprints/)。
-- 如果您是想建立與 ML 服務連線的系統管理員或資料科學家，請參閱[連接器]({{site.url}}{{site.baseurl}}/ml-commons-plugin/remote-models/connectors/)。
+## 先決條件
 
-## 必要條件
+建立連接器之前，請確認模型已部署在其平台上，且您擁有可呼叫模型 API 的認證資訊。
 
-如果您是部署 ML 連接器的管理員，請確認連接器的目標模型已部署在您選擇的平台上。此外，請確認您有權限向連接器的第三方 API 傳送與接收資料。
+如果模型平台需要驗證，請在連接器 `credential` 物件中提供認證資訊。視平台而定，OpenSearch 會使用這些認證資訊簽署請求，或將它們放在參照它們的請求標頭中傳送，例如 `"Authorization": "Bearer ${credential.openAI_key}"`。如需詳細資訊，請參閱 [連接器驗證]({{site.url}}{{site.baseurl}}/ml-commons-plugin/remote-models/connector-authentication/)。
 
-當您的第三方平台啟用存取控制時，您可以在連接器 API 內使用 `authorization` 或 `credential` 設定來輸入安全性設定。
+### 新增受信任端點
 
-### 新增信任的端點
-
-若要在 OpenSearch 中設定連接器，請使用 `plugins.ml_commons.trusted_connector_endpoints_regex` 設定，將信任的端點新增至叢集設定，該設定支援 Java regex 運算式。下列請求會設定預設的信任端點清單。若要信任其他端點，請將其模式加入此清單：
+若要在 OpenSearch 中設定連接器，請使用 `plugins.ml_commons.trusted_connector_endpoints_regex` 設定，將受信任端點新增至叢集設定。此設定支援 Java 規則運算式。下列請求會設定預設的受信任端點清單。若要信任另一個端點，請將其模式新增至此清單：
 
 ```json
 PUT /_cluster/settings
@@ -44,6 +40,7 @@ PUT /_cluster/settings
           "^https://api\\.cohere\\.ai/.*$",
           "^https://api\\.deepseek\\.com/.*$",
           "^https://generativelanguage\\.googleapis\\.com/.*$",
+          "^https://([a-z0-9][a-z0-9-]*-)?aiplatform\\.googleapis\\.com/.*$",
           "^https://bedrock-runtime\\..*[a-z0-9-]\\.amazonaws\\.com/.*$",
           "^https://bedrock-agent-runtime\\..*[a-z0-9-]\\.amazonaws\\.com/.*$",
           "^https://bedrock\\..*[a-z0-9-]\\.amazonaws\\.com/.*$",
@@ -56,17 +53,19 @@ PUT /_cluster/settings
 ```
 {% include copy-curl.html %}
 
-此設定會取代整個信任端點清單，因此請包含叢集所需的每個模式。
+此設定會取代整份受信任端點清單，因此請納入叢集需要的每個模式。
 {: .note}
 
+如果模型在私人網路上執行，例如由同一主機或內部伺服器上的 Ollama 提供服務的模型，也請將 `plugins.ml_commons.connector.private_ip_enabled` 設為 `true`。如果在部署模型之後變更此設定，請重新部署模型以套用變更。如需詳細資訊，請參閱 [ML Commons 叢集設定]({{site.url}}{{site.baseurl}}/ml-commons-plugin/cluster-settings/)。
 
+從 OpenSearch 3.10 開始，無論設定為何，某些位址一律會被拒絕。如需所有端點位址限制，請參閱 [重大變更]({{site.url}}{{site.baseurl}}/breaking-changes/#ml-commons-plugin-1)。
+{: .important}
 
 ### 設定連接器存取控制
 
-如果您打算使用遠端連接器，請務必使用已啟用 Security 外掛程式的 OpenSearch 叢集。使用 Security 外掛程式可讓您存取連接器存取控制，這是使用遠端連接器時的必要功能。
-{: .warning}
+若要控制哪些使用者可以存取連接器，請啟用 Security 外掛程式與連接器存取控制。若沒有 Security 外掛程式，OpenSearch 不會限制連接器存取：任何可以向叢集傳送請求的用戶端都能使用所有連接器。
 
-如果您需要對連接器進行精細的存取控制，請使用下列叢集設定：
+若要啟用連接器存取控制，請更新下列叢集設定：
 
 ```json
 PUT /_cluster/settings
@@ -94,45 +93,13 @@ PUT /_cluster/settings
 }
 ```
 
-當 [Security 外掛程式]({{site.url}}{{site.baseurl}}/security/index/) 與連接器存取控制皆已啟用時，您可以在建立連接器時提供 `backend_roles`、`add_all_backend_roles` 或 `access_mode` 選項，以控制對連接器的存取。如果您未提供任何這些選項，連接器即為私有。如果 Security 外掛程式或連接器存取控制任一項已停用，Create Connector API 會拒絕包含這些選項的請求。
+同時啟用 [Security 外掛程式]({{site.url}}{{site.baseurl}}/security/index/) 與連接器存取控制時，您可以在建立連接器時提供 `backend_roles`、`add_all_backend_roles` 或 `access_mode` 選項，以控制對連接器的存取。如果您未提供任何這些選項，連接器即為私人。如果 Security 外掛程式或連接器存取控制任一項已停用，Create Connector API 會拒絕包含這些選項的請求。
 
-## 步驟 1：註冊模型群組
+## 步驟 1：建立連接器
 
-若要註冊模型，您有以下選項：
+OpenSearch 提供連接器藍圖，您可以用來連線至不同的模型與平台。若要尋找適用於您模型的連接器，請參閱 [OpenSearch 提供的連接器藍圖]({{site.url}}{{site.baseurl}}/ml-commons-plugin/remote-models/supported-connectors/)。 
 
-- 您可以使用 `model_group_id` 將模型版本註冊到現有的模型群組。
-- 如果您未使用 `model_group_id`，OpenSearch 會建立一個模型以及一個新的模型群組。
-
-若要註冊模型群組，請傳送以下請求：
-
-```json
-POST /_plugins/_ml/model_groups/_register
-{
-  "name": "remote_model_group",
-  "description": "A model group for external models"
-}
-```
-{% include copy-curl.html %}
-
-回應中包含模型群組 ID，您將使用此 ID 將模型註冊到此模型群組：
-
-```json
-{
- "model_group_id": "wlcnb4kBJ1eYAeTMHlV6",
- "status": "CREATED"
-}
-```
-
-若要深入了解模型群組，請參閱[模型存取控制]({{site.url}}{{site.baseurl}}/ml-commons-plugin/model-access-control/)。
-
-## 步驟 2：建立連接器
-
-您可以建立獨立的連接器，供 OpenSearch 中多個共用相同外部端點與組態的模型註冊重複使用。或者，您也可以在建立模型時指定連接器，使其僅供該模型使用。如需更多資訊與範例連接器，請參閱[連接器]({{site.url}}{{site.baseurl}}/ml-commons-plugin/remote-models/connectors/)。
-
-如果您使用 Amazon OpenSearch Service，建立連接器的程序有所不同。如需更多資訊，請參閱[在 Amazon OpenSearch Service 中建立連接器](https://docs.aws.amazon.com/opensearch-service/latest/developerguide/ml-amazon-connector.html)。
-{: .note}
-
-Connectors Create API（`/_plugins/_ml/connectors/_create`）可建立連接器，以便在 OpenSearch 中註冊與部署外部模型。透過 `endpoint` 參數，您可以使用特定 API 端點將 OpenSearch 連線至任何支援的 ML 工具。例如，您可以使用 `api.openai.com` 端點連線至 ChatGPT 模型：
+若要建立連接器，請傳送包含模型藍圖中連接器定義的 [Create Connector API]({{site.url}}{{site.baseurl}}/ml-commons-plugin/api/connector-apis/create-connector/) 請求。下列請求會建立連至 OpenAI `gpt-4o-mini` 聊天模型的連接器。連接器 `parameters` 物件中的 `endpoint` 與 `model` 值會填入 `url` 與 `request_body` 範本中的預留位置：
 
 ```json
 POST /_plugins/_ml/connectors/_create
@@ -171,23 +138,24 @@ POST /_plugins/_ml/connectors/_create
 }
 ```
 
-## 步驟 3：註冊外部託管的模型
+上述請求會建立獨立連接器，可供多個模型使用。若要建立僅供一個模型使用的連接器，請在註冊模型時提供連接器定義。如需詳細資訊，請參閱 [建立連接器]({{site.url}}{{site.baseurl}}/ml-commons-plugin/remote-models/connectors/#creating-a-connector)。
 
-若要將外部託管的模型註冊到步驟 1 建立的模型群組，請在下列請求中提供步驟 1 的模型群組 ID 以及步驟 2 的連接器 ID。您必須將 `function_name` 指定為 `remote`：
+## 步驟 2：註冊外部託管的模型
+
+若要註冊外部託管的模型，請在下列請求中提供步驟 1 的連接器 ID。您必須將 `function_name` 指定為 `remote`：
 
 ```json
 POST /_plugins/_ml/models/_register
 {
     "name": "openAI-gpt-4o-mini",
     "function_name": "remote",
-    "model_group_id": "wlcnb4kBJ1eYAeTMHlV6",
     "description": "test model",
     "connector_id": "a1eMb4kBJ1eYAeTMAljY"
 }
 ```
 {% include copy-curl.html %}
 
-OpenSearch 會傳回註冊作業的工作 ID 以及已註冊模型的模型 ID：
+OpenSearch 會傳回註冊作業的任務 ID，以及已註冊模型的模型 ID：
 
 ```json
 {
@@ -197,14 +165,16 @@ OpenSearch 會傳回註冊作業的工作 ID 以及已註冊模型的模型 ID�
 }
 ```
 
-若要檢查作業狀態，請將工作 ID 提供給 [Get ML Task API]({{site.url}}{{site.baseurl}}/ml-commons-plugin/api/tasks-apis/get-task/)：
+OpenSearch 會為模型建立模型群組。模型群組控制哪些使用者可以存取模型。啟用 Security 外掛程式與模型存取控制時，新的模型群組預設為私人。如需詳細資訊，請參閱 [模型存取控制]({{site.url}}{{site.baseurl}}/ml-commons-plugin/model-access-control/)。
+
+若要檢查作業狀態，請將任務 ID 提供給 [Get ML Task API]({{site.url}}{{site.baseurl}}/ml-commons-plugin/api/tasks-apis/get-task/)：
 
 ```json
 GET /_plugins/_ml/tasks/cVeMb4kBJ1eYAeTMFFgj
 ```
 {% include copy-curl.html %}
 
-作業完成後，狀態會變更為 `COMPLETED`：
+作業完成時，狀態會變更為 `COMPLETED`：
 
 ```json
 {
@@ -221,66 +191,13 @@ GET /_plugins/_ml/tasks/cVeMb4kBJ1eYAeTMFFgj
 }
 ```
 
-請記下傳回的 `model_id`，因為部署模型時會用到。
+請記下傳回的 `model_id`；使用模型時會需要它。
 
-## 步驟 4：部署模型
+當您第一次對模型傳送 Predict API 請求時，OpenSearch 會自動部署模型。如果使用 `plugins.ml_commons.model_auto_deploy.enable` 設定關閉自動部署，請先使用 [Deploy API]({{site.url}}{{site.baseurl}}/ml-commons-plugin/api/model-apis/deploy-model/) 部署模型，再向它傳送請求。如需詳細資訊，請參閱 [ML Commons 叢集設定]({{site.url}}{{site.baseurl}}/ml-commons-plugin/cluster-settings/)。
 
-外部託管的模型預設會在您首次傳送 Predict API 請求時自動部署。若要停用外部託管模型的自動部署，請將 `plugins.ml_commons.model_auto_deploy.enable` 設定為 `false`：
+## 步驟 3（選用）：測試模型
 
-```json
-PUT _cluster/settings
-{
-  "persistent": {
-    "plugins.ml_commons.model_auto_deploy.enable" : "false"
-  }
-}
-```
-{% include copy-curl.html %}
-
-若要部署模型，請使用 [Deploy API]({{site.url}}{{site.baseurl}}/ml-commons-plugin/api/model-apis/deploy-model/)。
-
-```json
-POST /_plugins/_ml/models/cleMb4kBJ1eYAeTMFFg4/_deploy
-```
-{% include copy-curl.html %}
-
-回應包含工作 ID，您可以用它來檢查部署作業的狀態：
-
-```json
-{
-  "task_id": "vVePb4kBJ1eYAeTM7ljG",
-  "task_type": "DEPLOY_MODEL",
-  "status": "COMPLETED"
-}
-```
-
-如同上一個步驟，透過呼叫 [Get ML Task API]({{site.url}}{{site.baseurl}}/ml-commons-plugin/api/tasks-apis/get-task/) 來檢查作業的狀態：
-
-```json
-GET /_plugins/_ml/tasks/vVePb4kBJ1eYAeTM7ljG
-```
-{% include copy-curl.html %}
-
-當作業完成時，狀態會變更為 `COMPLETED`：
-
-```json
-{
-  "model_id": "cleMb4kBJ1eYAeTMFFg4",
-  "task_type": "DEPLOY_MODEL",
-  "function_name": "REMOTE",
-  "state": "COMPLETED",
-  "worker_node": [
-    "n-72khvBTBi3bnIIR8FTTw"
-  ],
-  "create_time": 1689793851077,
-  "last_update_time": 1689793851101,
-  "is_async": true
-}
-```
-
-## 步驟 5（選用）：測試模型
-
-使用 [Predict API]({{site.url}}{{site.baseurl}}/ml-commons-plugin/api/train-predict/predict/) 測試模型：
+若要測試模型，請傳送 [Predict API]({{site.url}}{{site.baseurl}}/ml-commons-plugin/api/train-predict/predict/) 請求。在 `parameters` 物件中，為連接器請求本文範本裡的預留位置提供值。對於此連接器，只需提供 `messages`，因為連接器 `parameters` 物件已為 `model` 提供預設值。如需詳細資訊，請參閱 [以參數提供輸入]({{site.url}}{{site.baseurl}}/ml-commons-plugin/remote-models/connector-input-output/#providing-input-as-parameters)：
 
 ```json
 POST /_plugins/_ml/models/cleMb4kBJ1eYAeTMFFg4/_predict
@@ -301,9 +218,9 @@ POST /_plugins/_ml/models/cleMb4kBJ1eYAeTMFFg4/_predict
 ```
 {% include copy-curl.html %}
 
-若要進一步了解 OpenAI 的聊天功能，請參閱 [OpenAI Chat API](https://platform.openai.com/docs/api-reference/chat)。
+若要進一步了解 OpenAI 中的聊天功能，請參閱 [OpenAI Chat API](https://platform.openai.com/docs/api-reference/chat)。
 
-回應包含 OpenAI 模型提供的推論結果：
+回應中的 `dataAsMap` 物件包含 OpenAI 回應：
 
 ```json
 {
@@ -340,23 +257,25 @@ POST /_plugins/_ml/models/cleMb4kBJ1eYAeTMFFg4/_predict
   ]
 }
 ```
-## 步驟 6：使用模型進行批次匯入
 
-若要了解如何使用模型進行批次匯入以提升匯入效能，請參閱[使用外部託管的 ML 模型進行批次匯入]({{site.url}}{{site.baseurl}}/ml-commons-plugin/remote-models/batch-ingestion/)。
+## 步驟 4：使用模型
 
-## 步驟 7：使用模型進行搜尋
+在此範例中，您已連接到 OpenAI 聊天模型，可用來從搜尋結果產生答案。如需使用聊天模型的資訊，請參閱 [使用 RAG 的對話式搜尋]({{site.url}}{{site.baseurl}}/vector-search/ai-search/conversational-search/)。
 
-若要了解如何使用模型進行向量搜尋，請參閱[AI 搜尋方法]({{site.url}}{{site.baseurl}}/vector-search/ai-search/#ai-search-methods)。
+若要了解如何使用其他類型的模型（例如嵌入模型與重新排名模型），請參閱 [AI 搜尋方法]({{site.url}}{{site.baseurl}}/vector-search/ai-search/#ai-search-methods)。 
 
-## 步驟 8（選用）：取消部署模型
+若要使用嵌入模型為大量文件產生嵌入，請參閱 [使用外部託管的 ML 模型進行批次匯入]({{site.url}}{{site.baseurl}}/ml-commons-plugin/remote-models/batch-ingestion/)。
 
-您可以透過在模型設定中定義 TTL 來自動取消部署模型，或使用 Undeploy API 手動取消部署模型。如需更多資訊，請參閱 [Undeploy API]({{site.url}}{{site.baseurl}}/ml-commons-plugin/api/model-apis/undeploy-model/)。
+## 步驟 5（選用）：解除部署模型 
+
+您可以在模型設定中定義存留時間 (TTL)，以自動解除部署模型，也可以使用 Undeploy API 手動解除部署模型。如需詳細資訊，請參閱 [Undeploy API]({{site.url}}{{site.baseurl}}/ml-commons-plugin/api/model-apis/undeploy-model/)。
 
 ## 後續步驟
 
-- 如需連接器的更多資訊（包括範例連接器），請參閱[連接器]({{site.url}}{{site.baseurl}}/ml-commons-plugin/remote-models/connectors/)。
-- 如需連接器欄位的更多資訊，請參閱[連接器藍圖]({{site.url}}{{site.baseurl}}/ml-commons-plugin/remote-models/blueprints/)。
-- 若要在單一請求中建立連接器並註冊和部署模型，請使用工作流程範本。如需更多資訊，請參閱[模型部署範本]({{site.url}}{{site.baseurl}}/vector-search/ai-search/workflows/workflow-templates/#model-deployment-templates)。
-- 如需在 OpenSearch 中管理機器學習模型的更多資訊，請參閱[在 OpenSearch 中使用機器學習模型]({{site.url}}{{site.baseurl}}/ml-commons-plugin/model-serving-framework/)。
-- 如需在 OpenSearch 中與機器學習模型互動的更多資訊，請參閱[在 OpenSearch Dashboards 中管理機器學習模型]({{site.url}}{{site.baseurl}}/ml-commons-plugin/ml-dashboard/)
-如需如何設定模型防護機制的說明，請參閱[防護機制]({{site.url}}{{site.baseurl}}/ml-commons-plugin/remote-models/guardrails/)。
+- 如需連接器的詳細資訊（包括範例連接器），請參閱 [連接器]({{site.url}}{{site.baseurl}}/ml-commons-plugin/remote-models/connectors/)。
+- 若要了解連接器如何建立傳送至模型的請求，以及如何處理模型回應，請參閱 [連接器輸入與輸出]({{site.url}}{{site.baseurl}}/ml-commons-plugin/remote-models/connector-input-output/)。
+- 如需連接器欄位的詳細資訊，請參閱 [Create Connector API]({{site.url}}{{site.baseurl}}/ml-commons-plugin/api/connector-apis/create-connector/#request-body-fields)。
+- 若要在單一請求中建立連接器，並註冊及部署模型，請使用工作流程範本。如需詳細資訊，請參閱 [模型部署範本]({{site.url}}{{site.baseurl}}/vector-search/ai-search/workflows/workflow-templates/#model-deployment-templates)。
+- 如需在 OpenSearch 中管理 ML 模型的詳細資訊，請參閱 [在 OpenSearch 中使用 ML 模型]({{site.url}}{{site.baseurl}}/ml-commons-plugin/model-serving-framework/)。
+- 如需在 OpenSearch 中與 ML 模型互動的詳細資訊，請參閱 [在 OpenSearch Dashboards 中管理 ML 模型]({{site.url}}{{site.baseurl}}/ml-commons-plugin/ml-dashboard/)。
+- 若要設定模型護欄，請參閱 [護欄]({{site.url}}{{site.baseurl}}/ml-commons-plugin/remote-models/guardrails/)。

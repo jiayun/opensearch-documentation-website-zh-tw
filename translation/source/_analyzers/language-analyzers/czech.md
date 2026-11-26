@@ -4,7 +4,6 @@ title: Czech
 parent: Language analyzers
 grand_parent: Analyzers
 nav_order: 90
-canonical_url: https://docs.opensearch.org/latest/analyzers/language-analyzers/czech/
 ---
 
 # Czech analyzer

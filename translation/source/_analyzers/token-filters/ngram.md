@@ -3,7 +3,6 @@ layout: default
 title: N-gram
 parent: Token filters
 nav_order: 290
-canonical_url: https://docs.opensearch.org/latest/analyzers/token-filters/ngram/
 ---
 
 # N-gram token filter

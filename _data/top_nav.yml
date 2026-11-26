@@ -41,18 +41,18 @@ items:
       - label: 成員
         url: https://opensearch.org/authors-list/
   - label: 文件
-    url: /opensearch-documentation-website-zh-tw/3.9/
+    url: /opensearch-documentation-website-zh-tw/3.10/
     children:
       - label: OpenSearch 與 Dashboards
-        url: /opensearch-documentation-website-zh-tw/3.9/about/
+        url: /opensearch-documentation-website-zh-tw/3.10/about/
       - label: Data Prepper
-        url: /opensearch-documentation-website-zh-tw/3.9/data-prepper/
+        url: /opensearch-documentation-website-zh-tw/3.10/data-prepper/
       - label: 用戶端
-        url: /opensearch-documentation-website-zh-tw/3.9/clients/
+        url: /opensearch-documentation-website-zh-tw/3.10/clients/
       - label: Benchmark
-        url: /opensearch-documentation-website-zh-tw/3.9/benchmark/
+        url: /opensearch-documentation-website-zh-tw/3.10/benchmark/
       - label: 移轉小幫手
-        url: /opensearch-documentation-website-zh-tw/3.9/migration-assistant/
+        url: /opensearch-documentation-website-zh-tw/3.10/migration-assistant/
   - label: 部落格
     url: https://opensearch.org/blog/
   - label: 下載

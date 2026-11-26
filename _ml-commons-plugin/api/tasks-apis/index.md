@@ -5,10 +5,9 @@ title: "ML 任務 API"
 parent: ML APIs
 has_children: true
 has_toc: false
-nav_order: 70
+nav_order: 140
 redirect_from:
   - /ml-commons-plugin/api/tasks-apis/
-canonical_url: https://docs.opensearch.org/latest/ml-commons-plugin/api/tasks-apis/index/
 ---
 
 # ML 任務 API

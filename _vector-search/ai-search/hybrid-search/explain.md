@@ -6,16 +6,15 @@ parent: Hybrid search
 grand_parent: AI search
 has_children: false
 nav_order: 70
-canonical_url: https://docs.opensearch.org/latest/vector-search/ai-search/hybrid-search/explain/
 ---
 
 # 混合搜尋說明
-**2.19 版新增**
+**2.19 版推出**
 {: .label .label-purple }
 
-您可以提供 `explain` 參數，以了解混合查詢中分數的計算、正規化與合併方式。啟用後，它會提供每個搜尋結果評分程序的詳細資訊，包括所使用的分數正規化技術、不同分數的合併方式，以及各個子查詢分數的計算過程。這些完整的深入資訊能讓您更輕鬆地了解並最佳化混合查詢結果。如需 `explain` 的更多資訊，請參閱 [Explain API]({{site.url}}{{site.baseurl}}/api-reference/explain/)。
+您可以提供 `explain` 參數，以了解混合查詢如何計算、正規化及合併分數。啟用後，它會提供每個搜尋結果評分過程的詳細資訊。這包括顯示所使用的分數正規化技術、不同分數如何合併，以及個別子查詢分數的計算。這項完整資訊可讓您更容易了解並最佳化混合查詢結果。如需 `explain` 的詳細資訊，請參閱 [Explain API]({{site.url}}{{site.baseurl}}/api-reference/explain/)。
 
-`explain` 無論在資源或時間上都是昂貴的操作。對於正式環境叢集，我們建議僅在疑難排解時少量使用。
+`explain` 在資源與時間方面都是高成本的操作。對於正式環境叢集，建議僅在疑難排解時少量使用。
 {: .warning }
 
 您可以在執行完整混合查詢時，使用下列語法在 URL 中提供 `explain` 參數：
@@ -25,25 +24,36 @@ GET {index}/_search?search_pipeline={search_pipeline}&explain=true
 POST {index}/_search?search_pipeline={search_pipeline}&explain=true
 ```
 
-若要使用 `explain` 參數，您必須在搜尋管線中設定 `hybrid_score_explanation` 回應處理器。如需更多資訊，請參閱[混合分數說明處理器]({{site.url}}{{site.baseurl}}/search-plugins/search-pipelines/explanation-processor/)。
+若要使用 `explain` 參數，您必須在搜尋管線中設定 `hybrid_score_explanation` 回應處理器。如需詳細資訊，請參閱 [混合分數說明處理器]({{site.url}}{{site.baseurl}}/search-plugins/search-pipelines/explanation-processor/)。
+
+以 [融合模式]({{site.url}}{{site.baseurl}}/vector-search/ai-search/hybrid-search/fusion-mode/) 執行的混合查詢不需要此處理器。在融合模式中，`explain` 會在沒有搜尋管線的情況下描述正規化與合併，並使用相同的說明。
+{: .note}
+
+若查詢子句有加權，無論是在處理器中，或是在請求的 [`weights`]({{site.url}}{{site.baseurl}}/query-dsl/compound/hybrid/#weighting-subqueries) 參數中，`arithmetic_mean`、`geometric_mean` 與 `harmonic_mean` 技術的合併說明都會包含權重，順序與查詢子句相同。例如，權重為 `0.3` 與 `0.7` 的 `arithmetic_mean` 合併會產生下列最上層說明：
+
+```json
+"description": "arithmetic_mean, weights [0.3, 0.7] combination of:"
+```
+
+`rrf` 的合併說明為 `rrf combination of:`，即使已指定權重也不會包含權重。
 
 ### 依文件 ID 說明
 
-您可以將 [Explain API]({{site.url}}{{site.baseurl}}/api-reference/explain/) 與混合查詢搭配使用，以取得單一文件的評分詳細資訊：
+您可以使用 [Explain API]({{site.url}}{{site.baseurl}}/api-reference/explain/) 搭配混合查詢，取得單一文件的評分詳細資訊：
 
 ```json
 GET {index}/_explain/{id}
 POST {index}/_explain/{id}
 ```
 
-在此情況下，結果只包含原始的 Lucene 層級評分資訊，例如 `term` 或 `match` 等以文字為基礎的子查詢的 [Okapi BM25](https://en.wikipedia.org/wiki/Okapi_BM25) 分數。回應範例請參閱 [Explain API 範例回應]({{site.url}}{{site.baseurl}}/api-reference/explain/#example-response)。
+在此情況下，結果只包含原始的 Lucene 層級評分資訊，例如以文字為基礎的子查詢（如 `term` 或 `match`）的 [Okapi BM25](https://en.wikipedia.org/wiki/Okapi_BM25) 分數。如需範例回應，請參閱 [Explain API 範例回應]({{site.url}}{{site.baseurl}}/api-reference/explain/#example-response)。
 
-Explain API 與混合查詢搭配使用時有下列限制：
+Explain API 搭配混合查詢使用時有下列限制：
 
-- `_explain` 端點不支援在請求本文或 URL 中使用 `search_pipeline` 參數，並會拒絕包含此參數的請求。此限制適用於所有查詢類型，不僅限於混合查詢。
-- 分數正規化技術（例如 `min_max`、`l2` 或 `z_score`）與組合技術（例如 `arithmetic_mean`）需要所有相符文件的分數才能計算統計資料。由於 Explain API 只針對單一文件運作，因此無法提供正規化脈絡。`hybrid_score_explanation` 回應處理器不會被叫用，也不會傳回任何正規化後的評分詳細資訊。
+- `_explain` 端點不支援在請求本文或 URL 中使用 `search_pipeline` 參數，且會拒絕包含此參數的請求。此限制適用於所有查詢類型，而不僅限於混合查詢。
+- 分數正規化技術（例如 `min_max`、`l2` 或 `z_score`）與合併技術（例如 `arithmetic_mean`）需要所有相符文件的分數，才能計算統計資料。由於 Explain API 只針對單一文件運作，因此無法提供正規化脈絡。系統不會叫用 `hybrid_score_explanation` 回應處理器，也不會傳回正規化後的評分詳細資訊。
 
-若要取得特定文件的完整混合查詢說明（包含正規化與組合詳細資訊），請使用 Search API 搭配 `explain=true`，並在查詢中篩選所需的文件 ID：
+若要取得特定文件的完整混合查詢說明（包含正規化與合併詳細資訊），請使用 Search API 搭配 `explain=true`，並依所需的文件 ID 篩選查詢：
 
 ```json
 GET {index}/_search?search_pipeline={search_pipeline}&explain=true
@@ -62,7 +72,7 @@ GET {index}/_search?search_pipeline={search_pipeline}&explain=true
 ```
 {% include copy-curl.html %}
 
-若要查看所有結果的 `explain` 輸出，請在 URL 或請求本文中將該參數設為 `true`。下列範例使用[語意與混合搜尋入門]({{site.url}}{{site.baseurl}}/tutorials/vector-search/neural-search-tutorial/)中的索引與模型，以及名為 `my_pipeline` 的搜尋管線，其中包含 `normalization-processor` 與 `hybrid_score_explanation` 處理器：
+若要查看所有結果的 `explain` 輸出，請在 URL 或請求本文中將此參數設為 `true`。下列範例使用 [語意搜尋與混合搜尋入門]({{site.url}}{{site.baseurl}}/tutorials/vector-search/neural-search-tutorial/) 中的索引與模型，以及名為 `my_pipeline`、且包含 `normalization-processor` 與 `hybrid_score_explanation` 處理器的搜尋管線：
 
 ```json
 POST my-nlp-index/_search?search_pipeline=my_pipeline&explain=true
@@ -101,10 +111,10 @@ POST my-nlp-index/_search?search_pipeline=my_pipeline&explain=true
 回應包含評分資訊：
 
 <details markdown="block">
-  <summary>
+<summary>
     回應
-  </summary>
-  {: .text-delta}
+</summary>
+{: .text-delta}
 
 ```json
 {
@@ -234,8 +244,8 @@ POST my-nlp-index/_search?search_pipeline=my_pipeline&explain=true
 
 欄位 | 說明
 :--- | :---
-`explanation` | `explanation` 物件有三個屬性：`value`、`description` 與 `details`。`value` 屬性顯示計算結果，`description` 說明所執行的計算類型，`details` 則顯示任何已執行的子計算。對於分數正規化，`description` 屬性中的資訊包含用於正規化或合併的技術，以及對應的分數。
+`explanation` | `explanation` 物件有三個屬性：`value`、`description` 與 `details`。`value` 屬性顯示計算結果，`description` 說明執行了哪種類型的計算，`details` 則顯示所執行的任何子計算。對於分數正規化，`description` 屬性中的資訊包含用於正規化或組合的技術，以及對應的分數。 
 
 ## 後續步驟
 
-- 若要了解如何將 `explain` 與 inner hits 搭配使用，請參閱[在混合查詢中使用 inner hits]({{site.url}}{{site.baseurl}}/vector-search/ai-search/hybrid-search/inner-hits/)。
+- 若要了解如何將 `explain` 與 inner hits 搭配使用，請參閱 [在混合查詢中使用 inner hits]({{site.url}}{{site.baseurl}}/vector-search/ai-search/hybrid-search/inner-hits/)。

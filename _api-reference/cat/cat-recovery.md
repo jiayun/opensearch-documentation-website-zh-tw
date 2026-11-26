@@ -1,20 +1,19 @@
 ---
 # Modified by the jiayun zh-TW fork: Taiwan Traditional Chinese translation and website adaptations.
 layout: default
-title: CAT recovery
+title: "CAT 復原"
 parent: CAT APIs
 nav_order: 50
 has_children: false
 redirect_from:
 - /opensearch/rest-api/cat/cat-recovery/
-canonical_url: https://docs.opensearch.org/latest/api-reference/cat/cat-recovery/
 ---
 
-# CAT Recovery API
-**1.0 版導入**
+# CAT 復原 API
+**1.0 版推出**
 {: .label .label-purple }
 
-CAT recovery 操作會列出所有已完成與進行中的索引與分片復原。
+CAT 復原操作會列出所有已完成及進行中的索引與分片復原。
 
 
 <!-- spec_insert_start
@@ -42,19 +41,20 @@ include_deprecated: false
 | 參數 | 資料類型 | 說明 | 預設 |
 | :--- | :--- | :--- | :--- |
 | `active_only` | 布林值 | 若為 `true`，回應僅包含進行中的分片復原。 | `false` |
-| `bytes` | 字串 | 用於顯示位元組值的單位。<br> 有效值為：`b`、`kb`、`k`、`mb`、`m`、`gb`、`g`、`tb`、`t`、`pb` 與 `p`。 | N/A |
-| `detailed` | 布林值 | 當為 `true` 時，包含分片復原的詳細資訊。 | `false` |
-| `format` | 字串 | `Accept` 標頭的簡短版本，例如 `json` 或 `yaml`。 | N/A |
-| `h` | 清單 | 以逗號分隔的欄位名稱清單，用於指定要顯示的欄。 | N/A |
+| `bytes` | 字串 | 用於顯示位元組值的單位。<br> 有效值為：`b`、`kb`、`k`、`mb`、`m`、`gb`、`g`、`tb`、`t`、`pb` 及 `p`。 | 不適用 |
+| `detailed` | 布林值 | 若為 `true`，則包含分片復原的詳細資訊。 | `false` |
+| `format` | 字串 | `Accept` 標頭的簡短版本，例如 `json` 或 `yaml`。<br> 有效值為：`cbor`、`json`、`smile`、`text` 及 `yaml`。 | `text` |
+| `h` | 清單 | 要顯示的欄名稱清單，以逗號分隔。 | 不適用 |
 | `help` | 布林值 | 傳回說明資訊。 | `false` |
-| `index` | 清單 | 以逗號分隔的資料串流、索引與別名清單，用於限制請求範圍。支援萬用字元 (`*`)。若要指定所有資料串流與索引，請省略此參數或使用 `*` 或 `_all`。 | N/A |
-| `s` | 清單 | 以逗號分隔的欄位名稱或欄位別名清單，用於排序。 | N/A |
-| `time` | 字串 | 指定時間單位，例如 `5d` 或 `7h`。如需更多資訊，請參閱[支援的單位]({{site.url}}{{site.baseurl}}/api-reference/units/)。<br> 有效值為：`nanos`、`micros`、`ms`、`s`、`m`、`h` 與 `d`。 | N/A |
-| `v` | 布林值 | 啟用詳細模式，以顯示欄位標題。 | `false` |
+| `index` | 清單 | 用於限制請求範圍的資料串流、索引及別名清單，以逗號分隔。支援萬用字元（`*`）。若要以所有資料串流與索引為目標，請省略此參數，或使用 `*` 或 `_all`。 | 不適用 |
+| `limit` | 整數 | 要傳回的最大列數。必須大於 0。於排序（`s`）之後套用。 | 不適用 |
+| `s` | 清單 | 用於排序的欄名稱或欄別名清單，以逗號分隔。 | 不適用 |
+| `time` | 字串 | 指定時間單位，例如 `5d` 或 `7h`。如需詳細資訊，請參閱[支援的單位]({{site.url}}{{site.baseurl}}/api-reference/units/)。<br> 有效值為：`nanos`、`micros`、`ms`、`s`、`m`、`h` 及 `d`。 | 不適用 |
+| `v` | 布林值 | 啟用詳細模式，會顯示欄標頭。 | `false` |
 
 <!-- spec_insert_end -->
 
-## 範例請求
+## 請求範例
 
 <!-- spec_insert_start
 component: example_code
@@ -78,7 +78,7 @@ response = client.cat.recovery(
     python=step1_python %}
 <!-- spec_insert_end -->
 
-若只要查看特定索引的復原情形，請在查詢後加上索引名稱。
+若只要查看特定索引的復原，請在查詢之後加上索引名稱。
 
 <!-- spec_insert_start
 component: example_code
@@ -103,7 +103,7 @@ response = client.cat.recovery(
     python=step1_python %}
 <!-- spec_insert_end -->
 
-若要取得多個索引的資訊，請以逗號分隔索引：
+若要取得多個索引的資訊，請以逗號分隔各索引：
 
 <!-- spec_insert_start
 component: example_code
@@ -127,7 +127,7 @@ response = client.cat.recovery(
     python=step1_python %}
 <!-- spec_insert_end -->
 
-## 範例回應
+## 回應範例
 
 ```json
 index | shard | time | type | stage | source_host | source_node | target_host | target_node | repository | snapshot | files | files_recovered | files_percent | files_total | bytes | bytes_recovered | bytes_percent | bytes_total | translog_ops | translog_ops_recovered | translog_ops_percent
@@ -137,4 +137,4 @@ movies | 0 | 382ms | peer | done | 172.18.0.4 | odfe-node1 | 172.18.0.3 | odfe-n
 
 ## 必要權限
 
-若您使用 Security 外掛程式，請確認您具備適當的權限：`indices:monitor/recovery`。
+如果您使用 Security 外掛程式，請確認您具備適當的權限：`indices:monitor/recovery`。

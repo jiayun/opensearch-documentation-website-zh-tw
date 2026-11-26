@@ -7,14 +7,13 @@ nav_order: 70
 has_children: false
 redirect_from:
 - /opensearch/rest-api/cat/cat-tasks/
-canonical_url: https://docs.opensearch.org/latest/api-reference/cat/cat-tasks/
 ---
 
-# CAT Tasks API
-**於 1.0 版引入**
+# CAT 任務 API
+**1.0 版推出**
 {: .label .label-purple }
 
-CAT tasks 作業會列出目前在您叢集中執行的所有任務的進度。
+CAT 任務操作會列出目前在您的叢集上執行的所有任務進度。
 
 <!-- spec_insert_start
 api: cat.tasks
@@ -40,15 +39,16 @@ include_deprecated: false
 | 參數 | 資料類型 | 說明 | 預設 |
 | :--- | :--- | :--- | :--- |
 | `actions` | 清單 | 用於限制回應的任務動作名稱。 | N/A |
-| `detailed` | 布林值 | 若為 `true`，回應會包含關於分片復原的詳細資訊。 | `false` |
-| `format` | 字串 | `Accept` 標頭的簡短版本，例如 `json` 或 `yaml`。 | N/A |
-| `h` | 清單 | 以逗號分隔、要顯示的欄位名稱清單。 | N/A |
+| `detailed` | 布林值 | 若為 `true`，回應會包含分片復原的詳細資訊。 | `false` |
+| `format` | 字串 | `Accept` 標頭的簡短版本，例如 `json` 或 `yaml`。<br> 有效值為：`cbor`、`json`、`smile`、`text` 和 `yaml`。 | `text` |
+| `h` | 清單 | 要顯示的欄名稱清單，以逗號分隔。 | N/A |
 | `help` | 布林值 | 傳回說明資訊。 | `false` |
-| `nodes` | 清單 | 以逗號分隔的節點 ID 或名稱清單，用於限制傳回的資訊。  使用 `_local` 傳回您所連線節點的資訊、指定要取得資訊的特定節點，或將此參數留空以取得所有節點的資訊。 | N/A |
-| `parent_task_id` | 字串 | 用於限制回應的父任務識別碼。 | N/A |
-| `s` | 清單 | 以逗號分隔、用於排序的欄位名稱或欄位別名清單。 | N/A |
-| `time` | 字串 | 指定時間單位，例如 `5d` 或 `7h`。如需更多資訊，請參閱[支援的單位]({{site.url}}{{site.baseurl}}/api-reference/units/)。 <br> 有效值為：`nanos`、`micros`、`ms`、`s`、`m`、`h` 和 `d`。 | N/A |
-| `v` | 布林值 | 啟用詳細模式，以顯示欄位標題。 | `false` |
+| `limit` | 整數 | 要傳回的最大列數。必須大於 0。於排序 (`s`) 之後套用。 | N/A |
+| `nodes` | 清單 | 用於限制傳回資訊的節點 ID 或名稱清單，以逗號分隔。使用 `_local` 可傳回您所連線節點的資訊；也可以指定特定節點以取得其資訊，或將此參數留空以取得所有節點的資訊。 | N/A |
+| `parent_task_id` | 字串 | 父任務識別碼，用於限制回應。 | N/A |
+| `s` | 清單 | 用於排序的欄名稱或欄別名清單，以逗號分隔。 | N/A |
+| `time` | 字串 | 指定時間單位，例如 `5d` 或 `7h`。如需詳細資訊，請參閱[支援的單位]({{site.url}}{{site.baseurl}}/api-reference/units/)。<br> 有效值為：`nanos`、`micros`、`ms`、`s`、`m`、`h` 和 `d`。 | N/A |
+| `v` | 布林值 | 啟用詳細模式，此模式會顯示欄標頭。 | `false` |
 
 <!-- spec_insert_end -->
 
@@ -88,4 +88,4 @@ cluster:monitor/tasks/lists | 1vo54NuxSxOrbPEYdkSF0w:168062 | - | transport | 16
 
 ## 必要權限
 
-若您使用 Security 外掛程式，請確認您具備適當的權限：`cluster:monitor/tasks/list`。
+如果您使用 Security 外掛程式，請確認您具有適當的權限：`cluster:monitor/tasks/list`。

@@ -8,7 +8,6 @@ has_toc: false
 redirect_from:
   - /security/authentication-backends/
   - /security-plugin/configuration/concepts/
-canonical_url: https://docs.opensearch.org/latest/security/authentication-backends/authc-index/
 ---
 
 # 驗證後端

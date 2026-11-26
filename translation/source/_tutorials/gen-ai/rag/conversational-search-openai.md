@@ -4,7 +4,6 @@ title: Conversational search using OpenAI
 parent: RAG
 grand_parent: Generative AI
 nav_order: 170
-canonical_url: https://docs.opensearch.org/latest/tutorials/gen-ai/rag/conversational-search-openai/
 redirect_from:
   - /vector-search/tutorials/conversational-search/conversational-search-openai/
   - /tutorials/vector-search/rag/conversational-search/conversational-search-openai/
@@ -73,7 +72,7 @@ POST _plugins/_ml/connectors/_create
 ```
 {% include copy-curl.html %}
 
-For more information, see [this blueprint](https://github.com/opensearch-project/ml-commons/blob/2.x/docs/remote_inference_blueprints/open_ai_connector_chat_blueprint.md).
+For more information, see [this blueprint](https://github.com/opensearch-project/ml-commons/blob/main/docs/remote_inference_blueprints/open_ai_connector_chat_blueprint.md).
 
 Note the connector ID; you'll use it to register the model.
 

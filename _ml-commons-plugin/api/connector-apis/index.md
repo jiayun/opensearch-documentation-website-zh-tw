@@ -5,10 +5,9 @@ title: "連接器 API"
 parent: ML APIs
 has_children: true
 has_toc: false
-nav_order: 25
+nav_order: 30
 redirect_from:
   - /ml-commons-plugin/api/connector-apis/
-canonical_url: https://docs.opensearch.org/latest/ml-commons-plugin/api/connector-apis/index/
 ---
 
 # 連接器 API
@@ -21,4 +20,4 @@ OpenSearch 支援下列連接器 API：
 - [更新連接器]({{site.url}}{{site.baseurl}}/ml-commons-plugin/api/connector-apis/update-connector/)
 - [刪除連接器]({{site.url}}{{site.baseurl}}/ml-commons-plugin/api/connector-apis/delete-connector/)
 
-如需更多資訊，請參閱[連接器]({{site.url}}{{site.baseurl}}/ml-commons-plugin/remote-models/connectors/)。
+如需詳細資訊，請參閱[連接器]({{site.url}}{{site.baseurl}}/ml-commons-plugin/remote-models/connectors/)。

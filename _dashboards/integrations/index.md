@@ -8,7 +8,6 @@ redirect_from:
   - /integrations/
   - /integrations/index/
   - /dashboards/integrations/
-canonical_url: https://docs.opensearch.org/latest/dashboards/integrations/index/
 ---
 
 # OpenSearch Dashboards 整合

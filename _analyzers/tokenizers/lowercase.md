@@ -4,7 +4,6 @@ layout: default
 title: "小寫"
 parent: Tokenizers
 nav_order: 70
-canonical_url: https://docs.opensearch.org/latest/analyzers/tokenizers/lowercase/
 ---
 
 # 小寫斷詞器

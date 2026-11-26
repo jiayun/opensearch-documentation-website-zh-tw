@@ -4,7 +4,6 @@ title: Schedule reports with AWS Lambda
 nav_order: 30
 parent: Reporting using the CLI
 grand_parent: Reporting
-canonical_url: https://docs.opensearch.org/latest/dashboards/reporting/rep-cli-lambda/
 redirect_from:
   - /reporting/rep-cli-lambda/
   - /dashboards/reporting-cli/rep-cli-lambda/
@@ -23,7 +22,7 @@ The container image installs Google Chrome dependencies that are available only 
 To use the Reporting CLI with AWS Lambda, you need to do the following preliminary steps.
 
 - Get an AWS account. For instructions, see [Creating an AWS account](https://docs.aws.amazon.com/accounts/latest/reference/manage-acct-creating.html) in the AWS Account Management reference guide.
-- Set up an Amazon Elastic Container Registry (ECR). For instructions, see [Getting started with Amazon ECR using the AWS Management Console](https://docs.aws.amazon.com/AmazonECR/latest/userguide/getting-started-console.html).
+- Set up an Amazon Elastic Container Registry (Amazon ECR). For instructions, see [Getting started with Amazon ECR using the AWS Management Console](https://docs.aws.amazon.com/AmazonECR/latest/userguide/getting-started-console.html).
 
 ## Step 1: Create a container image with a Dockerfile
 

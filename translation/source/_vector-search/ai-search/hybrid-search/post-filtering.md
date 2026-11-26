@@ -5,7 +5,6 @@ parent: Hybrid search
 grand_parent: AI search
 has_children: false
 nav_order: 40
-canonical_url: https://docs.opensearch.org/latest/vector-search/ai-search/hybrid-search/post-filtering/
 ---
 
 # Hybrid search with post-filtering
@@ -15,6 +14,8 @@ canonical_url: https://docs.opensearch.org/latest/vector-search/ai-search/hybrid
 You can perform post-filtering on hybrid search results by providing the `post_filter` parameter in your query.
 
 The `post_filter` clause is applied after the search results have been retrieved. Post-filtering is useful for applying additional filters to the search results. Because the normalization processor runs on the filtered results, their scores are normalized again. For more information, see [How post-filtering affects search results and scoring](#how-post-filtering-affects-search-results-and-scoring).
+
+Post-filtering works the same way when the hybrid query runs in [fusion mode]({{site.url}}{{site.baseurl}}/vector-search/ai-search/hybrid-search/fusion-mode/): normalization runs over the post-filtered results.
 
 Post-filtering does not impact aggregation results.
 {: .note}

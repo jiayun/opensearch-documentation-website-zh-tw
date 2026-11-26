@@ -4,7 +4,6 @@ title: Turkish
 parent: Language analyzers
 grand_parent: Analyzers
 nav_order: 330
-canonical_url: https://docs.opensearch.org/latest/analyzers/language-analyzers/turkish/
 ---
 
 # Turkish analyzer

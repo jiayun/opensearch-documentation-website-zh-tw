@@ -4,7 +4,6 @@ layout: default
 title: Letter
 parent: Tokenizers
 nav_order: 60
-canonical_url: https://docs.opensearch.org/latest/analyzers/tokenizers/letter/
 ---
 
 # Letter 斷詞器

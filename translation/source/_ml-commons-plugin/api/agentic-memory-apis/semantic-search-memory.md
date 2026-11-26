@@ -4,7 +4,6 @@ title: Semantic search agentic memory
 parent: Agentic memory APIs
 grand_parent: ML APIs
 nav_order: 60
-canonical_url: https://docs.opensearch.org/latest/ml-commons-plugin/api/agentic-memory-apis/semantic-search-memory/
 ---
 
 # Semantic Search Agentic Memory API

@@ -1,138 +1,136 @@
 ---
 # Modified by the jiayun zh-TW fork: Taiwan Traditional Chinese translation and website adaptations.
 layout: default
-title: "Elasticsearch 6.8 → OpenSearch 3.5"
+title: "AWS 上的 Elasticsearch 6.8 → OpenSearch 3.5"
 nav_order: 1
 parent: Playbooks
 permalink: /migration-assistant/playbook-elasticsearch-6-8-to-opensearch-3/
 redirect_from:
   - /migration-assistant/playbook-elasticsearch-6-8-to-opensearch-3-Kubernetes/
-canonical_url: https://docs.opensearch.org/latest/migration-assistant/playbook-elasticsearch-6-8-to-opensearch-3/
-redirect_to: https://docs.opensearch.org/latest/migration-assistant/playbook-elasticsearch-6-8-to-opensearch-3/
 ---
 
-# 操作手冊：在 EKS 上從 Elasticsearch 6.8 遷移至 OpenSearch 3.5 (現有 VPC)
+# 操作手冊：在 EKS 上將 Elasticsearch 6.8 遷移至 OpenSearch 3.5（既有 VPC）
 
-本操作手冊將常見的 AWS 遷移模式轉化為一份具體的執行手冊：從執行於 Amazon Elastic Kubernetes Service (EKS) 上的自我管理 Elasticsearch 6.8 叢集，遷移至 Amazon OpenSearch Service 3.5，並將 Migration Assistant 部署到現有的虛擬私人雲端 (VPC) 中。
+此操作手冊將常見的 AWS 遷移模式轉成一份具體的執行手冊：從執行於 Amazon Elastic Kubernetes Service (EKS) 上的自我管理 Elasticsearch 6.8 叢集，遷移至 Amazon OpenSearch Service 3.5，並將 Migration Assistant 部署到既有的虛擬私有雲端 (VPC)。
 
-此模式適用於從具備自我管理外掛程式、自簽憑證及應用程式自有憑證的自我管理搜尋叢集，遷移至具備 VPC 隔離、以 AWS Identity and Access Management (IAM) 為基礎的存取控制，並降低持續維運負擔的受管目標環境。
+此模式適用於下列情況：從具有自我管理外掛程式、自我簽署憑證，以及應用程式自有認證資訊的自我管理搜尋叢集，遷移至具有 VPC 隔離、以 AWS Identity and Access Management (IAM) 為基礎的存取，以及較低持續維護需求的受管理目標。
 
-本操作手冊刻意設計為端對端流程，涵蓋來源準備、EKS 部署、工作流程組態、試驗遷移、完整遷移、驗證、切換及移除。
+此操作手冊刻意涵蓋端對端流程。內容包括來源準備、EKS 部署、工作流程組態、試驗遷移、完整遷移、驗證、切換與移除。
 
 ## 範例預留位置
 
-請將下列預留位置替換為您環境中的實際值。
+請將下列預留位置替換為您環境中的值。
 
 | 預留位置 | 意義 |
 |:------------|:--------|
 | `<ACCOUNT_ID>` | 託管遷移環境的 AWS 帳戶 ID |
 | `<REGION>` | AWS 區域，例如 `us-east-2` |
 | `<STAGE>` | 部署標籤，例如 `dev` 或 `prod` |
-| `<YOUR_VPC_ID>` | 部署 Migration Assistant 的現有 VPC |
-| `<SUBNET_1>,<SUBNET_2>` | 位於不同可用區的至少兩個子網路 |
-| `<SOURCE_ENDPOINT>` | Elasticsearch 端點或 Network Load Balancer 的 DNS 名稱 |
+| `<YOUR_VPC_ID>` | 部署 Migration Assistant 的既有 VPC |
+| `<SUBNET_1>,<SUBNET_2>` | 位於不同可用區域的至少兩個子網路 |
+| `<SOURCE_ENDPOINT>` | Elasticsearch 端點或 Network Load Balancer DNS 名稱 |
 | `<TARGET_DOMAIN_NAME>` | OpenSearch Service 網域名稱 |
 | `<TARGET_DOMAIN_ENDPOINT>` | OpenSearch Service 網域端點 |
 | `<PILOT_INDEX_NAME>` | 用於試驗執行的小型非關鍵索引 |
 
 ## 預估時間
 
-下表提供遷移各個階段的預估持續時間。
+下表提供遷移各階段的預估時間。
 
-| 階段 | 一般持續時間 |
+| 階段 | 一般所需時間 |
 |:------|:-----------------|
-| 來源準備 (外掛程式、S3 存取、快照儲存庫) | 15 至 25 分鐘 |
-| 在 EKS 上部署 Migration Assistant | 15 至 25 分鐘 |
-| 建立組態並測試連線能力 | 5 至 10 分鐘 |
-| 試驗遷移 | 15 至 20 分鐘 |
-| 僅回填的完整遷移 | 取決於資料量與目標匯入容量 |
-| 零停機的完整遷移 | 回填持續時間加上重播追趕時間 |
+| 來源準備（安裝 `repository-s3` 外掛程式、設定 S3 存取、註冊快照儲存庫） | 15--25 分鐘 |
+| 在 EKS 上部署 Migration Assistant | 15--25 分鐘 |
+| 建立工作流程組態並測試連線 | 5--10 分鐘 |
+| 執行試驗遷移 | 15--20 分鐘 |
+| 執行僅回填的完整遷移 | 取決於資料大小與目標匯入容量 |
+| 執行完整的零停機遷移 | 回填時間加上重播同步時間 |
 
-對於零停機遷移，重播持續時間取決於回填期間累積的流量量，以及為 Replayer 設定的 `speedupFactor`。一般起始值為 `1.5` 至 `2.0`。請監控目標叢集，確認其能夠承受重播速率。
+對於零停機遷移，重播時間取決於回填期間累積的流量，以及在 Replayer 中設定的 `speedupFactor`。請從 1.5--2.0 的 `speedupFactor` 開始。請監視目標叢集，確認它能承受重播速率。
 
 ## 開始之前
 
-除了[一般操作手冊先決條件]({{site.url}}{{site.baseurl}}/migration-assistant/playbooks/)之外，請在開始遷移前確認下列事項。如果您的環境有所不同，請據此調整網路與身分組態。
+除了[一般操作手冊先決條件]({{site.url}}{{site.baseurl}}/migration-assistant/playbooks/)之外，請在開始遷移前確認下列事項。如果您的環境不同，請據此調整網路與身分組態。
 
 ### 來源叢集需求
 
 您的來源叢集必須符合下列所有需求：
 
-- 可從 Migration Assistant 執行所在的 VPC 存取。
+- 可從執行 Migration Assistant 的 VPC 連線到此叢集。
+- 此叢集可將快照寫入 Amazon S3。
+- 此叢集包含 `repository-s3` 外掛程式。
 - 您知道來源端點。
 - 您知道來源驗證方法。
-- 可將快照寫入 Amazon S3。
-- 已包含 `repository-s3` 外掛程式。
 
-如果來源使用自簽憑證，請規劃在工作流程組態中設定 `allowInsecure: true`。
+如果來源使用自我簽署憑證，請規劃在工作流程組態中設定 `allowInsecure: true`。
 
 ### 目標叢集需求
 
 您的 Amazon OpenSearch Service 3.5 網域必須符合下列所有需求：
 
-- 已經存在。
-- 可從同一個 VPC 存取，或可從該 VPC 路由連線。
+- 網域已存在。
+- 可從遷移 VPC 連線到此網域，或可從該 VPC 路由到此網域。
+- 如果已啟用精細存取控制，Migration Assistant IAM 角色已對應至授予足夠權限的安全性角色。
 - 您知道網域端點。
-- 如果已啟用細微存取控制，Migration Assistant IAM 角色已對應具備足夠的權限。
 
-### 基礎架構需求
+### 基礎設施需求
 
-需要下列基礎架構：
+需要下列基礎設施：
 
-- 現有的 VPC ID。
-- 位於不同可用區的至少兩個子網路。
+- 既有的 VPC ID。
+- 位於不同可用區域的至少兩個子網路。
 - AWS CLI v2 與 `kubectl`，或 AWS CloudShell。
-- 部署 EKS、AWS CloudFormation、IAM、S3 及 OpenSearch 資源的權限。
+- 部署 EKS、AWS CloudFormation、IAM、S3 與 OpenSearch 資源的權限。
 
-## 步驟 1：選擇遷移方式
+## 步驟 1：選擇遷移類型
 
-在設定工作流程之前，請選擇下列其中一種遷移方式。
+在設定工作流程之前，請選取下列其中一種遷移類型。
 
-### 選項 A：計畫性停機
+### 選項 A：計劃性停機
 
-若採用計畫性停機遷移，請遵循下列步驟：
+對於計劃性停機遷移，請遵循下列步驟：
 
-1. 暫停對 Elasticsearch 的寫入。
+1. 暫停寫入 Elasticsearch。
 2. 建立快照。
 3. 遷移中繼資料。
 4. 回填文件。
 5. 驗證目標。
 6. 將用戶端指向 OpenSearch。
 
-如果您不確定該選擇哪種方式，請使用計畫性停機，因為它涉及的元件較少且風險較低。
+如果不確定要選取哪種方法，請使用計劃性停機，因為它涉及的元件較少且風險較低。
 {: .note }
 
 ### 選項 B：零停機
 
-若採用零停機遷移，請遵循下列步驟：
+對於零停機遷移，請遵循下列步驟：
 
-1. 啟動擷取。
-2. 將用戶端路由至 capture proxy。
+1. 開始擷取。
+2. 將用戶端路由至擷取代理伺服器。
 3. 建立快照。
 4. 遷移中繼資料。
 5. 回填文件。
-6. 重播擷取的流量，直到目標追趕上為止。
+6. 重播已擷取的流量，直到目標追上進度。
 7. 驗證目標。
 8. 將用戶端切換至 OpenSearch。
 
-如果您的應用程式依賴自動產生的文件 ID，請在選擇零停機方式之前徹底測試 Capture 與 Replay。自動產生的 ID 在重播期間不會保留。
+如果您的應用程式依賴自動產生的文件 ID，請在選取零停機方法之前徹底測試 Capture and Replay。重播期間不會保留自動產生的 ID。
 
 ## 步驟 2：準備來源叢集
 
-準備來源叢集，包括安裝 `repository-s3` 外掛程式及註冊快照儲存庫。
+請安裝 `repository-s3` 外掛程式並註冊快照儲存庫，以準備來源叢集。
 
 ### 安裝 repository-s3 外掛程式
 
-Migration Assistant 使用快照進行回填，因此來源必須支援 S3 快照。有關 `repository-s3` 外掛程式的一般資訊，請參閱[快照與還原]({{site.url}}{{site.baseurl}}/tuning-your-cluster/availability-and-recovery/snapshots/snapshot-restore/#amazon-s3)。
+Migration Assistant 使用快照進行回填，因此來源必須支援 S3 快照。如需 `repository-s3` 外掛程式的一般資訊，請參閱[快照與還原]({{site.url}}{{site.baseurl}}/tuning-your-cluster/availability-and-recovery/snapshots/snapshot-restore/#amazon-s3)。
 
-驗證目前的外掛程式狀態：
+請驗證目前的外掛程式狀態：
 
 ```bash
 curl -sk -u <SOURCE_USERNAME>:<SOURCE_PASSWORD> https://<SOURCE_ENDPOINT>:9200/_cat/plugins?v
 ```
 {% include copy.html %}
 
-如果缺少 `repository-s3`，且您的來源執行於 Kubernetes 中，常見的做法是使用 init container 進行安裝，使其在 pod 重新啟動後仍持續存在：
+如果缺少 `repository-s3`，且您的來源在 Kubernetes 中執行，常見做法是使用 init container 安裝，使其在 Pod 重新啟動後仍然存在：
 
 ```bash
 kubectl patch statefulset elasticsearch-master -n elasticsearch --type=strategic -p '{
@@ -165,23 +163,23 @@ kubectl patch statefulset elasticsearch-master -n elasticsearch --type=strategic
 ```
 {% include copy.html %}
 
-然後等待部署完成：
+接著等待推出完成：
 
 ```bash
 kubectl rollout status statefulset/elasticsearch-master -n elasticsearch --timeout=300s
 ```
 {% include copy.html %}
 
-驗證外掛程式已載入：
+請驗證外掛程式已載入：
 
 ```bash
 curl -sk -u <SOURCE_USERNAME>:<SOURCE_PASSWORD> https://<SOURCE_ENDPOINT>:9200/_cat/plugins?v
 ```
 {% include copy.html %}
 
-### 授予來源叢集 S3 存取權限
+### 授予來源叢集 S3 存取權
 
-來源叢集需要 AWS 憑證才能寫入快照。
+來源叢集需要 AWS 認證資訊才能寫入快照。
 
 對於 EKS 中的自我管理 Elasticsearch 叢集，請執行下列步驟來設定 S3 存取：
 
@@ -209,7 +207,7 @@ curl -sk -u <SOURCE_USERNAME>:<SOURCE_PASSWORD> https://<SOURCE_ENDPOINT>:9200/_
    ```
    {% include copy.html %}
 
-1. 建立暫時性輔助 pod：
+1. 建立暫時的輔助 Pod：
 
    ```bash
    kubectl apply -f - <<'EOF'
@@ -231,7 +229,7 @@ curl -sk -u <SOURCE_USERNAME>:<SOURCE_PASSWORD> https://<SOURCE_ENDPOINT>:9200/_
    ```
    {% include copy.html %}
 
-1. 擷取暫時性憑證：
+1. 擷取暫時認證資訊：
 
    ```bash
    ACCESS_KEY=$(kubectl exec creds-helper -n elasticsearch -- \
@@ -245,7 +243,7 @@ curl -sk -u <SOURCE_USERNAME>:<SOURCE_PASSWORD> https://<SOURCE_ENDPOINT>:9200/_
    ```
    {% include copy.html %}
 
-1. 將憑證載入每個 pod 上的 Elasticsearch keystore：
+1. 將認證資訊載入每個 Pod 上的 Elasticsearch keystore：
 
    ```bash
    for pod in elasticsearch-master-0 elasticsearch-master-1 elasticsearch-master-2; do
@@ -267,19 +265,19 @@ curl -sk -u <SOURCE_USERNAME>:<SOURCE_PASSWORD> https://<SOURCE_ENDPOINT>:9200/_
    ```
    {% include copy.html %}
 
-1. 移除輔助 pod：
+1. 移除輔助 Pod：
 
    ```bash
    kubectl delete pod creds-helper -n elasticsearch --force
    ```
    {% include copy.html %}
 
-對於正式環境的永久設定，建議為來源叢集採用持久性身分識別方式，而非暫時性憑證注入。
+對於永久的生產環境設定，請對來源叢集使用持久的身分方法，而不要暫時注入認證資訊。
 {: .note }
 
 ### 註冊快照儲存庫
 
-在來源叢集上註冊一個儲存庫，並為此次遷移使用專用的 `base_path`：
+在來源叢集中為此遷移註冊一個使用專用 `base_path` 的儲存庫：
 
 ```bash
 curl -sk -X PUT -u <SOURCE_USERNAME>:<SOURCE_PASSWORD> \
@@ -304,10 +302,10 @@ curl -sk -X POST -u <SOURCE_USERNAME>:<SOURCE_PASSWORD> \
 ```
 {% include copy.html %}
 
-雖然此工作流程支援外部管理的快照，但對於正式環境遷移，建議的做法是讓 Migration Assistant 建立快照。這可確保快照建立、中繼資料遷移與回填保持在單一可重複的工作流程中，並具有一致的核准、驗證與復原步驟。外部管理的快照適合用於測試遷移、疑難排解或復原情境。
+雖然此工作流程支援外部管理的快照，我們仍建議讓 Migration Assistant 建立快照。這可確保快照建立、中繼資料遷移與回填都留在單一可重複的工作流程中，並具有一致的核准、驗證與復原步驟。外部管理的快照適用於測試遷移、疑難排解或復原情境。
 {: .note }
 
-## 步驟 3：蒐集您的 VPC 資訊
+## 步驟 3：收集您的 VPC 資訊
 
 尋找您的 VPC：
 
@@ -319,7 +317,7 @@ aws ec2 describe-vpcs \
 ```
 {% include copy.html %}
 
-若要尋找 VPC 中的子網路，請執行以下命令：
+若要尋找 VPC 中的子網路，請執行下列命令：
 
 ```bash
 aws ec2 describe-subnets \
@@ -330,11 +328,11 @@ aws ec2 describe-subnets \
 ```
 {% include copy.html %}
 
-請選擇位於不同可用區域中的至少兩個子網路。
+請在不同的可用區域中選擇至少兩個子網路。
 
 ## 步驟 4：在 EKS 上部署 Migration Assistant
 
-下載 bootstrap 指令碼：
+下載啟動指令碼：
 
 ```bash
 curl -sL -o aws-bootstrap.sh \
@@ -357,9 +355,9 @@ curl -sL -o aws-bootstrap.sh \
 {% include copy.html %}
 
 <details markdown="block">
-<summary><strong>適用於隔離的子網路</strong></summary>
+<summary><strong>針對隔離的子網路</strong></summary>
 
-如果子網路沒有直接的網際網路對外連線，請新增 VPC 端點旗標：
+如果子網路沒有直接的網際網路輸出，請新增 VPC 端點旗標：
 
 ```bash
 ./aws-bootstrap.sh \
@@ -383,9 +381,9 @@ kubectl get pods -n ma
 ```
 {% include copy.html %}
 
-所有核心 pod 都應處於執行中狀態。
+所有核心 Pod 都應處於執行中狀態。
 
-## 步驟 5：確認輸出並對應目標存取權
+## 步驟 5：確認輸出並對應目標存取
 
 讀取 CloudFormation 輸出：
 
@@ -398,14 +396,14 @@ aws cloudformation describe-stacks \
 ```
 {% include copy.html %}
 
-輸出包含以下值：
+輸出包含下列值：
 
 - EKS 叢集名稱
 - 快照角色 ARN
 - 遷移 IAM 角色資訊
 - EKS 叢集安全群組
 
-如果您的目標網域使用細微存取控制，請將 Migration Assistant IAM 角色對應到具有足夠權限的角色。其中一種做法是將其設定為 `MasterUserARN`：
+如果您的目標網域使用精細存取控制，請將 Migration Assistant IAM 角色對應到授予足夠權限的安全性角色。其中一個選項是將其設為 `MasterUserARN`：
 
 ```bash
 aws opensearch update-domain-config \
@@ -420,7 +418,7 @@ aws opensearch update-domain-config \
 ```
 {% include copy.html %}
 
-請等待網域處理回傳 `false` 後再繼續。若要驗證狀態，請執行以下命令：
+請等到網域處理傳回 `false` 後再繼續。若要驗證狀態，請執行下列命令：
 
 ```bash
 aws opensearch describe-domain \
@@ -430,7 +428,7 @@ aws opensearch describe-domain \
 ```
 {% include copy.html %}
 
-若要保留現有的 `MasterUserARN` 組態，請將該角色對應到適當的後端角色，而不是取代它。
+若要保留現有的 `MasterUserARN` 組態，請將角色對應到適當的後端角色，而不要取代該組態。
 {: .warning }
 
 ## 步驟 6：允許網路存取
@@ -446,7 +444,7 @@ aws eks describe-cluster \
 ```
 {% include copy.html %}
 
-然後新增輸入規則，讓 Migration Assistant 可以連線來源與目標叢集：
+接著新增傳入規則，讓 Migration Assistant 可以連線到來源與目標叢集：
 
 ```bash
 aws ec2 authorize-security-group-ingress \
@@ -465,9 +463,9 @@ aws ec2 authorize-security-group-ingress \
 ```
 {% include copy.html %}
 
-如果來源與目標叢集位於不同的 VPC 中，請確認路由與安全性政策允許跨 VPC 通訊。
+如果來源與目標叢集位於不同的 VPC，請確認路由與安全性政策允許跨 VPC 通訊。
 
-## 步驟 7：連線至 Migration Console 並建立 Kubernetes Secret
+## 步驟 7：連線到 Migration Console 並建立 secret
 
 開啟 Migration Console：
 
@@ -483,7 +481,7 @@ console --version
 ```
 {% include copy.html %}
 
-如果來源使用基本驗證，請建立 Kubernetes Secret：
+如果來源使用基本驗證，請建立 Kubernetes secret：
 
 ```bash
 kubectl create secret generic source-credentials \
@@ -493,11 +491,11 @@ kubectl create secret generic source-credentials \
 ```
 {% include copy.html %}
 
-對於使用 AWS Signature Version 4 的 OpenSearch Service 目標，您不需要目標憑證的 Secret。Migration Assistant 的 pod 會使用 AWS 身分。
+對於使用 AWS Signature Version 4 的 OpenSearch Service 目標，您不需要目標認證資訊 secret。Migration Assistant Pod 會使用 AWS 身分。
 
-## 步驟 8：建置試驗工作流程組態
+## 步驟 8：建立試驗工作流程組態
 
-從目前的 schema 範例開始：
+從目前的結構描述範例開始：
 
 ```bash
 workflow configure sample --load
@@ -505,9 +503,9 @@ workflow configure edit
 ```
 {% include copy.html %}
 
-如需所有可用欄位、其類型、預設值與描述的互動式參考，請參閱 [Migration Assistant Schema Viewer](https://opensearch-project.github.io/opensearch-migrations/)。
+如需所有可用欄位、其類型、預設值與說明的互動式參考，請參閱 [Migration Assistant 結構描述檢視器](https://opensearch-project.github.io/opensearch-migrations/)。
 
-使用類似以下的試驗組態：
+請使用類似下列的試驗組態：
 
 ```json
 {
@@ -577,13 +575,13 @@ workflow configure edit
 ```
 {% include copy.html %}
 
-此範例中值得注意的組態細節如下：
+以下是此範例中值得注意的組態細節：
 
-- 來源使用 HTTPS 與 `allowInsecure: true`，因為 EKS 上的自我管理 Elasticsearch 通常使用自簽憑證。
+- 來源使用 HTTPS 搭配 `allowInsecure: true`，因為 EKS 上自行管理的 Elasticsearch 經常使用自簽憑證。
 - 來源版本為 `ES 6.8`。
 - 目標使用 AWS Signature Version 4，服務為 `es`。
-- 將 `multiTypeBehavior` 設定為 `UNION` 是 Elasticsearch 6.8 來源的實用起點。
-- 試驗會將快照建立、中繼資料遷移與回填限制在一個小型索引。
+- 將 `multiTypeBehavior` 設為 `UNION` 是 Elasticsearch 6.8 來源的實用起點。
+- 試驗會將快照建立、中繼資料遷移與回填限制為一個小型索引。
 
 ## 步驟 9：測試連線
 
@@ -596,9 +594,9 @@ console clusters curl target /
 ```
 {% include copy.html %}
 
-來源與目標叢集都應成功連線。如果目標叢集回傳 `403`，表示目標 IAM 對應尚未完成。
+來源與目標叢集都應成功連線。如果目標叢集傳回 `403` 錯誤，表示目標 IAM 對應尚未完成。
 
-## 步驟 10：執行試驗遷移
+## 步驟 10：執行試行遷移
 
 提交工作流程：
 
@@ -608,7 +606,7 @@ workflow manage
 ```
 {% include copy.html %}
 
-使用 `workflow manage` 作為主要介面。如果出現核准項目，請驗證並核准輸出，或直接使用 CLI：
+以 `workflow manage` 作為主要介面。如果出現核准項目，請驗證並核准輸出。您也可以直接使用 CLI：
 
 ```bash
 workflow approve step "*.evaluateMetadata"
@@ -616,29 +614,29 @@ workflow approve step "*.migrateMetadata"
 ```
 {% include copy.html %}
 
-試驗完成後，請驗證目標叢集：
+試行完成後，請驗證目標叢集：
 
 ```bash
 console clusters curl target /_cat/indices?v
 console clusters curl target /<PILOT_INDEX_NAME>/_mapping
 console clusters curl target /<PILOT_INDEX_NAME>/_count
-console clusters curl target /<PILOT_INDEX_NAME>/_search?size=5&pretty
+console clusters curl target "/<PILOT_INDEX_NAME>/_search?size=5&pretty"
 ```
 {% include copy.html %}
 
-在試驗結果看起來沒有問題之前，請勿開始完整遷移。
+在試行成功且沒有錯誤之前，請勿開始完整遷移。
 {: .note }
 
 ## 步驟 11：執行完整遷移
 
-若要將遷移擴展到所有索引，請編輯工作流程組態：
+若要將遷移擴及所有索引，請編輯工作流程組態：
 
 ```bash
 workflow configure edit
 ```
 {% include copy.html %}
 
-若要進行僅回填的整叢集遷移，請依照下列方式更新組態：
+若為全叢集僅回填遷移，請如下更新組態：
 
 ```json
 "config": {
@@ -666,25 +664,25 @@ workflow configure edit
 ```
 {% include copy.html %}
 
-中繼資料或 RFS 的 `indexAllowlist` 為空時，表示選取快照中所有符合條件的索引。
+空白的中繼資料或 RFS `indexAllowlist` 會指定快照中所有符合條件的索引。
 
-下列章節說明各種遷移方式的步驟。請依照您在步驟 1 中選擇的方式，閱讀對應的章節。
+以下各節說明每種遷移方法的步驟。請遵循與您在步驟 1 所選類型相對應的章節。
 
-### 計劃性停機路徑
+### 計畫性停機路徑
 
-若採用計劃性停機遷移，請依照下列步驟：
+若為計畫性停機遷移，請遵循下列步驟：
 
 1. 停止寫入 Elasticsearch。
 2. 提交工作流程。
-3. 視需要監視並核准關卡。
+3. 視需要監視並核准閘門。
 4. 驗證目標。
-5. 重建 Migration Assistant 未自動搬移的項目，例如安全性組態、ISM 或 ILM、儀表板、管線，以及叢集調校。
+5. 重新建立 Migration Assistant 不會自動遷移的任何元件，例如安全性組態、ISM 或 ILM、儀表板、管線，以及叢集調校。
 6. 將用戶端指向目標。
 7. 恢復寫入。
 
 ### 零停機路徑
 
-若採用零停機遷移，請在工作流程組態中加入流量區段。此區段會設定 capture proxy 與 Replayer：
+若為零停機遷移，請在工作流程組態中新增流量區段。此區段會設定擷取代理伺服器 (capture proxy) 與 Replayer：
 
 ```json
 "traffic": {
@@ -718,26 +716,26 @@ workflow configure edit
 ```
 {% include copy.html %}
 
-若要在 VPC 外公開 proxy，請在提交前於工作流程組態中將 `internetFacing` 設為 `true`。提交後請勿修改 Kubernetes Service 資源。
+若要將代理伺服器公開到 VPC 之外，請在提交前於工作流程組態中將 `internetFacing` 設為 `true`。提交後請勿修改 Kubernetes Service 資源。
 
-然後依照下列步驟：
+接著請遵循下列步驟：
 
 1. 提交工作流程。
-2. 等待 capture proxy Kubernetes Service 變為可用。
-3. 在快照與回填時段開始前，將用戶端路由至 proxy。
-4. 等待快照、中繼資料遷移與回填完成。
-5. 等待重播追上最新流量。
+2. 等候擷取代理伺服器的 Kubernetes Service 變為可用。
+3. 在快照與回填時段開始之前，將用戶端路由至代理伺服器。
+4. 讓快照、中繼資料遷移與回填完成。
+5. 等候 Traffic Replayer 將目標與目前的來源狀態同步。
 6. 驗證目標。
-7. 將用戶端從 proxy 切換到目標端點。
+7. 將用戶端從代理伺服器切換至目標端點。
 
-尋找 proxy 端點：
+尋找代理伺服器端點：
 
 ```bash
 kubectl get svc -n ma
 ```
 {% include copy.html %}
 
-重播所需時間取決於回填期間累積的流量，以及設定的 `speedupFactor`。
+重播持續時間取決於回填期間累積的流量，以及所設定的 `speedupFactor`。
 
 ## 步驟 12：驗證並切換流量
 
@@ -747,7 +745,7 @@ kubectl get svc -n ma
 - 目標索引清單。
 - 文件數量。
 - 具代表性的搜尋結果。
-- 已遷移多類型資料的對應行為。
+- 在 Elasticsearch 6.x 中具有多種文件類型的索引，其對應是否正確（OpenSearch 不支援每個索引有多種類型）。
 
 若要驗證，請執行下列命令：
 
@@ -760,36 +758,36 @@ console clusters curl target /_cluster/health
 {% include copy.html %}
 
 <details markdown="block">
-<summary><strong>選用：EKS 上的進階驗證</strong></summary>
+<summary><strong>選用：在 EKS 上進行進階驗證</strong></summary>
 
-在 EKS 上，您可以在 Amazon CloudWatch 中檢視額外的重播與比較遙測資料。請檢查下列項目：
+在 EKS 上，您可以在 Amazon CloudWatch 中檢視其他重播與比較遙測資料。請檢查下列項目：
 
-- 重播心跳記錄檔，以確認重播持續進行。
-- `tupleComparison` 指標，用於比較來源與目標的回應行為。
-- 目標端的錯誤，以找出寫入不一致的情況。
+- 若要確認重播正在進行，請檢查重播活動訊號記錄檔。
+- 若要比較來源與目標回應，請檢視 `tupleComparison` 指標。
+- 若要識別寫入不符，請檢查目標端錯誤。
 
-此驗證對零停機遷移尤其重要，因為這類遷移需要比僅比較文件數量更徹底的驗證。
+對於需要比僅比較文件數量更徹底驗證的零停機遷移，此驗證特別重要。
 
 </details>
 
-驗證確認目標正確後，請將用戶端重新導向至 OpenSearch Service 網域端點。
+確認目標包含預期的文件並傳回正確的查詢結果後，請將用戶端重新導向至 Amazon OpenSearch Service 網域端點。
 
 ## 步驟 13：保留來源作為備援
 
-切換流量後請勿立即移除來源叢集。在確認下列事項之前，請保留來源可用：
+切換流量後，請勿立即移除來源叢集。請保留來源可用，直到您確認下列事項：
 
-- 生產流量在目標上運作穩定。
-- 應用程式錯誤率在預期範圍內。
-- 儀表板與維運工具正常運作。
-- 所有用戶端都已重新導向，不再使用 capture proxy。
+- 正式環境流量在目標叢集上穩定。
+- 應用程式錯誤率位於預期範圍內。
+- 儀表板與營運工具運作正常。
+- 所有用戶端都已從擷取代理伺服器重新導向離開。
 
-建議保留 24 至 72 小時的回復時限。
+建議設定 24--72 小時的回復時段。
 
-## 步驟 14：移除遷移基礎架構
+## 步驟 14：移除遷移基礎設施
 
-只有在回復時限過後才能移除基礎架構。
+只有在回復時段結束後，才能移除基礎設施。
 
-移除 Helm release 與命名空間：
+移除 Helm 發行版本與命名空間：
 
 ```bash
 helm uninstall -n ma ma
@@ -806,9 +804,9 @@ aws cloudformation wait stack-delete-complete --region <REGION> --stack-name MA
 ```
 {% include copy.html %}
 
-這會移除 Migration Assistant 的 EKS 環境。它不會自動移除您的來源叢集、目標網域或快照資料。
+這會移除 Migration Assistant EKS 環境。它不會自動移除您的來源叢集、目標網域或快照資料。
 
-如果不再需要快照儲存桶，請執行下列命令將其刪除：
+如果您不再需要快照儲存貯體，請執行下列命令將其刪除：
 
 ```bash
 aws s3 rb s3://migrations-default-<ACCOUNT_ID>-<STAGE>-<REGION> --force
@@ -817,35 +815,35 @@ aws s3 rb s3://migrations-default-<ACCOUNT_ID>-<STAGE>-<REGION> --force
 
 ## 疑難排解
 
-以下是常見問題及其解決方法。
+以下是常見問題及其解決方式。
 
-### CloudFormation 期間啟動程序失敗
+### Bootstrap 在 CloudFormation 期間失敗
 
-若要確認 CloudFormation 堆疊狀態，請執行下列命令：
+若要驗證 CloudFormation 堆疊狀態，請執行下列命令：
 
 ```bash
 aws cloudformation describe-stacks --region <REGION> --stack-name MA --query "Stacks[0].StackStatus"
 ```
 {% include copy.html %}
 
-如果堆疊狀態為 `ROLLBACK_COMPLETE` 或 `CREATE_FAILED`，請刪除堆疊並重新執行啟動程序指令碼。
+如果堆疊狀態為 `ROLLBACK_COMPLETE` 或 `CREATE_FAILED`，請刪除堆疊並重新執行 bootstrap 指令碼。
 
-### CloudFormation 之後、Helm 部署之前啟動程序失敗
+### Bootstrap 在 CloudFormation 之後、Helm 部署之前失敗
 
-重新執行啟動程序指令碼：
+重新執行 bootstrap 指令碼：
 
 ```bash
 ./aws-bootstrap.sh --skip-cfn-deploy --stage <STAGE> --region <REGION>
 ```
 {% include copy.html %}
 
-### 目標回傳 403
+### 目標傳回 403 錯誤
 
-Migration Assistant 的 IAM 角色在目標網域上沒有足夠的權限。請在目標叢集的安全性組態中，將該角色對應至適當的後端角色。
+Migration Assistant 的 IAM 角色對目標網域的權限不足。請在目標叢集的安全性組態中，將該角色對應到適當的後端角色。
 
-### 快照建立失敗，出現 ExpiredToken
+### 建立快照時因 ExpiredToken 而失敗
 
-來源叢集上的暫時 S3 憑證已過期。更新憑證並重新載入安全設定：
+來源叢集上的暫時 S3 認證資訊已過期。請重新整理認證資訊，並重新載入安全設定：
 
 ```bash
 curl -sk -X POST -u <SOURCE_USERNAME>:<SOURCE_PASSWORD> \
@@ -853,16 +851,16 @@ curl -sk -X POST -u <SOURCE_USERNAME>:<SOURCE_PASSWORD> \
 ```
 {% include copy.html %}
 
-### 從主控台執行試行作業成功，但工作流程失敗
+### 試行從主控台成功，但工作流程失敗
 
-此問題表示主控台 Pod 與工作流程執行器 Pod 的存取權限有所差異。在 EKS 上，請確認工作流程執行器的服務帳戶具備必要的 AWS 身分與網路存取權限。
+此問題表示主控台 pod 的存取權與工作流程執行器 pod 的存取權不同。在 EKS 上，請確認工作流程執行器的服務帳戶具備必要的 AWS 身分與網路存取權。
 
 ## 相關文件
 
 如需詳細資訊，請參閱下列資源：
 
-- [選擇您的部署方式]({{site.url}}{{site.baseurl}}/migration-assistant/migration-phases/deploy/)
+- [選擇您的部署]({{site.url}}{{site.baseurl}}/migration-assistant/migration-phases/deploy/)
 - [使用 Workflow CLI]({{site.url}}{{site.baseurl}}/migration-assistant/workflow-cli/getting-started/)
 - [疑難排解]({{site.url}}{{site.baseurl}}/migration-assistant/troubleshooting/)
 - [遷移中繼資料]({{site.url}}{{site.baseurl}}/migration-assistant/migration-phases/migrate-metadata/)
-- [Migration Assistant 結構描述檢視器](https://opensearch-project.github.io/opensearch-migrations/)
+- [Migration Assistant Schema Viewer](https://opensearch-project.github.io/opensearch-migrations/)

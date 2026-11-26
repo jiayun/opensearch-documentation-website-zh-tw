@@ -6,7 +6,6 @@ parent: Bucket aggregations
 nav_order: 50
 redirect_from:
   - /query-dsl/aggregations/bucket/filter/
-canonical_url: https://docs.opensearch.org/latest/aggregations/bucket/filter/
 ---
 
 # Filter 彙總

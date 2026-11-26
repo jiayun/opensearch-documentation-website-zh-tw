@@ -4,7 +4,6 @@ title: Greek
 parent: Language analyzers
 grand_parent: Analyzers
 nav_order: 180
-canonical_url: https://docs.opensearch.org/latest/analyzers/language-analyzers/greek/
 ---
 
 # Greek analyzer

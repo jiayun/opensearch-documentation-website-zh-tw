@@ -3,7 +3,6 @@ layout: default
 title: Creating detectors
 parent: Setting up Security Analytics
 nav_order: 15
-canonical_url: https://docs.opensearch.org/latest/security-analytics/sec-analytics-config/detectors-config/
 ---
 
 # Creating detectors

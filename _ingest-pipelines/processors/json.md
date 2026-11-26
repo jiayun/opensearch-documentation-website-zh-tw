@@ -4,7 +4,6 @@ layout: default
 title: JSON
 parent: Ingest processors
 nav_order: 170
-canonical_url: https://docs.opensearch.org/latest/ingest-pipelines/processors/json/
 ---
 
 # JSON 處理器

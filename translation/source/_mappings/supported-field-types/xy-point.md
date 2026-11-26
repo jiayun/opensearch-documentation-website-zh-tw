@@ -5,7 +5,6 @@ nav_order: 58
 has_children: false
 parent: Cartesian field types
 grand_parent: Supported field types
-canonical_url: https://docs.opensearch.org/latest/mappings/supported-field-types/xy-point/
 redirect_from:
   - /field-types/supported-field-types/xy-point/
   - /opensearch/supported-field-types/xy-point/

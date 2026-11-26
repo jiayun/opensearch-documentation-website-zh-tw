@@ -3,7 +3,6 @@ layout: default
 title: Extended stats
 parent: Metric aggregations
 nav_order: 30
-canonical_url: https://docs.opensearch.org/latest/aggregations/metric/extended-stats/
 redirect_from:
   - /query-dsl/aggregations/metric/extended-stats/
 ---

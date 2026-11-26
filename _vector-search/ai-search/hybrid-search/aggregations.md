@@ -6,18 +6,19 @@ parent: Hybrid search
 grand_parent: AI search
 has_children: false
 nav_order: 50
-canonical_url: https://docs.opensearch.org/latest/vector-search/ai-search/hybrid-search/aggregations/
 ---
 
 # 結合混合搜尋與彙總
-**於 2.13 版推出**
+**自 2.13 版導入**
 {: .label .label-purple }
 
-您可以將混合查詢子句與 OpenSearch 支援的任何彙總結合，以強化搜尋結果。彙總可讓您將 OpenSearch 當作分析引擎使用。如需彙總的詳細資訊，請參閱[彙總]({{site.url}}{{site.baseurl}}/aggregations/)。
+您可以將混合查詢子句與 OpenSearch 支援的任何彙總結合，以強化搜尋結果。彙總可讓您將 OpenSearch 用作分析引擎。如需彙總的詳細資訊，請參閱 [彙總]({{site.url}}{{site.baseurl}}/aggregations/)。
 
-大多數彙總都是在混合查詢所傳回的文件子集上執行。唯一會對所有文件執行的彙總是 [`global`]({{site.url}}{{site.baseurl}}/aggregations/bucket/global/) 彙總。
+大多數彙總是在混合查詢傳回的文件子集上執行。唯一會對所有文件運作的彙總是 [`global`]({{site.url}}{{site.baseurl}}/aggregations/bucket/global/) 彙總。
 
-若要在混合查詢中使用彙總，請先建立索引。彙總通常用於特殊類型的欄位，例如 `keyword` 或 `integer`。下列範例會建立包含數個這類欄位的索引：
+當混合查詢以 [融合模式]({{site.url}}{{site.baseurl}}/vector-search/ai-search/hybrid-search/fusion-mode/) 執行時，也支援彙總。在該模式下，彙總需要額外處理。如需詳細資訊，請參閱 [效能考量]({{site.url}}{{site.baseurl}}/vector-search/ai-search/hybrid-search/fusion-mode/#performance-considerations)。
+
+若要搭配混合查詢使用彙總，請先建立索引。彙總通常用於特殊類型的欄位，例如 `keyword` 或 `integer`。下列範例會建立包含數個此類欄位的索引：
 
 ```json
 PUT /my-nlp-index
@@ -65,7 +66,7 @@ POST /_bulk
 ```
 {% include copy-curl.html %}
 
-下列搜尋會使用名為 `nlp-search-pipeline` 的搜尋管線，其中包含採用 `min_max` 正規化技術與 `arithmetic_mean` 組合技術的 `normalization-processor`。如需詳細資訊，請參閱[設定搜尋管線]({{site.url}}{{site.baseurl}}/vector-search/ai-search/hybrid-search/#step-3-configure-a-search-pipeline)。
+下列搜尋使用名為 `nlp-search-pipeline` 的搜尋管線，其中包含一個 `normalization-processor`，並採用 `min_max` 正規化技術與 `arithmetic_mean` 組合技術。如需詳細資訊，請參閱 [設定搜尋管線]({{site.url}}{{site.baseurl}}/vector-search/ai-search/hybrid-search/#step-3-configure-a-search-pipeline)。
 
 現在您可以將混合查詢子句與 `sum` 彙總及 `terms` 彙總結合：
 
@@ -116,7 +117,7 @@ GET /my-nlp-index/_search?search_pipeline=nlp-search-pipeline
 ```
 {% include copy-curl.html %}
 
-回應會包含相符的文件與彙總結果：
+回應包含相符的文件與彙總結果： 
 
 ```json
 {

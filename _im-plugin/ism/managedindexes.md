@@ -7,7 +7,6 @@ parent: Index State Management
 has_children: false
 redirect_from: 
  - /im-plugin/ism/managedindices/
-canonical_url: https://docs.opensearch.org/latest/im-plugin/ism/managedindexes/
 ---
 
 # 受管理索引

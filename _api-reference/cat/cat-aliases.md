@@ -8,7 +8,6 @@ redirect_from:
 
 nav_order: 1
 has_children: false
-canonical_url: https://docs.opensearch.org/latest/api-reference/cat/cat-aliases/
 ---
 
 # CAT 別名 API
@@ -43,18 +42,19 @@ include_deprecated: false
 
 | 參數 | 資料類型 | 說明 | 預設 |
 | :--- | :--- | :--- | :--- |
-| `expand_wildcards` | 清單或字串 | 指定萬用字元運算式可比對的索引類型。支援以逗號分隔的值。<br> 有效值為：<br> - `all`：比對任何索引，包括隱藏的索引。<br> - `closed`：比對已關閉且非隱藏的索引。<br> - `hidden`：比對隱藏的索引。必須與 `open`、`closed` 或兩者合併使用。<br> - `none`：不接受萬用字元運算式。<br> - `open`：比對開啟且非隱藏的索引。 | N/A |
-| `format` | 字串 | `Accept` 標頭的簡短版本，例如 `json` 或 `yaml`。 | N/A |
-| `h` | 清單 | 以逗號分隔、要顯示的欄名稱清單。 | N/A |
+| `expand_wildcards` | 清單或字串 | 指定萬用字元運算式可比對的索引類型。支援以逗號分隔的值。<br> 有效值為：<br> - `all`：比對任何索引，包括隱藏索引。<br> - `closed`：比對已關閉且非隱藏的索引。<br> - `hidden`：比對隱藏索引。必須與 `open`、`closed` 或兩者合併使用。<br> - `none`：不接受萬用字元運算式。<br> - `open`：比對已開啟且非隱藏的索引。 | N/A |
+| `format` | 字串 | `Accept` 標頭的簡短版本，例如 `json` 或 `yaml`。<br> 有效值為：`cbor`、`json`、`smile`、`text` 和 `yaml`。 | `text` |
+| `h` | 清單 | 要顯示的欄名稱清單，以逗號分隔。 | N/A |
 | `help` | 布林值 | 傳回說明資訊。 | `false` |
-| `local` | 布林值 | 是否僅從本機節點而非叢集管理員節點傳回資訊。 | `false` |
-| `s` | 清單 | 以逗號分隔、用於排序的欄名稱或欄別名清單。 | N/A |
-| `v` | 布林值 | 啟用詳細模式，以顯示欄標題。 | `false` |
+| `limit` | 整數 | 要傳回的最大列數。必須大於 0。於排序（`s`）之後套用。 | N/A |
+| `local` | 布林值 | 是否僅從本機節點傳回資訊，而不是從叢集管理員節點傳回。 | `false` |
+| `s` | 清單 | 用於排序的欄名稱或欄別名清單，以逗號分隔。 | N/A |
+| `v` | 布林值 | 啟用詳細模式，此模式會顯示欄標頭。 | `false` |
 
 <!-- spec_insert_end -->
 
 
-## 範例請求
+## 請求範例
 
 <!-- spec_insert_start
 component: example_code
@@ -78,7 +78,7 @@ response = client.cat.aliases(
     python=step1_python %}
 <!-- spec_insert_end -->
 
-若要將資訊限定為特定別名，請在查詢後方加上別名名稱：
+若要將資訊限制為特定別名，請在查詢後方加上別名名稱：
 
 <!-- spec_insert_start
 component: example_code
@@ -103,7 +103,7 @@ response = client.cat.aliases(
     python=step1_python %}
 <!-- spec_insert_end -->
 
-若要取得多個別名的資訊，請以逗號分隔各個別名名稱：
+若您想取得多個別名的資訊，請以逗號分隔各別名名稱：
 
 <!-- spec_insert_start
 component: example_code
@@ -129,7 +129,7 @@ response = client.cat.aliases(
     python=step1_python %}
 <!-- spec_insert_end -->
 
-## 範例回應
+## 回應範例
 
 下列回應顯示不同類型的別名組態：
 
@@ -142,13 +142,13 @@ multi-route      | products       | -      | 1             | 1,2            | -
 ```
 
 此回應顯示：
-- `current-logs`：沒有篩選器或路由的簡單別名
-- `filtered-data`：設定了篩選器的別名（以 `*` 表示）
-- `regional-orders`：為編製索引與搜尋都設定了路由的別名
+- `current-logs`：沒有篩選條件或路由的簡單別名
+- `filtered-data`：已設定篩選條件的別名（以 `*` 表示）
+- `regional-orders`：已為編製索引和搜尋設定路由的別名
 - `multi-route`：編製索引 (1) 與搜尋 (1,2) 使用不同路由的別名
 
-若要進一步了解索引別名，請參閱[索引別名]({{site.url}}{{site.baseurl}}/opensearch/index-alias/)。有關別名管理 API，請參閱[別名 API]({{site.url}}{{site.baseurl}}/api-reference/alias/)。
+若要進一步了解索引別名，請參閱[索引別名]({{site.url}}{{site.baseurl}}/opensearch/index-alias/)。如需別名管理 API，請參閱[別名 API]({{site.url}}{{site.baseurl}}/api-reference/alias/)。
 
 ## 必要權限
 
-如果您使用 Security 外掛程式，請確認您具備適當的權限：`indices:admin/aliases/get`。
+若您使用 Security 外掛程式，請確認您具有適當的權限：`indices:admin/aliases/get`。

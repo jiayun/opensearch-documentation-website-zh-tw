@@ -6,7 +6,6 @@ parent: Tokenizers
 nav_order: 20
 has_children: false
 has_toc: false
-canonical_url: https://docs.opensearch.org/latest/analyzers/tokenizers/character-group/
 ---
 
 # 字元群組斷詞器

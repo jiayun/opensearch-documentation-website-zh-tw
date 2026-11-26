@@ -1,36 +1,38 @@
 ---
 # Modified by the jiayun zh-TW fork: Taiwan Traditional Chinese translation and website adaptations.
 layout: default
-title: "新增搜尋範本"
+title: "使用搜尋範本作為範例"
 parent: Agentic search
 grand_parent: AI search
 nav_order: 100
 has_children: false
-canonical_url: https://docs.opensearch.org/latest/vector-search/ai-search/agentic-search/search-templates/
 ---
 
-# 新增搜尋範本
+# 使用搜尋範本作為範例
 
-`QueryPlanningTool` 在註冊時可以接受一份[搜尋範本]({{site.url}}{{site.baseurl}}/search-plugins/search-template/)清單。在搜尋期間，`QueryPlanningTool` 會根據使用者的問題與範本描述選擇合適的搜尋範本，並由大型語言模型 (LLM) 根據所選的搜尋範本產生查詢。
+`QueryPlanningTool` 可在註冊期間接受一份 [搜尋範本]({{site.url}}{{site.baseurl}}/search-plugins/search-template/) 清單。搜尋時，`QueryPlanningTool` 會根據使用者的問題與範本描述選擇合適的搜尋範本，再由大型語言模型 (LLM) 依據所選的搜尋範本產生查詢。 
 
-這種做法讓您能解決原本單靠 LLM 難以處理的複雜使用情境：
+這種做法可讓您解決若只靠 LLM 會難以處理的複雜使用情境：
 
-- 提升代理程式搜尋中查詢回應的一致性。Query DSL 查詢的大部分內容由搜尋範本提供，LLM 僅提供少部分內容或填入預留位置。
+- 提升代理式搜尋中查詢回應的一致性。大部分的 Query DSL 查詢由搜尋範本提供，LLM 只提供少部分內容或預留位置。
 - 處理 LLM 難以產生正確查詢的複雜使用情境。
-- 確保查詢結構與命名慣例可預期。
+- 確保查詢結構與命名慣例可預測。
 
-## 最佳做法
+採用這種做法時，LLM 仍會撰寫完整查詢。若要讓 LLM 只填入範本參數，並由 OpenSearch 將範本轉譯成查詢，請參閱 [填入搜尋範本]({{site.url}}{{site.baseurl}}/vector-search/ai-search/agentic-search/agentic-search-templates/index/)。
+{: .tip}
 
-為代理程式搜尋建立搜尋範本時，請遵循下列準則：
+## 最佳實務
 
-- 為每個範本撰寫詳細的描述，協助 LLM 做出適當選擇。
-- 使用具描述性的預留位置名稱，清楚指出應填入的內容。
+為代理式搜尋建立搜尋範本時，請遵循下列準則：
+
+- 為每個範本撰寫詳細描述，以協助 LLM 做出適當選擇。
+- 使用能清楚指出應填入內容的描述性預留位置名稱。
 - 為您常用的不同查詢模式建立範本。
-- 在部署前驗證範本在各種輸入下皆能正確運作。
+- 在部署前驗證範本在各種輸入下都能正確運作。
 
 ## 步驟 1：建立索引
 
-建立一個包含巢狀庫存資料的 stores 索引，以示範複雜的彙總情境：
+建立名為 stores、含有巢狀庫存資料的索引，以示範複雜的彙總情境：
 
 ```json
 PUT /stores
@@ -61,7 +63,7 @@ PUT /stores
 
 ## 步驟 2：匯入文件
 
-新增包含不同城市與產品庫存資料的範例商店文件：
+新增包含不同城市與產品庫存資料的商店範例文件：
 
 ```json
 POST /_bulk
@@ -81,7 +83,7 @@ POST /_bulk
 
 ## 步驟 3：註冊搜尋範本
 
-註冊一個搜尋範本，用於傳回某城市中三個 SKU 合計庫存達到最低門檻的商店：
+註冊一個搜尋範本，傳回某一城市中、三個 SKU 的合計庫存達到最低閾值的商店：
 
 ```json
 POST /_scripts/store_sum_skus
@@ -129,7 +131,7 @@ POST /_scripts/store_sum_skus
 ```
 {% include copy-curl.html %}
 
-註冊一個搜尋範本，用於計算某城市中特定 SKU 數量至少達到最低數量的商店數：
+註冊一個搜尋範本，計算某一城市中、特定 SKU 數量至少達到最低數量的商店數：
 
 ```json
 POST /_scripts/stores_with_give_sku
@@ -173,11 +175,11 @@ POST /_scripts/stores_with_give_sku
 
 ## 步驟 4：使用 QueryPlanningTool 註冊代理程式
 
-接下來，使用 `QueryPlanningTool` 註冊一個代理程式，並設定該工具使用您的搜尋範本。
+接下來，請使用 `QueryPlanningTool` 註冊代理程式，並設定此工具使用您的搜尋範本。
 
 ### 步驟 4(a)：為代理程式與 QueryPlanningTool 建立模型
 
-為對話式代理程式與 `QueryPlanningTool` 註冊一個模型：
+為對話式代理程式與 `QueryPlanningTool` 註冊模型：
 
 ```json
 POST /_plugins/_ml/models/_register
@@ -212,9 +214,9 @@ POST /_plugins/_ml/models/_register
 ```
 {% include copy-curl.html %}
 
-### 步驟 4(b)：使用搜尋範本註冊代理程式
+### 步驟 4(b)：註冊使用搜尋範本的代理程式
 
-使用已設定為使用您搜尋範本的 `QueryPlanningTool` 註冊代理程式：
+使用已設定為採用您的搜尋範本的 `QueryPlanningTool` 註冊代理程式：
 
 ```json
 POST /_plugins/_ml/agents/_register
@@ -260,7 +262,7 @@ POST /_plugins/_ml/agents/_register
 
 ## 步驟 5：建立搜尋管線
 
-建立使用您代理程式與搜尋範本的搜尋管線：
+建立使用您的代理程式與搜尋範本的搜尋管線：
 
 ```json
 PUT _search/pipeline/agentic-pipeline
@@ -300,13 +302,13 @@ POST /stores/_search?search_pipeline=agentic-pipeline
 ```
 {% include copy-curl.html %}
 
-若沒有搜尋範本，涉及進階彙總與指令碼的複雜查詢經常會失敗，因為 LLM 難以產生正確的語法。例如，如果您在步驟 4(b) 建立代理程式時未新增搜尋範本，前述請求會傳回類似以下的指令碼執行錯誤：
+若沒有搜尋範本，涉及進階彙總與指令碼的複雜查詢經常會失敗，因為 LLM 難以產生正確的語法。例如，如果您在步驟 4(b) 建立代理程式時沒有加入搜尋範本，前述請求會傳回類似下列內容的指令碼執行錯誤：
 
 <details markdown="block">
-  <summary>
+<summary>
     錯誤回應
-  </summary>
-  {: .text-delta}
+</summary>
+{: .text-delta}
 
 ```json
 {
@@ -365,7 +367,7 @@ POST /stores/_search?search_pipeline=agentic-pipeline
 
 </details>
 
-然而，有了搜尋範本，代理程式便能藉由選取適當的範本並填入參數來處理精密的查詢。LLM 會正確識別並使用 `store_sum_skus` 範本，填入範本參數（例如 `city: "Seattle"` 和 `sku1: "iphone_17_air"`），並產生含有巢狀彙總與桶選取器的有效查詢。回應包含庫存合計 ≥ 30 個單位的商店（`S-SEA-002` 和 `S-SEA-003`）：
+不過，有了搜尋範本，代理程式可以選取適當的範本並填入參數，藉此處理複雜查詢。LLM 會正確識別並使用 `store_sum_skus` 範本、填入範本參數（例如 `city: "Seattle"` 與 `sku1: "iphone_17_air"`），並產生包含巢狀彙總與桶選擇器的有效查詢。回應包含合併庫存 ≥ 30 單位的商店（`S-SEA-002` 與 `S-SEA-003`）：
 
 ```json
 {
@@ -474,6 +476,6 @@ POST /stores/_search?search_pipeline=agentic-pipeline
 }
 ```
 
-## 相關文件
+## 相關說明文件
 
 - [搜尋範本]({{site.url}}{{site.baseurl}}/search-plugins/search-template/)

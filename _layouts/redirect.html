@@ -4,6 +4,14 @@
   <meta charset="utf-8">
   <title>重新導向中…</title>
   <link rel="canonical" href="{{ page.redirect.to | escape }}">
+  <script>
+    const target = new URL(document.querySelector('link[rel="canonical"]').href);
+    if (target.origin === location.origin) {
+      if (!target.search) target.search = location.search;
+      if (!target.hash) target.hash = location.hash;
+      location.replace(target.href);
+    }
+  </script>
   <meta http-equiv="refresh" content="0; url={{ page.redirect.to | escape }}">
   <meta name="robots" content="noindex">
 </head>

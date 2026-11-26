@@ -3,7 +3,6 @@ layout: default
 title: Availability and recovery settings
 parent: Configuring OpenSearch
 nav_order: 100
-canonical_url: https://docs.opensearch.org/latest/install-and-configure/configuring-opensearch/availability-recovery/
 ---
 
 # Availability and recovery settings
@@ -49,6 +48,10 @@ For information about using a shared file system, see [Shared file system]({{sit
 ### Amazon S3 settings
 
 For information about Amazon S3 repository settings, see [Amazon S3]({{site.url}}{{site.baseurl}}/tuning-your-cluster/availability-and-recovery/snapshots/snapshot-restore/#amazon-s3).
+
+### Azure Blob Storage settings
+
+For information about Azure Blob Storage repository settings, see [Configuring Microsoft Azure Blob Storage]({{site.url}}{{site.baseurl}}/tuning-your-cluster/availability-and-recovery/snapshots/snapshot-restore/#configuring-microsoft-azure-blob-storage).
 
 ## Cluster manager task throttling settings
 

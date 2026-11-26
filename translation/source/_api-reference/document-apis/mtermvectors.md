@@ -3,7 +3,6 @@ layout: default
 title: Multi term vectors
 parent: Document APIs
 nav_order: 80
-canonical_url: https://docs.opensearch.org/latest/api-reference/document-apis/mtermvectors/
 ---
 
 # Multi Term Vectors API

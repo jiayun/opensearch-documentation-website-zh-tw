@@ -5,7 +5,6 @@ parent: Security APIs
 nav_order: 140
 has_children: true
 has_toc: false
-canonical_url: https://docs.opensearch.org/latest/security/api/certificates/index/
 redirect_from:
   - /security/api/certificates/
 ---

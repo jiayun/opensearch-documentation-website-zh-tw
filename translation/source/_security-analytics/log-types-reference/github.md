@@ -3,7 +3,6 @@ layout: default
 title: GitHub
 parent: Supported log types
 nav_order: 40
-canonical_url: https://docs.opensearch.org/latest/security-analytics/log-types-reference/github/
 ---
 
 # GitHub log type

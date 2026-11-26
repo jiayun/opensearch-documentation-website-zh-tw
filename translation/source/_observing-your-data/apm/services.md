@@ -4,7 +4,6 @@ title: Services
 nav_order: 40
 parent: Application performance monitoring
 grand_parent: Observability workspace apps
-canonical_url: https://docs.opensearch.org/latest/observing-your-data/apm/services/
 ---
 
 # Services

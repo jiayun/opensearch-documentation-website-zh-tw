@@ -7,7 +7,6 @@ grand_parent: Security APIs
 nav_order: 20
 redirect_from:
   - /api-reference/security/api-keys/list/
-canonical_url: https://docs.opensearch.org/latest/security/api/api-keys/list/
 ---
 
 # List API Keys API

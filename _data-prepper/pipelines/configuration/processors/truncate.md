@@ -5,8 +5,6 @@ title: "截斷"
 parent: Processors
 grand_parent: Pipelines
 nav_order: 410
-canonical_url: https://docs.opensearch.org/latest/data-prepper/pipelines/configuration/processors/truncate/
-redirect_to: https://docs.opensearch.org/latest/data-prepper/pipelines/configuration/processors/truncate/
 ---
 
 # Truncate 處理器

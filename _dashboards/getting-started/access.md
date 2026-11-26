@@ -4,7 +4,6 @@ layout: default
 title: "存取 OpenSearch Dashboards"
 parent: Getting started
 nav_order: 15
-canonical_url: https://docs.opensearch.org/latest/dashboards/getting-started/access/
 ---
 
 # 存取 OpenSearch Dashboards

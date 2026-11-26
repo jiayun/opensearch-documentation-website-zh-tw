@@ -4,7 +4,6 @@ layout: default
 title: Terraform
 nav_order: 180
 has_children: false
-canonical_url: https://docs.opensearch.org/latest/tools/terraform/
 ---
 
 # Terraform 提供者

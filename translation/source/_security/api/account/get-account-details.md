@@ -4,7 +4,6 @@ title: Get account details
 parent: Account APIs
 grand_parent: Security APIs
 nav_order: 20
-canonical_url: https://docs.opensearch.org/latest/security/api/account/get-account-details/
 ---
 
 # Get Account Details API

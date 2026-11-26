@@ -8,21 +8,20 @@ nav_order: 5
 redirect_from:
   - /ml-commons-plugin/tutorials/generate-embeddings/
   - /vector-search/tutorials/vector-operations/generate-embeddings/
-canonical_url: https://docs.opensearch.org/latest/tutorials/vector-search/vector-operations/generate-embeddings/
 ---
 
 # 從物件陣列產生嵌入
 
-本教學說明如何為物件陣列產生嵌入。如需更多資訊，請參閱[自動產生嵌入]({{site.url}}{{site.baseurl}}/vector-search/getting-started/auto-generated-embeddings/)。
+本教學說明如何為物件陣列產生嵌入。如需詳細資訊，請參閱 [自動產生嵌入]({{site.url}}{{site.baseurl}}/vector-search/getting-started/auto-generated-embeddings/)。
 
-請將開頭為前綴 `your_` 的預留位置取代為您自己的值。
+請將開頭為前綴 `your_` 的預留位置替換為您自己的值。
 {: .note}
 
 ## 步驟 1：註冊嵌入模型
 
 在本教學中，您將使用託管於 Amazon Bedrock 的 [Amazon Titan Text Embeddings 模型](https://docs.aws.amazon.com/bedrock/latest/userguide/titan-embedding-models.html)。
 
-首先，請依照 [Amazon Bedrock Titan 藍圖範例](https://github.com/opensearch-project/ml-commons/blob/2.x/docs/remote_inference_blueprints/bedrock_connector_titan_embedding_blueprint.md) 註冊並部署模型。
+首先，請依照 [Amazon Bedrock Titan 藍圖範例](https://github.com/opensearch-project/ml-commons/blob/main/docs/remote_inference_blueprints/bedrock_connector_titan_embedding_blueprint.md) 註冊並部署模型。
 
 測試模型，並提供模型 ID：
 
@@ -96,7 +95,7 @@ PUT my_books
 
 ### 步驟 2.2：建立資料匯入管線
 
-接著建立包含 `text_embedding` 處理器的資料匯入管線。`field_map` 中的 `books.title` 鍵會指向 `books` 陣列中每個物件的 `title` 欄位，因此處理器會為每個含有 `title` 的物件產生嵌入，並將其儲存在該物件的 `title_embedding` 欄位中。
+接著建立包含 `text_embedding` 處理器的資料匯入管線。`field_map` 中的 `books.title` 鍵會指向 `books` 陣列內每個物件的 `title` 欄位，因此處理器會為每個包含 `title` 的物件產生嵌入，並將其儲存在該物件的 `title_embedding` 欄位中。
 
 若要建立管線，請傳送下列請求：
 
@@ -119,7 +118,7 @@ PUT _ingest/pipeline/bedrock_embedding_pipeline
 
 ### 步驟 2.3：模擬管線
 
-首先，您將在一個包含兩個書籍物件的陣列上測試管線，兩個物件都有 `title` 欄位：
+首先，您會在包含兩個書籍物件的陣列上測試管線，這兩個物件都有 `title` 欄位：
 
 ```json
 POST _ingest/pipeline/bedrock_embedding_pipeline/_simulate
@@ -146,7 +145,7 @@ POST _ingest/pipeline/bedrock_embedding_pipeline/_simulate
 ```
 {% include copy-curl.html %}
 
-回應包含兩個物件在其 `title_embedding` 欄位中產生的嵌入：
+回應會在兩個物件的 `title_embedding` 欄位中包含所產生的嵌入：
 
 ```json
 {
@@ -178,7 +177,7 @@ POST _ingest/pipeline/bedrock_embedding_pipeline/_simulate
 }
 ```
 
-接下來，您將在一個包含兩個書籍物件的陣列上測試管線，其中一個有 `title` 欄位，另一個沒有：
+接著，您會在包含兩個書籍物件的陣列上測試管線，其中一個物件有 `title` 欄位，另一個沒有：
 
 ```json
 POST _ingest/pipeline/bedrock_embedding_pipeline/_simulate
@@ -204,7 +203,7 @@ POST _ingest/pipeline/bedrock_embedding_pipeline/_simulate
 ```
 {% include copy-curl.html %}
 
-回應包含含有 `title` 欄位的物件所產生的嵌入：
+回應包含含有 `title` 欄位之物件所產生的嵌入：
 
 ```json
 {
@@ -254,14 +253,14 @@ PUT my_books/_doc/1
 ```
 {% include copy-curl.html %}
 
-取得該文件：
+取得文件：
 
 ```json
 GET my_books/_doc/1
 ```
 {% include copy-curl.html %}
 
-回應中包含產生的嵌入：
+回應包含所產生的嵌入：
 
 ```json
 {
@@ -288,7 +287,7 @@ GET my_books/_doc/1
 }      
 ```
 
-您也可以批次匯入多份文件，並呼叫 Get Document API 來測試產生的嵌入：
+您也可以批量匯入多份文件，並透過呼叫 Get Document API 測試所產生的嵌入：
 
 ```json
 POST _bulk

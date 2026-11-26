@@ -7,26 +7,27 @@ parent: Cluster APIs
 redirect_from:
   - /api-reference/cluster-settings/
   - /opensearch/rest-api/cluster-settings/
-canonical_url: https://docs.opensearch.org/latest/api-reference/cluster-api/cluster-settings/
 ---
 
 # Cluster Settings API
-**於 1.0 版引入**
+**1.0 版引入**
 {: .label .label-purple }
 
-Cluster Settings API 可擷取或修改適用於 OpenSearch 叢集中所有節點的叢集整體設定。透過此 API 更新的設定優先於 `opensearch.yml` 組態檔案中定義的設定。
+Cluster Settings API 會擷取或修改叢集層級的設定。這些設定適用於 OpenSearch 叢集中的所有節點。透過此 API 更新的設定，優先順序高於 `opensearch.yml` 組態檔案中定義的設定。
 
-使用 Cluster Settings API 可達成下列目的：
+Cluster Settings API 可用於下列用途：
 
-- 擷取目前的叢集組態，無需存取個別節點的組態檔案，即可瞭解叢集的設定方式。
-- 動態調整叢集行為，無需重新啟動叢集，例如修改分片配置設定或復原速度。
-- 管理叢集中所有節點都必須一致的設定，確保行為一致。
-- 使用重新啟動叢集後不會保留的暫時性設定，暫時變更設定以進行測試或疑難排解。
+- 擷取目前的叢集組態，無須存取個別節點的組態檔案，即可了解叢集的設定方式。
+- 動態調整叢集行為，而不需重新啟動叢集，例如修改分片配置設定或復原速度。
+- 管理需要在叢集中所有節點之間保持一致的設定，以確保行為一致。
+- 使用暫時性設定，基於測試或疑難排解目的暫時變更設定。這類設定不會在叢集重新啟動後保留。
 
-建議使用此 API 管理叢集整體設定，因為它可確保所有節點的設定一致，並允許動態更新而無需重新啟動，比手動編輯組態檔案更合適。
+建議使用此 API 管理叢集層級設定，而非手動編輯組態檔案。此 API 可確保所有節點之間的一致性，且可動態更新設定而無須重新啟動。
 {: .tip}
 
-更新叢集設定時，您可以指定變更應為持續性（重新啟動叢集後仍保留）或暫時性（重新啟動後清除）。如需持續性與暫時性設定、設定優先順序及重設設定的詳細資訊，請參閱[設定 OpenSearch]({{site.url}}{{site.baseurl}}/install-and-configure/configuring-opensearch/index/)。
+更新叢集設定時，您可以指定變更為永久性（persistent，在叢集重新啟動後仍會保留）或暫時性（transient，在重新啟動後清除）。如需永久性與暫時性設定、設定優先順序及重設設定的詳細資訊，請參閱[設定 OpenSearch]({{site.url}}{{site.baseurl}}/install-and-configure/configuring-opensearch/index/)。
+
+此 API 只能更新動態設定。若要判斷設定是否為動態設定，並擷取其預設值與上下限，請使用 [Describe Cluster Settings API]({{site.url}}{{site.baseurl}}/api-reference/cluster-api/describe-cluster-settings/)。
 
 ## 端點
 
@@ -41,11 +42,11 @@ PUT /_cluster/settings
 
 | 參數 | 資料類型 | 說明 |
 | :--- | :--- | :--- |
-| `cluster_manager_timeout` | 字串 | 等待叢集管理員節點回應的時間。如需支援的時間單位的詳細資訊，請參閱[常用參數]({{site.url}}{{site.baseurl}}/api-reference/units/#time-units)。_（預設：`30s`）_ |
-| `flat_settings` | 布林值 | 是否以扁平形式傳回設定，這可提升可讀性，尤其是巢狀層級較深的設定。例如，`"cluster": { "max_shards_per_node": 500 }` 的扁平形式為 `"cluster.max_shards_per_node": "500"`。_（預設：`false`）_ |
-| `include_defaults` | 布林值 | **僅適用於 `GET`。** 當值為 `true` 時，傳回本機節點的預設叢集設定。_（預設：`false`）_ |
-| `timeout` | 字串 | **僅適用於 `PUT`。** 時間長度。單位可以是 `nanos`、`micros`、`ms`（毫秒）、`s`（秒）、`m`（分鐘）、`h`（小時）及 `d`（天）。也接受不帶單位的 `0`，以及表示未指定值的 `-1`。_（預設：`30s`）_ |
-| `master_timeout` <br> _已棄用_ | 字串 | _（自 2.0 版起棄用：為推廣包容性用語，請改用 `cluster_manager_timeout`。）_ 時間長度。單位可以是 `nanos`、`micros`、`ms`（毫秒）、`s`（秒）、`m`（分鐘）、`h`（小時）及 `d`（天）。也接受不帶單位的 `0`，以及表示未指定值的 `-1`。 |
+| `cluster_manager_timeout` | 字串 | 等待叢集管理員節點回應的時間長度。如需支援的時間單位的詳細資訊，請參閱[通用參數]({{site.url}}{{site.baseurl}}/api-reference/units/#time-units)。_（預設：`30s`）_ |
+| `flat_settings` | 布林值 | 是否以扁平格式傳回設定。扁平格式可提升可讀性，對於多層巢狀的設定尤其明顯。例如，`"cluster": { "max_shards_per_node": 500 }` 的扁平格式為 `"cluster.max_shards_per_node": "500"`。_（預設：`false`）_ |
+| `include_defaults` | 布林值 | **僅限 `GET`。** 設為 `true` 時，會從本機節點傳回預設叢集設定。_（預設：`false`）_ |
+| `timeout` | 字串 | **僅限 `PUT`。** 一段持續時間。單位可以是 `nanos`、`micros`、`ms`（毫秒）、`s`（秒）、`m`（分鐘）、`h`（小時）及 `d`（天）。也接受不帶單位的 `0`，以及表示未指定值的 `-1`。_（預設：`30s`）_ |
+| `master_timeout` <br> _已棄用_ | 字串 | _（自 2.0 起已棄用：為推廣包容性用語，請改用 `cluster_manager_timeout`。）_ 一段持續時間。單位可以是 `nanos`、`micros`、`ms`（毫秒）、`s`（秒）、`m`（分鐘）、`h`（小時）及 `d`（天）。也接受不帶單位的 `0`，以及表示未指定值的 `-1`。 |
 
 ## 請求本文欄位
 
@@ -53,10 +54,10 @@ PUT /_cluster/settings
 
 欄位 | 資料類型 | 說明
 :--- | :--- | :---
-`persistent` | 物件 | 完整重新啟動叢集後仍保留的設定。這些設定會寫入叢集狀態，並持續保留，直到明確變更為止。
-`transient` | 物件 | 僅適用至下一次完整重新啟動叢集的設定。適合在測試或疑難排解期間暫時變更組態。
+`persistent` | 物件 | 在叢集完全重新啟動後仍會保留的設定。這些設定會寫入叢集狀態，並保留到明確變更為止。
+`transient` | 物件 | 僅在下一次叢集完全重新啟動之前有效的設定。適用於測試或疑難排解期間的暫時性組態變更。
 
-在 `persistent` 或 `transient` 物件中，以索引鍵值配對指定您要更新的設定。例如：
+請在 `persistent` 或 `transient` 物件中，以鍵值組形式指定您要更新的設定。例如：
 
 ```json
 {
@@ -66,7 +67,7 @@ PUT /_cluster/settings
 }
 ```
 
-並非所有叢集設定都能使用 Cluster Settings API 動態更新。嘗試透過 API 設定靜態設定時，您會收到錯誤訊息 `"setting [cluster.some.setting], not dynamically updateable"`。靜態設定必須在 `opensearch.yml` 檔案中設定，且需要重新啟動節點。
+並非所有叢集設定都能使用 Cluster Settings API 動態更新。若嘗試透過 API 設定靜態設定，您會收到錯誤訊息 `"setting [cluster.some.setting], not dynamically updateable"`。靜態設定必須在 `opensearch.yml` 檔案中設定，且需要重新啟動節點。
 {: .note }
 
 如需所有可用叢集設定的完整清單，請參閱[設定 OpenSearch]({{site.url}}{{site.baseurl}}/install-and-configure/configuring-opensearch/index/)。
@@ -74,7 +75,7 @@ PUT /_cluster/settings
 
 ## 範例：擷取目前的叢集設定
 
-若要檢視目前的叢集設定且不包含預設值，請傳送 GET 請求：
+若要檢視不含預設值的目前叢集設定，請傳送 GET 請求：
 
 <!-- spec_insert_start
 component: example_code
@@ -96,7 +97,7 @@ response = client.cluster.get_settings()
 
 #### 回應範例
 
-回應會顯示所有已明確設定的持續性與暫時性設定。空物件表示尚未設定該類型的任何設定：
+回應會顯示所有已明確設定的永久性與暫時性設定。空物件表示尚未設定該類型的任何設定：
 
 ```json
 {
@@ -199,7 +200,7 @@ response = client.cluster.get_settings()
 
 ## 範例：包含預設設定
 
-若要擷取所有叢集設定（包括預設值），請使用 `include_defaults` 參數：
+若要擷取所有叢集設定（包含預設值），請使用 `include_defaults` 參數：
 
 <!-- spec_insert_start
 component: example_code
@@ -223,9 +224,9 @@ response = client.cluster.get_settings(
     python=step1_python %}
 <!-- spec_insert_end -->
 
-#### 範例回應
+#### 回應範例
 
-回應包含一個 `defaults` 物件，內含所有預設叢集設定（為精簡起見已截斷）。這在變更設定之前，可用於辨識設定名稱及其預設值：
+回應包含一個 `defaults` 物件，其中含有所有預設叢集設定（為求簡潔已截斷）。這有助於您在進行變更之前，先確認設定名稱及其預設值：
 
 ```json
 {
@@ -265,7 +266,7 @@ response = client.cluster.get_settings(
 
 ## 範例：使用扁平設定格式
 
-若要以扁平格式傳回設定（可提升巢狀設定的可讀性），請使用 `flat_settings` 參數：
+若要以扁平格式傳回設定，請使用 `flat_settings` 參數。此格式可提高巢狀設定的可讀性：
 
 <!-- spec_insert_start
 component: example_code
@@ -289,7 +290,7 @@ response = client.cluster.get_settings(
     python=step1_python %}
 <!-- spec_insert_end -->
 
-#### 範例回應
+#### 回應範例
 
 ```json
 {
@@ -334,7 +335,7 @@ response = client.cluster.get_settings(
 
 ## 範例：更新持續性設定
 
-若要更新在叢集重新啟動後仍會保留的設定，請將其包含在 `persistent` 物件中：
+若要更新在叢集重新啟動後仍會保留的設定，請將該設定加入 `persistent` 物件中：
 
 <!-- spec_insert_start
 component: example_code
@@ -373,9 +374,9 @@ response = client.cluster.put_settings(
     python=step1_python %}
 <!-- spec_insert_end -->
 
-#### 範例回應
+#### 回應範例
 
-`acknowledged` 欄位表示該設定已成功更新。回應會包含更新後的設定：
+`acknowledged` 欄位表示設定已成功更新。回應包含更新後的設定：
 
 ```json
 {
@@ -391,7 +392,7 @@ response = client.cluster.put_settings(
 
 ## 範例：更新暫時性設定
 
-若要暫時更新設定（直到下一次完整叢集重新啟動為止），請將其包含在 `transient` 物件中：
+若要暫時更新設定（直到下一次完整重新啟動叢集為止），請將該設定加入 `transient` 物件中：
 
 <!-- spec_insert_start
 component: example_code
@@ -430,9 +431,9 @@ response = client.cluster.put_settings(
     python=step1_python %}
 <!-- spec_insert_end -->
 
-#### 範例回應
+#### 回應範例
 
-`acknowledged` 欄位表示該設定已成功更新。回應會包含更新後的設定：
+`acknowledged` 欄位表示設定已成功更新。回應包含更新後的設定：
 
 ```json
 {
@@ -450,7 +451,7 @@ response = client.cluster.put_settings(
 
 ## 範例：重設設定
 
-若要將設定重設為其預設值，請將其指派為 `null`：
+若要將設定重設為預設值，請將其指定為 `null`：
 
 <!-- spec_insert_start
 component: example_code
@@ -489,9 +490,9 @@ response = client.cluster.put_settings(
     python=step1_python %}
 <!-- spec_insert_end -->
 
-## 範例：使用萬用字元重設多個設定
+## 範例：使用萬用字元重設多項設定
 
-若要一次重設多個相關設定，請使用萬用字元模式：
+若要一次重設多項相關設定，請使用萬用字元模式：
 
 <!-- spec_insert_start
 component: example_code
@@ -531,9 +532,9 @@ response = client.cluster.put_settings(
 <!-- spec_insert_end -->
 
 
-#### 範例回應
+#### 回應範例
 
-設定重設後，就不會再出現在回應中。該設定現在會使用優先順序中的下一個值：
+設定重設後，便不會再出現在回應中。該設定此時會改用優先順序中的下一個值：
 
 ```json
 {
@@ -550,15 +551,16 @@ response = client.cluster.put_settings(
 
 欄位 | 資料類型 | 說明
 :--- | :--- | :---
-`acknowledged` | 布林值 | 表示設定更新是否已成功套用至叢集。僅存在於 PUT 回應中。
-`persistent` | 物件 | 包含所有已明確設定的持續性叢集設定。此物件中的設定在完整叢集重新啟動後仍會保留。
-`transient` | 物件 | 包含所有已明確設定的暫時性叢集設定。此物件中的設定會在完整叢集重新啟動後被清除。
-`defaults` | 物件 | 包含所有預設叢集設定及其預設值。僅當在 `GET` 請求中將 `include_defaults` 參數設為 `true` 時才會出現。
+`acknowledged` | 布林值 | 表示設定更新是否已成功套用至叢集。僅出現在 PUT 回應中。
+`persistent` | 物件 | 包含所有已明確設定的持續性叢集設定。此物件中的設定在完整重新啟動叢集後仍會保留。
+`transient` | 物件 | 包含所有已明確設定的暫時性叢集設定。此物件中的設定會在完整重新啟動叢集後清除。
+`defaults` | 物件 | 包含所有預設叢集設定及其預設值。僅在 `GET` 請求中將 `include_defaults` 參數設為 `true` 時才會出現。
 
 ## 必要權限
 
-如果您使用 Security 外掛程式，請確認您具有適當的權限：`cluster:admin/settings/update`。
+如果您使用 Security 外掛程式，請確認您具備適當的權限：`cluster:admin/settings/update`。
 
 ## 相關文件
 
-- 如需更多關於暫時性設定、持續性設定及設定優先順序的資訊，請參閱[設定 OpenSearch]({{site.url}}{{site.baseurl}}/install-and-configure/configuring-opensearch/)。
+- [設定 OpenSearch]({{site.url}}{{site.baseurl}}/install-and-configure/configuring-opensearch/index/)
+- [Describe Cluster Settings API]({{site.url}}{{site.baseurl}}/api-reference/cluster-api/describe-cluster-settings/)

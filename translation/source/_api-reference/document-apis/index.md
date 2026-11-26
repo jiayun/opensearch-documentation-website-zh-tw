@@ -4,7 +4,6 @@ title: Document APIs
 has_children: true
 has_toc: false
 nav_order: 50
-canonical_url: https://docs.opensearch.org/latest/api-reference/document-apis/index/
 redirect_from:
   - /opensearch/rest-api/document-apis/index/
   - /api-reference/document-apis/
@@ -133,7 +132,3 @@ This approach prevents lost updates in scenarios where multiple clients or proce
 
 - [Term vector]({{site.url}}{{site.baseurl}}/api-reference/document-apis/termvector/)
 - [Multi term vectors]({{site.url}}{{site.baseurl}}/api-reference/document-apis/mtermvectors/)
-
-## Pull-based ingestion
-
-- [Pull-based ingestion]({{site.url}}{{site.baseurl}}/api-reference/document-apis/pull-based-ingestion/)

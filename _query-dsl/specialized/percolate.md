@@ -4,7 +4,6 @@ layout: default
 title: Percolate
 parent: Specialized queries
 nav_order: 55
-canonical_url: https://docs.opensearch.org/latest/query-dsl/specialized/percolate/
 ---
 
 # Percolate 查詢

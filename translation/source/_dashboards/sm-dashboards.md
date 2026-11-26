@@ -2,7 +2,6 @@
 layout: default
 title: Snapshot management
 nav_order: 90
-canonical_url: https://docs.opensearch.org/latest/dashboards/sm-dashboards/
 redirect_from:
   - /dashboards/admin-ui-index/sm-dashboards/
 ---
