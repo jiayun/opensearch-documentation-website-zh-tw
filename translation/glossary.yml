@@ -31,6 +31,10 @@ keep_in_english:
   - API, field, parameter, setting, plugin, processor and index names written in code
 
 terms:
+  - {en: API key, zh: API 金鑰}
+  - {en: API secret, zh: API 秘密值, note: "搭配 API 金鑰使用的另一項認證資訊。保留 api_key 和 api_secret 各自的設定名稱與用途。"}
+  - {en: message payload, zh: 訊息酬載, note: "Kafka 訊息中供解碼或還原序列化的內容。"}
+  - {en: schema registry (Kafka), zh: 結構描述註冊服務, note: "用於註冊與查詢結構描述的服務。AWS Glue Schema Registry 等產品全名可保留英文。"}
   - {en: sink (Data Prepper), zh: 接收器, note: "管線的輸出端；一般標題與敘述翻譯為接收器，首次可附 sink。程式碼中的 sink、sinks 及外掛程式識別字保持原文。"}
   - {en: source (Data Prepper), zh: 來源, note: "管線讀取事件的來源；程式碼中的 source、sources 及外掛程式識別字保持原文。"}
   - {en: agentic memory, zh: 代理記憶, note: "代理程式跨工作階段保存的語意記憶，不是硬體記憶體；首次附英文。"}
@@ -157,6 +161,8 @@ terms:
   - {en: function, zh: 函式}
   - {en: variable, zh: 變數}
   - {en: operator, zh: 運算子}
+  - {en: postfix operator, zh: 後置運算子, note: "查詢字串中的 term followed by the ~ operator 指詞彙後接 ~，例如 wind~1。保留運算子與詞彙的相對位置。"}
+  - {en: slop (phrase query), zh: 詞距, note: "指片語比對容許的詞彙位置距離。程式碼及參數名稱 slop、phrase_slop 保留原文。"}
   - {en: algorithm, zh: 演算法}
   - {en: asynchronous, zh: 非同步}
   - {en: real-time, zh: 即時}

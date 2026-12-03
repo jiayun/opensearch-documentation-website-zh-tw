@@ -1,18 +1,18 @@
 ---
 # Modified by the jiayun zh-TW fork: Taiwan Traditional Chinese translation and website adaptations.
 layout: default
-title: "詞組比對"
+title: "比對片語"
 parent: Full-text queries
 nav_order: 20
 ---
 
-# 詞組比對查詢
+# 比對片語查詢
 
-使用 `match_phrase` 查詢來比對包含指定順序之確切詞組的文件。您可以提供 `slop` 參數，讓詞組比對更有彈性。
+使用 `match_phrase` 查詢來比對依指定順序包含完全相符片語的文件。您可以透過提供 `slop` 參數，讓片語比對更具彈性。
 
-`match_phrase` 查詢會建立一個[詞組查詢](https://lucene.apache.org/core/{{site.lucene_version}}/core/org/apache/lucene/search/PhraseQuery.html)，用來比對一連串的詞元。
+`match_phrase` 查詢會建立一個比對詞彙序列的[片語查詢](https://lucene.apache.org/core/{{site.lucene_version}}/core/org/apache/lucene/search/PhraseQuery.html)。
 
-下列範例顯示基本的 `match_phrase` 查詢：
+以下範例顯示基本的 `match_phrase` 查詢：
 
 ```json
 GET _search
@@ -26,7 +26,7 @@ GET _search
 ```
 {% include copy-curl.html %}
 
-若要傳遞其他參數，您可以使用擴充語法：
+若要傳遞其他參數，您可以使用展開語法：
 
 ```json
 GET _search
@@ -45,7 +45,7 @@ GET _search
 
 ## 範例
 
-舉例來說，假設某個索引含有下列文件：
+例如，假設有一個包含下列文件的索引：
 
 ```json
 PUT testindex/_doc/1
@@ -64,7 +64,7 @@ PUT testindex/_doc/2
 ```
 {% include copy-curl.html %}
 
-下列 `match_phrase` 查詢會搜尋詞組 `wind rises`，其中 `wind` 這個字後面接著 `rises` 這個字：
+下列 `match_phrase` 查詢會搜尋片語 `wind rises`，其中單字 `wind` 後面接著單字 `rises`：
 
 ```json
 GET testindex/_search
@@ -81,10 +81,10 @@ GET testindex/_search
 回應包含相符的文件：
 
 <details markdown="block">
-  <summary>
+<summary>
     回應
-  </summary>
-  {: .text-delta}
+</summary>
+{: .text-delta}
 
 
 ```json
@@ -120,7 +120,7 @@ GET testindex/_search
 
 ## 分析器
 
-根據預設，當您對 `text` 欄位執行查詢時，搜尋文字會使用與該欄位相關聯的索引分析器進行分析。您可以在 `analyzer` 參數中指定不同的搜尋分析器。例如，下列查詢使用 `english` 分析器：
+根據預設，當您對 `text` 欄位執行查詢時，系統會使用與該欄位相關聯的索引分析器來分析搜尋文字。您可以在 `analyzer` 參數中指定不同的搜尋分析器。例如，下列查詢使用 `english` 分析器：
 
 ```json
 GET testindex/_search
@@ -137,13 +137,13 @@ GET testindex/_search
 ```
 {% include copy-curl.html %}
 
-`english` 分析器會移除停用詞 `the` 並執行詞幹擷取，產生詞元 `wind`。兩份文件都符合這個詞元，並會出現在結果中：
+`english` 分析器會移除停用詞 `the` 並執行詞幹提取，產生詞元 `wind`。兩份文件都符合此詞元，因此都會在結果中傳回：
 
 <details markdown="block">
-  <summary>
+<summary>
     回應
-  </summary>
-  {: .text-delta}
+</summary>
+{: .text-delta}
 
 ```json
 {
@@ -184,9 +184,9 @@ GET testindex/_search
 ```
 </details>
 
-## Slop
+## 詞距（slop）
 
-如果您提供 `slop` 參數，查詢會容忍搜尋詞彙重新排序。Slop 會指定查詢詞組中允許的單字之間可插入多少個其他單字。例如，在下列查詢中，搜尋文字與文件文字相比經過重新排序：
+若您提供 `slop` 參數，查詢便能容許搜尋詞彙的順序重新排列。Slop 指定查詢片語中各單字之間允許出現的其他單字數量。例如，在下列查詢中，搜尋文字的順序與文件文字相比經過重新排列：
 
 ```json
 GET _search
@@ -202,13 +202,13 @@ GET _search
 }
 ```
 
-查詢仍會傳回相符的文件：
+此查詢仍會傳回相符的文件：
 
 <details markdown="block">
-  <summary>
+<summary>
     回應
-  </summary>
-  {: .text-delta}
+</summary>
+{: .text-delta}
 
 ```json
 {
@@ -243,7 +243,7 @@ GET _search
 
 ## 空查詢
 
-如需可能出現空查詢的相關資訊，請參閱對應的 [match 查詢小節]({{site.url}}{{site.baseurl}}/query-dsl/full-text/match/#empty-query)。
+如需可能出現空查詢的相關資訊，請參閱對應的[比對查詢章節]({{site.url}}{{site.baseurl}}/query-dsl/full-text/match/#empty-query)。
 
 ## 參數
 
@@ -264,11 +264,11 @@ GET _search
 ```
 {% include copy-curl.html %}
 
-`<field>` 接受下列參數。除了 `query` 之外，所有參數都是選用的。
+`<field>` 接受下列參數。除了 `query` 之外，所有參數皆為選用。
 
 參數 | 資料類型 | 說明
 :--- | :--- | :---
-`query` | 字串 | 要用於搜尋的查詢字串。必要。
-`analyzer` | 字串 | 用來將查詢字串文字斷詞的[分析器]({{site.url}}{{site.baseurl}}/analyzers/index/)。預設是為 `default_field` 指定的索引時間分析器。如果沒有為 `default_field` 指定分析器，則 `analyzer` 是索引的預設分析器。如需 `index.query.default_field` 的詳細資訊，請參閱[動態索引設定]({{site.url}}{{site.baseurl}}/install-and-configure/configuring-opensearch/index-settings/#dynamic-index-settings)。
-`slop` | `0` (預設) 或正整數 | 控制查詢中的單字可以錯序到什麼程度仍被視為相符。根據 [Lucene 文件](https://lucene.apache.org/core/{{site.lucene_version}}/core/org/apache/lucene/search/PhraseQuery.html#getSlop--)：「查詢詞組中允許的單字之間可插入多少個其他單字。例如，要交換兩個單字的順序需要移動兩次 (第一次移動會將兩個單字放在彼此上方)，因此若要允許詞組重新排序，slop 至少必須為二。值為零則要求完全相符。」
-`zero_terms_query` | 字串 | 在某些情況下，分析器會從查詢字串中移除所有詞彙。例如，`stop` 分析器會從字串 `an but this` 中移除所有詞彙。在這些情況下，`zero_terms_query` 會指定要比對沒有文件 (`none`) 還是所有文件 (`all`)。有效值為 `none` 和 `all`。預設為 `none`。
+`query` | 字串 | 用於搜尋的查詢字串。必要。
+`analyzer` | 字串 | 用於將查詢字串文字斷詞的[分析器]({{site.url}}{{site.baseurl}}/analyzers/index/)。預設為針對 `default_field` 指定的索引時分析器。若未針對 `default_field` 指定分析器，則 `analyzer` 即為該索引的預設分析器。如需有關 `index.query.default_field` 的詳細資訊，請參閱[動態索引設定]({{site.url}}{{site.baseurl}}/install-and-configure/configuring-opensearch/index-settings/#dynamic-index-settings)。
+`slop` | `0`（預設）或正整數 | 控制查詢中的單字可以錯置到何種程度仍被視為相符。引用自 [Lucene 文件](https://lucene.apache.org/core/{{site.lucene_version}}/core/org/apache/lucene/search/PhraseQuery.html#getSlop%28%29)：「查詢片語中各單字之間允許出現的其他單字數量。例如，要對調兩個單字的順序需要移動兩次（第一次移動會讓兩個單字重疊在一起），因此若要允許片語重新排列順序，slop 必須至少為 2。值為 0 則要求完全相符。」
+`zero_terms_query` | 字串 | 在某些情況下，分析器會移除查詢字串中的所有詞彙。例如，`stop` 分析器會移除字串 `an but this` 中的所有詞彙。在這些情況下，`zero_terms_query` 指定要不比對任何文件 (`none`) 還是比對所有文件 (`all`)。有效值為 `none` 和 `all`。預設為 `none`。

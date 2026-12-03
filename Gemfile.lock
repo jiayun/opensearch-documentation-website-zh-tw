@@ -195,7 +195,8 @@ GEM
       lint_roller (~> 1.1)
       rubocop (>= 1.72.1)
     ruby-enum (1.2.1)
-    ruby-link-checker (0.4.0)
+    ruby-link-checker (0.7.0)
+      logger
     ruby-progressbar (1.13.0)
     rubyzip (3.7.0)
     safe_yaml (1.0.5)
@@ -271,7 +272,7 @@ DEPENDENCIES
   rubocop (~> 1.44)
   rubocop-rake
   ruby-enum
-  ruby-link-checker
+  ruby-link-checker (~> 0.7.0)
   typhoeus
   tzinfo-data
   webrick (~> 1.7)

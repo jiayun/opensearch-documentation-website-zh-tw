@@ -6,7 +6,7 @@ import os
 from pathlib import Path
 
 SCHEMA_VERSION = 1
-BASELINE_COMMIT = "ae441e4b2f0c4912dd5387817adda5291f099ef5"
+BASELINE_COMMIT = "92f6084f419cb55a67bc4bdbca63f70d777db761"
 TARGET_LANGUAGE = "zh-TW"
 
 # Root-level pages rendered by Jekyll in addition to the output collections.

@@ -8,114 +8,114 @@ nav_order: 60
 
 # 使用 Data Prepper 進行追蹤分析
 
-追蹤分析讓您能夠收集追蹤資料，並自訂一條管線來匯入及轉換資料，以供 OpenSearch 使用。以下內容概述 OpenSearch Data Prepper 中的追蹤分析工作流程、如何設定它，以及如何將追蹤資料視覺化。
+追蹤分析可讓您收集追蹤資料，並自訂管線來匯入及轉換資料，以供 OpenSearch 使用。以下概述 OpenSearch Data Prepper 中的追蹤分析工作流程、其設定方式，以及如何將追蹤資料視覺化。
 
 ## 簡介
 
-當使用 Data Prepper 作為伺服器端元件來收集追蹤資料時，您可以自訂 Data Prepper 管線來匯入及轉換資料，以供 OpenSearch 使用。轉換完成後，您可以在 OpenSearch Dashboards 內透過 Observability 外掛程式將轉換後的追蹤資料視覺化。追蹤資料可讓您掌握應用程式的效能，並協助您取得更多關於個別追蹤的資訊。
+使用 Data Prepper 作為伺服器端元件來收集追蹤資料時，您可以自訂 Data Prepper 管線，以匯入及轉換資料供 OpenSearch 使用。轉換完成後，您可以將轉換後的追蹤資料視覺化，以搭配 OpenSearch Dashboards 中的 Observability 外掛程式使用。追蹤資料可讓您掌握應用程式的效能，並協助您取得更多關於個別追蹤的資訊。
 
-下列流程圖說明追蹤分析的工作流程，從執行 OpenTelemetry Collector 到使用 OpenSearch Dashboards 進行視覺化。
+下列流程圖說明追蹤分析工作流程，從執行 OpenTelemetry Collector 到使用 OpenSearch Dashboards 進行視覺化。
 
 ![追蹤分析元件概觀]({{site.url}}{{site.baseurl}}/images/data-prepper/trace-analytics/trace-analytics-components.jpg)
 
-若要監視追蹤分析，您需要在服務環境中設定下列元件：
-- 在您的應用程式中加入**程式碼檢測（instrumentation）**，使其能夠產生遙測資料並傳送至 OpenTelemetry collector。
-- 以 sidecar 或 `daemonset` 的形式為 Amazon Elastic Kubernetes Service (Amazon EKS) 執行 **OpenTelemetry collector**、為 Amazon Elastic Container Service (Amazon ECS) 使用 sidecar，或在 Amazon Elastic Compute Cloud (Amazon EC2) 上使用代理程式。您應設定 collector 將追蹤資料匯出至 Data Prepper。
-- 部署 **Data Prepper** 作為 OpenSearch 的匯入 collector。設定它將豐富化後的追蹤資料傳送至您的 OpenSearch 叢集或 Amazon OpenSearch Service 網域。
-- 使用 **OpenSearch Dashboards** 來視覺化並偵測分散式應用程式中的問題。
+若要監控追蹤分析，您需要在服務環境中設定下列元件：
+- 為您的應用程式加入**檢測 (instrumentation)**，使其能產生遙測資料並傳送至 OpenTelemetry 收集器。
+- 在 Amazon Elastic Kubernetes Service (Amazon EKS) 上以 sidecar 或 `daemonset` 形式、在 Amazon Elastic Container Service (Amazon ECS) 上以 sidecar 形式，或在 Amazon Elastic Compute Cloud (Amazon EC2) 上以代理程式形式執行 **OpenTelemetry 收集器**。您應設定該收集器，將追蹤資料匯出至 Data Prepper。 
+- 部署 **Data Prepper** 作為 OpenSearch 的匯入收集器。設定 Data Prepper，將擴充後的追蹤資料傳送至您的 OpenSearch 叢集或 Amazon OpenSearch Service 網域。
+- 使用 **OpenSearch Dashboards** 將分散式應用程式視覺化，並偵測其中的問題。
 
 ## 追蹤分析管線
 
-追蹤分析組態由三個管線組成：`entry-pipeline` 負責接收追蹤資料，`raw-trace-pipeline` 和 `service-map-pipeline` 則負責處理這些資料。下圖說明這些管線如何協同運作。
+追蹤分析組態由三個管線組成：負責接收追蹤資料的 `entry-pipeline`，以及負責處理資料的 `raw-trace-pipeline` 和 `service-map-pipeline`。下圖顯示這些管線如何協同運作。
 
 ![追蹤分析管線概觀]({{site.url}}{{site.baseurl}}/images/data-prepper/trace-analytics/trace-analytics-pipeline.png)
 
 
 ### OpenTelemetry 追蹤來源
  
-[OpenTelemetry trace source]({{site.url}}{{site.baseurl}}/data-prepper/pipelines/configuration/sources/otel-trace-source/)（OpenTelemetry 追蹤來源）接受來自 OpenTelemetry Collector 的追蹤資料。此來源遵循 [OpenTelemetry Protocol](https://github.com/open-telemetry/opentelemetry-specification/tree/master/specification/protocol)，並正式支援透過 gRPC 傳輸以及使用業界標準加密（TLS/HTTPS）。
+[OpenTelemetry 追蹤來源]({{site.url}}{{site.baseurl}}/data-prepper/pipelines/configuration/sources/otel-trace-source/)接受來自 OpenTelemetry Collector 的追蹤資料。此來源遵循 [OpenTelemetry Protocol](https://github.com/open-telemetry/opentelemetry-specification/tree/master/specification/protocol)，正式支援透過 gRPC 傳輸，以及使用業界標準加密 (TLS/HTTPS)。
 
 ### 處理器
 
 追蹤分析功能有三個處理器：
 
-* `otel_traces` -- `otel_traces` 處理器會從 [`otel-trace-source`]({{site.url}}{{site.baseurl}}/data-prepper/pipelines/configuration/sources/otel-trace-source/) 接收一組[追蹤區段（span）](https://github.com/opensearch-project/data-prepper/blob/fa65e9efb3f8d6a404a1ab1875f21ce85e5c5a6d/data-prepper-api/src/main/java/org/opensearch/dataprepper/model/trace/Span.java)記錄，並執行具狀態的處理、擷取，以及完成追蹤群組相關欄位。
-* `otel_trace_group` -- `otel_trace_group` 處理器會查詢 OpenSearch 後端，以補齊這組[追蹤區段](https://github.com/opensearch-project/data-prepper/blob/298e7931aa3b26130048ac3bde260e066857df54/data-prepper-api/src/main/java/org/opensearch/dataprepper/model/trace/Span.java)記錄中缺少的追蹤群組相關欄位。
-* `service_map` -- `service_map` 處理器會執行追蹤資料所需的預先處理，並建立中繼資料以顯示 `service-map` 儀表板。
+* `otel_traces` -- `otel_traces` 處理器從 [`otel-trace-source`]({{site.url}}{{site.baseurl}}/data-prepper/pipelines/configuration/sources/otel-trace-source/) 接收一組[追蹤區段 (span)](https://github.com/opensearch-project/data-prepper/blob/fa65e9efb3f8d6a404a1ab1875f21ce85e5c5a6d/data-prepper-api/src/main/java/org/opensearch/dataprepper/model/trace/Span.java) 記錄，並對追蹤群組相關欄位執行具狀態的處理、擷取與補齊。
+* `otel_trace_group` -- `otel_trace_group` 處理器會查詢 OpenSearch 後端，補上一組[追蹤區段](https://github.com/opensearch-project/data-prepper/blob/298e7931aa3b26130048ac3bde260e066857df54/data-prepper-api/src/main/java/org/opensearch/dataprepper/model/trace/Span.java)記錄中缺少的追蹤群組相關欄位。
+* `service_map` -- `service_map` 處理器為追蹤資料執行必要的前置處理，並建置中繼資料以顯示 `service-map` 儀表板。
 
 
-### OpenSearch 接收器（sink）
+### OpenSearch 接收器
 
-OpenSearch 提供一個通用的接收器，可將資料寫入作為目的地的 OpenSearch。[OpenSearch 接收器]({{site.url}}{{site.baseurl}}/data-prepper/pipelines/configuration/sinks/opensearch/) 具有與 OpenSearch 叢集相關的組態選項，例如端點、SSL、使用者名稱/密碼、索引名稱、索引範本與索引狀態管理。
+OpenSearch 提供一個通用的接收器 (sink)，以 OpenSearch 作為目的地寫入資料。[OpenSearch 接收器]({{site.url}}{{site.baseurl}}/data-prepper/pipelines/configuration/sinks/opensearch/)具有與 OpenSearch 叢集相關的組態選項，例如端點、SSL、使用者名稱/密碼、索引名稱、索引範本及索引狀態管理。
 
-此接收器為追蹤分析功能提供特定組態。這些組態讓接收器能夠使用追蹤分析專用的索引與索引範本。下列 OpenSearch 索引是追蹤分析專用的：
+此接收器為追蹤分析功能提供特定組態。這些組態可讓接收器使用追蹤分析專用的索引與索引範本。下列 OpenSearch 索引為追蹤分析專用：
 
 * `otel-v1-apm-span` -- `otel-v1-apm-span` 索引儲存 [`otel_traces`]({{site.url}}{{site.baseurl}}/data-prepper/pipelines/configuration/processors/otel-traces/) 處理器的輸出。
 * `otel-v1-apm-service-map` -- `otel-v1-apm-service-map` 索引儲存 [`service_map`]({{site.url}}{{site.baseurl}}/data-prepper/pipelines/configuration/processors/service-map/) 處理器的輸出。
 
 ## 追蹤調校
 
-從 0.8.x 版開始，Data Prepper 支援追蹤分析的垂直與水平擴展。您可以調整單一 Data Prepper 執行個體的大小以符合工作負載需求，進行垂直擴展。
+從 0.8.x 版開始，Data Prepper 的追蹤分析同時支援垂直與水平擴展。您可以調整單一 Data Prepper 執行個體的大小，以符合工作負載的需求並進行垂直擴展。 
 
-您可以使用核心 [Peer Forwarder]({{site.url}}{{site.baseurl}}/data-prepper/managing-data-prepper/peer-forwarder/) 部署多個 Data Prepper 執行個體組成叢集，以進行水平擴展。這讓 Data Prepper 執行個體能夠與叢集中的其他執行個體通訊，而且是水平擴展部署的必要條件。
+您可以使用核心 [Peer Forwarder]({{site.url}}{{site.baseurl}}/data-prepper/managing-data-prepper/peer-forwarder/) 部署多個 Data Prepper 執行個體以組成叢集，藉此進行水平擴展。這可讓 Data Prepper 執行個體與叢集中的執行個體通訊，且為水平擴展部署的必要條件。
 
 ### 擴展建議
 
-使用下列建議組態來擴展 Data Prepper。我們建議您根據需求調整參數。我們也建議您監視 Data Prepper 主機指標與 OpenSearch 指標，以確保組態如預期運作。
+請使用下列建議組態來擴展 Data Prepper。建議您根據需求修改參數。我們也建議您監控 Data Prepper 主機指標與 OpenSearch 指標，以確保組態如預期運作。
 
 #### 緩衝區
 
 Data Prepper 處理的追蹤請求總數，等於 `entry-pipeline` 與 `raw-trace-pipeline` 中 `buffer_size` 值的總和。傳送至 OpenSearch 的追蹤請求總數，等於 `raw-trace-pipeline` 中 `batch_size` 與 `workers` 的乘積。如需 `raw-trace-pipeline` 的詳細資訊，請參閱[追蹤分析管線]({{site.url}}{{site.baseurl}}/data-prepper/pipelines/pipelines)。
 
 
-變更緩衝區設定時，建議您遵循下列原則：
+變更緩衝區設定時，建議您遵循下列事項：
  * `entry-pipeline` 與 `raw-trace-pipeline` 中的 `buffer_size` 值應相同。
  * `buffer_size` 應大於或等於 `raw-trace-pipeline` 中的 `workers` * `batch_size`。
  
 
-#### 工作執行緒
+#### 工作者 
 
-`workers` 設定決定 Data Prepper 用來處理來自緩衝區的請求的執行緒數量。我們建議您根據 CPU 使用率來設定 `workers`。此值可以高於可用處理器的數量，因為 Data Prepper 在將資料傳送至 OpenSearch 時會耗費大量的輸入/輸出時間。
+`workers` 設定決定 Data Prepper 用來處理緩衝區請求的執行緒數量。建議您根據 CPU 使用率設定 `workers`。此值可以高於可用處理器的數量，因為 Data Prepper 在將資料傳送至 OpenSearch 時會耗費大量輸入/輸出時間。
 
-#### 堆積記憶體
+#### 堆積
 
-透過設定 `JVM_OPTS` 環境變數來設定 Data Prepper 的堆積記憶體。我們建議您將堆積記憶體大小設定為至少 `4` * `batch_size` * `otel_send_batch_size` * `maximum size of indvidual span`。
+透過設定 `JVM_OPTS` 環境變數來設定 Data Prepper 的堆積。建議您將堆積值設為至少 `4` * `batch_size` * `otel_send_batch_size` * `maximum size of indvidual span`。
 
-如 [OpenTelemetry Collector](#opentelemetry-collector) 一節所述，請在您的 OpenTelemetry Collector 組態中將 `otel_send_batch_size` 設定為 `50`。
+如 [OpenTelemetry Collector](#opentelemetry-collector) 一節所述，請在 OpenTelemetry Collector 組態中將 `otel_send_batch_size` 設為 `50`。
 
 #### 本機磁碟
 
-Data Prepper 使用本機磁碟來儲存服務地圖處理所需的中繼資料，因此我們建議只儲存下列關鍵欄位：`traceId`、`spanId`、`parentSpanId`、`spanKind`、`spanName` 和 `serviceName`。`service-map` 外掛程式只會儲存兩個檔案，每個檔案各儲存 `window_duration` 秒的資料。舉例來說，以 `3000 spans/second` 的輸送量進行測試時，磁碟總使用量為 `4 MB`。
+Data Prepper 使用本機磁碟儲存服務對應圖處理所需的中繼資料，因此建議您僅儲存下列關鍵欄位：`traceId`、`spanId`、`parentSpanId`、`spanKind`、`spanName` 和 `serviceName`。`service-map` 外掛程式僅儲存兩個檔案，每個檔案儲存 `window_duration` 秒的資料。舉例來說，以 `3000 spans/second` 的輸送量進行測試時，磁碟總使用量為 `4 MB`。
 
-Data Prepper 也會使用本機磁碟來寫入記錄檔。在最新版的 Data Prepper 中，您可以將記錄檔重新導向至偏好的路徑。
+Data Prepper 也使用本機磁碟寫入記錄檔。在最新版本的 Data Prepper 中，您可以將記錄檔重新導向至您偏好的路徑。
 
 
-### AWS CloudFormation 範本與 Kubernetes/Amazon EKS 組態檔
+### AWS CloudFormation 範本與 Kubernetes/Amazon EKS 組態檔案
 
-[AWS CloudFormation](https://github.com/opensearch-project/data-prepper/blob/main/deployment-template/ec2/data-prepper-ec2-deployment-cfn.yaml) 範本提供方便使用的機制，可設定[追蹤調校](#trace-tuning)一節所述的擴展屬性。
+[AWS CloudFormation](https://github.com/opensearch-project/data-prepper/blob/main/deployment-template/ec2/data-prepper-ec2-deployment-cfn.yaml) 範本提供方便使用的機制，可用來設定[追蹤調校](#trace-tuning)一節所述的擴展屬性。
 
-[Kubernetes 組態檔](https://github.com/opensearch-project/data-prepper/blob/main/examples/dev/k8s/README.md)和 [Amazon EKS 組態檔](https://github.com/opensearch-project/data-prepper/blob/main/deployment-template/eks/README.md)可用於在叢集部署中設定這些屬性。
+[Kubernetes 組態檔案](https://github.com/opensearch-project/data-prepper/blob/main/examples/dev/k8s/README.md)和 [Amazon EKS 組態檔案](https://github.com/opensearch-project/data-prepper/blob/main/deployment-template/eks/README.md)可用於在叢集部署中設定這些屬性。
 
 ### 基準測試
 
-基準測試是在 `r5.xlarge` EC2 執行個體上進行，組態如下：
+基準測試是在具有下列組態的 `r5.xlarge` EC2 執行個體上進行：
  
  * `buffer_size`：4096
  * `batch_size`：256
  * `workers`：8
  * `Heap`：10 GB
  
-此設定在 CPU 使用率 `20`% 時，可處理每秒 `2100` 個追蹤區段的輸送量。
+此設定能夠在 CPU 使用率為百分之 `20` 的情況下，處理每秒 `2100` 個追蹤區段 (span) 的輸送量。
 
 ## 管線組態
 
-下列各節提供不同類型管線的範例，以及如何設定每種類型。
+下列各節提供不同類型管線的範例，以及如何設定各類型管線。
 
 ### 範例：追蹤分析管線
 
-下列範例示範如何建置支援 [OpenSearch Dashboards Observability 外掛程式]({{site.url}}{{site.baseurl}}/observability-plugin/trace/ta-dashboards/) 的管線。此管線會從 OpenTelemetry Collector 取得資料，並使用另外兩條管線作為接收器。這兩條不同的管線各有不同用途，並寫入不同的 OpenSearch 索引。第一條管線會準備 OpenSearch 的追蹤資料，並將追蹤區段文件擴充及匯入至 OpenSearch 中的追蹤區段索引。第二條管線會將追蹤彙總為服務地圖，並將服務地圖文件寫入 OpenSearch 中的服務地圖索引。
+下列範例示範如何建置支援 [OpenSearch Dashboards 可觀測性外掛程式]({{site.url}}{{site.baseurl}}/observability-plugin/trace/ta-dashboards/)的管線。此管線從 OpenTelemetry Collector 取得資料，並使用另外兩個管線作為接收器 (sink)。這兩個獨立的管線用途不同，並寫入不同的 OpenSearch 索引。第一個管線為 OpenSearch 準備追蹤資料，擴充追蹤區段文件，並將其匯入 OpenSearch 中的追蹤區段索引。第二個管線將追蹤彙總為服務對應圖，並將服務對應圖文件寫入 OpenSearch 中的服務對應圖索引。
 
-從 Data Prepper 2.0 版開始，Data Prepper 不再支援 `otel_traces_prepper` 處理器。`otel_traces` 處理器會取代 `otel_traces_prepper` 和 `otel_trace_raw` 處理器，並支援 Data Prepper 近期部分資料模型的變更。以下是 YAML 檔組態範例：
+從 Data Prepper 2.0 版開始，Data Prepper 不再支援 `otel_traces_prepper` 處理器。`otel_traces` 處理器取代了 `otel_traces_prepper` 和 `otel_trace_raw` 處理器，並支援 Data Prepper 近期的部分資料模型變更。以下是 YAML 檔案組態範例：
 
 ```yaml
 entry-pipeline:
@@ -170,11 +170,11 @@ service-map-pipeline:
 ```
 {% include copy.html %}
 
-若要維持類似的匯入輸送量與延遲，請依用戶端請求承載中預估的最大批次大小來調整 `buffer_size` 和 `batch_size`。{: .tip}
+為了維持相近的匯入輸送量與延遲，請依用戶端請求承載中預估的最大批次大小，按比例調整 `buffer_size` 和 `batch_size`。{: .tip}
 
 #### 範例：`otel trace`
 
-以下是啟用 SSL 與基本驗證的 `otel-trace-source` .yaml 檔範例。請注意，您需要修改 `otel-collector-config.yaml` 檔，使其使用您自己的認證資訊。
+以下是已啟用 SSL 與基本驗證的 `otel-trace-source` .yaml 檔案範例。請注意，您需要修改 `otel-collector-config.yaml` 檔案，使其使用您自己的認證資訊。
 
 ```yaml
 source:
@@ -192,7 +192,7 @@ source:
 
 #### 範例：pipeline.yaml
 
-以下是 `pipeline.yaml` 檔案的範例，其中 `entry-pipeline` 管線未啟用 SSL 與基本驗證：
+以下是 `entry-pipeline` 管線未啟用 SSL 與基本驗證的 `pipeline.yaml` 檔案範例：
 
 ```yaml
 entry-pipeline:
@@ -316,27 +316,27 @@ service-map-pipeline:
 ```
 {% include copy.html %}
 
-您需要依您的 OpenSearch 叢集修改前述組態，使其符合您的環境。請注意，其中有兩個 `opensearch` 接收器（sink）需要修改。
+您需要針對您的 OpenSearch 叢集修改上述組態，使組態符合您的環境。請注意，其中有兩個 `opensearch` 接收器需要修改。
 {: .note}
 
-您必須進行以下變更：
+您必須進行下列變更：
 * `hosts` – 設定為您的主機。
 * `username` – 提供您的 OpenSearch 使用者名稱。
 * `password` – 提供您的 OpenSearch 密碼。
-* `aws_sigv4` – 如果您使用具 AWS 簽署的 Amazon OpenSearch Service，請將此值設為 `true`。系統會使用預設的 AWS 認證資訊提供者來簽署請求。
-* `aws_region` – 如果您使用具 AWS 簽署的 Amazon OpenSearch Service，請將此值設為您的 AWS 區域。
+* `aws_sigv4` – 如果您使用 Amazon OpenSearch Service 並搭配 AWS 簽署，請將此值設為 `true`。這會使用預設的 AWS 認證資訊提供者簽署請求。
+* `aws_region` – 如果您使用 Amazon OpenSearch Service 並搭配 AWS 簽署，請將此值設為您的 AWS 區域。
 
-如需 OpenSearch 接收器可用的其他組態，請參閱 [Data Prepper OpenSearch 接收器]({{site.url}}{{site.baseurl}}/data-prepper/pipelines/configuration/sinks/opensearch/)。
+如需 OpenSearch 接收器的其他可用組態，請參閱 [Data Prepper OpenSearch 接收器]({{site.url}}{{site.baseurl}}/data-prepper/pipelines/configuration/sinks/opensearch/)。
 
 ## OpenTelemetry Collector
 
-您需要在服務環境中執行 OpenTelemetry Collector。請依照[入門](https://opentelemetry.io/docs/collector/getting-started/#getting-started)安裝 OpenTelemetry collector。請確保您為 collector 設定了指向您 Data Prepper 執行個體的 exporter。以下範例 `otel-collector-config.yaml` 檔案會接收透過各種程式碼檢測（instrumentation）產生的資料，並將其匯出至 Data Prepper。
+您需要在服務環境中執行 OpenTelemetry Collector。請依照[快速入門](https://opentelemetry.io/docs/collector/quick-start/)安裝 OpenTelemetry Collector。請確認您已為 Collector 設定指向您 Data Prepper 執行個體的匯出器 (exporter)。下列範例 `otel-collector-config.yaml` 檔案會從各種檢測工具接收資料，並將其匯出至 Data Prepper。
 
-### 使用 Docker compose 的範例設定
+### 使用 Docker Compose 的設定範例
 
-以下是使用 Docker 容器執行 OpenSearch、OpenSearch Dashboards、Data Prepper 與 OpenTelemetry Collector 的範例組態。
+以下是使用 Docker 容器的 OpenSearch、OpenSearch Dashboards、Data Prepper 及 OpenTelemetry Collector 組態範例。
 
-建立您要用於 Data Prepper 的憑證，並將其儲存在 `certs` 目錄中：
+建立 Data Prepper 將使用的憑證，並將其儲存在 `certs` 目錄中：
 
 ```bash
 mkdir -p certs
@@ -530,7 +530,7 @@ service:
 
 使用 `docker-compose up` 命令啟動所有容器。
 
-執行下列命令以啟動 `telemetrygen`，它會在 30 秒內產生合成的 OpenTelemetry 追蹤（約每秒 50 個追蹤區段），並透過明文 gRPC 傳送至 `otel-collector:4317`：
+執行下列命令以啟動 `telemetrygen`，它會產生 30 秒的合成 OpenTelemetry 追蹤（約每秒 50 個追蹤區段 (span)），並透過未加密的 gRPC（plaintext）將其傳送至 `otel-collector:4317`：
 
 ```bash
 docker run --rm --network anton_opensearch-net \
@@ -583,21 +583,21 @@ docker run --rm --network anton_opensearch-net \
   ...
 ```
 
-在服務環境中執行 OpenTelemetry 之後，您必須設定應用程式以使用 OpenTelemetry Collector。OpenTelemetry Collector 通常與您的應用程式一同執行。
+在服務環境中執行 OpenTelemetry 後，您必須設定應用程式以使用 OpenTelemetry Collector。OpenTelemetry Collector 通常會與您的應用程式一起執行。
 
 ## 後續步驟與更多資訊
 
-[OpenSearch Dashboards Observability 外掛程式]({{site.url}}{{site.baseurl}}/observability-plugin/trace/ta-dashboards/)文件提供關於設定 OpenSearch 以在 OpenSearch Dashboards 中檢視追蹤分析的更多資訊。
+[OpenSearch Dashboards 可觀測性外掛程式]({{site.url}}{{site.baseurl}}/observability-plugin/trace/ta-dashboards/)文件提供了更多資訊，說明如何設定 OpenSearch 以在 OpenSearch Dashboards 中檢視追蹤分析。
 
-如需如何為追蹤分析調校與擴展 Data Prepper 的詳細資訊，請參閱[追蹤調校](#trace-tuning)。
+如需進一步了解如何針對追蹤分析調校及擴展 Data Prepper，請參閱[追蹤調校](#trace-tuning)。
 
 ## 遷移至 Data Prepper 2.0
 
-從 Data Prepper 1.4 版開始，追蹤處理採用 Data Prepper 的事件模型。這讓管線作者可以設定其他處理器來修改追蹤區段或追蹤。為了提供遷移途徑，Data Prepper 1.4 版引進了下列變更：
+從 Data Prepper 1.4 版開始，追蹤處理會使用 Data Prepper 的事件模型。這讓管線作者能夠設定其他處理器來修改追蹤區段 (span) 或追蹤。為了提供遷移途徑，Data Prepper 1.4 版引進了下列變更：
 
-* `otel_trace_source` 有一個選用的 `record_type` 參數，可設為 `event`。設定後，它會輸出事件物件。
-* `otel_traces` 取代 `otel_traces_prepper`，用於以事件為基礎的追蹤區段。
-* `otel_trace_group` 取代 `otel_trace_group_prepper`，用於以事件為基礎的追蹤區段。
+* `otel_trace_source` 具有選用的 `record_type` 參數，可設為 `event`。設定後，它會輸出事件物件。
+* 對於以事件為基礎的追蹤區段，`otel_traces` 取代了 `otel_traces_prepper`。
+* 對於以事件為基礎的追蹤區段，`otel_trace_group` 取代了 `otel_trace_group_prepper`。
 
-在 Data Prepper 2.0 版中，`otel_trace_source` 只會輸出事件。Data Prepper 2.0 版也完全移除 `otel_traces_prepper` 和 `otel_trace_group_prepper`。若要遷移至 Data Prepper 2.0 版，您可以使用事件模型來設定追蹤管線。
+在 Data Prepper 2.0 版中，`otel_trace_source` 只會輸出事件。Data Prepper 2.0 版也完全移除了 `otel_traces_prepper` 和 `otel_trace_group_prepper`。若要遷移至 Data Prepper 2.0 版，您可以使用事件模型來設定追蹤管線。
  

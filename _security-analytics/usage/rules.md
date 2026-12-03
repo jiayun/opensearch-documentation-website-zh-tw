@@ -47,16 +47,16 @@ nav_order: 40
 {: .tip }
 
 <!-- vale off -->
-#### Visual Editor
+#### 視覺化編輯器（Visual Editor）
 <!-- vale on -->
 
 **Create detection rule** 視窗開啟時，預設會顯示 **Visual Editor**。**Visual Editor** 中的必要欄位對應於以 Sigma 規則格式撰寫的 YAML 檔案中的基本欄位。若對應關係不夠明顯，以下步驟的說明中會特別提及。
   
-1. 在 **Rule overview** 區段中，輸入規則名稱、說明（選用）及規則作者。**Rule name** 對應於以 YAML 檔案格式撰寫的 Sigma 規則中的 [title](https://github.com/SigmaHQ/sigma/wiki/Rule-Creation-Guide#title)。下圖提供已填入欄位的範例。
+1. 在 **Rule overview** 區段中，輸入規則的名稱、描述（選用）以及規則的作者。**Rule name** 對應於 YAML 檔案格式之 Sigma 規則中的 [title](https://github.com/SigmaHQ/sigma-specification/blob/main/specification/sigma-rules-specification.md#title)。下圖提供已填入欄位的範例。
   
    ![Create detection rule 視窗中的 Rule overview 欄位，包括規則名稱、說明及作者欄位。]({{site.url}}{{site.baseurl}}/images/Security/overview-rule.png){: width="50%" }
   
-1. 在 **Details** 區段中，輸入資料來源的記錄檔類型、規則層級及規則狀態。**Log type** 對應於 [`logsource`](https://github.com/SigmaHQ/sigma/wiki/Rule-Creation-Guide#log-source) 欄位（具體而言是 `logsource: product` 欄位），而規則層級和規則狀態則分別對應於 [`level`](https://github.com/SigmaHQ/sigma/wiki/Rule-Creation-Guide#level) 和 [`status`](https://github.com/SigmaHQ/sigma/wiki/Rule-Creation-Guide#status)。Sigma 規則中的層級包括 *informational*、*low*、*medium*、*high* 和 *critical*。下圖提供範例。
+1. 在 **Details** 區段中，輸入資料來源的記錄類型、規則層級以及規則狀態。**Log type** 對應於 [`logsource`](https://github.com/SigmaHQ/sigma-specification/blob/main/specification/sigma-rules-specification.md#logsource) 欄位（具體而言是 `logsource: product` 欄位），而規則層級與規則狀態則分別對應於 [`level`](https://github.com/SigmaHQ/sigma-specification/blob/main/specification/sigma-rules-specification.md#level) 和 [`status`](https://github.com/SigmaHQ/sigma-specification/blob/main/specification/sigma-rules-specification.md#status)。Sigma 規則中的層級包括 *informational*、*low*、*medium*、*high* 和 *critical*。下圖提供一個範例。
   
    ![Create detection rule 視窗中的 Details 欄位，包括記錄檔類型、規則層級及規則狀態欄位。]({{site.url}}{{site.baseurl}}/images/Security/details-rule.png){: width="40%" }
   
@@ -129,10 +129,10 @@ nav_order: 40
  1. 規則完成並符合您的需求後，請選取視窗右下角的 **Create detection rule** 以儲存規則。系統會自動為新規則指派規則 ID，且該規則會出現在偵測規則清單中。
   
 <!-- vale off -->  
-#### YAML Editor
+#### YAML 編輯器（YAML Editor）
 <!-- vale on -->
 
-**Create detection rule** 視窗也包含 **YAML Editor**，讓您可以直接以 YAML 檔案格式建立新規則。選取 **YAML Editor**，然後輸入預先填入的欄位類型資訊。規則的 `id` 會在儲存規則時提供並指派。以下範例顯示典型規則的基本元素：
+**Create detection rule** 視窗也包含 YAML Editor，讓您可以直接以 YAML 檔案格式建立新規則。選取 **YAML Editor**，然後為已預先帶入的欄位類型輸入資訊。規則的 `id` 會在儲存規則時提供並指派。以下範例顯示典型規則的基本元素：
 
 ```yml
 title: RDP Sensitive Settings Changed
@@ -178,7 +178,7 @@ Security Analytics 也支援匯入 YAML 格式的 Sigma 規則。在 **Detection
 1. 驗證或修改欄位中的資訊。
 1. 確認規則資訊正確無誤後，選取視窗右下角的 **Create detection rule**。系統會建立新規則，並顯示在偵測規則清單中。
 
-### 自訂規則
+### 複製並自訂規則
 
 建立新偵測規則的另一個選項是複製 Sigma 規則，然後加以修改以建立自訂規則。首先在 **Rule name** 清單中搜尋或篩選規則，以找出您要複製的規則。下圖顯示以關鍵字篩選後的清單。
 

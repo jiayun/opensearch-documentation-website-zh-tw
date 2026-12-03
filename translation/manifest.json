@@ -1,5 +1,5 @@
 {
- "baseline_commit": "ae441e4b2f0c4912dd5387817adda5291f099ef5",
+ "baseline_commit": "92f6084f419cb55a67bc4bdbca63f70d777db761",
  "pages": {
   "404.md": {
    "attempts": 1,
@@ -628,7 +628,7 @@
    "updated_at": "2026-10-07T15:38:32+00:00"
   },
   "_aggregations/bucket/geohex-grid.md": {
-   "attempts": 2,
+   "attempts": 1,
    "last_error": null,
    "original_front_matter": {
     "parent": "Bucket aggregations",
@@ -636,21 +636,21 @@
    },
    "reviewer": {
     "approved": true,
-    "at": "2026-10-07T15:38:33+00:00",
-    "family": "agy",
+    "at": "2026-12-03T10:28:19+00:00",
+    "family": "codex:gpt-6-sol",
     "issues": [],
-    "model": "gemini-3.1-pro-high",
-    "prompt_version": "17cb1d26e03713b2",
-    "provider": "agy",
-    "target_sha256": "c97421e6c16ae2a7090541ab1595520c007f19a7e33ad10e8b3e40d6f71fb888"
+    "model": "gpt-6-sol",
+    "prompt_version": "b4fedb3349fa56d6",
+    "provider": "codex-review",
+    "target_sha256": "79f213c47ee7bd7130be7dcadf47ce6a3815ed1693772b9e4a9f9566c74c1ab1"
    },
-   "source_sha256": "8212427f4f3923fc5fc5270b031f94393157873a4fdd1ec17ee3fe1b8316a14e",
+   "source_sha256": "07b5733bd235236607bec4412cd7e0ca890245bc326541852fa146d9a388778b",
    "status": "reviewed",
-   "target_sha256": "c97421e6c16ae2a7090541ab1595520c007f19a7e33ad10e8b3e40d6f71fb888",
-   "translated_source_sha256": "8212427f4f3923fc5fc5270b031f94393157873a4fdd1ec17ee3fe1b8316a14e",
+   "target_sha256": "79f213c47ee7bd7130be7dcadf47ce6a3815ed1693772b9e4a9f9566c74c1ab1",
+   "translated_source_sha256": "07b5733bd235236607bec4412cd7e0ca890245bc326541852fa146d9a388778b",
    "translator": {
-    "at": "2026-10-07T15:38:08+00:00",
-    "prompt_version": "17cb1d26e03713b2",
+    "at": "2026-12-03T10:28:08+00:00",
+    "prompt_version": "b4fedb3349fa56d6",
     "providers": [
      {
       "chunks": [
@@ -662,7 +662,7 @@
      }
     ]
    },
-   "updated_at": "2026-10-07T15:38:33+00:00"
+   "updated_at": "2026-12-03T10:28:19+00:00"
   },
   "_aggregations/bucket/geotile-grid.md": {
    "attempts": 3,
@@ -1892,7 +1892,7 @@
    "updated_at": "2026-10-07T20:14:34+00:00"
   },
   "_aggregations/metric/median-absolute-deviation.md": {
-   "attempts": 3,
+   "attempts": 1,
    "last_error": null,
    "original_front_matter": {
     "parent": "Metric aggregations",
@@ -1900,50 +1900,33 @@
    },
    "reviewer": {
     "approved": true,
-    "at": "2026-10-14T13:53:10+00:00",
-    "family": "codex:gpt-6-sol",
+    "at": "2026-12-03T10:28:37+00:00",
+    "family": "xai:grok",
     "issues": [],
-    "model": "gpt-6-sol",
-    "prompt_version": "8a4a71603c110e60",
-    "provider": "codex-review",
-    "target_sha256": "be2eef2d8739fc6ef69a444928104887d2a519340f122371797b6f3a110469f4"
+    "model": "grok-4.7-build-fast",
+    "prompt_version": "b4fedb3349fa56d6",
+    "provider": "grok",
+    "target_sha256": "40a4654b805b168221cd3545529999e2bada0715bc5a32f9f70088ea09ed6e7b"
    },
-   "source_sha256": "fe0678b409f6a455393aff1b21ed13b13e6b9899b1ca22c5468f5ebb944fa857",
+   "source_sha256": "fff9ff519b31cb00987bf52933c3a84389b86f71dad1eb7d12969e3b55d03e84",
    "status": "reviewed",
-   "target_sha256": "be2eef2d8739fc6ef69a444928104887d2a519340f122371797b6f3a110469f4",
-   "translated_source_sha256": "fe0678b409f6a455393aff1b21ed13b13e6b9899b1ca22c5468f5ebb944fa857",
+   "target_sha256": "40a4654b805b168221cd3545529999e2bada0715bc5a32f9f70088ea09ed6e7b",
+   "translated_source_sha256": "fff9ff519b31cb00987bf52933c3a84389b86f71dad1eb7d12969e3b55d03e84",
    "translator": {
-    "at": "2026-10-14T13:51:26+00:00",
-    "prompt_version": "8a4a71603c110e60",
+    "at": "2026-12-03T10:28:13+00:00",
+    "prompt_version": "b4fedb3349fa56d6",
     "providers": [
      {
       "chunks": [
        0
       ],
-      "family": "ollama",
-      "model": "deepseek-v4.1-flash:cloud",
-      "provider": "ollama-cloud"
-     },
-     {
       "family": "claude",
       "model": "claude-opus-5-5",
-      "provider": "claude",
-      "repairs": [
-       "section.001"
-      ]
-     },
-     {
-      "family": "claude",
-      "model": "claude-opus-5-5",
-      "provider": "claude",
-      "repairs": [
-       "section.002",
-       "section.005"
-      ]
+      "provider": "claude"
      }
     ]
    },
-   "updated_at": "2026-10-14T13:53:10+00:00"
+   "updated_at": "2026-12-03T10:28:37+00:00"
   },
   "_aggregations/metric/minimum.md": {
    "attempts": 2,
@@ -8264,21 +8247,21 @@
    },
    "reviewer": {
     "approved": true,
-    "at": "2026-10-08T04:35:04+00:00",
-    "family": "codex:gpt-6-sol",
+    "at": "2026-12-03T10:28:44+00:00",
+    "family": "xai:grok",
     "issues": [],
-    "model": "gpt-6-sol",
-    "prompt_version": "969e9ac2fc469d77",
-    "provider": "codex-review",
-    "target_sha256": "f025dc3c66ba458b59db861670d0535c0d1b9c9950a89977f91d5f892436fa27"
+    "model": "grok-4.7-build-fast",
+    "prompt_version": "b4fedb3349fa56d6",
+    "provider": "grok",
+    "target_sha256": "3069ccb2a3ab63c76dc248f457ea5934c9d0d2ae9f6f322da3bc65d08f243641"
    },
-   "source_sha256": "9dc89d3fd199c2c310252b4b083040988dd2804b6a0e4db9557d833c27167aac",
+   "source_sha256": "c81fa188dd99255a3866f4c543ee64a89ace49fd4ec9f30ff5cc183240a04094",
    "status": "reviewed",
-   "target_sha256": "f025dc3c66ba458b59db861670d0535c0d1b9c9950a89977f91d5f892436fa27",
-   "translated_source_sha256": "9dc89d3fd199c2c310252b4b083040988dd2804b6a0e4db9557d833c27167aac",
+   "target_sha256": "3069ccb2a3ab63c76dc248f457ea5934c9d0d2ae9f6f322da3bc65d08f243641",
+   "translated_source_sha256": "c81fa188dd99255a3866f4c543ee64a89ace49fd4ec9f30ff5cc183240a04094",
    "translator": {
-    "at": "2026-10-08T00:28:17+00:00",
-    "prompt_version": "cd85573eb34b49f2",
+    "at": "2026-12-03T10:28:29+00:00",
+    "prompt_version": "b4fedb3349fa56d6",
     "providers": [
      {
       "chunks": [
@@ -8290,7 +8273,7 @@
      }
     ]
    },
-   "updated_at": "2026-10-08T04:35:04+00:00"
+   "updated_at": "2026-12-03T10:28:44+00:00"
   },
   "_analyzers/tokenizers/classic.md": {
    "attempts": 1,
@@ -10417,7 +10400,7 @@
    "updated_at": "2026-10-29T14:08:19+00:00"
   },
   "_api-reference/cluster-api/cluster-health.md": {
-   "attempts": 3,
+   "attempts": 0,
    "last_error": null,
    "original_front_matter": {
     "parent": "Cluster APIs",
@@ -10425,42 +10408,34 @@
    },
    "reviewer": {
     "approved": true,
-    "at": "2026-10-08T03:16:30+00:00",
-    "family": "agy",
+    "at": "2026-12-03T10:32:06+00:00",
+    "family": "codex:gpt-6-sol",
     "issues": [],
-    "model": "gemini-3.1-pro-high",
-    "prompt_version": "969e9ac2fc469d77",
-    "provider": "agy",
-    "target_sha256": "9b8768ba22d479db39752aab954152ceba173b1a5bb53343357b15eabb9d442d"
+    "model": "gpt-6-sol",
+    "prompt_version": "b4fedb3349fa56d6",
+    "provider": "codex-review",
+    "target_sha256": "23e8dbb57c57e1e7e58e8047a3df8269b14c726a6dfb39311259a3da487b81a5"
    },
-   "source_sha256": "08d68f6256db84bd58a5c112ca6804efed3735ed5a21276c08898447c7111982",
+   "source_sha256": "5534a3ab60548804a524ced08d141add8b6c8036af5d44b07ee3c92086dc4b62",
    "status": "reviewed",
-   "target_sha256": "9b8768ba22d479db39752aab954152ceba173b1a5bb53343357b15eabb9d442d",
-   "translated_source_sha256": "08d68f6256db84bd58a5c112ca6804efed3735ed5a21276c08898447c7111982",
+   "target_sha256": "23e8dbb57c57e1e7e58e8047a3df8269b14c726a6dfb39311259a3da487b81a5",
+   "translated_source_sha256": "5534a3ab60548804a524ced08d141add8b6c8036af5d44b07ee3c92086dc4b62",
    "translator": {
-    "at": "2026-10-08T03:15:54+00:00",
-    "prompt_version": "969e9ac2fc469d77",
+    "at": "2026-12-03T10:29:33+00:00",
+    "prompt_version": "b4fedb3349fa56d6",
     "providers": [
      {
       "chunks": [
        0,
        1
       ],
-      "family": "codex:gpt-6.1-sol",
-      "model": "gpt-6.1-sol",
-      "provider": "codex"
-     },
-     {
-      "chunks": [
-       2
-      ],
-      "family": "ollama",
-      "model": "deepseek-v4.1-flash:cloud",
-      "provider": "ollama-cloud"
+      "family": "claude",
+      "model": "claude-opus-5-5",
+      "provider": "claude"
      }
     ]
    },
-   "updated_at": "2026-10-08T03:16:30+00:00"
+   "updated_at": "2026-12-03T10:32:06+00:00"
   },
   "_api-reference/cluster-api/cluster-pending-tasks.md": {
    "attempts": 1,
@@ -10566,20 +10541,20 @@
    },
    "reviewer": {
     "approved": true,
-    "at": "2026-11-26T13:46:29+00:00",
-    "family": "agy",
+    "at": "2026-12-03T10:29:43+00:00",
+    "family": "xai:grok",
     "issues": [],
-    "model": "gemini-4-argon-high",
+    "model": "grok-4.7-build-fast",
     "prompt_version": "b4fedb3349fa56d6",
-    "provider": "agy",
-    "target_sha256": "f0595a74176b29a3675fea1e808022d43905e16a06321e7e7335326daaa4cbe2"
+    "provider": "grok",
+    "target_sha256": "08ab7cd1eb8d03581b3393f86163a547f3b698513e21c4acd26d64fc18118180"
    },
-   "source_sha256": "be16fe5967998193bca86c55b0c62edd1b26cad633927b530571d78d576cff0a",
+   "source_sha256": "00f76691b4693fc2596677c065f81c36ce2f4d8066ef3fdb33cf6d6930fb8030",
    "status": "reviewed",
-   "target_sha256": "f0595a74176b29a3675fea1e808022d43905e16a06321e7e7335326daaa4cbe2",
-   "translated_source_sha256": "be16fe5967998193bca86c55b0c62edd1b26cad633927b530571d78d576cff0a",
+   "target_sha256": "08ab7cd1eb8d03581b3393f86163a547f3b698513e21c4acd26d64fc18118180",
+   "translated_source_sha256": "00f76691b4693fc2596677c065f81c36ce2f4d8066ef3fdb33cf6d6930fb8030",
    "translator": {
-    "at": "2026-11-26T13:46:02+00:00",
+    "at": "2026-12-03T10:29:21+00:00",
     "prompt_version": "b4fedb3349fa56d6",
     "providers": [
      {
@@ -10594,7 +10569,7 @@
      }
     ]
    },
-   "updated_at": "2026-11-26T13:46:29+00:00"
+   "updated_at": "2026-12-03T10:29:43+00:00"
   },
   "_api-reference/cluster-api/cluster-state.md": {
    "attempts": 2,
@@ -11511,7 +11486,7 @@
    "updated_at": "2026-10-08T15:12:56+00:00"
   },
   "_api-reference/document-apis/delete-by-query.md": {
-   "attempts": 2,
+   "attempts": 1,
    "last_error": null,
    "original_front_matter": {
     "parent": "Document APIs",
@@ -11519,58 +11494,39 @@
    },
    "reviewer": {
     "approved": true,
-    "at": "2026-10-09T06:04:57+00:00",
-    "family": "agy",
+    "at": "2026-12-03T10:32:57+00:00",
+    "family": "codex:gpt-6-sol",
     "issues": [],
-    "model": "gemini-3.1-pro-high",
-    "prompt_version": "0343516bacbffe7a",
-    "provider": "agy",
-    "target_sha256": "3b1d7ab29d1b062b96e6433174c24226d134879137d8ef6bc062eadabe9f5268"
+    "model": "gpt-6-sol",
+    "prompt_version": "b4fedb3349fa56d6",
+    "provider": "codex-review",
+    "target_sha256": "32917afeb6e259c6675652f2383891a8dbcbf5178562d0d9f61b4e37d08b46ec"
    },
-   "source_sha256": "7ccd8bc125017f4ec1f9122af536910d60b67b8dbefddc640a9170d9d2aadde1",
+   "source_sha256": "9229df53c176d595a3750dfcf5584c2b336430ea13246eec7fe62654b5d1f033",
    "status": "reviewed",
-   "target_sha256": "3b1d7ab29d1b062b96e6433174c24226d134879137d8ef6bc062eadabe9f5268",
-   "translated_source_sha256": "7ccd8bc125017f4ec1f9122af536910d60b67b8dbefddc640a9170d9d2aadde1",
+   "target_sha256": "32917afeb6e259c6675652f2383891a8dbcbf5178562d0d9f61b4e37d08b46ec",
+   "translated_source_sha256": "9229df53c176d595a3750dfcf5584c2b336430ea13246eec7fe62654b5d1f033",
    "translator": {
-    "at": "2026-10-09T06:04:06+00:00",
-    "prompt_version": "0343516bacbffe7a",
+    "at": "2026-12-03T10:32:42+00:00",
+    "prompt_version": "b4fedb3349fa56d6",
     "providers": [
      {
       "chunks": [
+       0,
        1,
+       2,
        3
       ],
-      "family": "ollama",
-      "model": "deepseek-v4.1-flash:cloud",
-      "provider": "ollama-cloud"
-     },
-     {
-      "chunks": [
-       0,
-       2
-      ],
-      "family": "ollama",
-      "model": "glm-5.3-flash:cloud",
-      "provider": "ollama-cloud-glm"
-     },
-     {
       "family": "claude",
       "model": "claude-opus-5-5",
-      "provider": "claude",
-      "repairs": [
-       "section.003",
-       "section.004",
-       "section.005",
-       "section.010",
-       "section.019"
-      ]
+      "provider": "claude"
      }
     ]
    },
-   "updated_at": "2026-10-09T06:04:57+00:00"
+   "updated_at": "2026-12-03T10:32:57+00:00"
   },
   "_api-reference/document-apis/delete-document.md": {
-   "attempts": 3,
+   "attempts": 1,
    "last_error": null,
    "original_front_matter": {
     "parent": "Document APIs",
@@ -11578,52 +11534,33 @@
    },
    "reviewer": {
     "approved": true,
-    "at": "2026-10-08T03:34:16+00:00",
-    "family": "claude",
-    "issues": [
-     {
-      "id": "section.004",
-      "problem": "「分片複本」一詞容易與 replica shard（副本分片）混淆。原文 shard copies 指所有分片，包含主要分片與副本分片。",
-      "severity": "minor",
-      "suggestion": "將「分片複本」改為「分片副本」，或「分片（含主要分片與副本分片）」。"
-     },
-     {
-      "id": "section.004",
-      "problem": "primary term 譯為「主要任期 (primary term)」，這是自行創造的譯名，且各處用法不一致。",
-      "severity": "minor",
-      "suggestion": "各處統一使用「主要任期 (primary term)」，或保留英文 primary term。"
-     },
-     {
-      "id": "section.007",
-      "problem": "「傳回」為較偏中國大陸的用語，台灣較常用「回傳」。",
-      "severity": "minor",
-      "suggestion": "將「傳回」改為「回傳」。"
-     }
-    ],
-    "model": "claude-sonnet-5-5-medium",
-    "prompt_version": "969e9ac2fc469d77",
-    "provider": "agy-sonnet",
-    "target_sha256": "288e2c6fd570bdda7cb92ca76033700238745b807359cd8a47bb610e4999e560"
+    "at": "2026-12-03T10:32:54+00:00",
+    "family": "xai:grok",
+    "issues": [],
+    "model": "grok-4.7-build-fast",
+    "prompt_version": "b4fedb3349fa56d6",
+    "provider": "grok",
+    "target_sha256": "56fd8594f9d3be7c0f0984106ad7ab0d88584f8c8c9dc6a19b1a4464edc0a896"
    },
-   "source_sha256": "0f497046d3510580daca7dd2249d4d63dfe40b35a63368c561a105a93046007a",
+   "source_sha256": "3026c83c9bd714d47ea6b1284a4b51fbc3e5ac8e208c731339eb653990cae956",
    "status": "reviewed",
-   "target_sha256": "288e2c6fd570bdda7cb92ca76033700238745b807359cd8a47bb610e4999e560",
-   "translated_source_sha256": "0f497046d3510580daca7dd2249d4d63dfe40b35a63368c561a105a93046007a",
+   "target_sha256": "56fd8594f9d3be7c0f0984106ad7ab0d88584f8c8c9dc6a19b1a4464edc0a896",
+   "translated_source_sha256": "3026c83c9bd714d47ea6b1284a4b51fbc3e5ac8e208c731339eb653990cae956",
    "translator": {
-    "at": "2026-10-08T03:34:09+00:00",
-    "prompt_version": "969e9ac2fc469d77",
+    "at": "2026-12-03T10:32:29+00:00",
+    "prompt_version": "b4fedb3349fa56d6",
     "providers": [
      {
       "chunks": [
        0
       ],
-      "family": "ollama",
-      "model": "glm-5.3-flash:cloud",
-      "provider": "ollama-cloud-glm"
+      "family": "claude",
+      "model": "claude-opus-5-5",
+      "provider": "claude"
      }
     ]
    },
-   "updated_at": "2026-10-08T03:34:16+00:00"
+   "updated_at": "2026-12-03T10:32:54+00:00"
   },
   "_api-reference/document-apis/get-documents.md": {
    "attempts": 1,
@@ -11634,57 +11571,38 @@
    },
    "reviewer": {
     "approved": true,
-    "at": "2026-10-08T16:22:55+00:00",
-    "family": "codex:gpt-6-sol",
+    "at": "2026-12-03T10:33:37+00:00",
+    "family": "xai:grok",
     "issues": [],
-    "model": "gpt-6-sol",
-    "prompt_version": "0343516bacbffe7a",
-    "provider": "codex-review",
-    "target_sha256": "ef6d04c1191791e77476a07a99cc3ff8ec454480418ca6a947376f96d62d202a"
+    "model": "grok-4.7-build-fast",
+    "prompt_version": "b4fedb3349fa56d6",
+    "provider": "grok",
+    "target_sha256": "873b03f0068855ffc73215fa0ad1cc9e20e411f6a1ed82223768161c3141c1da"
    },
-   "source_sha256": "4e3871df49a7458106a3c642b9d6824d861465937bfc92c15d6f46cb455869f3",
+   "source_sha256": "1a7e6956045a6686cb03d675c8dfba3d8d1d42bdf09994e4ab1eb0cf5fa68c06",
    "status": "reviewed",
-   "target_sha256": "ef6d04c1191791e77476a07a99cc3ff8ec454480418ca6a947376f96d62d202a",
-   "translated_source_sha256": "4e3871df49a7458106a3c642b9d6824d861465937bfc92c15d6f46cb455869f3",
+   "target_sha256": "873b03f0068855ffc73215fa0ad1cc9e20e411f6a1ed82223768161c3141c1da",
+   "translated_source_sha256": "1a7e6956045a6686cb03d675c8dfba3d8d1d42bdf09994e4ab1eb0cf5fa68c06",
    "translator": {
-    "at": "2026-10-08T16:21:11+00:00",
-    "prompt_version": "0343516bacbffe7a",
+    "at": "2026-12-03T10:33:00+00:00",
+    "prompt_version": "b4fedb3349fa56d6",
     "providers": [
      {
       "chunks": [
-       1
-      ],
-      "family": "codex:gpt-6.1-sol",
-      "model": "gpt-6.1-sol",
-      "provider": "codex"
-     },
-     {
-      "chunks": [
        0,
+       1,
        2
       ],
-      "family": "ollama",
-      "model": "glm-5.3-flash:cloud",
-      "provider": "ollama-cloud-glm"
-     },
-     {
       "family": "claude",
       "model": "claude-opus-5-5",
-      "provider": "claude",
-      "repairs": [
-       "section.003",
-       "section.004",
-       "section.007",
-       "section.016",
-       "section.020"
-      ]
+      "provider": "claude"
      }
     ]
    },
-   "updated_at": "2026-10-08T16:22:55+00:00"
+   "updated_at": "2026-12-03T10:33:37+00:00"
   },
   "_api-reference/document-apis/index-document.md": {
-   "attempts": 2,
+   "attempts": 1,
    "last_error": null,
    "original_front_matter": {
     "parent": "Document APIs",
@@ -11692,42 +11610,35 @@
    },
    "reviewer": {
     "approved": true,
-    "at": "2026-10-08T05:31:03+00:00",
+    "at": "2026-12-03T10:33:59+00:00",
     "family": "codex:gpt-6-sol",
     "issues": [],
     "model": "gpt-6-sol",
-    "prompt_version": "969e9ac2fc469d77",
+    "prompt_version": "b4fedb3349fa56d6",
     "provider": "codex-review",
-    "target_sha256": "9243085d8ebf6e1b50fc1fc9d7f8bdc9cf740846bf8ab5da1bd6ac8b26029d56"
+    "target_sha256": "a3017c404c30443aae993a8723eb5b227e578663285fadbd73ac7d110edee053"
    },
-   "source_sha256": "0c3ab0cc7d436db2ccecb99e7dc2d700276d5c627b2604981c75976606fb4d90",
+   "source_sha256": "53a2a0658c80e17da371361c0c6b36497646df456e3ea822f6f9f3eb3cdb36db",
    "status": "reviewed",
-   "target_sha256": "9243085d8ebf6e1b50fc1fc9d7f8bdc9cf740846bf8ab5da1bd6ac8b26029d56",
-   "translated_source_sha256": "0c3ab0cc7d436db2ccecb99e7dc2d700276d5c627b2604981c75976606fb4d90",
+   "target_sha256": "a3017c404c30443aae993a8723eb5b227e578663285fadbd73ac7d110edee053",
+   "translated_source_sha256": "53a2a0658c80e17da371361c0c6b36497646df456e3ea822f6f9f3eb3cdb36db",
    "translator": {
-    "at": "2026-10-08T05:30:03+00:00",
-    "prompt_version": "969e9ac2fc469d77",
+    "at": "2026-12-03T10:33:48+00:00",
+    "prompt_version": "b4fedb3349fa56d6",
     "providers": [
      {
       "chunks": [
        0,
-       1
-      ],
-      "family": "codex:gpt-6.1-sol",
-      "model": "gpt-6.1-sol",
-      "provider": "codex"
-     },
-     {
-      "chunks": [
+       1,
        2
       ],
-      "family": "ollama",
-      "model": "deepseek-v4.1-flash:cloud",
-      "provider": "ollama-cloud"
+      "family": "claude",
+      "model": "claude-opus-5-5",
+      "provider": "claude"
      }
     ]
    },
-   "updated_at": "2026-10-08T05:31:03+00:00"
+   "updated_at": "2026-12-03T10:33:59+00:00"
   },
   "_api-reference/document-apis/index.md": {
    "attempts": 2,
@@ -11886,7 +11797,7 @@
    "updated_at": "2026-10-08T16:24:23+00:00"
   },
   "_api-reference/document-apis/reindex.md": {
-   "attempts": 1,
+   "attempts": 2,
    "last_error": null,
    "original_front_matter": {
     "parent": "Document APIs",
@@ -11894,44 +11805,45 @@
    },
    "reviewer": {
     "approved": true,
-    "at": "2026-10-08T10:38:26+00:00",
+    "at": "2026-12-03T10:36:28+00:00",
     "family": "codex:gpt-6-sol",
     "issues": [],
     "model": "gpt-6-sol",
-    "prompt_version": "c8e9a147bd4887b1",
+    "prompt_version": "b4fedb3349fa56d6",
     "provider": "codex-review",
-    "target_sha256": "d9cd8f48717e4f215771b35a117ba29d196cc69cf6f4c66cf2842eef7ceddfcf"
+    "target_sha256": "7b780f10858769dcf7a0737b5a8e53d40040dbacd04d8041da249d95e8d08a97"
    },
-   "source_sha256": "738efe4930db58f07eb5b7784eca9cf8087a8ba6562bbf5d901f4906317f7d7f",
+   "source_sha256": "f8f1563cd29125fec286ac1ada4abc7167d9320be90a4168d1b4d3d68e1ac5ec",
    "status": "reviewed",
-   "target_sha256": "d9cd8f48717e4f215771b35a117ba29d196cc69cf6f4c66cf2842eef7ceddfcf",
-   "translated_source_sha256": "738efe4930db58f07eb5b7784eca9cf8087a8ba6562bbf5d901f4906317f7d7f",
+   "target_sha256": "7b780f10858769dcf7a0737b5a8e53d40040dbacd04d8041da249d95e8d08a97",
+   "translated_source_sha256": "f8f1563cd29125fec286ac1ada4abc7167d9320be90a4168d1b4d3d68e1ac5ec",
    "translator": {
-    "at": "2026-10-08T10:36:16+00:00",
-    "prompt_version": "c8e9a147bd4887b1",
+    "at": "2026-12-03T10:36:09+00:00",
+    "prompt_version": "b4fedb3349fa56d6",
     "providers": [
      {
       "chunks": [
+       0,
+       1,
        2,
        3,
        4
       ],
-      "family": "codex:gpt-6.1-sol",
-      "model": "gpt-6.1-sol",
-      "provider": "codex"
+      "family": "claude",
+      "model": "claude-opus-5-5",
+      "provider": "claude"
      },
      {
-      "chunks": [
-       0,
-       1
-      ],
-      "family": "ollama",
-      "model": "glm-5.3-flash:cloud",
-      "provider": "ollama-cloud-glm"
+      "family": "claude",
+      "model": "claude-opus-5-5",
+      "provider": "claude",
+      "repairs": [
+       "section.003"
+      ]
      }
     ]
    },
-   "updated_at": "2026-10-08T10:38:26+00:00"
+   "updated_at": "2026-12-03T10:36:28+00:00"
   },
   "_api-reference/document-apis/termvector.md": {
    "attempts": 0,
@@ -11998,7 +11910,7 @@
    "updated_at": "2026-10-19T07:45:04+00:00"
   },
   "_api-reference/document-apis/update-by-query.md": {
-   "attempts": 0,
+   "attempts": 2,
    "last_error": null,
    "original_front_matter": {
     "parent": "Document APIs",
@@ -12006,85 +11918,67 @@
    },
    "reviewer": {
     "approved": true,
-    "at": "2026-10-19T07:46:32+00:00",
-    "family": "codex:gpt-6-sol",
-    "issues": [],
-    "model": "gpt-6-sol",
-    "prompt_version": "02fda88b4e44fe8a",
-    "provider": "codex-review",
-    "target_sha256": "e21a4c205280cb941ada6d3ec1cd78d0176b2f99443514a5edeef2eced12bda4"
+    "at": "2026-12-03T10:38:00+00:00",
+    "family": "xai:grok",
+    "issues": [
+     {
+      "id": "section.004",
+      "problem": "wait_for_completion 的「請求會封鎖」把 blocking（同步等待）說成較像存取被擋下的「封鎖」，語意仍可從「直到作業完成」讀出，但用詞不自然。",
+      "severity": "minor",
+      "suggestion": "若為 `true`，請求會一直等待直到作業完成。"
+     },
+     {
+      "id": "section.004",
+      "problem": "requests_per_second 的「正的十進位數字」把 decimal number（可含小數的正數）譯成進位制用語；同頁 section.026 已作「正小數值」。",
+      "severity": "minor",
+      "suggestion": "此請求的節流值，以每秒子請求數表示。設為任何正小數。"
+     },
+     {
+      "id": "section.008",
+      "problem": "同一概念 task 在本節譯為「工作 ID」，section.024 以後譯為「任務 ID」，前後不一致。",
+      "severity": "minor",
+      "suggestion": "並傳回一個任務 ID，您可以用來監控進度或取消作業。"
+     }
+    ],
+    "model": "grok-4.7-build-fast",
+    "prompt_version": "b4fedb3349fa56d6",
+    "provider": "grok",
+    "target_sha256": "f39430ad2c7f9dcfb553300b245c02a53d6ce9750be88d88fbb4069eaf12fe9c"
    },
-   "source_sha256": "edfe0cff6747c3ac842744cd062da0e5874969bcd4427aad87dec2a1f40e9362",
+   "source_sha256": "7825d4d23be24607e16b7d79b85cd5bec6a0883e89c22169fb34501322e90930",
    "status": "reviewed",
-   "target_sha256": "e21a4c205280cb941ada6d3ec1cd78d0176b2f99443514a5edeef2eced12bda4",
-   "translated_source_sha256": "edfe0cff6747c3ac842744cd062da0e5874969bcd4427aad87dec2a1f40e9362",
+   "target_sha256": "f39430ad2c7f9dcfb553300b245c02a53d6ce9750be88d88fbb4069eaf12fe9c",
+   "translated_source_sha256": "7825d4d23be24607e16b7d79b85cd5bec6a0883e89c22169fb34501322e90930",
    "translator": {
-    "at": "2026-10-08T16:27:06+00:00",
-    "prompt_version": "0343516bacbffe7a",
+    "at": "2026-12-03T10:36:57+00:00",
+    "prompt_version": "b4fedb3349fa56d6",
     "providers": [
      {
       "chunks": [
        0,
+       1,
+       2,
+       3,
        4
       ],
-      "family": "codex:gpt-6.1-sol",
-      "model": "gpt-6.1-sol",
-      "provider": "codex"
-     },
-     {
-      "chunks": [
-       2
-      ],
-      "family": "ollama",
-      "model": "deepseek-v4.1-flash:cloud",
-      "provider": "ollama-cloud"
-     },
-     {
-      "chunks": [
-       1,
-       3
-      ],
-      "family": "ollama",
-      "model": "glm-5.3-flash:cloud",
-      "provider": "ollama-cloud-glm"
+      "family": "claude",
+      "model": "claude-opus-5-5",
+      "provider": "claude"
      },
      {
       "family": "claude",
       "model": "claude-opus-5-5",
       "provider": "claude",
       "repairs": [
-       "section.005",
-       "section.006",
-       "section.007",
-       "section.008",
-       "section.010",
-       "section.022",
-       "section.023",
-       "section.024",
-       "section.025"
-      ]
-     },
-     {
-      "family": "claude",
-      "model": "claude-opus-5-5",
-      "provider": "claude",
-      "repairs": [
-       "section.004",
-       "section.009"
+       "section.001"
       ]
      }
-    ],
-    "upstream_patch": {
-     "at": "2026-10-19T07:41:55+00:00",
-     "from": "b8c25e7e8a2c392c5bb3fe993fdbc4c5221afde3",
-     "kind": "protected_regions_only",
-     "to": "e69586c77b8f2f2eeb7253b81ccd63270a1e4aea"
-    }
+    ]
    },
-   "updated_at": "2026-10-19T07:46:32+00:00"
+   "updated_at": "2026-12-03T10:38:00+00:00"
   },
   "_api-reference/document-apis/update-document.md": {
-   "attempts": 1,
+   "attempts": 2,
    "last_error": null,
    "original_front_matter": {
     "parent": "Document APIs",
@@ -12092,53 +11986,32 @@
    },
    "reviewer": {
     "approved": true,
-    "at": "2026-10-08T16:28:06+00:00",
+    "at": "2026-12-03T10:35:24+00:00",
     "family": "codex:gpt-6-sol",
-    "issues": [
-     {
-      "id": "section.006",
-      "problem": "「`ctx` 對應」不夠自然，也容易與 OpenSearch 的「對應」概念混淆。",
-      "severity": "minor",
-      "suggestion": "改為「指令碼可透過 `ctx` 對應表存取並修改文件，並使用下列變數。」"
-     }
-    ],
+    "issues": [],
     "model": "gpt-6-sol",
-    "prompt_version": "0343516bacbffe7a",
+    "prompt_version": "b4fedb3349fa56d6",
     "provider": "codex-review",
-    "target_sha256": "13521b71ba0e84cd85fd422353fdc3069d59ed1e93bed1b302f26d59228a7e05"
+    "target_sha256": "3b41f8b5fb89d9ceb9db0a38d29310cf74b7b4ce0b2b14bc9b855d5dfc2181a4"
    },
-   "source_sha256": "8bdd891548643388f34fb3a8372f3b90ce677f0f5514397a169ca495996b3d17",
+   "source_sha256": "dfda71834dae905d755521e4c37bf41ea37e9620d0507e9de96023e3a2065bca",
    "status": "reviewed",
-   "target_sha256": "13521b71ba0e84cd85fd422353fdc3069d59ed1e93bed1b302f26d59228a7e05",
-   "translated_source_sha256": "8bdd891548643388f34fb3a8372f3b90ce677f0f5514397a169ca495996b3d17",
+   "target_sha256": "3b41f8b5fb89d9ceb9db0a38d29310cf74b7b4ce0b2b14bc9b855d5dfc2181a4",
+   "translated_source_sha256": "dfda71834dae905d755521e4c37bf41ea37e9620d0507e9de96023e3a2065bca",
    "translator": {
-    "at": "2026-10-08T16:26:47+00:00",
-    "prompt_version": "0343516bacbffe7a",
+    "at": "2026-12-03T10:35:13+00:00",
+    "prompt_version": "b4fedb3349fa56d6",
     "providers": [
      {
       "chunks": [
-       2
-      ],
-      "family": "codex:gpt-6.1-sol",
-      "model": "gpt-6.1-sol",
-      "provider": "codex"
-     },
-     {
-      "chunks": [
-       0
-      ],
-      "family": "ollama",
-      "model": "deepseek-v4.1-flash:cloud",
-      "provider": "ollama-cloud"
-     },
-     {
-      "chunks": [
+       0,
        1,
+       2,
        3
       ],
-      "family": "ollama",
-      "model": "glm-5.3-flash:cloud",
-      "provider": "ollama-cloud-glm"
+      "family": "claude",
+      "model": "claude-opus-5-5",
+      "provider": "claude"
      },
      {
       "family": "claude",
@@ -12146,21 +12019,12 @@
       "provider": "claude",
       "repairs": [
        "section.001",
-       "section.002",
-       "section.003",
-       "section.004",
-       "section.005",
-       "section.006",
-       "section.007",
-       "section.010",
-       "section.013",
-       "section.014",
-       "section.017"
+       "section.005"
       ]
      }
     ]
    },
-   "updated_at": "2026-10-08T16:28:06+00:00"
+   "updated_at": "2026-12-03T10:35:24+00:00"
   },
   "_api-reference/grpc-apis/bulk.md": {
    "attempts": 3,
@@ -12982,28 +12846,21 @@
    },
    "reviewer": {
     "approved": true,
-    "at": "2026-10-07T15:15:42+00:00",
-    "family": "agy",
-    "issues": [
-     {
-      "id": "section.005",
-      "problem": "Inconsistent translation of 'shard copies': translated as '分片複本' here, but correctly as '分片副本' in other sections (e.g., section.013, section.014).",
-      "severity": "minor",
-      "suggestion": "## 查詢參數\n\n下表列出可用的查詢參數。所有查詢參數皆為選用。\n\n| 參數 | 資料類型 | 說明 |\n| :--- | :--- | :--- |\n| `cluster_manager_timeout` | 字串 | 等待連線至叢集管理員節點的時間長度。 |\n| `timeout` | 字串 | 等待回應的時間長度。如果在逾時之前未收到回應，請求就會失敗並傳回錯誤。 |\n| `wait_for_active_shards` | 整數、字串、NULL 或字串 | 繼續執行作業之前必須處於作用中狀態的分片副本數量。可設為 `all`，或不超過索引中分片總數（`number_of_replicas+1`）的任何正整數。<br> 有效值為：<br> - `all`：等待所有分片都處於作用中狀態。 |\n\n"
-     }
-    ],
-    "model": "gemini-3.1-pro-high",
-    "prompt_version": "17cb1d26e03713b2",
-    "provider": "agy",
-    "target_sha256": "3a0686199817d6bb0ff94a48fcb4f5f6dee65eb1ab87c75e359a714bce368e19"
+    "at": "2026-12-03T10:35:07+00:00",
+    "family": "xai:grok",
+    "issues": [],
+    "model": "grok-4.7-build-fast",
+    "prompt_version": "b4fedb3349fa56d6",
+    "provider": "grok",
+    "target_sha256": "44bd6a5707b8514a30b30389a7a20f2375aefd089f0dbb19737f2ecfa35b7ddd"
    },
-   "source_sha256": "e16b576f90161c2a4d392449b111139347c3000b58bcb24fa91f612625eda9d3",
+   "source_sha256": "741415953877ed7f83e2f7abde15d4702083604d9b210bbd6657e4c62b9c01c2",
    "status": "reviewed",
-   "target_sha256": "3a0686199817d6bb0ff94a48fcb4f5f6dee65eb1ab87c75e359a714bce368e19",
-   "translated_source_sha256": "e16b576f90161c2a4d392449b111139347c3000b58bcb24fa91f612625eda9d3",
+   "target_sha256": "44bd6a5707b8514a30b30389a7a20f2375aefd089f0dbb19737f2ecfa35b7ddd",
+   "translated_source_sha256": "741415953877ed7f83e2f7abde15d4702083604d9b210bbd6657e4c62b9c01c2",
    "translator": {
-    "at": "2026-10-07T15:14:31+00:00",
-    "prompt_version": "17cb1d26e03713b2",
+    "at": "2026-12-03T10:34:31+00:00",
+    "prompt_version": "b4fedb3349fa56d6",
     "providers": [
      {
       "chunks": [
@@ -13011,12 +12868,12 @@
        1
       ],
       "family": "claude",
-      "model": "default",
+      "model": "claude-opus-5-5",
       "provider": "claude"
      }
     ]
    },
-   "updated_at": "2026-10-07T15:15:42+00:00"
+   "updated_at": "2026-12-03T10:35:07+00:00"
   },
   "_api-reference/index-apis/dangling-index.md": {
    "attempts": 2,
@@ -13136,33 +12993,33 @@
    },
    "reviewer": {
     "approved": true,
-    "at": "2026-10-08T04:19:45+00:00",
+    "at": "2026-12-03T10:35:36+00:00",
     "family": "codex:gpt-6-sol",
     "issues": [],
     "model": "gpt-6-sol",
-    "prompt_version": "969e9ac2fc469d77",
+    "prompt_version": "b4fedb3349fa56d6",
     "provider": "codex-review",
-    "target_sha256": "dc4c543192e084582033a24cc81456281824e4edace49afcbeea9945092c3e84"
+    "target_sha256": "37ee90fd17c0e36c4a6f3a927663a74680e8e51408afd7896daeda0b7e1f5e40"
    },
-   "source_sha256": "150ed043749b75db5385712cdda3fad84928c6bb4e66bb5ab5c203b30f70cd9c",
+   "source_sha256": "8aaca0c18a45f2d7d44274e3d049150179bb2621ba7bfbc3db7e8e3827d03b37",
    "status": "reviewed",
-   "target_sha256": "dc4c543192e084582033a24cc81456281824e4edace49afcbeea9945092c3e84",
-   "translated_source_sha256": "150ed043749b75db5385712cdda3fad84928c6bb4e66bb5ab5c203b30f70cd9c",
+   "target_sha256": "37ee90fd17c0e36c4a6f3a927663a74680e8e51408afd7896daeda0b7e1f5e40",
+   "translated_source_sha256": "8aaca0c18a45f2d7d44274e3d049150179bb2621ba7bfbc3db7e8e3827d03b37",
    "translator": {
-    "at": "2026-10-08T04:19:12+00:00",
-    "prompt_version": "969e9ac2fc469d77",
+    "at": "2026-12-03T10:35:27+00:00",
+    "prompt_version": "b4fedb3349fa56d6",
     "providers": [
      {
       "chunks": [
        0
       ],
-      "family": "codex:gpt-6.1-sol",
-      "model": "gpt-6.1-sol",
-      "provider": "codex"
+      "family": "claude",
+      "model": "claude-opus-5-5",
+      "provider": "claude"
      }
     ]
    },
-   "updated_at": "2026-10-08T04:19:45+00:00"
+   "updated_at": "2026-12-03T10:35:36+00:00"
   },
   "_api-reference/index-apis/delete-template-legacy.md": {
    "attempts": 1,
@@ -14066,27 +13923,27 @@
    "updated_at": "2026-10-16T07:59:29+00:00"
   },
   "_api-reference/index-apis/index.md": {
-   "attempts": 1,
+   "attempts": 2,
    "last_error": null,
    "original_front_matter": {
     "title": "Index APIs"
    },
    "reviewer": {
     "approved": true,
-    "at": "2026-11-26T13:46:59+00:00",
-    "family": "agy",
+    "at": "2026-12-03T10:36:35+00:00",
+    "family": "codex:gpt-6-sol",
     "issues": [],
-    "model": "gemini-4-argon-high",
+    "model": "gpt-6-sol",
     "prompt_version": "b4fedb3349fa56d6",
-    "provider": "agy",
-    "target_sha256": "cfc42390dad6f3d8581fd84fd3babc8edc094c24ad021672ea15016b1313afc7"
+    "provider": "codex-review",
+    "target_sha256": "8e29c48724ba26a7dbb47dc9a807a197cf4f274e9361c20e3caf22e1fd7c7ab9"
    },
-   "source_sha256": "279e7a56ef9296aa96a8888645b241f9e92170a34163a01c8bff599074317f6c",
+   "source_sha256": "4912e8c4eac28beafe4c4ca62c93734707e434659db3231740db2c2cab5bded1",
    "status": "reviewed",
-   "target_sha256": "cfc42390dad6f3d8581fd84fd3babc8edc094c24ad021672ea15016b1313afc7",
-   "translated_source_sha256": "279e7a56ef9296aa96a8888645b241f9e92170a34163a01c8bff599074317f6c",
+   "target_sha256": "8e29c48724ba26a7dbb47dc9a807a197cf4f274e9361c20e3caf22e1fd7c7ab9",
+   "translated_source_sha256": "4912e8c4eac28beafe4c4ca62c93734707e434659db3231740db2c2cab5bded1",
    "translator": {
-    "at": "2026-11-26T13:46:38+00:00",
+    "at": "2026-12-03T10:36:27+00:00",
     "prompt_version": "b4fedb3349fa56d6",
     "providers": [
      {
@@ -14096,10 +13953,18 @@
       "family": "claude",
       "model": "claude-opus-5-5",
       "provider": "claude"
+     },
+     {
+      "family": "claude",
+      "model": "claude-opus-5-5",
+      "provider": "claude",
+      "repairs": [
+       "section.002"
+      ]
      }
     ]
    },
-   "updated_at": "2026-11-26T13:46:59+00:00"
+   "updated_at": "2026-12-03T10:36:35+00:00"
   },
   "_api-reference/index-apis/open-index.md": {
    "attempts": 1,
@@ -14253,7 +14118,7 @@
    "updated_at": "2026-11-26T13:47:17+00:00"
   },
   "_api-reference/index-apis/put-mapping.md": {
-   "attempts": 3,
+   "attempts": 1,
    "last_error": null,
    "original_front_matter": {
     "grand_parent": "Index APIs",
@@ -14262,42 +14127,35 @@
    },
    "reviewer": {
     "approved": true,
-    "at": "2026-10-08T14:19:34+00:00",
-    "family": "agy",
+    "at": "2026-12-03T10:37:12+00:00",
+    "family": "xai:grok",
     "issues": [],
-    "model": "gemini-3.1-pro-high",
-    "prompt_version": "c8e9a147bd4887b1",
-    "provider": "agy",
-    "target_sha256": "6464266def8e10b2f00ff3434d5dbd18eb46091f90e101c02dc1e351adfba684"
+    "model": "grok-4.7-build-fast",
+    "prompt_version": "b4fedb3349fa56d6",
+    "provider": "grok",
+    "target_sha256": "c568dc8b1120e1fc8aebce39e614fbfcfa4e55c08a671952d63159b7e29ee513"
    },
-   "source_sha256": "c2b91497d777a06097e766b8de8925c1fac10a96abd4340ad4fe56b2c9d46745",
+   "source_sha256": "63439ba53c6b13bd2543a20e7292a33bfa41165e942411f3415513f17cdf0cf6",
    "status": "reviewed",
-   "target_sha256": "6464266def8e10b2f00ff3434d5dbd18eb46091f90e101c02dc1e351adfba684",
-   "translated_source_sha256": "c2b91497d777a06097e766b8de8925c1fac10a96abd4340ad4fe56b2c9d46745",
+   "target_sha256": "c568dc8b1120e1fc8aebce39e614fbfcfa4e55c08a671952d63159b7e29ee513",
+   "translated_source_sha256": "63439ba53c6b13bd2543a20e7292a33bfa41165e942411f3415513f17cdf0cf6",
    "translator": {
-    "at": "2026-10-08T14:18:34+00:00",
-    "prompt_version": "c8e9a147bd4887b1",
+    "at": "2026-12-03T10:36:26+00:00",
+    "prompt_version": "b4fedb3349fa56d6",
     "providers": [
      {
       "chunks": [
        0,
+       1,
        2
       ],
-      "family": "ollama",
-      "model": "deepseek-v4.1-flash:cloud",
-      "provider": "ollama-cloud"
-     },
-     {
-      "chunks": [
-       1
-      ],
-      "family": "ollama",
-      "model": "glm-5.3-flash:cloud",
-      "provider": "ollama-cloud-glm"
+      "family": "claude",
+      "model": "claude-opus-5-5",
+      "provider": "claude"
      }
     ]
    },
-   "updated_at": "2026-10-08T14:19:34+00:00"
+   "updated_at": "2026-12-03T10:37:12+00:00"
   },
   "_api-reference/index-apis/put-template-legacy.md": {
    "attempts": 1,
@@ -16524,7 +16382,7 @@
    "updated_at": "2026-10-08T14:28:14+00:00"
   },
   "_api-reference/search-apis/count.md": {
-   "attempts": 0,
+   "attempts": 1,
    "last_error": null,
    "original_front_matter": {
     "parent": "Search APIs",
@@ -16532,39 +16390,33 @@
    },
    "reviewer": {
     "approved": true,
-    "at": "2026-10-19T07:48:01+00:00",
+    "at": "2026-12-03T10:37:30+00:00",
     "family": "codex:gpt-6-sol",
     "issues": [],
     "model": "gpt-6-sol",
-    "prompt_version": "02fda88b4e44fe8a",
+    "prompt_version": "b4fedb3349fa56d6",
     "provider": "codex-review",
-    "target_sha256": "0beb44fc7c1946198426c1e4bee6a75c45d8d8641935c79f458551789d262f58"
+    "target_sha256": "a89fb07596bb16482f7bb42c45c3cbc3cb2d2b7f58db9fbd69b96dcd7227a34d"
    },
-   "source_sha256": "b51a820f20338ca74569834c6a3e31e8c1e7bc4df3277ac1b7f5e524c85927b6",
+   "source_sha256": "6f2ce2cc9267d293ac7cd00479db3ec745bedfbb75cd7f193d8870ba8b23d9f2",
    "status": "reviewed",
-   "target_sha256": "0beb44fc7c1946198426c1e4bee6a75c45d8d8641935c79f458551789d262f58",
-   "translated_source_sha256": "b51a820f20338ca74569834c6a3e31e8c1e7bc4df3277ac1b7f5e524c85927b6",
+   "target_sha256": "a89fb07596bb16482f7bb42c45c3cbc3cb2d2b7f58db9fbd69b96dcd7227a34d",
+   "translated_source_sha256": "6f2ce2cc9267d293ac7cd00479db3ec745bedfbb75cd7f193d8870ba8b23d9f2",
    "translator": {
-    "at": "2026-10-08T06:14:54+00:00",
-    "prompt_version": "969e9ac2fc469d77",
+    "at": "2026-12-03T10:37:17+00:00",
+    "prompt_version": "b4fedb3349fa56d6",
     "providers": [
      {
       "chunks": [
        0
       ],
-      "family": "codex:gpt-6.1-sol",
-      "model": "gpt-6.1-sol",
-      "provider": "codex"
+      "family": "claude",
+      "model": "claude-opus-5-5",
+      "provider": "claude"
      }
-    ],
-    "upstream_patch": {
-     "at": "2026-10-19T07:41:55+00:00",
-     "from": "b8c25e7e8a2c392c5bb3fe993fdbc4c5221afde3",
-     "kind": "protected_regions_only",
-     "to": "e69586c77b8f2f2eeb7253b81ccd63270a1e4aea"
-    }
+    ]
    },
-   "updated_at": "2026-10-19T07:48:01+00:00"
+   "updated_at": "2026-12-03T10:37:30+00:00"
   },
   "_api-reference/search-apis/explain.md": {
    "attempts": 0,
@@ -16639,7 +16491,7 @@
    "updated_at": "2026-10-19T07:51:24+00:00"
   },
   "_api-reference/search-apis/field-caps.md": {
-   "attempts": 0,
+   "attempts": 1,
    "last_error": null,
    "original_front_matter": {
     "parent": "Search APIs",
@@ -16647,39 +16499,33 @@
    },
    "reviewer": {
     "approved": true,
-    "at": "2026-10-19T07:48:33+00:00",
-    "family": "codex:gpt-6-sol",
+    "at": "2026-12-03T10:37:43+00:00",
+    "family": "xai:grok",
     "issues": [],
-    "model": "gpt-6-sol",
-    "prompt_version": "02fda88b4e44fe8a",
-    "provider": "codex-review",
-    "target_sha256": "e5e4ad898486159552e0084b21f452d75945564740aea780b2091a79e9338229"
+    "model": "grok-4.7-build-fast",
+    "prompt_version": "b4fedb3349fa56d6",
+    "provider": "grok",
+    "target_sha256": "03ba71311f011f9b3a6cd485f7b535f65c18b2d7f010921e5b7911b293f68657"
    },
-   "source_sha256": "21d90ef4f625ffb25766c76cccc9f946ebc237032467f62d4112c6c7f30c21c2",
+   "source_sha256": "aaff46c4678cba346762f5f718fe28e039c8a9fc217d0dcec127ea11aa712875",
    "status": "reviewed",
-   "target_sha256": "e5e4ad898486159552e0084b21f452d75945564740aea780b2091a79e9338229",
-   "translated_source_sha256": "21d90ef4f625ffb25766c76cccc9f946ebc237032467f62d4112c6c7f30c21c2",
+   "target_sha256": "03ba71311f011f9b3a6cd485f7b535f65c18b2d7f010921e5b7911b293f68657",
+   "translated_source_sha256": "aaff46c4678cba346762f5f718fe28e039c8a9fc217d0dcec127ea11aa712875",
    "translator": {
-    "at": "2026-10-08T06:23:42+00:00",
-    "prompt_version": "969e9ac2fc469d77",
+    "at": "2026-12-03T10:37:18+00:00",
+    "prompt_version": "b4fedb3349fa56d6",
     "providers": [
      {
       "chunks": [
        0
       ],
-      "family": "codex:gpt-6.1-sol",
-      "model": "gpt-6.1-sol",
-      "provider": "codex"
+      "family": "claude",
+      "model": "claude-opus-5-5",
+      "provider": "claude"
      }
-    ],
-    "upstream_patch": {
-     "at": "2026-10-19T07:41:55+00:00",
-     "from": "b8c25e7e8a2c392c5bb3fe993fdbc4c5221afde3",
-     "kind": "protected_regions_only",
-     "to": "e69586c77b8f2f2eeb7253b81ccd63270a1e4aea"
-    }
+    ]
    },
-   "updated_at": "2026-10-19T07:48:33+00:00"
+   "updated_at": "2026-12-03T10:37:43+00:00"
   },
   "_api-reference/search-apis/index.md": {
    "attempts": 2,
@@ -16726,69 +16572,46 @@
    },
    "reviewer": {
     "approved": true,
-    "at": "2026-10-08T20:06:24+00:00",
-    "family": "codex:gpt-6-sol",
-    "issues": [
-     {
-      "id": "section.003",
-      "problem": "`cancel_after_time_interval` 的說明將經過一段時間後取消，寫得像是在某個指定時間取消。",
-      "severity": "minor",
-      "suggestion": "經過此時間間隔後，搜尋請求會被取消。"
-     },
-     {
-      "id": "section.014",
-      "problem": "「多搜尋 API」與全文使用的「多重搜尋 API」不一致。",
-      "severity": "minor",
-      "suggestion": "改為「多重搜尋 API」。"
-     }
-    ],
-    "model": "gpt-6-sol",
-    "prompt_version": "0343516bacbffe7a",
-    "provider": "codex-review",
-    "target_sha256": "d066314d59024d0a3fdc89052d24e1daa3eb4bb085a499e3031fab435157f2ab"
+    "at": "2026-12-03T10:39:45+00:00",
+    "family": "xai:grok",
+    "issues": [],
+    "model": "grok-4.7-build-fast",
+    "prompt_version": "b4fedb3349fa56d6",
+    "provider": "grok",
+    "target_sha256": "4d7e7a3caff532f59320aa903dcc2e338cef37335271fc4d195352fa28d4c6fd"
    },
-   "source_sha256": "509118df5123410f362b4314cd9421246b70ea046e221b269566ce1e51a0d69f",
+   "source_sha256": "0014887cc68c90597530af161dbabe0918cc71601084f1a6c565efe8fc06e7a2",
    "status": "reviewed",
-   "target_sha256": "d066314d59024d0a3fdc89052d24e1daa3eb4bb085a499e3031fab435157f2ab",
-   "translated_source_sha256": "509118df5123410f362b4314cd9421246b70ea046e221b269566ce1e51a0d69f",
+   "target_sha256": "4d7e7a3caff532f59320aa903dcc2e338cef37335271fc4d195352fa28d4c6fd",
+   "translated_source_sha256": "0014887cc68c90597530af161dbabe0918cc71601084f1a6c565efe8fc06e7a2",
    "translator": {
-    "at": "2026-10-08T20:06:08+00:00",
-    "prompt_version": "0343516bacbffe7a",
+    "at": "2026-12-03T10:39:02+00:00",
+    "prompt_version": "b4fedb3349fa56d6",
     "providers": [
      {
       "chunks": [
-       1
+       0,
+       1,
+       2
       ],
       "family": "claude",
       "model": "claude-opus-5-5",
       "provider": "claude"
      },
      {
-      "chunks": [
-       0,
-       2
-      ],
-      "family": "ollama",
-      "model": "deepseek-v4.1-flash:cloud",
-      "provider": "ollama-cloud"
-     },
-     {
       "family": "claude",
       "model": "claude-opus-5-5",
       "provider": "claude",
       "repairs": [
-       "section.003",
-       "section.004",
-       "section.005",
-       "section.006",
+       "section.009",
        "section.011",
        "section.012",
-       "section.013"
+       "section.014"
       ]
      }
     ]
    },
-   "updated_at": "2026-10-08T20:06:24+00:00"
+   "updated_at": "2026-12-03T10:39:45+00:00"
   },
   "_api-reference/search-apis/point-in-time-api.md": {
    "attempts": 2,
@@ -17373,53 +17196,35 @@
    },
    "reviewer": {
     "approved": true,
-    "at": "2026-10-16T08:10:32+00:00",
-    "family": "agy",
-    "issues": [
-     {
-      "id": "section.017",
-      "problem": "中文句子中使用了半形括號 `(RAG)` 與 `(答案)`，依樣式指南建議於中文句子中使用全形括號「（）」。",
-      "severity": "minor",
-      "suggestion": "例如，在對話式搜尋中，檢索增強生成（RAG）的結果是單一「命中」（答案）。"
-     }
-    ],
-    "model": "gemini-4-argon-high",
-    "prompt_version": "02fda88b4e44fe8a",
-    "provider": "agy",
-    "target_sha256": "255bd08e3308c2fe473d3e393fbdfe9891b7a4794808dcdc435e3e0d15d6542b"
+    "at": "2026-12-03T10:44:05+00:00",
+    "family": "xai:grok",
+    "issues": [],
+    "model": "grok-4.7-build-fast",
+    "prompt_version": "b4fedb3349fa56d6",
+    "provider": "grok",
+    "target_sha256": "a728a3e12b0f6968277e667cbb550d86bac49c18db502444a7384d22558674ff"
    },
-   "source_sha256": "4ebac08b55ac4c522dd4908b29ca07934af2e91e5a31fd77d344e6c66451d668",
+   "source_sha256": "1c8b0ffe8b9e07ffe042e35a0df743f1ae631d2a30230c06adac8cc13a325468",
    "status": "reviewed",
-   "target_sha256": "255bd08e3308c2fe473d3e393fbdfe9891b7a4794808dcdc435e3e0d15d6542b",
-   "translated_source_sha256": "4ebac08b55ac4c522dd4908b29ca07934af2e91e5a31fd77d344e6c66451d668",
+   "target_sha256": "a728a3e12b0f6968277e667cbb550d86bac49c18db502444a7384d22558674ff",
+   "translated_source_sha256": "1c8b0ffe8b9e07ffe042e35a0df743f1ae631d2a30230c06adac8cc13a325468",
    "translator": {
-    "at": "2026-10-16T08:05:42+00:00",
-    "prompt_version": "02fda88b4e44fe8a",
+    "at": "2026-12-03T10:42:55+00:00",
+    "prompt_version": "b4fedb3349fa56d6",
     "providers": [
      {
       "chunks": [
-       2
-      ],
-      "family": "codex:gpt-6.1-sol",
-      "model": "gpt-6.1-sol",
-      "provider": "codex"
-     },
-     {
-      "chunks": [
-       1
-      ],
-      "family": "ollama",
-      "model": "deepseek-v4.1-flash:cloud",
-      "provider": "ollama-cloud"
-     },
-     {
-      "chunks": [
        0,
-       3
+       1,
+       2,
+       3,
+       4,
+       5,
+       6
       ],
-      "family": "ollama",
-      "model": "glm-5.3-flash:cloud",
-      "provider": "ollama-cloud-glm"
+      "family": "claude",
+      "model": "claude-opus-5-5",
+      "provider": "claude"
      },
      {
       "family": "claude",
@@ -17427,101 +17232,13 @@
       "provider": "claude",
       "repairs": [
        "section.003",
-       "section.005"
-      ]
-     },
-     {
-      "family": "claude",
-      "model": "claude-opus-5-5",
-      "provider": "claude",
-      "repairs": [
-       "section.003",
-       "section.005"
-      ]
-     },
-     {
-      "family": "ollama",
-      "model": "deepseek-v4.1-flash:cloud",
-      "provider": "ollama-cloud",
-      "upstream_section": 3
-     },
-     {
-      "family": "claude",
-      "model": "claude-opus-5-5",
-      "provider": "claude",
-      "upstream_section": 3
-     },
-     {
-      "family": "ollama",
-      "model": "deepseek-v4.1-flash:cloud",
-      "provider": "ollama-cloud",
-      "upstream_section": 3
-     },
-     {
-      "family": "ollama",
-      "model": "glm-5.3-flash:cloud",
-      "provider": "ollama-cloud-glm",
-      "upstream_section": 5
-     },
-     {
-      "family": "ollama",
-      "model": "deepseek-v4.1-flash:cloud",
-      "provider": "ollama-cloud",
-      "upstream_section": 11
-     },
-     {
-      "family": "codex:gpt-6.1-sol",
-      "model": "gpt-6.1-sol",
-      "provider": "codex",
-      "upstream_section": 14
-     },
-     {
-      "family": "ollama",
-      "model": "deepseek-v4.1-flash:cloud",
-      "provider": "ollama-cloud",
-      "upstream_section": 15
-     },
-     {
-      "family": "claude",
-      "model": "claude-opus-5-5",
-      "provider": "claude",
-      "repairs": [
-       "section.003",
-       "section.005"
+       "section.005",
+       "section.009"
       ]
      }
-    ],
-    "upstream_patch": {
-     "from": "716c4c1d6ef0c9744fd99ef50e83b13e559a6d31",
-     "kind": "unchanged_sections_reused",
-     "reused_sections": [
-      0,
-      1,
-      2,
-      4,
-      6,
-      7,
-      8,
-      9,
-      10,
-      12,
-      13,
-      16,
-      17,
-      18,
-      19
-     ],
-     "to": "b8c25e7e8a2c392c5bb3fe993fdbc4c5221afde3",
-     "translated_sections": [
-      3,
-      5,
-      11,
-      14,
-      15
-     ]
-    }
+    ]
    },
-   "updated_at": "2026-10-16T08:10:32+00:00"
+   "updated_at": "2026-12-03T10:44:05+00:00"
   },
   "_api-reference/search-apis/validate.md": {
    "attempts": 1,
@@ -17687,51 +17404,20 @@
    },
    "reviewer": {
     "approved": true,
-    "at": "2026-11-26T14:24:10+00:00",
-    "family": "claude",
-    "issues": [
-     {
-      "id": "section.009",
-      "problem": "The translation renders the S3 bucket term as 儲存桶 in this section but as 儲存貯體 in section.001 and section.015. The term should be the same across the page. 儲存貯體 is the common AWS zh-TW term.",
-      "severity": "minor",
-      "suggestion": "Use 儲存貯體 throughout section.009, for example 「S3 儲存貯體的名稱」, 「儲存貯體預設加密」, 「S3 儲存貯體金鑰」 and 「驗證儲存貯體擁有權」."
-     },
-     {
-      "id": "section.009",
-      "problem": "The translation renders canned ACLs as 預設 ACL. The same row also uses 預設 for default (預設為 `private`), so the term is ambiguous. AWS zh-TW documentation uses 標準 ACL.",
-      "severity": "minor",
-      "suggestion": "S3 提供數種[標準 ACL](https://docs.aws.amazon.com/AmazonS3/latest/dev/acl-overview.html#canned-acl)，`repository-s3` 外掛程式在 S3 中建立物件時，可將其新增至物件。"
-     },
-     {
-      "id": "section.007",
-      "problem": "「能與大多數遠端儲存空間選項良好擴充」 is awkward.",
-      "severity": "minor",
-      "suggestion": "可在大多數遠端儲存空間選項中良好擴充"
-     },
-     {
-      "id": "section.008",
-      "problem": "The source says the setting is \"far less important\" for shared file systems. 「較不重要」 weakens the contrast a little.",
-      "severity": "minor",
-      "suggestion": "但對共用檔案系統則遠不如此重要"
-     },
-     {
-      "id": "section.004",
-      "problem": "The link text Verify Snapshot Repository API is translated here, while the API link text Get Snapshot Repository API in section.018 and Nodes Info API in section.010 stay in English. The handling of API link text is inconsistent.",
-      "severity": "minor",
-      "suggestion": "Handle API names in link text the same way across the page, for example [Verify Snapshot Repository API](...) or translate all of them."
-     }
-    ],
-    "model": "claude-opus-5-5-medium",
+    "at": "2026-12-03T10:39:29+00:00",
+    "family": "codex:gpt-6-sol",
+    "issues": [],
+    "model": "gpt-6-sol",
     "prompt_version": "b4fedb3349fa56d6",
-    "provider": "agy-opus",
-    "target_sha256": "94718e75a257fc85ec3ee51374c4b1b654167bb1ec275f7a0dbe4545c95a30fd"
+    "provider": "codex-review",
+    "target_sha256": "34ab6892f0859037b8c3ea4dc7b4264cd236449a8c6b3d6087f0e3de25881b55"
    },
-   "source_sha256": "e3324c3b9e40e90bbd525e61e4b8bcf63aa6f2cc79d8a51784b0d9bf2eb04a52",
+   "source_sha256": "36b646995d984e40e9b5c08d26524f08060a65a026b146da02542c932b907a37",
    "status": "reviewed",
-   "target_sha256": "94718e75a257fc85ec3ee51374c4b1b654167bb1ec275f7a0dbe4545c95a30fd",
-   "translated_source_sha256": "e3324c3b9e40e90bbd525e61e4b8bcf63aa6f2cc79d8a51784b0d9bf2eb04a52",
+   "target_sha256": "34ab6892f0859037b8c3ea4dc7b4264cd236449a8c6b3d6087f0e3de25881b55",
+   "translated_source_sha256": "36b646995d984e40e9b5c08d26524f08060a65a026b146da02542c932b907a37",
    "translator": {
-    "at": "2026-11-26T14:23:53+00:00",
+    "at": "2026-12-03T10:39:17+00:00",
     "prompt_version": "b4fedb3349fa56d6",
     "providers": [
      {
@@ -17741,13 +17427,13 @@
        2,
        3
       ],
-      "family": "agy",
-      "model": "gemini-4-argon-high",
-      "provider": "agy"
+      "family": "claude",
+      "model": "claude-opus-5-5",
+      "provider": "claude"
      }
     ]
    },
-   "updated_at": "2026-11-26T14:24:10+00:00"
+   "updated_at": "2026-12-03T10:39:29+00:00"
   },
   "_api-reference/snapshots/create-snapshot.md": {
    "attempts": 0,
@@ -22997,7 +22683,7 @@
    "updated_at": "2026-10-07T19:07:07+00:00"
   },
   "_dashboards/discover/index-discover.md": {
-   "attempts": 0,
+   "attempts": 2,
    "last_error": null,
    "original_front_matter": {
     "parent": "Exploring data",
@@ -23005,41 +22691,45 @@
    },
    "reviewer": {
     "approved": true,
-    "at": "2026-10-27T02:24:46+00:00",
-    "family": "agy",
+    "at": "2026-12-03T10:28:28+00:00",
+    "family": "codex:gpt-6-sol",
     "issues": [],
-    "model": "gemini-4-argon-high",
-    "prompt_version": "862d758d2919ce04",
-    "provider": "agy",
-    "target_sha256": "5cef6ef485dde634dc8816bf3ffe617b315b7584289513eeb8f98214341aa63d"
+    "model": "gpt-6-sol",
+    "prompt_version": "b4fedb3349fa56d6",
+    "provider": "codex-review",
+    "target_sha256": "e47e554f3b4c2fc3c9ecba4aa556ff9ed77fcb60443daff3db127dc8633fe363"
    },
-   "source_sha256": "7a66487407bdb9141b0370b0ac4a23534bda6460ea548702e834c27f6d1531fa",
+   "source_sha256": "3326de42921af5b3f514850eaba6767c54670c52eff1b7e23f4ae7de7f93b612",
    "status": "reviewed",
-   "target_sha256": "5cef6ef485dde634dc8816bf3ffe617b315b7584289513eeb8f98214341aa63d",
-   "translated_source_sha256": "7a66487407bdb9141b0370b0ac4a23534bda6460ea548702e834c27f6d1531fa",
+   "target_sha256": "e47e554f3b4c2fc3c9ecba4aa556ff9ed77fcb60443daff3db127dc8633fe363",
+   "translated_source_sha256": "3326de42921af5b3f514850eaba6767c54670c52eff1b7e23f4ae7de7f93b612",
    "translator": {
-    "at": "2026-10-08T02:15:55+00:00",
-    "prompt_version": "969e9ac2fc469d77",
+    "at": "2026-12-03T10:28:15+00:00",
+    "prompt_version": "b4fedb3349fa56d6",
     "providers": [
      {
       "chunks": [
        0,
        1
       ],
-      "family": "codex:gpt-6.1-sol",
-      "model": "gpt-6.1-sol",
-      "provider": "codex"
+      "family": "claude",
+      "model": "claude-opus-5-5",
+      "provider": "claude"
+     },
+     {
+      "family": "claude",
+      "model": "claude-opus-5-5",
+      "provider": "claude",
+      "repairs": [
+       "section.003",
+       "section.004",
+       "section.010",
+       "section.013"
+      ]
      }
-    ],
-    "upstream_patch": {
-     "at": "2026-10-27T02:23:56+00:00",
-     "from": "fa64a7990adc88be2c85798184f3ff3bdbf9a024",
-     "from_path": "_dashboards/discover/index-discover.md",
-     "kind": "protected_regions_and_metadata",
-     "to": "740178ce4bb1b02ee6212d162cd9773011708952"
-    }
+    ]
    },
-   "updated_at": "2026-10-27T02:24:46+00:00"
+   "updated_at": "2026-12-03T10:28:28+00:00"
   },
   "_dashboards/discover/index.md": {
    "attempts": 0,
@@ -23091,7 +22781,7 @@
    "updated_at": "2026-10-07T19:07:50+00:00"
   },
   "_dashboards/discover/search-bar.md": {
-   "attempts": 3,
+   "attempts": 2,
    "last_error": null,
    "original_front_matter": {
     "grand_parent": "Exploring data",
@@ -23100,33 +22790,41 @@
    },
    "reviewer": {
     "approved": true,
-    "at": "2026-10-07T20:41:50+00:00",
-    "family": "agy",
+    "at": "2026-12-03T10:27:51+00:00",
+    "family": "xai:grok",
     "issues": [],
-    "model": "gemini-3.1-pro-high",
-    "prompt_version": "cd85573eb34b49f2",
-    "provider": "agy",
-    "target_sha256": "e43860d8b6ebc49eb262afdaecb1801a31a2039df51706a7067e9857d1b456a6"
+    "model": "grok-4.7-build-fast",
+    "prompt_version": "b4fedb3349fa56d6",
+    "provider": "grok",
+    "target_sha256": "14abc43a20b09ff109c7eee655cead6b486ea4fad4d74efe47634b4661173ee8"
    },
-   "source_sha256": "536673ffb17a92ece76aa8707f083a0aefeac6c4fb741de247509b468a583972",
+   "source_sha256": "eb4247d6c457d1ec80c28c0a034b8b47189ff4d0d0d37981a2c0ee5ea9a08416",
    "status": "reviewed",
-   "target_sha256": "e43860d8b6ebc49eb262afdaecb1801a31a2039df51706a7067e9857d1b456a6",
-   "translated_source_sha256": "536673ffb17a92ece76aa8707f083a0aefeac6c4fb741de247509b468a583972",
+   "target_sha256": "14abc43a20b09ff109c7eee655cead6b486ea4fad4d74efe47634b4661173ee8",
+   "translated_source_sha256": "eb4247d6c457d1ec80c28c0a034b8b47189ff4d0d0d37981a2c0ee5ea9a08416",
    "translator": {
-    "at": "2026-10-07T20:41:18+00:00",
-    "prompt_version": "cd85573eb34b49f2",
+    "at": "2026-12-03T10:27:08+00:00",
+    "prompt_version": "b4fedb3349fa56d6",
     "providers": [
      {
       "chunks": [
        0
       ],
-      "family": "ollama",
-      "model": "gemma4:cloud",
-      "provider": "ollama-cloud"
+      "family": "claude",
+      "model": "claude-opus-5-5",
+      "provider": "claude"
+     },
+     {
+      "family": "claude",
+      "model": "claude-opus-5-5",
+      "provider": "claude",
+      "repairs": [
+       "section.003"
+      ]
      }
     ]
    },
-   "updated_at": "2026-10-07T20:41:50+00:00"
+   "updated_at": "2026-12-03T10:27:51+00:00"
   },
   "_dashboards/discover/time-filter.md": {
    "attempts": 2,
@@ -24088,7 +23786,7 @@
    "updated_at": "2026-10-07T20:51:55+00:00"
   },
   "_dashboards/management/advanced-settings.md": {
-   "attempts": 3,
+   "attempts": 1,
    "last_error": null,
    "original_front_matter": {
     "parent": "Dashboards management",
@@ -24096,21 +23794,21 @@
    },
    "reviewer": {
     "approved": true,
-    "at": "2026-10-27T02:27:47+00:00",
+    "at": "2026-12-03T10:27:31+00:00",
     "family": "codex:gpt-6-sol",
     "issues": [],
     "model": "gpt-6-sol",
-    "prompt_version": "862d758d2919ce04",
+    "prompt_version": "b4fedb3349fa56d6",
     "provider": "codex-review",
-    "target_sha256": "ea93abfbb46bb71eed91ccb70f152107f1be8e13e2222d15b04768a69bd94bd2"
+    "target_sha256": "58eb2698575e7426a69176e637f372fc6ea344d16ba035761e3c5004f7a1b891"
    },
-   "source_sha256": "7c1e02b443c470e0b9ec1375c6dc243a6c0804a62a055604f76d97a1b19e6004",
+   "source_sha256": "ba946b9f3c0606e37faf4dd1648daae1e41b0cea5afe52951033577c36b6606c",
    "status": "reviewed",
-   "target_sha256": "ea93abfbb46bb71eed91ccb70f152107f1be8e13e2222d15b04768a69bd94bd2",
-   "translated_source_sha256": "7c1e02b443c470e0b9ec1375c6dc243a6c0804a62a055604f76d97a1b19e6004",
+   "target_sha256": "58eb2698575e7426a69176e637f372fc6ea344d16ba035761e3c5004f7a1b891",
+   "translated_source_sha256": "ba946b9f3c0606e37faf4dd1648daae1e41b0cea5afe52951033577c36b6606c",
    "translator": {
-    "at": "2026-10-27T02:27:33+00:00",
-    "prompt_version": "862d758d2919ce04",
+    "at": "2026-12-03T10:27:17+00:00",
+    "prompt_version": "b4fedb3349fa56d6",
     "providers": [
      {
       "chunks": [
@@ -24120,62 +23818,10 @@
       "family": "claude",
       "model": "claude-opus-5-5",
       "provider": "claude"
-     },
-     {
-      "family": "ollama",
-      "model": "deepseek-v4.1-flash:cloud",
-      "provider": "ollama-cloud",
-      "upstream_section": 1
-     },
-     {
-      "family": "ollama",
-      "model": "glm-5.3-flash:cloud",
-      "provider": "ollama-cloud-glm",
-      "upstream_section": 4
-     },
-     {
-      "family": "claude",
-      "model": "claude-opus-5-5",
-      "provider": "claude",
-      "repairs": [
-       "section.004",
-       "section.006"
-      ]
-     },
-     {
-      "family": "claude",
-      "model": "claude-opus-5-5",
-      "provider": "claude",
-      "repairs": [
-       "section.001",
-       "section.004",
-       "section.008"
-      ]
      }
-    ],
-    "upstream_patch": {
-     "from": "fa64a7990adc88be2c85798184f3ff3bdbf9a024",
-     "from_path": "_dashboards/management/advanced-settings.md",
-     "kind": "unchanged_sections_reused",
-     "reused_sections": [
-      0,
-      2,
-      3,
-      5,
-      6,
-      7,
-      8,
-      9,
-      10
-     ],
-     "to": "740178ce4bb1b02ee6212d162cd9773011708952",
-     "translated_sections": [
-      1,
-      4
-     ]
-    }
+    ]
    },
-   "updated_at": "2026-10-27T02:27:47+00:00"
+   "updated_at": "2026-12-03T10:27:31+00:00"
   },
   "_dashboards/management/connect-prometheus.md": {
    "attempts": 2,
@@ -25347,93 +24993,33 @@
    },
    "reviewer": {
     "approved": true,
-    "at": "2026-10-27T02:28:47+00:00",
-    "family": "agy",
-    "issues": [
-     {
-      "id": "section.004",
-      "problem": "連結文字「Quick configuration with `aws configure`」保留了英文原文，雖為外部文件章節標題而不影響理解，但依風格指南建議可翻譯連結文字。",
-      "severity": "minor",
-      "suggestion": "可將 `[Quick configuration with `aws configure`]` 譯為 `[使用 `aws configure` 快速設定]`。"
-     }
-    ],
-    "model": "gemini-4-argon-high",
-    "prompt_version": "862d758d2919ce04",
-    "provider": "agy",
-    "target_sha256": "475caff2827cd5b46d0b845484e7a6ea44226f1a56e7bdedb9950fdb9edeb753"
+    "at": "2026-12-03T10:26:40+00:00",
+    "family": "xai:grok",
+    "issues": [],
+    "model": "grok-4.7-build-fast",
+    "prompt_version": "b4fedb3349fa56d6",
+    "provider": "grok",
+    "target_sha256": "1aa242459ed7b665a2010e770965409e42d3a546393c6b9e8bf793919d4c3713"
    },
-   "source_sha256": "8b2755e5a86dba993f63962c3e8f54e92ca19e671ba220225c88e9ca24593782",
+   "source_sha256": "d56adf319514180f06a4a6352b24d24567ef89681b830c43a5ec0dfa23026e40",
    "status": "reviewed",
-   "target_sha256": "475caff2827cd5b46d0b845484e7a6ea44226f1a56e7bdedb9950fdb9edeb753",
-   "translated_source_sha256": "8b2755e5a86dba993f63962c3e8f54e92ca19e671ba220225c88e9ca24593782",
+   "target_sha256": "1aa242459ed7b665a2010e770965409e42d3a546393c6b9e8bf793919d4c3713",
+   "translated_source_sha256": "d56adf319514180f06a4a6352b24d24567ef89681b830c43a5ec0dfa23026e40",
    "translator": {
-    "at": "2026-10-27T02:27:55+00:00",
-    "prompt_version": "862d758d2919ce04",
+    "at": "2026-12-03T10:26:24+00:00",
+    "prompt_version": "b4fedb3349fa56d6",
     "providers": [
      {
       "chunks": [
        0
       ],
-      "family": "codex:gpt-6.1-sol",
-      "model": "gpt-6.1-sol",
-      "provider": "codex"
-     },
-     {
-      "family": "ollama",
-      "model": "deepseek-v4.1-flash:cloud",
-      "provider": "ollama-cloud",
-      "upstream_section": 1
-     },
-     {
-      "family": "ollama",
-      "model": "deepseek-v4.1-flash:cloud",
-      "provider": "ollama-cloud",
-      "upstream_section": 2
-     },
-     {
-      "family": "ollama",
-      "model": "glm-5.3-flash:cloud",
-      "provider": "ollama-cloud-glm",
-      "upstream_section": 3
-     },
-     {
-      "family": "ollama",
-      "model": "deepseek-v4.1-flash:cloud",
-      "provider": "ollama-cloud",
-      "upstream_section": 4
-     },
-     {
-      "family": "ollama",
-      "model": "glm-5.3-flash:cloud",
-      "provider": "ollama-cloud-glm",
-      "upstream_section": 5
-     },
-     {
-      "family": "ollama",
-      "model": "deepseek-v4.1-flash:cloud",
-      "provider": "ollama-cloud",
-      "upstream_section": 6
+      "family": "claude",
+      "model": "claude-opus-5-5",
+      "provider": "claude"
      }
-    ],
-    "upstream_patch": {
-     "from": "fa64a7990adc88be2c85798184f3ff3bdbf9a024",
-     "from_path": "_reporting/rep-cli-env-var.md",
-     "kind": "unchanged_sections_reused",
-     "reused_sections": [
-      0
-     ],
-     "to": "740178ce4bb1b02ee6212d162cd9773011708952",
-     "translated_sections": [
-      1,
-      2,
-      3,
-      4,
-      5,
-      6
-     ]
-    }
+    ]
    },
-   "updated_at": "2026-10-27T02:28:47+00:00"
+   "updated_at": "2026-12-03T10:26:40+00:00"
   },
   "_dashboards/reporting/rep-cli-index.md": {
    "attempts": 2,
@@ -25717,113 +25303,33 @@
    },
    "reviewer": {
     "approved": true,
-    "at": "2026-10-27T02:29:08+00:00",
-    "family": "claude",
-    "issues": [
-     {
-      "id": "section.002",
-      "problem": "The link text 'Creating reports using a definition' was translated, but the fragment '#creating-reports-using-a-definition' is kept as in the source. This is correct, because heading IDs are assigned automatically. The only small point is that 'Reporting' appears as a link label in English in section.001.",
-      "severity": "minor",
-      "suggestion": "Optional: translate the link label 'Reporting' to 「報告」, as was done for 'Reporting API' in section.006."
-     },
-     {
-      "id": "section.003",
-      "problem": "The link label 'Cron expressions' was left in English, although it is ordinary link text.",
-      "severity": "minor",
-      "suggestion": "[Cron 運算式]({{site.url}}{{site.baseurl}}/api-reference/cron-expressions/)"
-     }
-    ],
-    "model": "claude-sonnet-5-5-medium",
-    "prompt_version": "862d758d2919ce04",
-    "provider": "agy-sonnet",
-    "target_sha256": "276c117f01beb043859c10338ea8f62542192ec199638a265814fcac1428048f"
+    "at": "2026-12-03T10:27:09+00:00",
+    "family": "codex:gpt-6-sol",
+    "issues": [],
+    "model": "gpt-6-sol",
+    "prompt_version": "b4fedb3349fa56d6",
+    "provider": "codex-review",
+    "target_sha256": "d48d076579f5498352629aad5890433f162ee179f4caf4611b2a161a9c8a06b7"
    },
-   "source_sha256": "e52e5effe87b57f2a7d667b6ca0214dac7f235066d8b18c5308fbccc0a4231a7",
+   "source_sha256": "b78a842cf4237fbf792f0590d1da777dd9905b51fd04465a8dfc2eb19c3f73e1",
    "status": "reviewed",
-   "target_sha256": "276c117f01beb043859c10338ea8f62542192ec199638a265814fcac1428048f",
-   "translated_source_sha256": "e52e5effe87b57f2a7d667b6ca0214dac7f235066d8b18c5308fbccc0a4231a7",
+   "target_sha256": "d48d076579f5498352629aad5890433f162ee179f4caf4611b2a161a9c8a06b7",
+   "translated_source_sha256": "b78a842cf4237fbf792f0590d1da777dd9905b51fd04465a8dfc2eb19c3f73e1",
    "translator": {
-    "at": "2026-10-27T02:29:01+00:00",
-    "prompt_version": "862d758d2919ce04",
+    "at": "2026-12-03T10:26:58+00:00",
+    "prompt_version": "b4fedb3349fa56d6",
     "providers": [
      {
       "chunks": [
        0
       ],
-      "family": "ollama",
-      "model": "glm-5.3-flash:cloud",
-      "provider": "ollama-cloud-glm"
-     },
-     {
-      "family": "codex:gpt-6.1-sol",
-      "model": "gpt-6.1-sol",
-      "provider": "codex",
-      "repairs": [
-       "section.001",
-       "section.002",
-       "section.003",
-       "section.008"
-      ]
-     },
-     {
-      "family": "ollama",
-      "model": "glm-5.3-flash:cloud",
-      "provider": "ollama-cloud-glm",
-      "upstream_section": 1
-     },
-     {
-      "family": "ollama",
-      "model": "deepseek-v4.1-flash:cloud",
-      "provider": "ollama-cloud",
-      "upstream_section": 2
-     },
-     {
-      "family": "ollama",
-      "model": "deepseek-v4.1-flash:cloud",
-      "provider": "ollama-cloud",
-      "upstream_section": 3
-     },
-     {
-      "family": "ollama",
-      "model": "glm-5.3-flash:cloud",
-      "provider": "ollama-cloud-glm",
-      "upstream_section": 5
-     },
-     {
-      "family": "ollama",
-      "model": "deepseek-v4.1-flash:cloud",
-      "provider": "ollama-cloud",
-      "upstream_section": 6
-     },
-     {
-      "family": "ollama",
-      "model": "glm-5.3-flash:cloud",
-      "provider": "ollama-cloud-glm",
-      "upstream_section": 8
+      "family": "claude",
+      "model": "claude-opus-5-5",
+      "provider": "claude"
      }
-    ],
-    "upstream_patch": {
-     "from": "fa64a7990adc88be2c85798184f3ff3bdbf9a024",
-     "from_path": "_reporting/report-dashboard-index.md",
-     "kind": "unchanged_sections_reused",
-     "reused_sections": [
-      4,
-      7,
-      9
-     ],
-     "to": "740178ce4bb1b02ee6212d162cd9773011708952",
-     "translated_sections": [
-      0,
-      1,
-      2,
-      3,
-      5,
-      6,
-      8
-     ]
-    }
+    ]
    },
-   "updated_at": "2026-10-27T02:29:08+00:00"
+   "updated_at": "2026-12-03T10:27:09+00:00"
   },
   "_dashboards/reporting/report-definition-access-control.md": {
    "attempts": 0,
@@ -29285,7 +28791,7 @@
    "updated_at": "2026-10-08T15:00:38+00:00"
   },
   "_data-prepper/common-use-cases/trace-analytics.md": {
-   "attempts": 3,
+   "attempts": 2,
    "last_error": null,
    "original_front_matter": {
     "parent": "Common use cases",
@@ -29293,174 +28799,45 @@
    },
    "reviewer": {
     "approved": true,
-    "at": "2026-11-13T03:25:24+00:00",
-    "family": "codex:gpt-6-sol",
+    "at": "2026-12-03T10:41:36+00:00",
+    "family": "xai:grok",
     "issues": [],
-    "model": "gpt-6-sol",
+    "model": "grok-4.7-build-fast",
     "prompt_version": "b4fedb3349fa56d6",
-    "provider": "codex-review",
-    "target_sha256": "8a8b7112b0cca7c5aa934be63f38dee5c0df70f9281aa78171a555567f8464d8"
+    "provider": "grok",
+    "target_sha256": "49f4a10fd9f2e67b236e043cf536998e904bab886311d6ffe475e93860525075"
    },
-   "source_sha256": "178ee05530907a850c6495046a27c22d8c60cb25a1f8da03189fbe619d8799fd",
+   "source_sha256": "7cff1f0098fba26f7980443af21e5349f009e3940a7711b049a1de6f2e4b36c6",
    "status": "reviewed",
-   "target_sha256": "8a8b7112b0cca7c5aa934be63f38dee5c0df70f9281aa78171a555567f8464d8",
-   "translated_source_sha256": "178ee05530907a850c6495046a27c22d8c60cb25a1f8da03189fbe619d8799fd",
+   "target_sha256": "49f4a10fd9f2e67b236e043cf536998e904bab886311d6ffe475e93860525075",
+   "translated_source_sha256": "7cff1f0098fba26f7980443af21e5349f009e3940a7711b049a1de6f2e4b36c6",
    "translator": {
-    "at": "2026-11-13T03:25:03+00:00",
+    "at": "2026-12-03T10:40:28+00:00",
     "prompt_version": "b4fedb3349fa56d6",
     "providers": [
      {
       "chunks": [
+       0,
        1,
+       2,
        3
       ],
-      "family": "ollama",
-      "model": "deepseek-v4.1-flash:cloud",
-      "provider": "ollama-cloud"
-     },
-     {
-      "chunks": [
-       0,
-       2
-      ],
-      "family": "ollama",
-      "model": "glm-5.3-flash:cloud",
-      "provider": "ollama-cloud-glm"
+      "family": "claude",
+      "model": "claude-opus-5-5",
+      "provider": "claude"
      },
      {
       "family": "claude",
       "model": "claude-opus-5-5",
       "provider": "claude",
       "repairs": [
-       "section.004",
-       "section.006",
-       "section.009",
-       "section.010",
        "section.011",
-       "section.013",
-       "section.018",
-       "section.019",
-       "section.020",
-       "section.021"
-      ]
-     },
-     {
-      "family": "claude",
-      "model": "claude-opus-5-5",
-      "provider": "claude",
-      "repairs": [
-       "section.017",
-       "section.018",
-       "section.022"
-      ]
-     },
-     {
-      "family": "ollama",
-      "model": "glm-5.3-flash:cloud",
-      "provider": "ollama-cloud-glm",
-      "upstream_section": 4
-     },
-     {
-      "family": "ollama",
-      "model": "deepseek-v4.1-flash:cloud",
-      "provider": "ollama-cloud",
-      "upstream_section": 5
-     },
-     {
-      "family": "claude",
-      "model": "claude-opus-5-5",
-      "provider": "claude",
-      "upstream_section": 9
-     },
-     {
-      "family": "ollama",
-      "model": "glm-5.3-flash:cloud",
-      "provider": "ollama-cloud-glm",
-      "upstream_section": 18
-     },
-     {
-      "family": "ollama",
-      "model": "deepseek-v4.1-flash:cloud",
-      "provider": "ollama-cloud",
-      "upstream_section": 22
-     },
-     {
-      "family": "claude",
-      "model": "claude-opus-5-5",
-      "provider": "claude",
-      "repairs": [
-       "section.006",
-       "section.016",
-       "section.018",
-       "section.022",
-       "section.002",
-       "section.019"
-      ]
-     },
-     {
-      "family": "claude",
-      "model": "claude-opus-5-5",
-      "provider": "claude",
-      "upstream_section": 3
-     },
-     {
-      "family": "claude",
-      "model": "claude-opus-5-5",
-      "provider": "claude",
-      "repairs": [
-       "section.005",
-       "section.012",
-       "section.014",
-       "section.016",
-       "section.020",
-       "section.022"
-      ]
-     },
-     {
-      "family": "claude",
-      "model": "claude-opus-5-5",
-      "provider": "claude",
-      "repairs": [
-       "section.018",
-       "section.021"
+       "section.020"
       ]
      }
-    ],
-    "upstream_patch": {
-     "from": "7639af70d8f40f3980dba74eb0e47a0aa2b092f6",
-     "from_path": "_data-prepper/common-use-cases/trace-analytics.md",
-     "kind": "unchanged_sections_reused",
-     "reused_sections": [
-      0,
-      1,
-      2,
-      4,
-      5,
-      6,
-      7,
-      8,
-      9,
-      10,
-      11,
-      12,
-      13,
-      14,
-      15,
-      16,
-      17,
-      18,
-      19,
-      20,
-      21,
-      22
-     ],
-     "to": "8809a8aa43fb839bd4f258ea4d2534cb51ab6df3",
-     "translated_sections": [
-      3
-     ]
-    }
+    ]
    },
-   "updated_at": "2026-11-13T03:25:24+00:00"
+   "updated_at": "2026-12-03T10:41:36+00:00"
   },
   "_data-prepper/getting-started/configuring-pipelines.md": {
    "attempts": 2,
@@ -30157,7 +29534,7 @@
    "updated_at": "2026-10-08T16:38:45+00:00"
   },
   "_data-prepper/managing-data-prepper/monitoring.md": {
-   "attempts": 2,
+   "attempts": 1,
    "last_error": null,
    "original_front_matter": {
     "parent": "Managing OpenSearch Data Prepper",
@@ -30165,44 +29542,46 @@
    },
    "reviewer": {
     "approved": true,
-    "at": "2026-10-08T15:40:57+00:00",
-    "family": "agy",
-    "issues": [],
-    "model": "gemini-3.1-pro-high",
-    "prompt_version": "b7ed6b54c8bf74b4",
-    "provider": "agy",
-    "target_sha256": "92942061d9b58c5825b4decbcf39a7f67ae38b8a280c0ae12596571e923abc36"
+    "at": "2026-12-03T10:40:29+00:00",
+    "family": "codex:gpt-6-sol",
+    "issues": [
+     {
+      "id": "section.004",
+      "problem": "一般敘述中的「registry」未翻譯。",
+      "severity": "minor",
+      "suggestion": "將「其他 registry」與「這類 registry」分別改為「其他指標註冊表」與「這類指標註冊表」。"
+     },
+     {
+      "id": "section.007",
+      "problem": "一般敘述中的「registry」未翻譯。",
+      "severity": "minor",
+      "suggestion": "將「其他 registry」與「這類 registry」分別改為「其他指標註冊表」與「這類指標註冊表」。"
+     }
+    ],
+    "model": "gpt-6-sol",
+    "prompt_version": "b4fedb3349fa56d6",
+    "provider": "codex-review",
+    "target_sha256": "687de8e3f32b940340bf890ff56597c3e4974b294fa8d598109f40c1fb5ee57e"
    },
-   "source_sha256": "52d40f038388141b39c0a718836920b8b87475063ff8f733ae4a8ecfaa8ec957",
+   "source_sha256": "4d9589cf9f80432f9373cce33fce0f59589fcfb4000f8b280a7eb3a729c8eccf",
    "status": "reviewed",
-   "target_sha256": "92942061d9b58c5825b4decbcf39a7f67ae38b8a280c0ae12596571e923abc36",
-   "translated_source_sha256": "52d40f038388141b39c0a718836920b8b87475063ff8f733ae4a8ecfaa8ec957",
+   "target_sha256": "687de8e3f32b940340bf890ff56597c3e4974b294fa8d598109f40c1fb5ee57e",
+   "translated_source_sha256": "4d9589cf9f80432f9373cce33fce0f59589fcfb4000f8b280a7eb3a729c8eccf",
    "translator": {
-    "at": "2026-10-08T15:40:26+00:00",
-    "prompt_version": "b7ed6b54c8bf74b4",
+    "at": "2026-12-03T10:40:11+00:00",
+    "prompt_version": "b4fedb3349fa56d6",
     "providers": [
      {
       "chunks": [
        0
       ],
-      "family": "ollama",
-      "model": "glm-5.3-flash:cloud",
-      "provider": "ollama-cloud-glm"
-     },
-     {
       "family": "claude",
       "model": "claude-opus-5-5",
-      "provider": "claude",
-      "repairs": [
-       "section.002",
-       "section.004",
-       "section.005",
-       "section.007"
-      ]
+      "provider": "claude"
      }
     ]
    },
-   "updated_at": "2026-10-08T15:40:57+00:00"
+   "updated_at": "2026-12-03T10:40:29+00:00"
   },
   "_data-prepper/managing-data-prepper/peer-forwarder.md": {
    "attempts": 1,
@@ -33711,7 +33090,7 @@
    "updated_at": "2026-10-08T09:58:48+00:00"
   },
   "_data-prepper/pipelines/configuration/sinks/opensearch.md": {
-   "attempts": 2,
+   "attempts": 3,
    "last_error": null,
    "original_front_matter": {
     "grand_parent": "Pipelines",
@@ -33720,67 +33099,42 @@
    },
    "reviewer": {
     "approved": true,
-    "at": "2026-11-13T03:38:20+00:00",
-    "family": "agy",
-    "issues": [
-     {
-      "id": "section.006",
-      "problem": "標題將「Query lookup options」譯為「查詢查找選項」，其中「查找」較不符合台灣慣用詞彙，且與同頁 section.003、section.005 及 section.007 的「查詢查閱」不一致。",
-      "severity": "minor",
-      "suggestion": "### 查詢查閱選項"
-     }
-    ],
-    "model": "gemini-4-argon-high",
+    "at": "2026-12-03T10:49:12+00:00",
+    "family": "xai:grok",
+    "issues": [],
+    "model": "grok-4.7-build-fast",
     "prompt_version": "b4fedb3349fa56d6",
-    "provider": "agy",
-    "target_sha256": "eecb242b6b7a298b5d8cd36d10019eb5a57fde7851e3ed469d68790f3645404a"
+    "provider": "grok",
+    "target_sha256": "6824d592c1501184bd4d358283b017f8a43dd2dce45432f9c7b3d918de060195"
    },
-   "source_sha256": "1daf402eb18365beb71b1b7de85e556a866fbe755fc80e5d8ea077243672ae3a",
+   "source_sha256": "a7de58d67e167080d7f819cbf2a336cac32cf26d0c1099e92f8ca14ac5de5334",
    "status": "reviewed",
-   "target_sha256": "eecb242b6b7a298b5d8cd36d10019eb5a57fde7851e3ed469d68790f3645404a",
-   "translated_source_sha256": "1daf402eb18365beb71b1b7de85e556a866fbe755fc80e5d8ea077243672ae3a",
+   "target_sha256": "6824d592c1501184bd4d358283b017f8a43dd2dce45432f9c7b3d918de060195",
+   "translated_source_sha256": "a7de58d67e167080d7f819cbf2a336cac32cf26d0c1099e92f8ca14ac5de5334",
    "translator": {
-    "at": "2026-11-13T03:36:07+00:00",
+    "at": "2026-12-03T10:47:35+00:00",
     "prompt_version": "b4fedb3349fa56d6",
     "providers": [
      {
       "chunks": [
-       2
+       0,
+       1,
+       2,
+       3,
+       4,
+       5
       ],
       "family": "claude",
       "model": "claude-opus-5-5",
       "provider": "claude"
      },
      {
-      "chunks": [
-       0,
-       1,
-       4
-      ],
-      "family": "ollama",
-      "model": "deepseek-v4.1-flash:cloud",
-      "provider": "ollama-cloud"
-     },
-     {
-      "chunks": [
-       3
-      ],
-      "family": "ollama",
-      "model": "glm-5.3-flash:cloud",
-      "provider": "ollama-cloud-glm"
-     },
-     {
       "family": "claude",
       "model": "claude-opus-5-5",
       "provider": "claude",
       "repairs": [
-       "section.001",
        "section.003",
-       "section.004",
-       "section.005",
-       "section.007",
-       "section.021",
-       "section.022"
+       "section.013"
       ]
      },
      {
@@ -33788,135 +33142,12 @@
       "model": "claude-opus-5-5",
       "provider": "claude",
       "repairs": [
-       "section.002",
-       "section.003",
-       "section.004",
-       "section.005",
-       "section.006",
-       "section.007",
-       "section.008",
-       "section.009",
-       "section.014",
-       "section.017",
-       "section.018",
-       "section.019",
-       "section.021"
-      ]
-     },
-     {
-      "family": "claude",
-      "model": "claude-opus-5-5",
-      "provider": "claude",
-      "upstream_section": 3
-     },
-     {
-      "family": "claude",
-      "model": "claude-opus-5-5",
-      "provider": "claude",
-      "upstream_section": 3
-     },
-     {
-      "family": "claude",
-      "model": "claude-opus-5-5",
-      "provider": "claude",
-      "upstream_section": 4
-     },
-     {
-      "family": "claude",
-      "model": "claude-opus-5-5",
-      "provider": "claude",
-      "upstream_section": 6
-     },
-     {
-      "family": "claude",
-      "model": "claude-opus-5-5",
-      "provider": "claude",
-      "upstream_section": 8
-     },
-     {
-      "family": "claude",
-      "model": "claude-opus-5-5",
-      "provider": "claude",
-      "upstream_section": 9
-     },
-     {
-      "family": "claude",
-      "model": "claude-opus-5-5",
-      "provider": "claude",
-      "upstream_section": 11
-     },
-     {
-      "family": "claude",
-      "model": "claude-opus-5-5",
-      "provider": "claude",
-      "upstream_section": 12
-     },
-     {
-      "family": "claude",
-      "model": "claude-opus-5-5",
-      "provider": "claude",
-      "upstream_section": 13
-     },
-     {
-      "family": "claude",
-      "model": "claude-opus-5-5",
-      "provider": "claude",
-      "upstream_section": 14
-     },
-     {
-      "family": "claude",
-      "model": "claude-opus-5-5",
-      "provider": "claude",
-      "repairs": [
-       "section.013",
-       "section.014"
+       "section.012"
       ]
      }
-    ],
-    "upstream_patch": {
-     "from": "7639af70d8f40f3980dba74eb0e47a0aa2b092f6",
-     "from_path": "_data-prepper/pipelines/configuration/sinks/opensearch.md",
-     "kind": "unchanged_sections_reused",
-     "reused_sections": [
-      0,
-      1,
-      2,
-      5,
-      7,
-      10,
-      15,
-      16,
-      17,
-      18,
-      19,
-      20,
-      21,
-      22,
-      23,
-      24,
-      25,
-      26,
-      27,
-      28,
-      29,
-      30,
-      31
-     ],
-     "to": "8809a8aa43fb839bd4f258ea4d2534cb51ab6df3",
-     "translated_sections": [
-      3,
-      4,
-      6,
-      8,
-      9,
-      11,
-      12,
-      13,
-      14
-     ]
-    }
+    ]
    },
-   "updated_at": "2026-11-13T03:38:20+00:00"
+   "updated_at": "2026-12-03T10:49:12+00:00"
   },
   "_data-prepper/pipelines/configuration/sinks/otlp.md": {
    "attempts": 3,
@@ -34160,7 +33391,7 @@
    "updated_at": "2026-11-13T03:36:15+00:00"
   },
   "_data-prepper/pipelines/configuration/sinks/s3.md": {
-   "attempts": 2,
+   "attempts": 1,
    "last_error": null,
    "original_front_matter": {
     "grand_parent": "Pipelines",
@@ -34169,184 +33400,35 @@
    },
    "reviewer": {
     "approved": true,
-    "at": "2026-11-13T03:37:26+00:00",
-    "family": "agy",
-    "issues": [
-     {
-      "id": "section.010",
-      "problem": "「Object key」與「S3 key prefix path」在此處指 S3 物件的識別鍵而非加密金鑰，譯為「物件金鑰」與「S3 金鑰字首路徑」易與加密金鑰混淆，且與 section.001 及 section.005 的「[物件鍵](#object-key-configuration)」不一致。",
-      "severity": "minor",
-      "suggestion": "建議將標題與內文的「物件金鑰」改為「物件鍵」（或「物件索引鍵」），並將「S3 金鑰字首路徑」改為「S3 物件鍵字首路徑」或「S3 索引鍵前置路徑」，以與前文連結文字保持一致。"
-     },
-     {
-      "id": "section.014",
-      "problem": "標題與內文將「Bucket selector」譯為「儲存貯體選取器」，與 section.005 連結文字「[儲存貯體選擇器](#bucket-selector)」及 section.015 內文的「儲存貯體選擇器」用詞不一致。",
-      "severity": "minor",
-      "suggestion": "建議統一譯為「儲存貯體選擇器」（或統一為「儲存貯體選取器」）。"
-     },
-     {
-      "id": "section.005",
-      "problem": "`bucket_owners` 的類型欄位保留英文 `Map`，而 section.006 中 `sts_header_overrides` 的類型欄位則譯為「對應」，前後表格不一致。",
-      "severity": "minor",
-      "suggestion": "建議與 section.006 一致，將類型欄位的 `Map` 譯為「對應」（或兩處統一保留 `Map`）。"
-     }
-    ],
-    "model": "gemini-4-argon-high",
+    "at": "2026-12-03T10:42:43+00:00",
+    "family": "codex:gpt-6-sol",
+    "issues": [],
+    "model": "gpt-6-sol",
     "prompt_version": "b4fedb3349fa56d6",
-    "provider": "agy",
-    "target_sha256": "dab5b7868004ffa8907f4fa1bb9b182147599d3a38a575470eeef0ef331af147"
+    "provider": "codex-review",
+    "target_sha256": "8901a6ccf1984a0472fa34c7b199f5bd47d0025a4d28f6e0894323e2d4185ecc"
    },
-   "source_sha256": "8ef7b7235e23fbf3f6d78ae3ecec9712d624afb748103c1edfc596da0cc20941",
+   "source_sha256": "2ebe7ca82fe931a08d571eb85e6485a3062a217aeb60d88533c56a6b2180f655",
    "status": "reviewed",
-   "target_sha256": "dab5b7868004ffa8907f4fa1bb9b182147599d3a38a575470eeef0ef331af147",
-   "translated_source_sha256": "8ef7b7235e23fbf3f6d78ae3ecec9712d624afb748103c1edfc596da0cc20941",
+   "target_sha256": "8901a6ccf1984a0472fa34c7b199f5bd47d0025a4d28f6e0894323e2d4185ecc",
+   "translated_source_sha256": "2ebe7ca82fe931a08d571eb85e6485a3062a217aeb60d88533c56a6b2180f655",
    "translator": {
-    "at": "2026-11-13T03:36:31+00:00",
+    "at": "2026-12-03T10:42:23+00:00",
     "prompt_version": "b4fedb3349fa56d6",
     "providers": [
      {
       "chunks": [
-       0
+       0,
+       1,
+       2
       ],
-      "family": "ollama",
-      "model": "deepseek-v4.1-flash:cloud",
-      "provider": "ollama-cloud"
-     },
-     {
-      "chunks": [
-       1
-      ],
-      "family": "ollama",
-      "model": "glm-5.3-flash:cloud",
-      "provider": "ollama-cloud-glm"
-     },
-     {
       "family": "claude",
       "model": "claude-opus-5-5",
-      "provider": "claude",
-      "repairs": [
-       "section.001",
-       "section.004",
-       "section.005",
-       "section.006",
-       "section.007",
-       "section.008",
-       "section.009",
-       "section.010",
-       "section.012",
-       "section.013",
-       "section.014",
-       "section.015",
-       "section.016"
-      ]
-     },
-     {
-      "family": "claude",
-      "model": "claude-opus-5-5",
-      "provider": "claude",
-      "repairs": [
-       "section.002",
-       "section.003",
-       "section.006"
-      ]
-     },
-     {
-      "family": "claude",
-      "model": "claude-opus-5-5",
-      "provider": "claude",
-      "upstream_section": 5
-     },
-     {
-      "family": "claude",
-      "model": "claude-opus-5-5",
-      "provider": "claude",
-      "upstream_section": 7
-     },
-     {
-      "family": "claude",
-      "model": "claude-opus-5-5",
-      "provider": "claude",
-      "upstream_section": 10
-     },
-     {
-      "family": "claude",
-      "model": "claude-opus-5-5",
-      "provider": "claude",
-      "upstream_section": 11
-     },
-     {
-      "family": "claude",
-      "model": "claude-opus-5-5",
-      "provider": "claude",
-      "upstream_section": 12
-     },
-     {
-      "family": "claude",
-      "model": "claude-opus-5-5",
-      "provider": "claude",
-      "upstream_section": 13
-     },
-     {
-      "family": "claude",
-      "model": "claude-opus-5-5",
-      "provider": "claude",
-      "upstream_section": 14
-     },
-     {
-      "family": "claude",
-      "model": "claude-opus-5-5",
-      "provider": "claude",
-      "upstream_section": 15
-     },
-     {
-      "family": "claude",
-      "model": "claude-opus-5-5",
-      "provider": "claude",
-      "repairs": [
-       "section.001",
-       "section.002",
-       "section.003",
-       "section.004",
-       "section.006",
-       "section.017",
-       "section.021"
-      ]
+      "provider": "claude"
      }
-    ],
-    "upstream_patch": {
-     "from": "7639af70d8f40f3980dba74eb0e47a0aa2b092f6",
-     "from_path": "_data-prepper/pipelines/configuration/sinks/s3.md",
-     "kind": "unchanged_sections_reused",
-     "reused_sections": [
-      0,
-      1,
-      2,
-      3,
-      4,
-      6,
-      8,
-      9,
-      16,
-      17,
-      18,
-      19,
-      20,
-      21
-     ],
-     "to": "8809a8aa43fb839bd4f258ea4d2534cb51ab6df3",
-     "translated_sections": [
-      5,
-      7,
-      10,
-      11,
-      12,
-      13,
-      14,
-      15
-     ]
-    }
+    ]
    },
-   "updated_at": "2026-11-13T03:37:26+00:00"
+   "updated_at": "2026-12-03T10:42:43+00:00"
   },
   "_data-prepper/pipelines/configuration/sinks/sinks.md": {
    "attempts": 1,
@@ -34439,7 +33521,7 @@
    "updated_at": "2026-10-08T16:46:29+00:00"
   },
   "_data-prepper/pipelines/configuration/sources/atlassian-confluence.md": {
-   "attempts": 2,
+   "attempts": 1,
    "last_error": null,
    "original_front_matter": {
     "grand_parent": "Pipelines",
@@ -34448,113 +33530,37 @@
    },
    "reviewer": {
     "approved": true,
-    "at": "2026-11-13T03:37:49+00:00",
+    "at": "2026-12-03T10:42:47+00:00",
     "family": "xai:grok",
-    "issues": [
-     {
-      "id": "section.009",
-      "problem": "同一頁將 crawling 譯為「爬取」，此處 crawlingTime 卻用「爬梳」，語意偏成仔細梳理，且「時間量」不自然。",
-      "severity": "minor",
-      "suggestion": "`crawlingTime`：爬取 Confluence 中所有新變更所花費的時間。"
-     },
-     {
-      "id": "section.004",
-      "problem": "連結文字 Basic 未翻譯，與標題「基本驗證」不一致。",
-      "severity": "minor",
-      "suggestion": "[基本驗證](#basic-authentication)"
-     }
-    ],
+    "issues": [],
     "model": "grok-4.7-build-fast",
     "prompt_version": "b4fedb3349fa56d6",
     "provider": "grok",
-    "target_sha256": "37256c18c1e2ab956eb1d3b51ebd5f7aea2f5a5423030163a855ef2696280732"
+    "target_sha256": "1c4503caa6f1dbe48b63159736c5e19d7940cb7a61fea711e537a1c8c5564cd6"
    },
-   "source_sha256": "2207ff738408f04572787d826e8e8aaa40ef693ded7791cbbd3cd4b385db284a",
+   "source_sha256": "170ee6aa44ef5876437631b03ddb13618ddf410c083369157927a9dc90d240f1",
    "status": "reviewed",
-   "target_sha256": "37256c18c1e2ab956eb1d3b51ebd5f7aea2f5a5423030163a855ef2696280732",
-   "translated_source_sha256": "2207ff738408f04572787d826e8e8aaa40ef693ded7791cbbd3cd4b385db284a",
+   "target_sha256": "1c4503caa6f1dbe48b63159736c5e19d7940cb7a61fea711e537a1c8c5564cd6",
+   "translated_source_sha256": "170ee6aa44ef5876437631b03ddb13618ddf410c083369157927a9dc90d240f1",
    "translator": {
-    "at": "2026-11-13T03:36:31+00:00",
+    "at": "2026-12-03T10:42:13+00:00",
     "prompt_version": "b4fedb3349fa56d6",
     "providers": [
      {
       "chunks": [
-       0
+       0,
+       1
       ],
-      "family": "ollama",
-      "model": "deepseek-v4.1-flash:cloud",
-      "provider": "ollama-cloud"
-     },
-     {
       "family": "claude",
       "model": "claude-opus-5-5",
-      "provider": "claude",
-      "upstream_section": 2
-     },
-     {
-      "family": "claude",
-      "model": "claude-opus-5-5",
-      "provider": "claude",
-      "upstream_section": 3
-     },
-     {
-      "family": "claude",
-      "model": "claude-opus-5-5",
-      "provider": "claude",
-      "upstream_section": 4
-     },
-     {
-      "family": "claude",
-      "model": "claude-opus-5-5",
-      "provider": "claude",
-      "upstream_section": 5
-     },
-     {
-      "family": "claude",
-      "model": "claude-opus-5-5",
-      "provider": "claude",
-      "upstream_section": 6
-     },
-     {
-      "family": "claude",
-      "model": "claude-opus-5-5",
-      "provider": "claude",
-      "upstream_section": 7
-     },
-     {
-      "family": "claude",
-      "model": "claude-opus-5-5",
-      "provider": "claude",
-      "repairs": [
-       "section.008"
-      ]
+      "provider": "claude"
      }
-    ],
-    "upstream_patch": {
-     "from": "7639af70d8f40f3980dba74eb0e47a0aa2b092f6",
-     "from_path": "_data-prepper/pipelines/configuration/sources/atlassian-confluence.md",
-     "kind": "unchanged_sections_reused",
-     "reused_sections": [
-      0,
-      1,
-      8,
-      9
-     ],
-     "to": "8809a8aa43fb839bd4f258ea4d2534cb51ab6df3",
-     "translated_sections": [
-      2,
-      3,
-      4,
-      5,
-      6,
-      7
-     ]
-    }
+    ]
    },
-   "updated_at": "2026-11-13T03:37:49+00:00"
+   "updated_at": "2026-12-03T10:42:47+00:00"
   },
   "_data-prepper/pipelines/configuration/sources/atlassian-jira.md": {
-   "attempts": 2,
+   "attempts": 1,
    "last_error": null,
    "original_front_matter": {
     "grand_parent": "Pipelines",
@@ -34563,33 +33569,20 @@
    },
    "reviewer": {
     "approved": true,
-    "at": "2026-11-13T03:38:29+00:00",
-    "family": "agy",
-    "issues": [
-     {
-      "id": "section.002",
-      "problem": "Jira 的「tickets」在此處譯為「票證」，但同頁其他段落（如 section.003、section.007、section.009）皆譯為「工單」，建議統一用詞以維持前後一致。",
-      "severity": "minor",
-      "suggestion": "此管線會從名為 `project1` 和 `project2` 的 Jira 專案匯入資料，並套用篩選條件，從這些專案中選取工單作為來源："
-     },
-     {
-      "id": "section.003",
-      "problem": "表格中 `[filter](#Filter)` 的連結文字譯為「篩選器」，但目標標題（section.007 `### Filter`）譯為「篩選條件」，建議兩者維持一致。",
-      "severity": "minor",
-      "suggestion": "| `filter` | 否 | [篩選條件](#Filter) | 在擷取 Jira 工單時套用特定的篩選條件。 |"
-     }
-    ],
-    "model": "gemini-4-argon-high",
+    "at": "2026-12-03T10:43:29+00:00",
+    "family": "codex:gpt-6-sol",
+    "issues": [],
+    "model": "gpt-6-sol",
     "prompt_version": "b4fedb3349fa56d6",
-    "provider": "agy",
-    "target_sha256": "6ba991d2ee1bce6805efe9ebe235c104f6104a90dd8d2e2fd79512e9811b6ba7"
+    "provider": "codex-review",
+    "target_sha256": "8043a60b2588fe1f1a01cb95b3372e1ffdcdc0fdd857feb2f94f31b0b4d08319"
    },
-   "source_sha256": "8d030d3af4b8ee672c55d72a0c83709262ddffa932dd867206c6e04c2cfdb3f4",
+   "source_sha256": "ea9dcc266798c01444943e59a5fc0ea6a7d564b89361e41a4872a195f9bb7396",
    "status": "reviewed",
-   "target_sha256": "6ba991d2ee1bce6805efe9ebe235c104f6104a90dd8d2e2fd79512e9811b6ba7",
-   "translated_source_sha256": "8d030d3af4b8ee672c55d72a0c83709262ddffa932dd867206c6e04c2cfdb3f4",
+   "target_sha256": "8043a60b2588fe1f1a01cb95b3372e1ffdcdc0fdd857feb2f94f31b0b4d08319",
+   "translated_source_sha256": "ea9dcc266798c01444943e59a5fc0ea6a7d564b89361e41a4872a195f9bb7396",
    "translator": {
-    "at": "2026-11-13T03:37:26+00:00",
+    "at": "2026-12-03T10:43:13+00:00",
     "prompt_version": "b4fedb3349fa56d6",
     "providers": [
      {
@@ -34599,60 +33592,10 @@
       "family": "claude",
       "model": "claude-opus-5-5",
       "provider": "claude"
-     },
-     {
-      "family": "claude",
-      "model": "claude-opus-5-5",
-      "provider": "claude",
-      "upstream_section": 2
-     },
-     {
-      "family": "claude",
-      "model": "claude-opus-5-5",
-      "provider": "claude",
-      "upstream_section": 3
-     },
-     {
-      "family": "claude",
-      "model": "claude-opus-5-5",
-      "provider": "claude",
-      "upstream_section": 7
-     },
-     {
-      "family": "claude",
-      "model": "claude-opus-5-5",
-      "provider": "claude",
-      "repairs": [
-       "section.004",
-       "section.005",
-       "section.006",
-       "section.007",
-       "section.008"
-      ]
      }
-    ],
-    "upstream_patch": {
-     "from": "7639af70d8f40f3980dba74eb0e47a0aa2b092f6",
-     "from_path": "_data-prepper/pipelines/configuration/sources/atlassian-jira.md",
-     "kind": "unchanged_sections_reused",
-     "reused_sections": [
-      0,
-      1,
-      4,
-      5,
-      6,
-      8,
-      9
-     ],
-     "to": "8809a8aa43fb839bd4f258ea4d2534cb51ab6df3",
-     "translated_sections": [
-      2,
-      3,
-      7
-     ]
-    }
+    ]
    },
-   "updated_at": "2026-11-13T03:38:29+00:00"
+   "updated_at": "2026-12-03T10:43:29+00:00"
   },
   "_data-prepper/pipelines/configuration/sources/documentdb.md": {
    "attempts": 1,
@@ -35204,68 +34147,42 @@
    },
    "reviewer": {
     "approved": true,
-    "at": "2026-11-13T03:43:58+00:00",
-    "family": "agy",
-    "issues": [
-     {
-      "id": "section.004",
-      "problem": "將 Kafka 的「broker」譯為「代理程式 (broker)」容易與詞彙表中 agent 的譯名「代理程式」混淆，且與其他段落（如 section.001 的「broker」、section.014 的「代理伺服器 (broker)」、section.017 的「訊息代理」）不一致。",
-      "severity": "minor",
-      "suggestion": "透過 Kafka 的 `reconnect.backoff.ms` 設定，嘗試重新連線至代理伺服器（broker）之前所等待的時間長度。預設值為 `10s`。"
-     },
-     {
-      "id": "section.005",
-      "problem": "原文「set any AWS configuration options」意指視需要設定相關的 AWS 組態選項，譯為「請設定所有 [AWS](#aws) 組態選項」略顯絕對（因為 AWS 區段中的選項皆為選用）。",
-      "severity": "minor",
-      "suggestion": "使用 `aws_glue` 登錄檔時，請設定任何所需的 [AWS](#aws) 組態選項。"
-     },
-     {
-      "id": "section.020",
-      "problem": "標題與內文中的「schema registry」未翻譯，且與前文（如 section.005、section.019 的「結構描述登錄檔」）譯名不一致；「payload」在此譯為「酬載」，與 section.019 的「承載」亦不一致。",
-      "severity": "minor",
-      "suggestion": "### 搭配結構描述登錄檔的 Confluent Kafka\n\n下列範例設定搭配結構描述登錄檔（schema registry）的 Confluent Kafka，使用 SASL 與 Confluent 結構描述登錄檔認證資訊，透過 TLS 連線至 Confluent Cloud、解碼承載（payload），並將其編製索引至 OpenSearch："
-     }
-    ],
-    "model": "gemini-4-argon-high",
-    "prompt_version": "b4fedb3349fa56d6",
-    "provider": "agy",
-    "target_sha256": "4316ef92dfb3a39d42a4a48da1ad8f06820895d4c9783fa283728f8b4b688f90"
+    "at": "2026-12-03T10:50:11+00:00",
+    "family": "codex:gpt-6-sol",
+    "issues": [],
+    "model": "gpt-6-sol",
+    "prompt_version": "e16303348d3f8157",
+    "provider": "codex-review",
+    "target_sha256": "9bd86cbce7fb4bedc9c0adae4356c32a1714f67b0c48a8ace6c73f98a51160b6"
    },
-   "source_sha256": "6ce82c1010d0128944322ee97d2a8972c292c8a2a7ae532126031a2e1ee85bd6",
+   "source_sha256": "82737efa75267a25e6c9b6db26c262d25b2001dd1a189b021fe728230b0d5778",
    "status": "reviewed",
-   "target_sha256": "4316ef92dfb3a39d42a4a48da1ad8f06820895d4c9783fa283728f8b4b688f90",
-   "translated_source_sha256": "6ce82c1010d0128944322ee97d2a8972c292c8a2a7ae532126031a2e1ee85bd6",
+   "target_sha256": "9bd86cbce7fb4bedc9c0adae4356c32a1714f67b0c48a8ace6c73f98a51160b6",
+   "translated_source_sha256": "82737efa75267a25e6c9b6db26c262d25b2001dd1a189b021fe728230b0d5778",
    "translator": {
-    "at": "2026-11-13T03:42:00+00:00",
-    "prompt_version": "b4fedb3349fa56d6",
+    "at": "2026-12-03T10:49:54+00:00",
+    "prompt_version": "e16303348d3f8157",
     "providers": [
      {
       "chunks": [
-       1
+       0,
+       1,
+       2
       ],
       "family": "claude",
       "model": "claude-opus-5-5",
       "provider": "claude"
      },
      {
-      "chunks": [
-       0,
-       2
-      ],
-      "family": "ollama",
-      "model": "glm-5.3-flash:cloud",
-      "provider": "ollama-cloud-glm"
-     },
-     {
       "family": "claude",
       "model": "claude-opus-5-5",
       "provider": "claude",
       "repairs": [
-       "section.003",
-       "section.004",
        "section.005",
+       "section.014",
        "section.017",
-       "section.018"
+       "section.019",
+       "section.020"
       ]
      },
      {
@@ -35273,7 +34190,6 @@
       "model": "claude-opus-5-5",
       "provider": "claude",
       "repairs": [
-       "section.001",
        "section.006"
       ]
      },
@@ -35282,104 +34198,15 @@
       "model": "claude-opus-5-5",
       "provider": "claude",
       "repairs": [
+       "section.003",
        "section.005",
-       "section.018"
+       "section.019",
+       "section.020"
       ]
-     },
-     {
-      "family": "claude",
-      "model": "claude-opus-5-5",
-      "provider": "claude",
-      "upstream_section": 3
-     },
-     {
-      "family": "claude",
-      "model": "claude-opus-5-5",
-      "provider": "claude",
-      "upstream_section": 4
-     },
-     {
-      "family": "claude",
-      "model": "claude-opus-5-5",
-      "provider": "claude",
-      "upstream_section": 5
-     },
-     {
-      "family": "claude",
-      "model": "claude-opus-5-5",
-      "provider": "claude",
-      "upstream_section": 8
-     },
-     {
-      "family": "claude",
-      "model": "claude-opus-5-5",
-      "provider": "claude",
-      "upstream_section": 10
-     },
-     {
-      "family": "claude",
-      "model": "claude-opus-5-5",
-      "provider": "claude",
-      "upstream_section": 11
-     },
-     {
-      "family": "claude",
-      "model": "claude-opus-5-5",
-      "provider": "claude",
-      "upstream_section": 13
-     },
-     {
-      "family": "claude",
-      "model": "claude-opus-5-5",
-      "provider": "claude",
-      "upstream_section": 14
-     },
-     {
-      "family": "claude",
-      "model": "claude-opus-5-5",
-      "provider": "claude",
-      "upstream_section": 19
-     },
-     {
-      "family": "claude",
-      "model": "claude-opus-5-5",
-      "provider": "claude",
-      "upstream_section": 20
      }
-    ],
-    "upstream_patch": {
-     "from": "7639af70d8f40f3980dba74eb0e47a0aa2b092f6",
-     "from_path": "_data-prepper/pipelines/configuration/sources/kafka.md",
-     "kind": "unchanged_sections_reused",
-     "reused_sections": [
-      0,
-      1,
-      2,
-      6,
-      7,
-      9,
-      12,
-      15,
-      16,
-      17,
-      18
-     ],
-     "to": "8809a8aa43fb839bd4f258ea4d2534cb51ab6df3",
-     "translated_sections": [
-      3,
-      4,
-      5,
-      8,
-      10,
-      11,
-      13,
-      14,
-      19,
-      20
-     ]
-    }
+    ]
    },
-   "updated_at": "2026-11-13T03:43:58+00:00"
+   "updated_at": "2026-12-03T10:50:11+00:00"
   },
   "_data-prepper/pipelines/configuration/sources/kinesis.md": {
    "attempts": 2,
@@ -35589,7 +34416,7 @@
    "updated_at": "2026-11-13T03:41:47+00:00"
   },
   "_data-prepper/pipelines/configuration/sources/opensearch.md": {
-   "attempts": 2,
+   "attempts": 1,
    "last_error": null,
    "original_front_matter": {
     "grand_parent": "Pipelines",
@@ -35598,173 +34425,35 @@
    },
    "reviewer": {
     "approved": true,
-    "at": "2026-11-13T03:45:04+00:00",
+    "at": "2026-12-03T10:46:18+00:00",
     "family": "xai:grok",
-    "issues": [
-     {
-      "id": "section.006",
-      "problem": "distribution_version 的「distribution」譯為「發行版本」，易與版本號混淆；同頁 section.012 將 distribution 譯為「發行版」。",
-      "severity": "minor",
-      "suggestion": "來源叢集的發行版。有效值為 `opensearch` 和 `es7`。"
-     },
-     {
-      "id": "section.009",
-      "problem": "「recount time interval」譯為「重新計數時間」，與後文「重新處理間隔」不一致，語意偏成重新計數。",
-      "severity": "minor",
-      "suggestion": "`scheduling` 組態可讓使用者根據 `index_read_count` 與重新處理間隔 `interval`，設定來源重新處理索引的方式。"
-     }
-    ],
+    "issues": [],
     "model": "grok-4.7-build-fast",
     "prompt_version": "b4fedb3349fa56d6",
     "provider": "grok",
-    "target_sha256": "91b8f7de252bdb947d4c5c43d121a9e58a20e60d68c65fe55b1e8f0ed8d89772"
+    "target_sha256": "7c3e30f3e2bd006cd4758d76ecf3b6d468931f76c6513c52f04a50f8575e8cc9"
    },
-   "source_sha256": "62f9711cd346c47a6dd04e63c67c8c12e9e46d6762d4ec79ce76c61586ea46a9",
+   "source_sha256": "1fac9cfd0d15e805399d7ed379a5374e682bc14238a1fda240b13901ec13305d",
    "status": "reviewed",
-   "target_sha256": "91b8f7de252bdb947d4c5c43d121a9e58a20e60d68c65fe55b1e8f0ed8d89772",
-   "translated_source_sha256": "62f9711cd346c47a6dd04e63c67c8c12e9e46d6762d4ec79ce76c61586ea46a9",
+   "target_sha256": "7c3e30f3e2bd006cd4758d76ecf3b6d468931f76c6513c52f04a50f8575e8cc9",
+   "translated_source_sha256": "1fac9cfd0d15e805399d7ed379a5374e682bc14238a1fda240b13901ec13305d",
    "translator": {
-    "at": "2026-11-13T03:43:58+00:00",
+    "at": "2026-12-03T10:45:14+00:00",
     "prompt_version": "b4fedb3349fa56d6",
     "providers": [
      {
       "chunks": [
-       0
-      ],
-      "family": "codex:gpt-6.1-sol",
-      "model": "gpt-6.1-sol",
-      "provider": "codex"
-     },
-     {
-      "chunks": [
-       1
-      ],
-      "family": "ollama",
-      "model": "deepseek-v4.1-flash:cloud",
-      "provider": "ollama-cloud"
-     },
-     {
-      "chunks": [
+       0,
+       1,
        2
       ],
-      "family": "ollama",
-      "model": "glm-5.3-flash:cloud",
-      "provider": "ollama-cloud-glm"
-     },
-     {
       "family": "claude",
       "model": "claude-opus-5-5",
-      "provider": "claude",
-      "repairs": [
-       "section.009",
-       "section.010",
-       "section.011",
-       "section.012",
-       "section.013",
-       "section.014",
-       "section.015",
-       "section.016",
-       "section.017",
-       "section.018",
-       "section.019",
-       "section.022"
-      ]
-     },
-     {
-      "family": "claude",
-      "model": "claude-opus-5-5",
-      "provider": "claude",
-      "repairs": [
-       "section.013",
-       "section.015",
-       "section.018",
-       "section.019",
-       "section.011"
-      ]
-     },
-     {
-      "family": "claude",
-      "model": "claude-opus-5-5",
-      "provider": "claude",
-      "upstream_section": 6
-     },
-     {
-      "family": "claude",
-      "model": "claude-opus-5-5",
-      "provider": "claude",
-      "upstream_section": 7
-     },
-     {
-      "family": "claude",
-      "model": "claude-opus-5-5",
-      "provider": "claude",
-      "upstream_section": 9
-     },
-     {
-      "family": "claude",
-      "model": "claude-opus-5-5",
-      "provider": "claude",
-      "upstream_section": 11
-     },
-     {
-      "family": "claude",
-      "model": "claude-opus-5-5",
-      "provider": "claude",
-      "upstream_section": 13
-     },
-     {
-      "family": "claude",
-      "model": "claude-opus-5-5",
-      "provider": "claude",
-      "upstream_section": 14
-     },
-     {
-      "family": "claude",
-      "model": "claude-opus-5-5",
-      "provider": "claude",
-      "repairs": [
-       "section.005",
-       "section.006"
-      ]
+      "provider": "claude"
      }
-    ],
-    "upstream_patch": {
-     "from": "7639af70d8f40f3980dba74eb0e47a0aa2b092f6",
-     "from_path": "_data-prepper/pipelines/configuration/sources/opensearch.md",
-     "kind": "unchanged_sections_reused",
-     "reused_sections": [
-      0,
-      1,
-      2,
-      3,
-      4,
-      5,
-      8,
-      10,
-      12,
-      15,
-      16,
-      17,
-      18,
-      19,
-      20,
-      21,
-      22,
-      23,
-      24
-     ],
-     "to": "8809a8aa43fb839bd4f258ea4d2534cb51ab6df3",
-     "translated_sections": [
-      6,
-      7,
-      9,
-      11,
-      13,
-      14
-     ]
-    }
+    ]
    },
-   "updated_at": "2026-11-13T03:45:04+00:00"
+   "updated_at": "2026-12-03T10:46:18+00:00"
   },
   "_data-prepper/pipelines/configuration/sources/otel-logs-source.md": {
    "attempts": 1,
@@ -47035,7 +45724,7 @@
    "updated_at": "2026-10-29T14:05:05+00:00"
   },
   "_install-and-configure/configuring-opensearch/configuration-system.md": {
-   "attempts": 0,
+   "attempts": 1,
    "last_error": null,
    "original_front_matter": {
     "parent": "Configuring OpenSearch",
@@ -47043,21 +45732,21 @@
    },
    "reviewer": {
     "approved": true,
-    "at": "2026-10-29T14:01:54+00:00",
-    "family": "codex:gpt-6-sol",
+    "at": "2026-12-03T10:27:48+00:00",
+    "family": "xai:grok",
     "issues": [],
-    "model": "gpt-6-sol",
-    "prompt_version": "862d758d2919ce04",
-    "provider": "codex-review",
-    "target_sha256": "070e4e95f815c08e3f39393b07c74b2e46da1b985b932357fbbca08ce82c8615"
+    "model": "grok-4.7-build-fast",
+    "prompt_version": "b4fedb3349fa56d6",
+    "provider": "grok",
+    "target_sha256": "779016770300904cf870d844b5d2dc8f8733fabb1f4254317fb847d044136f5e"
    },
-   "source_sha256": "a5f6b8b999213d9ec00cbb41bc7a5d128240e32df87f3ec32a44fa8d86a7c33b",
+   "source_sha256": "bddd88a5e266f802bdaa987f8c0d6be4f1544a6ceb504a4d5111a15d6e05817d",
    "status": "reviewed",
-   "target_sha256": "070e4e95f815c08e3f39393b07c74b2e46da1b985b932357fbbca08ce82c8615",
-   "translated_source_sha256": "a5f6b8b999213d9ec00cbb41bc7a5d128240e32df87f3ec32a44fa8d86a7c33b",
+   "target_sha256": "779016770300904cf870d844b5d2dc8f8733fabb1f4254317fb847d044136f5e",
+   "translated_source_sha256": "bddd88a5e266f802bdaa987f8c0d6be4f1544a6ceb504a4d5111a15d6e05817d",
    "translator": {
-    "at": "2026-10-07T15:59:19+00:00",
-    "prompt_version": "17cb1d26e03713b2",
+    "at": "2026-12-03T10:27:31+00:00",
+    "prompt_version": "b4fedb3349fa56d6",
     "providers": [
      {
       "chunks": [
@@ -47067,16 +45756,9 @@
       "model": "claude-opus-5-5",
       "provider": "claude"
      }
-    ],
-    "upstream_patch": {
-     "at": "2026-10-29T14:00:05+00:00",
-     "from": "740178ce4bb1b02ee6212d162cd9773011708952",
-     "from_path": "_install-and-configure/configuring-opensearch/configuration-system.md",
-     "kind": "protected_regions_and_metadata",
-     "to": "56a2675c9474f0ef4c0f593aab79ad779616e635"
-    }
+    ]
    },
-   "updated_at": "2026-10-29T14:01:54+00:00"
+   "updated_at": "2026-12-03T10:27:48+00:00"
   },
   "_install-and-configure/configuring-opensearch/discovery-gateway-settings.md": {
    "attempts": 0,
@@ -47344,7 +46026,7 @@
    "updated_at": "2026-10-07T16:04:35+00:00"
   },
   "_install-and-configure/configuring-opensearch/logs.md": {
-   "attempts": 2,
+   "attempts": 0,
    "last_error": null,
    "original_front_matter": {
     "parent": "Configuring OpenSearch",
@@ -47352,52 +46034,38 @@
    },
    "reviewer": {
     "approved": true,
-    "at": "2026-10-07T16:09:54+00:00",
-    "family": "agy",
+    "at": "2026-12-03T10:33:23+00:00",
+    "family": "xai:grok",
     "issues": [
      {
       "id": "section.003",
-      "problem": "Inconsistent terminology: 'deprecation' is translated as '淘汰' here, but as '棄用' in section 010.",
+      "problem": "同一頁對 deprecation 用詞不一致：本節譯為「淘汰警告／已淘汰」，section.010 標題與內文則用「棄用／已棄用」。兩者皆可理解，但並列會讓讀者以為是不同概念。",
       "severity": "minor",
-      "suggestion": "### 常見核心記錄類別\n\n下表列出常見的核心記錄類別。\n\n| 記錄器金鑰前置詞             | 說明  | \n| :--------- | :------- \n| `org.opensearch.action`       | 傳輸動作，例如 `index`、`bulk`、`get` 或 `cluster` 動作。適用於追蹤跨節點的請求執行。        |\n| `org.opensearch.cluster`      | 叢集狀態發布、路由及中繼資料更新。處理叢集形成、路由及配置問題時可啟用。     |\n| `org.opensearch.discovery`    | 節點探索與叢集協調。在叢集形成或網路分割測試期間很有幫助。子套件包含雲端探索。   |\n| `org.opensearch.gateway`      | Gateway、ClusterState、復原與配置。適用於節點重新啟動、分片配置，以及從本機磁碟與遠端儲存空間復原分片。       |\n| `org.opensearch.http`         | 低階 HTTP 層的請求處理。用於處理 HTTP 通訊與設定相關問題。       |\n| `org.opensearch.index`        | 個別索引的內部運作，例如引擎、translog 或分片作業。用於偵錯分片／引擎行為。     |\n| `org.opensearch.indices`      | 跨索引服務，例如復原、儲存或叢集狀態服務。在分析分片復原與索引壓力時啟用。   |\n| `org.opensearch.ingest`       | 資料匯入管線與處理器。偵錯管線執行時可啟用。        |\n| `org.opensearch.node`         | 節點生命週期與啟動程序。適用於處理開機問題。   |\n| `org.opensearch.repositories` | 快照／還原儲存庫互動，例如與 Amazon Simple Storage Service (Amazon S3)、Amazon Elastic File System (Amazon EFS) 等的互動。用於處理儲存庫錯誤與快照協調。    |\n| `org.opensearch.rest`        "
+      "suggestion": "與 section.010 統一：將「淘汰警告」改為「棄用警告」，「已淘汰的 API 與設定」改為「已棄用的 API 與設定」。"
      },
      {
       "id": "section.004",
-      "problem": "Typographical error: half-width parentheses are used for English words adjacent to Chinese text. Full-width parentheses should be used according to the style guide.",
+      "problem": "「Logger prefix」譯為「記錄器前置詞」。前置詞通常指介系詞；同頁 section.003 的 prefix 已譯為「前綴」。",
       "severity": "minor",
-      "suggestion": "### 外掛程式記錄器類別\n\n下表列出常見的外掛程式記錄器類別。\n\n| 外掛程式           | 記錄器前置詞範例            | 說明           |\n| :--------- | :------- | :------ |\n| Security         | `org.opensearch.security`        | 用於對 Security 外掛程式中的驗證、授權和 TLS 進行偵錯。  |\n| k-NN             | `org.opensearch.knn`             | 用於對 k-NN 索引建置、搜尋和記憶體管理進行偵錯。     |\n| ML Commons       | `org.opensearch.ml`              | 用於模型註冊、推論和任務執行器。  |\n| Alerting         | `org.opensearch.alerting`        | 用於監視執行和通知。     |\n| Index Management | `org.opensearch.indexmanagement` | 用於 Index State Management (ISM) 原則、彙整（rollup）和轉換（transform）。    |\n| Discovery -- Amazon Elastic Compute Cloud (Amazon EC2)  | `org.opensearch.discovery.ec2`   | 雲端探索資訊。       |\n\n\n\n"
-     },
-     {
-      "id": "section.006",
-      "problem": "Typographical error: half-width parentheses are used for Chinese sentences instead of full-width parentheses.",
-      "severity": "minor",
-      "suggestion": "### Mapper 剖析例外狀況的範圍\n\n只有在由明確的對應請求（例如 [Put Mapping API]({{site.url}}{{site.baseurl}}/api-reference/index-apis/put-mapping/) 請求）觸發時，才會記錄 Mapper 剖析例外狀況。若是由文件編製索引作業（例如 [Bulk API]({{site.url}}{{site.baseurl}}/api-reference/document-apis/bulk/) 或 [Index API]({{site.url}}{{site.baseurl}}/api-reference/document-apis/index-document/) 請求）觸發，則不會記錄。例如，若文件包含與索引對應衝突的欄位值（例如在整數欄位中傳送字串值），Bulk API 會在回應本文中傳回 `mapper_parsing_exception`，但此錯誤不會寫入錯誤記錄檔。若要找出在大量編製索引期間造成 `mapper_parsing_exception` 的文件，請檢查 Bulk API 回應中的錯誤，而不要依賴錯誤記錄檔。\n\n"
-     },
-     {
-      "id": "section.007",
-      "problem": "Typographical error: half-width parentheses are used for Chinese text instead of full-width parentheses.",
-      "severity": "minor",
-      "suggestion": "## 搜尋請求慢速記錄檔\n\nOpenSearch 自 2.12 版起提供搜尋的請求層級慢速記錄檔。這些記錄檔依據閾值來定義何謂「慢速」。所有超過閾值的請求都會被記錄。\n\n搜尋請求慢速記錄檔是透過 [Cluster Settings API]({{site.url}}{{site.baseurl}}/api-reference/cluster-api/cluster-settings/) 動態啟用的。與分片慢速記錄檔不同，搜尋請求慢速記錄檔的閾值是針對請求的總耗用時間（took time）設定的。記錄檔預設為停用（所有閾值皆設為 `-1`）。\n\n```json\nPUT /_cluster/settings\n{\n\"persistent\" : {\n      \"cluster.search.request.slowlog.level\" : \"TRACE\",\n      \"cluster.search.request.slowlog.threshold.warn\": \"10s\",\n      \"cluster.search.request.slowlog.threshold.info\": \"5s\",\n      \"cluster.search.request.slowlog.threshold.debug\": \"2s\",\n      \"cluster.search.request.slowlog.threshold.trace\": \"10ms\"\n}\n}\n```\n{% include copy-curl.html %}\n\n`opensearch_index_search_slowlog.log` 中的一行內容可能如下所示：\n\n```plaintext\n[2023-10-30T15:47:42,630][TRACE][c.s.r.slowlog] [runTask-0] took[80.8ms], took_millis[80], phase_took_millis[{expand=0, query=39, fetch=22}], total_hits[4 hits], search_type[QUERY_THEN_FETCH], shards[{total: 10, successful: 10, skipped: 0, failed: 0}], indices[index_"
-     },
-     {
-      "id": "section.008",
-      "problem": "Typographical error: half-width parentheses are used for Chinese text instead of full-width parentheses.",
-      "severity": "minor",
-      "suggestion": "## 分片慢速記錄檔\n\nOpenSearch 有兩種*分片慢速記錄檔*，可協助您找出效能問題：搜尋慢速記錄檔和編製索引慢速記錄檔。\n\n這些記錄檔依據閾值來定義何謂「慢速」搜尋或「慢速」編製索引作業。例如，您可以決定若查詢需要超過 15 秒才能完成，就視為慢速。與針對模組設定的應用程式記錄檔不同，慢速記錄檔是針對索引設定的。這兩種記錄檔預設皆為停用（所有閾值皆設為 `-1`）。\n\n與搜尋請求慢速記錄檔不同，分片慢速記錄檔的閾值是針對個別分片的耗用時間（took time）設定的。\n\n```json\nGET {some-index}/_settings?include_defaults=true\n{\n  \"indexing\": {\n    \"slowlog\": {\n      \"reformat\": \"true\",\n      \"threshold\": {\n        \"index\": {\n          \"warn\": \"-1\",\n          \"trace\": \"-1\",\n          \"debug\": \"-1\",\n          \"info\": \"-1\"\n        }\n      },\n      \"source\": \"1000\",\n      \"level\": \"TRACE\"\n    }\n  },\n  \"search\": {\n    \"slowlog\": {\n      \"level\": \"TRACE\",\n      \"threshold\": {\n        \"fetch\": {\n          \"warn\": \"-1\",\n          \"trace\": \"-1\",\n          \"debug\": \"-1\",\n          \"info\": \"-1\"\n        },\n        \"query\": {\n          \"warn\": \"-1\",\n          \"trace\": \"-1\",\n          \"debug\": \"-1\",\n          \"info\": \"-1\"\n        }\n      }\n    }\n  }\n}\n```\n{% include copy-curl.html %}\n\n若要啟用這些記錄檔，請提高一或多個閾值：\n\n```json\nPUT {some-in"
+      "suggestion": "將表頭「記錄器前置詞範例」改為「記錄器前綴範例」。"
      }
     ],
-    "model": "gemini-3.1-pro-high",
-    "prompt_version": "17cb1d26e03713b2",
-    "provider": "agy",
-    "target_sha256": "1f4d05ded0a94400bc9afdc0e3a3a63e2c14726eb0a5d8581d0391dade89e044"
+    "model": "grok-4.7-build-fast",
+    "prompt_version": "b4fedb3349fa56d6",
+    "provider": "grok",
+    "target_sha256": "3671436adb226881d036ddb5ecacaa3801bcaea9994bc0ea2272f7caa278b232"
    },
-   "source_sha256": "56a322704cf6e112a03916fe44e9f9bd2ff0cb256ba1681fc56dca66c3491129",
+   "source_sha256": "2fd98a83c45e4fd6a88e0f74cb64330cbf616bac9e3a92434735adc90d665302",
    "status": "reviewed",
-   "target_sha256": "1f4d05ded0a94400bc9afdc0e3a3a63e2c14726eb0a5d8581d0391dade89e044",
-   "translated_source_sha256": "56a322704cf6e112a03916fe44e9f9bd2ff0cb256ba1681fc56dca66c3491129",
+   "target_sha256": "3671436adb226881d036ddb5ecacaa3801bcaea9994bc0ea2272f7caa278b232",
+   "translated_source_sha256": "2fd98a83c45e4fd6a88e0f74cb64330cbf616bac9e3a92434735adc90d665302",
    "translator": {
-    "at": "2026-10-07T16:07:38+00:00",
-    "prompt_version": "17cb1d26e03713b2",
+    "at": "2026-12-03T10:29:03+00:00",
+    "format_repair": {
+     "before_sha256": "5a66e7a02dcd51312e8898d0c8c3a5bae9b40d31d23bc77eab9849d9d3e62ffd",
+     "change": "Restored original three-space indentation on two copy includes in the numbered list."
+    },
+    "prompt_version": "b4fedb3349fa56d6",
     "providers": [
      {
       "chunks": [
@@ -47411,7 +46079,7 @@
      }
     ]
    },
-   "updated_at": "2026-10-07T16:09:54+00:00"
+   "updated_at": "2026-12-03T10:33:23+00:00"
   },
   "_install-and-configure/configuring-opensearch/monitoring-settings.md": {
    "attempts": 1,
@@ -50405,7 +49073,7 @@
    "updated_at": "2026-10-08T18:39:41+00:00"
   },
   "_mappings/mapping-parameters/index-parameter.md": {
-   "attempts": 2,
+   "attempts": 1,
    "last_error": null,
    "original_front_matter": {
     "parent": "Mapping parameters",
@@ -50413,42 +49081,33 @@
    },
    "reviewer": {
     "approved": true,
-    "at": "2026-10-08T18:39:03+00:00",
+    "at": "2026-12-03T10:44:54+00:00",
     "family": "codex:gpt-6-sol",
     "issues": [],
     "model": "gpt-6-sol",
-    "prompt_version": "0343516bacbffe7a",
+    "prompt_version": "b4fedb3349fa56d6",
     "provider": "codex-review",
-    "target_sha256": "e0cc660c11c744e5d13ba449347bd828ece73cd12c9c99237e1ab3be951ffe56"
+    "target_sha256": "f7884b4ef775270c654adb2e5cdd1213812c038e63d86a59127fa6ecf7e01bff"
    },
-   "source_sha256": "c9d554377d60e354f41c81214640e5ca9dd45b996cd7133b26bfb24fe9192817",
+   "source_sha256": "fe9c867aef1ffbfe3761cf089776f77d656af3c77ade3aa5dbe3a4f98d55669a",
    "status": "reviewed",
-   "target_sha256": "e0cc660c11c744e5d13ba449347bd828ece73cd12c9c99237e1ab3be951ffe56",
-   "translated_source_sha256": "c9d554377d60e354f41c81214640e5ca9dd45b996cd7133b26bfb24fe9192817",
+   "target_sha256": "f7884b4ef775270c654adb2e5cdd1213812c038e63d86a59127fa6ecf7e01bff",
+   "translated_source_sha256": "fe9c867aef1ffbfe3761cf089776f77d656af3c77ade3aa5dbe3a4f98d55669a",
    "translator": {
-    "at": "2026-10-08T18:38:09+00:00",
-    "prompt_version": "0343516bacbffe7a",
+    "at": "2026-12-03T10:44:45+00:00",
+    "prompt_version": "b4fedb3349fa56d6",
     "providers": [
      {
       "chunks": [
        0
       ],
-      "family": "ollama",
-      "model": "deepseek-v4.1-flash:cloud",
-      "provider": "ollama-cloud"
-     },
-     {
-      "family": "codex:gpt-6.1-sol",
-      "model": "gpt-6.1-sol",
-      "provider": "codex",
-      "repairs": [
-       "section.003",
-       "section.006"
-      ]
+      "family": "claude",
+      "model": "claude-opus-5-5",
+      "provider": "claude"
      }
     ]
    },
-   "updated_at": "2026-10-08T18:39:03+00:00"
+   "updated_at": "2026-12-03T10:44:54+00:00"
   },
   "_mappings/mapping-parameters/index-phrases.md": {
    "attempts": 2,
@@ -68321,7 +66980,7 @@
    "updated_at": "2026-10-20T05:38:45+00:00"
   },
   "_ml-commons-plugin/pretrained-models.md": {
-   "attempts": 1,
+   "attempts": 2,
    "last_error": null,
    "original_front_matter": {
     "grand_parent": "Integrating ML models",
@@ -68330,141 +66989,45 @@
    },
    "reviewer": {
     "approved": true,
-    "at": "2026-10-27T02:45:54+00:00",
-    "family": "agy",
+    "at": "2026-12-03T10:47:41+00:00",
+    "family": "xai:grok",
     "issues": [],
-    "model": "gemini-4-argon-high",
-    "prompt_version": "862d758d2919ce04",
-    "provider": "agy",
-    "target_sha256": "e6f550cded5baaccf502e3230f904140f96785d38e6b3e9317dafa9d9adc466c"
+    "model": "grok-4.7-build-fast",
+    "prompt_version": "b4fedb3349fa56d6",
+    "provider": "grok",
+    "target_sha256": "96bfbe9d8fba456efb8e9a35ca2d8f6b2b0186ecebd87ae80aaffe906e3b15b4"
    },
-   "source_sha256": "103fb50641c6af2931755951f1ce366678c42ff293078495d23bcf3ff8b281c7",
+   "source_sha256": "d70c3c34cb01a4233f9e1fe1f28024dcaef67c9ad000b96e83edeaf119a02a5e",
    "status": "reviewed",
-   "target_sha256": "e6f550cded5baaccf502e3230f904140f96785d38e6b3e9317dafa9d9adc466c",
-   "translated_source_sha256": "103fb50641c6af2931755951f1ce366678c42ff293078495d23bcf3ff8b281c7",
+   "target_sha256": "96bfbe9d8fba456efb8e9a35ca2d8f6b2b0186ecebd87ae80aaffe906e3b15b4",
+   "translated_source_sha256": "d70c3c34cb01a4233f9e1fe1f28024dcaef67c9ad000b96e83edeaf119a02a5e",
    "translator": {
-    "at": "2026-10-27T02:45:02+00:00",
-    "prompt_version": "862d758d2919ce04",
+    "at": "2026-12-03T10:46:45+00:00",
+    "prompt_version": "b4fedb3349fa56d6",
     "providers": [
      {
       "chunks": [
-       0
+       0,
+       1,
+       2,
+       3
       ],
       "family": "claude",
       "model": "claude-opus-5-5",
       "provider": "claude"
      },
      {
-      "chunks": [
-       3
-      ],
-      "family": "ollama",
-      "model": "deepseek-v4.1-flash:cloud",
-      "provider": "ollama-cloud"
-     },
-     {
-      "chunks": [
-       1,
-       2
-      ],
-      "family": "ollama",
-      "model": "glm-5.3-flash:cloud",
-      "provider": "ollama-cloud-glm"
-     },
-     {
       "family": "claude",
       "model": "claude-opus-5-5",
       "provider": "claude",
       "repairs": [
-       "section.003",
-       "section.004",
        "section.005",
-       "section.006",
-       "section.007",
-       "section.008",
-       "section.010",
-       "section.014"
+       "section.006"
       ]
-     },
-     {
-      "family": "ollama",
-      "model": "glm-5.3-flash:cloud",
-      "provider": "ollama-cloud-glm",
-      "upstream_section": 6
-     },
-     {
-      "family": "ollama",
-      "model": "deepseek-v4.1-flash:cloud",
-      "provider": "ollama-cloud",
-      "upstream_section": 9
-     },
-     {
-      "family": "ollama",
-      "model": "glm-5.3-flash:cloud",
-      "provider": "ollama-cloud-glm",
-      "upstream_section": 10
-     },
-     {
-      "family": "ollama",
-      "model": "deepseek-v4.1-flash:cloud",
-      "provider": "ollama-cloud",
-      "upstream_section": 13
-     },
-     {
-      "family": "claude",
-      "model": "claude-opus-5-5",
-      "provider": "claude",
-      "repairs": [
-       "section.003",
-       "section.005",
-       "section.006",
-       "section.010",
-       "section.015"
-      ]
-     },
-     {
-      "family": "claude",
-      "model": "claude-opus-5-5",
-      "provider": "claude",
-      "repairs": [
-       "section.010"
-      ]
-     },
-     {
-      "family": "ollama",
-      "model": "glm-5.3-flash:cloud",
-      "provider": "ollama-cloud-glm",
-      "upstream_section": 4
      }
-    ],
-    "upstream_patch": {
-     "from": "fa64a7990adc88be2c85798184f3ff3bdbf9a024",
-     "from_path": "_ml-commons-plugin/pretrained-models.md",
-     "kind": "unchanged_sections_reused",
-     "reused_sections": [
-      0,
-      1,
-      2,
-      3,
-      5,
-      6,
-      7,
-      8,
-      9,
-      10,
-      11,
-      12,
-      13,
-      14,
-      15
-     ],
-     "to": "740178ce4bb1b02ee6212d162cd9773011708952",
-     "translated_sections": [
-      4
-     ]
-    }
+    ]
    },
-   "updated_at": "2026-10-27T02:45:54+00:00"
+   "updated_at": "2026-12-03T10:47:41+00:00"
   },
   "_ml-commons-plugin/processor-chain.md": {
    "attempts": 3,
@@ -69280,7 +67843,7 @@
    "updated_at": "2026-11-26T14:44:25+00:00"
   },
   "_ml-commons-plugin/remote-models/supported-connectors.md": {
-   "attempts": 2,
+   "attempts": 1,
    "last_error": null,
    "original_front_matter": {
     "grand_parent": "Connecting to externally hosted models",
@@ -69290,20 +67853,27 @@
    },
    "reviewer": {
     "approved": true,
-    "at": "2026-11-26T14:47:47+00:00",
+    "at": "2026-12-03T10:48:23+00:00",
     "family": "xai:grok",
-    "issues": [],
+    "issues": [
+     {
+      "id": "section.002",
+      "problem": "內文以粗體 **Protocol** 指表格欄位，但表頭已譯為「協定」，同段又寫「通訊協定」，同一欄位用了三個名稱。",
+      "severity": "minor",
+      "suggestion": "將「**Protocol** 欄會連結至……如需可用通訊協定的概覽」改為「**協定** 欄會連結至該平台驗證方法的認證資訊欄位及叢集先決條件。如需可用協定的概覽」，與表頭一致。"
+     }
+    ],
     "model": "grok-4.7-build-fast",
     "prompt_version": "b4fedb3349fa56d6",
     "provider": "grok",
-    "target_sha256": "b4d2001a8621fd703f127da8321532eb1606902fbd29fef3b9517fa18da1f3f3"
+    "target_sha256": "f10a883da956342a0c720a6294c84e2b915703ee273c4ae880893091d8fa09b9"
    },
-   "source_sha256": "e5163aad1e28ba1f738bc3b078b13e2aee27c0b15e112e65d44cacda8de279a0",
+   "source_sha256": "3ccb5c008e77c5f4205ce477e3a2d9e9fb96e22d1411ad072ff1d2c456f86d16",
    "status": "reviewed",
-   "target_sha256": "b4d2001a8621fd703f127da8321532eb1606902fbd29fef3b9517fa18da1f3f3",
-   "translated_source_sha256": "e5163aad1e28ba1f738bc3b078b13e2aee27c0b15e112e65d44cacda8de279a0",
+   "target_sha256": "f10a883da956342a0c720a6294c84e2b915703ee273c4ae880893091d8fa09b9",
+   "translated_source_sha256": "3ccb5c008e77c5f4205ce477e3a2d9e9fb96e22d1411ad072ff1d2c456f86d16",
    "translator": {
-    "at": "2026-11-26T14:47:02+00:00",
+    "at": "2026-12-03T10:47:09+00:00",
     "prompt_version": "b4fedb3349fa56d6",
     "providers": [
      {
@@ -69313,21 +67883,13 @@
        2,
        3
       ],
-      "family": "agy",
-      "model": "gemini-4-argon-high",
-      "provider": "agy"
-     },
-     {
-      "family": "agy",
-      "model": "gemini-4-argon-high",
-      "provider": "agy",
-      "repairs": [
-       "section.002"
-      ]
+      "family": "claude",
+      "model": "claude-opus-5-5",
+      "provider": "claude"
      }
     ]
    },
-   "updated_at": "2026-11-26T14:47:47+00:00"
+   "updated_at": "2026-12-03T10:48:23+00:00"
   },
   "_ml-commons-plugin/using-ml-models.md": {
    "attempts": 2,
@@ -75780,7 +74342,7 @@
    "updated_at": "2026-10-16T08:16:31+00:00"
   },
   "_query-dsl/full-text/match-phrase-prefix.md": {
-   "attempts": 2,
+   "attempts": 1,
    "last_error": null,
    "original_front_matter": {
     "parent": "Full-text queries",
@@ -75788,45 +74350,33 @@
    },
    "reviewer": {
     "approved": true,
-    "at": "2026-10-09T08:50:43+00:00",
-    "family": "codex:gpt-6-sol",
+    "at": "2026-12-03T10:48:45+00:00",
+    "family": "xai:grok",
     "issues": [],
-    "model": "gpt-6-sol",
-    "prompt_version": "d0921d61bacd7305",
-    "provider": "codex-review",
-    "target_sha256": "af131808b762758ad07394e14db850aee5c9afe533a4e293f480499c6e1d4950"
+    "model": "grok-4.7-build-fast",
+    "prompt_version": "b4fedb3349fa56d6",
+    "provider": "grok",
+    "target_sha256": "0bdfc2dcaf82e0c00daec53956f0ac977f527236fb5025cafd0c1c73f7b6cf9a"
    },
-   "source_sha256": "e70e4cfdda498fd33bb55edf0bbf6b28c7e062eec07e37acd793fae2fddee88d",
+   "source_sha256": "c180fb7a126f03aca49191d31d4858a375518fd978244ad516d2176b1000bc51",
    "status": "reviewed",
-   "target_sha256": "af131808b762758ad07394e14db850aee5c9afe533a4e293f480499c6e1d4950",
-   "translated_source_sha256": "e70e4cfdda498fd33bb55edf0bbf6b28c7e062eec07e37acd793fae2fddee88d",
+   "target_sha256": "0bdfc2dcaf82e0c00daec53956f0ac977f527236fb5025cafd0c1c73f7b6cf9a",
+   "translated_source_sha256": "c180fb7a126f03aca49191d31d4858a375518fd978244ad516d2176b1000bc51",
    "translator": {
-    "at": "2026-10-09T08:49:12+00:00",
-    "prompt_version": "d0921d61bacd7305",
+    "at": "2026-12-03T10:48:03+00:00",
+    "prompt_version": "b4fedb3349fa56d6",
     "providers": [
      {
       "chunks": [
        0
       ],
-      "family": "ollama",
-      "model": "deepseek-v4.1-flash:cloud",
-      "provider": "ollama-cloud"
-     },
-     {
       "family": "claude",
       "model": "claude-opus-5-5",
-      "provider": "claude",
-      "repairs": [
-       "front_matter",
-       "section.001",
-       "section.002",
-       "section.003",
-       "section.004"
-      ]
+      "provider": "claude"
      }
     ]
    },
-   "updated_at": "2026-10-09T08:50:43+00:00"
+   "updated_at": "2026-12-03T10:48:45+00:00"
   },
   "_query-dsl/full-text/match-phrase.md": {
    "attempts": 2,
@@ -75837,46 +74387,41 @@
    },
    "reviewer": {
     "approved": true,
-    "at": "2026-10-09T01:24:15+00:00",
+    "at": "2026-12-03T10:48:36+00:00",
     "family": "codex:gpt-6-sol",
     "issues": [],
     "model": "gpt-6-sol",
-    "prompt_version": "0343516bacbffe7a",
+    "prompt_version": "b4fedb3349fa56d6",
     "provider": "codex-review",
-    "target_sha256": "b4b20381e8e9866dcf031f0ef9110b44cf7cbb1d3b5f23ccee13faa76183ca14"
+    "target_sha256": "14361fa17ed6e9b2878d908aaf2982b581e450b06412bacf58f293db8a25049e"
    },
-   "source_sha256": "4019113a2c3ff99476320565fdf5542f91018c2611587cff51dfab95980e9283",
+   "source_sha256": "46447133e333ddca4b7a38a5025cb2f3117fc913b0387fee92f218d5dd3a8910",
    "status": "reviewed",
-   "target_sha256": "b4b20381e8e9866dcf031f0ef9110b44cf7cbb1d3b5f23ccee13faa76183ca14",
-   "translated_source_sha256": "4019113a2c3ff99476320565fdf5542f91018c2611587cff51dfab95980e9283",
+   "target_sha256": "14361fa17ed6e9b2878d908aaf2982b581e450b06412bacf58f293db8a25049e",
+   "translated_source_sha256": "46447133e333ddca4b7a38a5025cb2f3117fc913b0387fee92f218d5dd3a8910",
    "translator": {
-    "at": "2026-10-09T01:23:21+00:00",
-    "prompt_version": "0343516bacbffe7a",
+    "at": "2026-12-03T10:48:21+00:00",
+    "prompt_version": "b4fedb3349fa56d6",
     "providers": [
      {
       "chunks": [
        0
       ],
-      "family": "ollama",
-      "model": "deepseek-v4.1-flash:cloud",
-      "provider": "ollama-cloud"
+      "family": "claude",
+      "model": "claude-opus-5-5",
+      "provider": "claude"
      },
      {
       "family": "claude",
       "model": "claude-opus-5-5",
       "provider": "claude",
       "repairs": [
-       "front_matter",
-       "section.001",
-       "section.002",
-       "section.003",
-       "section.004",
-       "section.006"
+       "section.004"
       ]
      }
     ]
    },
-   "updated_at": "2026-10-09T01:24:15+00:00"
+   "updated_at": "2026-12-03T10:48:36+00:00"
   },
   "_query-dsl/full-text/match.md": {
    "attempts": 2,
@@ -75987,7 +74532,7 @@
    "updated_at": "2026-10-16T08:17:30+00:00"
   },
   "_query-dsl/full-text/multi-match.md": {
-   "attempts": 2,
+   "attempts": 3,
    "last_error": null,
    "original_front_matter": {
     "parent": "Full-text queries",
@@ -75995,105 +74540,57 @@
    },
    "reviewer": {
     "approved": true,
-    "at": "2026-10-16T08:18:26+00:00",
-    "family": "agy",
+    "at": "2026-12-03T11:02:56+00:00",
+    "family": "codex:gpt-6-sol",
     "issues": [],
-    "model": "gemini-4-argon-high",
-    "prompt_version": "02fda88b4e44fe8a",
-    "provider": "agy",
-    "target_sha256": "1282481efa5cb20e3fe85c97a8dc93b9fc2568c022c77c4f6ac55269deb8bad3"
+    "model": "gpt-6-sol",
+    "prompt_version": "e16303348d3f8157",
+    "provider": "codex-review",
+    "target_sha256": "3751eded245a10afcaa9e10cea9946f8b14d73362c091c472b335e8a71b025ca"
    },
-   "source_sha256": "afba70c4ac7a9302c58525e3b1022832479f97367e05a801c387d1e931d6b734",
+   "source_sha256": "ec86b0021623b6224d2810f142c6b2e62d1168bc4774981f95b13bcebaea2951",
    "status": "reviewed",
-   "target_sha256": "1282481efa5cb20e3fe85c97a8dc93b9fc2568c022c77c4f6ac55269deb8bad3",
-   "translated_source_sha256": "afba70c4ac7a9302c58525e3b1022832479f97367e05a801c387d1e931d6b734",
+   "target_sha256": "3751eded245a10afcaa9e10cea9946f8b14d73362c091c472b335e8a71b025ca",
+   "translated_source_sha256": "ec86b0021623b6224d2810f142c6b2e62d1168bc4774981f95b13bcebaea2951",
    "translator": {
-    "at": "2026-10-16T08:17:22+00:00",
-    "prompt_version": "02fda88b4e44fe8a",
+    "at": "2026-12-03T11:02:35+00:00",
+    "prompt_version": "e16303348d3f8157",
     "providers": [
      {
       "chunks": [
-       1
-      ],
-      "family": "codex:gpt-6.1-sol",
-      "model": "gpt-6.1-sol",
-      "provider": "codex"
-     },
-     {
-      "chunks": [
        0,
-       3
-      ],
-      "family": "ollama",
-      "model": "deepseek-v4.1-flash:cloud",
-      "provider": "ollama-cloud"
-     },
-     {
-      "chunks": [
+       1,
        2,
+       3,
        4
       ],
-      "family": "ollama",
-      "model": "glm-5.3-flash:cloud",
-      "provider": "ollama-cloud-glm"
+      "family": "xai:grok",
+      "model": "grok-4.7-build-fast",
+      "provider": "grok"
      },
      {
-      "family": "claude",
-      "model": "claude-opus-5-5",
-      "provider": "claude",
+      "family": "xai:grok",
+      "model": "grok-4.7-build-fast",
+      "provider": "grok",
       "repairs": [
        "section.008",
-       "section.010",
-       "section.011",
-       "section.012",
        "section.013"
       ]
      },
      {
-      "family": "ollama",
-      "model": "deepseek-v4.1-flash:cloud",
-      "provider": "ollama-cloud",
-      "upstream_section": 13
-     },
-     {
-      "family": "claude",
-      "model": "claude-opus-5-5",
-      "provider": "claude",
+      "family": "xai:grok",
+      "model": "grok-4.7-build-fast",
+      "provider": "grok",
       "repairs": [
-       "section.013"
+       "section.010"
       ]
      }
-    ],
-    "upstream_patch": {
-     "from": "716c4c1d6ef0c9744fd99ef50e83b13e559a6d31",
-     "kind": "unchanged_sections_reused",
-     "reused_sections": [
-      0,
-      1,
-      2,
-      3,
-      4,
-      5,
-      6,
-      7,
-      8,
-      9,
-      10,
-      11,
-      12,
-      14,
-      15
-     ],
-     "to": "b8c25e7e8a2c392c5bb3fe993fdbc4c5221afde3",
-     "translated_sections": [
-      13
-     ]
-    }
+    ]
    },
-   "updated_at": "2026-10-16T08:18:26+00:00"
+   "updated_at": "2026-12-03T11:02:56+00:00"
   },
   "_query-dsl/full-text/query-string.md": {
-   "attempts": 2,
+   "attempts": 1,
    "last_error": null,
    "original_front_matter": {
     "parent": "Full-text queries",
@@ -76101,133 +74598,61 @@
    },
    "reviewer": {
     "approved": true,
-    "at": "2026-10-16T08:17:41+00:00",
-    "family": "agy",
-    "issues": [
-     {
-      "id": "section.002",
-      "problem": "中文句子中使用了半形括號與前後空白，不符合樣式指南的全形標點規範（多個段落如 section.003、005、009、018、019、023 亦有類似情況）。",
-      "severity": "minor",
-      "suggestion": "將中文敘述中的半形括號改為全形括號「（）」，並移除括號與中文字之間的半形空白。"
-     },
-     {
-      "id": "section.019",
-      "problem": "標題「Boosting」在此處譯為「### 加權 (Boosting)」，與 section.012 的「## 提升」譯法不一致。",
-      "severity": "minor",
-      "suggestion": "建議統一譯為「### 提升」或一致使用「加權」。"
-     },
-     {
-      "id": "section.024",
-      "problem": "`analyzer` 與 `quote_analyzer` 說明中的「預設為為 `default_field` 指定的…」連用兩個「為」字，讀起來較不自然。",
-      "severity": "minor",
-      "suggestion": "改為「預設為針對 `default_field` 指定的…」。"
-     }
-    ],
-    "model": "gemini-4-argon-high",
-    "prompt_version": "02fda88b4e44fe8a",
-    "provider": "agy",
-    "target_sha256": "54fba082131ec25bda983ec6d64db89a4d3feb8c6394a6558a43dd021b052780"
+    "at": "2026-12-03T10:59:57+00:00",
+    "family": "codex:gpt-6-sol",
+    "issues": [],
+    "model": "gpt-6-sol",
+    "prompt_version": "4f8403782b79438d",
+    "provider": "codex-review",
+    "target_sha256": "2c689d22b13c09f3c5f050737dc6792719c314ddb2a8d4823efa11c0a1a71ccb"
    },
-   "source_sha256": "126cc08c4f4ef6a1563060ef56ac2a088c77cbad6719989162101d639732fe09",
+   "source_sha256": "5b9752c3b436b1cdec4182d80063ce10da29046a942454fe22a909501802987a",
    "status": "reviewed",
-   "target_sha256": "54fba082131ec25bda983ec6d64db89a4d3feb8c6394a6558a43dd021b052780",
-   "translated_source_sha256": "126cc08c4f4ef6a1563060ef56ac2a088c77cbad6719989162101d639732fe09",
+   "target_sha256": "2c689d22b13c09f3c5f050737dc6792719c314ddb2a8d4823efa11c0a1a71ccb",
+   "translated_source_sha256": "5b9752c3b436b1cdec4182d80063ce10da29046a942454fe22a909501802987a",
    "translator": {
-    "at": "2026-10-16T08:17:02+00:00",
-    "prompt_version": "02fda88b4e44fe8a",
+    "at": "2026-12-03T10:59:34+00:00",
+    "prompt_version": "4f8403782b79438d",
     "providers": [
      {
       "chunks": [
        0,
-       1
-      ],
-      "family": "ollama",
-      "model": "deepseek-v4.1-flash:cloud",
-      "provider": "ollama-cloud"
-     },
-     {
-      "chunks": [
+       1,
        2,
        3
       ],
-      "family": "ollama",
-      "model": "glm-5.3-flash:cloud",
-      "provider": "ollama-cloud-glm"
-     },
-     {
-      "family": "codex:gpt-6.1-sol",
-      "model": "gpt-6.1-sol",
-      "provider": "codex",
-      "repairs": [
-       "section.007",
-       "section.020",
-       "section.021",
-       "section.022",
-       "section.023",
-       "section.024"
-      ]
-     },
-     {
-      "family": "codex:gpt-6.1-sol",
-      "model": "gpt-6.1-sol",
-      "provider": "codex",
-      "repairs": [
-       "section.008",
-       "section.022"
-      ]
-     },
-     {
-      "family": "ollama",
-      "model": "glm-5.3-flash:cloud",
-      "provider": "ollama-cloud-glm",
-      "upstream_section": 24
+      "family": "claude",
+      "model": "claude-opus-5-5",
+      "provider": "claude"
      },
      {
       "family": "claude",
       "model": "claude-opus-5-5",
       "provider": "claude",
       "repairs": [
-       "section.024",
        "section.007"
       ]
+     },
+     {
+      "family": "xai:grok",
+      "model": "grok-4.7-build-fast",
+      "provider": "grok",
+      "repairs": [
+       "section.024"
+      ]
+     },
+     {
+      "family": "xai:grok",
+      "model": "grok-4.7-build-fast",
+      "provider": "grok",
+      "repairs": [
+       "section.019",
+       "section.024"
+      ]
      }
-    ],
-    "upstream_patch": {
-     "from": "716c4c1d6ef0c9744fd99ef50e83b13e559a6d31",
-     "kind": "unchanged_sections_reused",
-     "reused_sections": [
-      0,
-      1,
-      2,
-      3,
-      4,
-      5,
-      6,
-      7,
-      8,
-      9,
-      10,
-      11,
-      12,
-      13,
-      14,
-      15,
-      16,
-      17,
-      18,
-      19,
-      20,
-      21,
-      22,
-      23
-     ],
-     "to": "b8c25e7e8a2c392c5bb3fe993fdbc4c5221afde3",
-     "translated_sections": [
-      24
-     ]
-    }
+    ]
    },
-   "updated_at": "2026-10-16T08:17:41+00:00"
+   "updated_at": "2026-12-03T10:59:57+00:00"
   },
   "_query-dsl/full-text/simple-query-string.md": {
    "attempts": 1,
@@ -78325,7 +76750,7 @@
    "updated_at": "2026-10-08T23:06:46+00:00"
   },
   "_query-dsl/specialized/neural.md": {
-   "attempts": 2,
+   "attempts": 1,
    "last_error": null,
    "original_front_matter": {
     "parent": "AI and vector search queries",
@@ -78333,71 +76758,33 @@
    },
    "reviewer": {
     "approved": true,
-    "at": "2026-10-27T02:48:48+00:00",
-    "family": "agy",
+    "at": "2026-12-03T10:50:41+00:00",
+    "family": "xai:grok",
     "issues": [],
-    "model": "gemini-4-argon-high",
-    "prompt_version": "862d758d2919ce04",
-    "provider": "agy",
-    "target_sha256": "5db8a02313f98d4575093f5fb1f40ce432b8f7f03bd82f07210d59ea04f06b80"
+    "model": "grok-4.7-build-fast",
+    "prompt_version": "e16303348d3f8157",
+    "provider": "grok",
+    "target_sha256": "df36e3baf5c53c947dbdcb692ed7b59194e8fe56e0138d66415995235279d07d"
    },
-   "source_sha256": "417b33a644cfd317d0633fe38bc57f90a3ad252f34a7803d7889ce588336429a",
+   "source_sha256": "e415d5ba4629a8f531dd922a068fc9b813646252ea9e154f0afc7adaa9f9004a",
    "status": "reviewed",
-   "target_sha256": "5db8a02313f98d4575093f5fb1f40ce432b8f7f03bd82f07210d59ea04f06b80",
-   "translated_source_sha256": "417b33a644cfd317d0633fe38bc57f90a3ad252f34a7803d7889ce588336429a",
+   "target_sha256": "df36e3baf5c53c947dbdcb692ed7b59194e8fe56e0138d66415995235279d07d",
+   "translated_source_sha256": "e415d5ba4629a8f531dd922a068fc9b813646252ea9e154f0afc7adaa9f9004a",
    "translator": {
-    "at": "2026-10-27T02:48:04+00:00",
-    "prompt_version": "862d758d2919ce04",
+    "at": "2026-12-03T10:50:05+00:00",
+    "prompt_version": "e16303348d3f8157",
     "providers": [
      {
       "chunks": [
        0
       ],
-      "family": "ollama",
-      "model": "glm-5.3-flash:cloud",
-      "provider": "ollama-cloud-glm"
-     },
-     {
       "family": "claude",
       "model": "claude-opus-5-5",
-      "provider": "claude",
-      "repairs": [
-       "front_matter",
-       "section.002",
-       "section.003"
-      ]
-     },
-     {
-      "family": "ollama",
-      "model": "glm-5.3-flash:cloud",
-      "provider": "ollama-cloud-glm",
-      "upstream_section": 2
-     },
-     {
-      "family": "claude",
-      "model": "claude-opus-5-5",
-      "provider": "claude",
-      "repairs": [
-       "section.002"
-      ]
+      "provider": "claude"
      }
-    ],
-    "upstream_patch": {
-     "from": "fa64a7990adc88be2c85798184f3ff3bdbf9a024",
-     "from_path": "_query-dsl/specialized/neural.md",
-     "kind": "unchanged_sections_reused",
-     "reused_sections": [
-      0,
-      1,
-      3
-     ],
-     "to": "740178ce4bb1b02ee6212d162cd9773011708952",
-     "translated_sections": [
-      2
-     ]
-    }
+    ]
    },
-   "updated_at": "2026-10-27T02:48:48+00:00"
+   "updated_at": "2026-12-03T10:50:41+00:00"
   },
   "_query-dsl/specialized/percolate.md": {
    "attempts": 1,
@@ -85780,7 +84167,7 @@
    "updated_at": "2026-11-13T03:46:37+00:00"
   },
   "_security-analytics/api-tools/detector-api.md": {
-   "attempts": 0,
+   "attempts": 1,
    "last_error": null,
    "original_front_matter": {
     "parent": "Security Analytics APIs",
@@ -85788,95 +84175,35 @@
    },
    "reviewer": {
     "approved": true,
-    "at": "2026-10-16T08:22:48+00:00",
-    "family": "claude",
-    "issues": [
-     {
-      "id": "section.001",
-      "problem": "The link text \"Search detector API\" is left in English. Treating it as an API name is acceptable, but the other link texts on this page are translated.",
-      "severity": "minor",
-      "suggestion": "許多 API 呼叫會在請求中使用偵測器 ID，可透過 [搜尋偵測器 API](#search-detector) 取得。"
-     },
-     {
-      "id": "section.003",
-      "problem": "The source says \"a globally, or, universally unique identifier\". The translation keeps only \"globally\" (全域).",
-      "severity": "minor",
-      "suggestion": "有效規則的格式為全域唯一識別碼或通用唯一識別碼 (UUID)。"
-     },
-     {
-      "id": "section.007",
-      "problem": "\"log type\" is translated as 記錄類型 here and in section.020, but as 記錄檔類型 in section.003. The page should use one term.",
-      "severity": "minor",
-      "suggestion": "Use 記錄檔類型 everywhere, following the glossary entry log → 記錄檔."
-     },
-     {
-      "id": "section.018",
-      "problem": "The heading uses 範例回應, but other sections use 回應範例. Section.021 also uses 範例請求 instead of 請求範例.",
-      "severity": "minor",
-      "suggestion": "Change these headings to ### 回應範例 and ### 請求範例."
-     }
-    ],
-    "model": "claude-opus-5-5-medium",
-    "prompt_version": "02fda88b4e44fe8a",
-    "provider": "agy-opus",
-    "target_sha256": "d5a4d5499184e6f69204cf149515c84de710c0bd5aba804dcb0321159614a960"
+    "at": "2026-12-03T10:53:26+00:00",
+    "family": "codex:gpt-6-sol",
+    "issues": [],
+    "model": "gpt-6-sol",
+    "prompt_version": "e16303348d3f8157",
+    "provider": "codex-review",
+    "target_sha256": "c164fa8b76dd22d9595d4c8ff8025ae5068041595a7bdd14fe176695bd0ecd23"
    },
-   "source_sha256": "200ea2231bd76e13d66d095734738f1fa280f1711098d64751b09be5d8f5a524",
+   "source_sha256": "8e9163cf8d4a71d6724baf9ff919bf67dc9067d36a8485b64a684786a16db6c3",
    "status": "reviewed",
-   "target_sha256": "d5a4d5499184e6f69204cf149515c84de710c0bd5aba804dcb0321159614a960",
-   "translated_source_sha256": "200ea2231bd76e13d66d095734738f1fa280f1711098d64751b09be5d8f5a524",
+   "target_sha256": "c164fa8b76dd22d9595d4c8ff8025ae5068041595a7bdd14fe176695bd0ecd23",
+   "translated_source_sha256": "8e9163cf8d4a71d6724baf9ff919bf67dc9067d36a8485b64a684786a16db6c3",
    "translator": {
-    "at": "2026-10-09T00:50:20+00:00",
-    "prompt_version": "0343516bacbffe7a",
+    "at": "2026-12-03T10:53:15+00:00",
+    "prompt_version": "e16303348d3f8157",
     "providers": [
      {
       "chunks": [
+       0,
+       1,
        2
       ],
-      "family": "ollama",
-      "model": "deepseek-v4.1-flash:cloud",
-      "provider": "ollama-cloud"
-     },
-     {
-      "chunks": [
-       0,
-       1
-      ],
-      "family": "ollama",
-      "model": "glm-5.3-flash:cloud",
-      "provider": "ollama-cloud-glm"
-     },
-     {
-      "family": "codex:gpt-6.1-sol",
-      "model": "gpt-6.1-sol",
-      "provider": "codex",
-      "repairs": [
-       "section.003",
-       "section.007",
-       "section.010",
-       "section.020"
-      ]
-     },
-     {
-      "family": "codex:gpt-6.1-sol",
-      "model": "gpt-6.1-sol",
-      "provider": "codex",
-      "repairs": [
-       "front_matter",
-       "section.001",
-       "section.002",
-       "section.004"
-      ]
+      "family": "claude",
+      "model": "claude-opus-5-5",
+      "provider": "claude"
      }
-    ],
-    "upstream_patch": {
-     "at": "2026-10-16T07:41:27+00:00",
-     "from": "716c4c1d6ef0c9744fd99ef50e83b13e559a6d31",
-     "kind": "protected_regions_only",
-     "to": "b8c25e7e8a2c392c5bb3fe993fdbc4c5221afde3"
-    }
+    ]
    },
-   "updated_at": "2026-10-16T08:22:48+00:00"
+   "updated_at": "2026-12-03T10:53:26+00:00"
   },
   "_security-analytics/api-tools/index.md": {
    "attempts": 2,
@@ -87660,21 +85987,23 @@
    },
    "reviewer": {
     "approved": true,
-    "at": "2026-10-09T01:37:52+00:00",
-    "family": "codex:gpt-6-sol",
+    "at": "2026-12-03T10:55:38+00:00",
+    "family": "xai:grok",
     "issues": [],
-    "model": "gpt-6-sol",
-    "prompt_version": "0343516bacbffe7a",
-    "provider": "codex-review",
-    "target_sha256": "5deea9acfd08e97cb026ab4160b4138d5f979abeb7d1c542b9795fd3d27e7fd7"
+    "model": "grok-4.7-build-fast",
+    "prompt_version": "e16303348d3f8157",
+    "provider": "grok",
+    "target_sha256": "0b5c04b5f2e175a5ae73bf7972a6335e9491fb88f13fd2d031162d73dc30e89d"
    },
-   "source_sha256": "4f58d21250dcf36f4044d990298bca1e546fbd1530ab6c09fea22d63e752f3d5",
+   "source_sha256": "6143f873d73e93968bfc21d3490d5a612ff78a3d08583d1de5a01bcd6c02f503",
    "status": "reviewed",
-   "target_sha256": "5deea9acfd08e97cb026ab4160b4138d5f979abeb7d1c542b9795fd3d27e7fd7",
-   "translated_source_sha256": "4f58d21250dcf36f4044d990298bca1e546fbd1530ab6c09fea22d63e752f3d5",
+   "target_sha256": "0b5c04b5f2e175a5ae73bf7972a6335e9491fb88f13fd2d031162d73dc30e89d",
+   "translated_source_sha256": "6143f873d73e93968bfc21d3490d5a612ff78a3d08583d1de5a01bcd6c02f503",
    "translator": {
-    "at": "2026-10-09T01:36:58+00:00",
-    "prompt_version": "0343516bacbffe7a",
+    "at": "2026-12-03T10:54:30+00:00",
+    "previous_source_sha256": "4f58d21250dcf36f4044d990298bca1e546fbd1530ab6c09fea22d63e752f3d5",
+    "previous_target_sha256": "5deea9acfd08e97cb026ab4160b4138d5f979abeb7d1c542b9795fd3d27e7fd7",
+    "prompt_version": "e16303348d3f8157",
     "providers": [
      {
       "chunks": [
@@ -87701,10 +86030,37 @@
        "section.008",
        "section.009"
       ]
+     },
+     {
+      "family": "claude",
+      "model": "claude-opus-5-5",
+      "provider": "claude",
+      "repairs": [
+       "Rule overview list item",
+       "Details list item"
+      ]
+     },
+     {
+      "family": "claude",
+      "model": "claude-opus-5-5",
+      "provider": "claude",
+      "repairs": [
+       "section.009",
+       "section.007"
+      ]
+     },
+     {
+      "family": "claude",
+      "model": "claude-opus-5-5",
+      "provider": "claude",
+      "repairs": [
+       "section.006",
+       "section.007"
+      ]
      }
     ]
    },
-   "updated_at": "2026-10-09T01:37:52+00:00"
+   "updated_at": "2026-12-03T10:55:38+00:00"
   },
   "_security/access-control/anonymous-authentication.md": {
    "attempts": 1,
@@ -92244,21 +90600,21 @@
    },
    "reviewer": {
     "approved": true,
-    "at": "2026-11-26T15:22:08+00:00",
-    "family": "codex:gpt-6-sol",
+    "at": "2026-12-03T10:58:10+00:00",
+    "family": "xai:grok",
     "issues": [],
-    "model": "gpt-6-sol",
-    "prompt_version": "b4fedb3349fa56d6",
-    "provider": "codex-review",
-    "target_sha256": "a0a1bf94ed8343cbe4fa73fa580fcace3c0d8e496e2d5770160eca91e8f47abb"
+    "model": "grok-4.7-build-fast",
+    "prompt_version": "e16303348d3f8157",
+    "provider": "grok",
+    "target_sha256": "0fd14ca2936e6180d96fc15156d85661ce16b3c4e08ea70b84e087c0e3a6f64a"
    },
-   "source_sha256": "df1a49989c09e75dc432fb08fad18f27905ddfeb1c0d4ab0dcda53685d79d5ba",
+   "source_sha256": "894ff7011f149baca07b5a5f8a7b820b3d813b652bc8e75c70ee8197e9b0f1be",
    "status": "reviewed",
-   "target_sha256": "a0a1bf94ed8343cbe4fa73fa580fcace3c0d8e496e2d5770160eca91e8f47abb",
-   "translated_source_sha256": "df1a49989c09e75dc432fb08fad18f27905ddfeb1c0d4ab0dcda53685d79d5ba",
+   "target_sha256": "0fd14ca2936e6180d96fc15156d85661ce16b3c4e08ea70b84e087c0e3a6f64a",
+   "translated_source_sha256": "894ff7011f149baca07b5a5f8a7b820b3d813b652bc8e75c70ee8197e9b0f1be",
    "translator": {
-    "at": "2026-11-26T15:21:48+00:00",
-    "prompt_version": "b4fedb3349fa56d6",
+    "at": "2026-12-03T10:55:58+00:00",
+    "prompt_version": "e16303348d3f8157",
     "providers": [
      {
       "chunks": [
@@ -92267,13 +90623,13 @@
        2,
        3
       ],
-      "family": "xai:grok",
-      "model": "grok-4.7-build-fast",
-      "provider": "grok"
+      "family": "claude",
+      "model": "claude-opus-5-5",
+      "provider": "claude"
      }
     ]
    },
-   "updated_at": "2026-11-26T15:22:08+00:00"
+   "updated_at": "2026-12-03T10:58:10+00:00"
   },
   "_security/authentication-backends/proxy.md": {
    "attempts": 1,
@@ -98383,67 +96739,48 @@
    "updated_at": "2026-10-09T03:45:05+00:00"
   },
   "_tools/index.md": {
-   "attempts": 1,
+   "attempts": 2,
    "last_error": null,
    "original_front_matter": {
     "title": "Tools"
    },
    "reviewer": {
     "approved": true,
-    "at": "2026-10-23T15:31:57+00:00",
-    "family": "agy",
+    "at": "2026-12-03T10:58:05+00:00",
+    "family": "codex:gpt-6-sol",
     "issues": [],
-    "model": "gemini-4-argon-high",
-    "prompt_version": "862d758d2919ce04",
-    "provider": "agy",
-    "target_sha256": "954f9f1999e6dfd191e07bf49502d68ab7ef4774f13917d1743b30629f2ffadf"
+    "model": "gpt-6-sol",
+    "prompt_version": "e16303348d3f8157",
+    "provider": "codex-review",
+    "target_sha256": "7e033e1b74cfe9b10f270448e6ebbe8991b6dbb8af9fab3373628b9f9f3ff6ed"
    },
-   "source_sha256": "b40c9dce34604d638ead8299fa539a1194974b45d2faa26d72607d8a137112ab",
+   "source_sha256": "1218b0e990f1629ef466cc3545b01b9b9dd8501d2deee2dcca6a450a5600f750",
    "status": "reviewed",
-   "target_sha256": "954f9f1999e6dfd191e07bf49502d68ab7ef4774f13917d1743b30629f2ffadf",
-   "translated_source_sha256": "b40c9dce34604d638ead8299fa539a1194974b45d2faa26d72607d8a137112ab",
+   "target_sha256": "7e033e1b74cfe9b10f270448e6ebbe8991b6dbb8af9fab3373628b9f9f3ff6ed",
+   "translated_source_sha256": "1218b0e990f1629ef466cc3545b01b9b9dd8501d2deee2dcca6a450a5600f750",
    "translator": {
-    "at": "2026-10-23T15:31:00+00:00",
-    "prompt_version": "862d758d2919ce04",
+    "at": "2026-12-03T10:57:37+00:00",
+    "prompt_version": "e16303348d3f8157",
     "providers": [
      {
       "chunks": [
        0
       ],
-      "family": "ollama",
-      "model": "glm-5.3-flash:cloud",
-      "provider": "ollama-cloud-glm"
+      "family": "claude",
+      "model": "claude-opus-5-5",
+      "provider": "claude"
      },
      {
-      "family": "ollama",
-      "model": "glm-5.3-flash:cloud",
-      "provider": "ollama-cloud-glm",
-      "upstream_section": 5
+      "family": "xai:grok",
+      "model": "grok-4.7-build-fast",
+      "provider": "grok",
+      "repairs": [
+       "section.008"
+      ]
      }
-    ],
-    "upstream_patch": {
-     "from": "3946a2e52c86e030bcd0c1a4d4e6fa1edb283296",
-     "from_path": "_tools/index.md",
-     "kind": "unchanged_sections_reused",
-     "reused_sections": [
-      0,
-      1,
-      2,
-      3,
-      4,
-      6,
-      7,
-      8,
-      9,
-      10
-     ],
-     "to": "fa64a7990adc88be2c85798184f3ff3bdbf9a024",
-     "translated_sections": [
-      5
-     ]
-    }
+    ]
    },
-   "updated_at": "2026-10-23T15:31:57+00:00"
+   "updated_at": "2026-12-03T10:58:05+00:00"
   },
   "_tools/logstash/advanced-config.md": {
    "attempts": 2,
@@ -106022,7 +104359,7 @@
    "updated_at": "2026-10-27T02:56:43+00:00"
   },
   "_tutorials/vector-search/semantic-search/index.md": {
-   "attempts": 1,
+   "attempts": 2,
    "last_error": null,
    "original_front_matter": {
     "parent": "Vector search",
@@ -106030,52 +104367,41 @@
    },
    "reviewer": {
     "approved": true,
-    "at": "2026-10-21T04:16:12+00:00",
-    "family": "xai:grok",
-    "issues": [
-     {
-      "id": "front_matter",
-      "problem": "部署方式「Provider API」的 Provider 仍是未譯英文；同一組卡片裡的 Local cluster、Custom 已譯成中文。",
-      "severity": "minor",
-      "suggestion": "<b>部署：</b> 提供者 API"
-     },
-     {
-      "id": "front_matter",
-      "problem": "「使用 Amazon SageMaker 中模型的語意搜尋」少了「的」，讀起來不順，但語意仍可理解。",
-      "severity": "minor",
-      "suggestion": "使用 Amazon SageMaker 中的模型進行語意搜尋"
-     },
-     {
-      "id": "front_matter",
-      "problem": "中文句子使用半形括號。",
-      "severity": "minor",
-      "suggestion": "<b>部署：</b> Amazon Bedrock（與您的 Amazon OpenSearch Service 帳戶不同的帳戶）"
-     }
-    ],
-    "model": "grok-4.7-build-fast",
-    "prompt_version": "862d758d2919ce04",
-    "provider": "grok",
-    "target_sha256": "88d033b603ec713e637bef164d22f4c7bef80c82b52568d55612acf2221331fa"
+    "at": "2026-12-03T10:58:53+00:00",
+    "family": "codex:gpt-6-sol",
+    "issues": [],
+    "model": "gpt-6-sol",
+    "prompt_version": "e16303348d3f8157",
+    "provider": "codex-review",
+    "target_sha256": "b76deac7550ba464df22f0fcba0721a50c1d304d754a6ee224a4de28ceb15439"
    },
-   "source_sha256": "bbce0a4bc2542d073916487aa66d5136828b10469ecb75a515520f36e2cec8d7",
+   "source_sha256": "5aee60f574d524c31ae65981f904236dcd2fc375df346ebcd03de81e06e41cf4",
    "status": "reviewed",
-   "target_sha256": "88d033b603ec713e637bef164d22f4c7bef80c82b52568d55612acf2221331fa",
-   "translated_source_sha256": "bbce0a4bc2542d073916487aa66d5136828b10469ecb75a515520f36e2cec8d7",
+   "target_sha256": "b76deac7550ba464df22f0fcba0721a50c1d304d754a6ee224a4de28ceb15439",
+   "translated_source_sha256": "5aee60f574d524c31ae65981f904236dcd2fc375df346ebcd03de81e06e41cf4",
    "translator": {
-    "at": "2026-10-21T04:15:37+00:00",
-    "prompt_version": "862d758d2919ce04",
+    "at": "2026-12-03T10:58:45+00:00",
+    "prompt_version": "e16303348d3f8157",
     "providers": [
      {
       "chunks": [
        0
       ],
-      "family": "ollama",
-      "model": "glm-5.3-flash:cloud",
-      "provider": "ollama-cloud-glm"
+      "family": "xai:grok",
+      "model": "grok-4.7-build-fast",
+      "provider": "grok"
+     },
+     {
+      "family": "xai:grok",
+      "model": "grok-4.7-build-fast",
+      "provider": "grok",
+      "repairs": [
+       "front_matter"
+      ]
      }
     ]
    },
-   "updated_at": "2026-10-21T04:16:12+00:00"
+   "updated_at": "2026-12-03T10:58:53+00:00"
   },
   "_tutorials/vector-search/semantic-search/long-document.md": {
    "attempts": 2,
@@ -106249,6 +104575,60 @@
     ]
    },
    "updated_at": "2026-10-21T03:19:05+00:00"
+  },
+  "_tutorials/vector-search/semantic-search/multimodal-search-nova.md": {
+   "attempts": 1,
+   "last_error": null,
+   "original_front_matter": {
+    "grand_parent": "Vector search",
+    "parent": "Semantic search",
+    "title": "Multimodal search using Amazon Nova Multimodal Embeddings"
+   },
+   "reviewer": {
+    "approved": true,
+    "at": "2026-12-03T11:00:17+00:00",
+    "family": "codex:gpt-6-sol",
+    "issues": [
+     {
+      "id": "section.012",
+      "problem": "「neural 查詢」與本頁其他處使用的「神經查詢」不一致。",
+      "severity": "minor",
+      "suggestion": "將連結文字改為「神經查詢」。"
+     },
+     {
+      "id": "section.015",
+      "problem": "「neural 查詢」與本頁其他處使用的「神經查詢」不一致。",
+      "severity": "minor",
+      "suggestion": "改為「神經查詢」；程式碼中的 `neural` 維持原文。"
+     }
+    ],
+    "model": "gpt-6-sol",
+    "prompt_version": "e16303348d3f8157",
+    "provider": "codex-review",
+    "target_sha256": "7a7d9ab0577128b443606d987703f093f5977c4e76152c511ec9723edbd695d1"
+   },
+   "source_sha256": "620e8cddea26cb2e7b798e47289287379b0f47d920f5b000e9f3aa13f93c2586",
+   "status": "reviewed",
+   "target_sha256": "7a7d9ab0577128b443606d987703f093f5977c4e76152c511ec9723edbd695d1",
+   "translated_source_sha256": "620e8cddea26cb2e7b798e47289287379b0f47d920f5b000e9f3aa13f93c2586",
+   "translator": {
+    "at": "2026-12-03T10:59:37+00:00",
+    "prompt_version": "e16303348d3f8157",
+    "providers": [
+     {
+      "chunks": [
+       0,
+       1,
+       2,
+       3
+      ],
+      "family": "xai:grok",
+      "model": "grok-4.7-build-fast",
+      "provider": "grok"
+     }
+    ]
+   },
+   "updated_at": "2026-12-03T11:00:17+00:00"
   },
   "_tutorials/vector-search/semantic-search/semantic-search-asymmetric.md": {
    "attempts": 2,
@@ -107225,77 +105605,34 @@
    },
    "reviewer": {
     "approved": true,
-    "at": "2026-10-21T04:20:11+00:00",
-    "family": "xai:grok",
+    "at": "2026-12-03T10:59:01+00:00",
+    "family": "codex:gpt-6-sol",
     "issues": [],
-    "model": "grok-4.7-build-fast",
-    "prompt_version": "862d758d2919ce04",
-    "provider": "grok",
-    "target_sha256": "6f0a161a3bde28991d3b5539b278357c9ad1321f07029fd976c446225cc0fde8"
+    "model": "gpt-6-sol",
+    "prompt_version": "e16303348d3f8157",
+    "provider": "codex-review",
+    "target_sha256": "23699426b556946b3c01926a967e14452dde4463fbd3c13a40a73271881b9da2"
    },
-   "source_sha256": "5f7bc5baa0e09455c1b10c8088a99486fb7ee471923d74b8c31850c2d6269a00",
+   "source_sha256": "52a6231eab489109c749ec08219cf609478989336a8ef6017a615d83ce04f823",
    "status": "reviewed",
-   "target_sha256": "6f0a161a3bde28991d3b5539b278357c9ad1321f07029fd976c446225cc0fde8",
-   "translated_source_sha256": "5f7bc5baa0e09455c1b10c8088a99486fb7ee471923d74b8c31850c2d6269a00",
+   "target_sha256": "23699426b556946b3c01926a967e14452dde4463fbd3c13a40a73271881b9da2",
+   "translated_source_sha256": "52a6231eab489109c749ec08219cf609478989336a8ef6017a615d83ce04f823",
    "translator": {
-    "at": "2026-10-21T04:19:51+00:00",
-    "prompt_version": "862d758d2919ce04",
+    "at": "2026-12-03T10:58:47+00:00",
+    "prompt_version": "e16303348d3f8157",
     "providers": [
      {
       "chunks": [
+       0,
        1
       ],
-      "family": "ollama",
-      "model": "deepseek-v4.1-flash:cloud",
-      "provider": "ollama-cloud"
-     },
-     {
-      "chunks": [
-       0
-      ],
-      "family": "ollama",
-      "model": "glm-5.3-flash:cloud",
-      "provider": "ollama-cloud-glm"
-     },
-     {
-      "family": "codex:gpt-6.1-sol",
-      "model": "gpt-6.1-sol",
-      "provider": "codex",
-      "repairs": [
-       "section.001"
-      ]
-     },
-     {
-      "family": "ollama",
-      "model": "glm-5.3-flash:cloud",
-      "provider": "ollama-cloud-glm",
-      "upstream_section": 4
-     },
-     {
-      "family": "ollama",
-      "model": "deepseek-v4.1-flash:cloud",
-      "provider": "ollama-cloud",
-      "upstream_section": 5
+      "family": "xai:grok",
+      "model": "grok-4.7-build-fast",
+      "provider": "grok"
      }
-    ],
-    "upstream_patch": {
-     "from": "390f28e96b3de986e5cd7abcdd79ada0501bc840",
-     "from_path": "_tutorials/vector-search/vector-operations/semantic-search-byte-vectors.md",
-     "kind": "unchanged_sections_reused",
-     "reused_sections": [
-      0,
-      1,
-      2,
-      3
-     ],
-     "to": "4a3a535c884008720e0c51664cc0829395c9b6c5",
-     "translated_sections": [
-      4,
-      5
-     ]
-    }
+    ]
    },
-   "updated_at": "2026-10-21T04:20:11+00:00"
+   "updated_at": "2026-12-03T10:59:01+00:00"
   },
   "_vector-search/ai-search/agentic-search/agent-converse.md": {
    "attempts": 1,
@@ -108514,7 +106851,7 @@
    "updated_at": "2026-10-09T05:22:08+00:00"
   },
   "_vector-search/ai-search/multimodal-search.md": {
-   "attempts": 1,
+   "attempts": 2,
    "last_error": null,
    "original_front_matter": {
     "parent": "AI search",
@@ -108522,113 +106859,41 @@
    },
    "reviewer": {
     "approved": true,
-    "at": "2026-10-29T14:44:22+00:00",
-    "family": "agy",
-    "issues": [
-     {
-      "id": "section.006",
-      "problem": "前文將「image」譯為「影像」，此段落譯為「圖片」，建議統一用詞以維持全文一致性。",
-      "severity": "minor",
-      "suggestion": "您可以依文字、影像或同時依文字與影像進行搜尋。\n\n下列範例請求使用 neural 查詢來搜尋文字與影像："
-     }
-    ],
-    "model": "gemini-4-argon-high",
-    "prompt_version": "862d758d2919ce04",
-    "provider": "agy",
-    "target_sha256": "eabade8a2402b19d0f2829d26ddc4299c47c0dcec0d10222825b986bca69b383"
+    "at": "2026-12-03T11:00:25+00:00",
+    "family": "codex:gpt-6-sol",
+    "issues": [],
+    "model": "gpt-6-sol",
+    "prompt_version": "4f8403782b79438d",
+    "provider": "codex-review",
+    "target_sha256": "8142c98412318f835a3d490e8ce3e230c44ef77ac07b6309715af8afd1a7ca96"
    },
-   "source_sha256": "8d13732b2d7bb685fa319677ea676189663b683b6bd3ddc10523ad33b345c6e3",
+   "source_sha256": "f0531e41e161819ea473ecbe4fb6c89c3f787e6f796b4c91940c96b4d120bb2f",
    "status": "reviewed",
-   "target_sha256": "eabade8a2402b19d0f2829d26ddc4299c47c0dcec0d10222825b986bca69b383",
-   "translated_source_sha256": "8d13732b2d7bb685fa319677ea676189663b683b6bd3ddc10523ad33b345c6e3",
+   "target_sha256": "8142c98412318f835a3d490e8ce3e230c44ef77ac07b6309715af8afd1a7ca96",
+   "translated_source_sha256": "f0531e41e161819ea473ecbe4fb6c89c3f787e6f796b4c91940c96b4d120bb2f",
    "translator": {
-    "at": "2026-10-29T14:43:44+00:00",
-    "prompt_version": "862d758d2919ce04",
+    "at": "2026-12-03T10:59:51+00:00",
+    "prompt_version": "4f8403782b79438d",
     "providers": [
      {
       "chunks": [
        0
       ],
-      "family": "ollama",
-      "model": "glm-5.3-flash:cloud",
-      "provider": "ollama-cloud-glm"
+      "family": "xai:grok",
+      "model": "grok-4.7-build-fast",
+      "provider": "grok"
      },
      {
-      "family": "claude",
-      "model": "claude-opus-5-5",
-      "provider": "claude",
+      "family": "xai:grok",
+      "model": "grok-4.7-build-fast",
+      "provider": "grok",
       "repairs": [
-       "section.008"
+       "section.006"
       ]
-     },
-     {
-      "family": "claude",
-      "model": "claude-opus-5-5",
-      "provider": "claude",
-      "repairs": [
-       "section.001",
-       "section.008"
-      ]
-     },
-     {
-      "family": "claude",
-      "model": "claude-opus-5-5",
-      "provider": "claude",
-      "repairs": [
-       "section.008"
-      ]
-     },
-     {
-      "family": "ollama",
-      "model": "glm-5.3-flash:cloud",
-      "provider": "ollama-cloud-glm",
-      "upstream_section": 9
-     },
-     {
-      "family": "ollama",
-      "model": "glm-5.3-flash:cloud",
-      "provider": "ollama-cloud-glm",
-      "upstream_section": 2
-     },
-     {
-      "family": "ollama",
-      "model": "glm-5.3-flash:cloud",
-      "provider": "ollama-cloud-glm",
-      "upstream_section": 5
-     },
-     {
-      "family": "ollama",
-      "model": "deepseek-v4.1-flash:cloud",
-      "provider": "ollama-cloud",
-      "upstream_section": 6
-     },
-     {
-      "family": "codex:gpt-6.1-sol",
-      "model": "gpt-6.1-sol",
-      "provider": "codex",
-      "upstream_section": 7
      }
-    ],
-    "upstream_patch": {
-     "from": "740178ce4bb1b02ee6212d162cd9773011708952",
-     "from_path": "_vector-search/ai-search/multimodal-search.md",
-     "kind": "unchanged_sections_reused",
-     "reused_sections": [
-      0,
-      1,
-      3,
-      4
-     ],
-     "to": "56a2675c9474f0ef4c0f593aab79ad779616e635",
-     "translated_sections": [
-      2,
-      5,
-      6,
-      7
-     ]
-    }
+    ]
    },
-   "updated_at": "2026-10-29T14:44:22+00:00"
+   "updated_at": "2026-12-03T11:00:25+00:00"
   },
   "_vector-search/ai-search/neural-sparse-ann.md": {
    "attempts": 1,
@@ -112069,47 +110334,40 @@
    "updated_at": "2026-10-29T14:49:09+00:00"
   },
   "_vector-search/llm-frameworks.md": {
-   "attempts": 0,
+   "attempts": 1,
    "last_error": null,
    "original_front_matter": {
     "title": "LLM framework integration"
    },
    "reviewer": {
     "approved": true,
-    "at": "2026-10-29T14:48:35+00:00",
-    "family": "agy",
+    "at": "2026-12-03T11:00:32+00:00",
+    "family": "codex:gpt-6-sol",
     "issues": [],
-    "model": "gemini-4-argon-high",
-    "prompt_version": "862d758d2919ce04",
-    "provider": "agy",
-    "target_sha256": "5b72c1a6d737712e8d861981029a3020e648a2e4888120ef32b2ca52127cb593"
+    "model": "gpt-6-sol",
+    "prompt_version": "4f8403782b79438d",
+    "provider": "codex-review",
+    "target_sha256": "fe94e582da2a7c74d32d8f351751d1cd9c9af5b8f4374c828fe54be7893b774d"
    },
-   "source_sha256": "f95210d527bba5886b65b3b7eaa73691374e6d581bb6f66364428c27b1600764",
+   "source_sha256": "cf991e451609da462f3efcd3596a2a69716673f2e04f34bb4f29b510bd72107f",
    "status": "reviewed",
-   "target_sha256": "5b72c1a6d737712e8d861981029a3020e648a2e4888120ef32b2ca52127cb593",
-   "translated_source_sha256": "f95210d527bba5886b65b3b7eaa73691374e6d581bb6f66364428c27b1600764",
+   "target_sha256": "fe94e582da2a7c74d32d8f351751d1cd9c9af5b8f4374c828fe54be7893b774d",
+   "translated_source_sha256": "cf991e451609da462f3efcd3596a2a69716673f2e04f34bb4f29b510bd72107f",
    "translator": {
-    "at": "2026-10-09T05:37:08+00:00",
-    "prompt_version": "0343516bacbffe7a",
+    "at": "2026-12-03T11:00:10+00:00",
+    "prompt_version": "4f8403782b79438d",
     "providers": [
      {
       "chunks": [
        0
       ],
-      "family": "ollama",
-      "model": "glm-5.3-flash:cloud",
-      "provider": "ollama-cloud-glm"
+      "family": "xai:grok",
+      "model": "grok-4.7-build-fast",
+      "provider": "grok"
      }
-    ],
-    "upstream_patch": {
-     "at": "2026-10-29T14:00:05+00:00",
-     "from": "740178ce4bb1b02ee6212d162cd9773011708952",
-     "from_path": "_vector-search/llm-frameworks.md",
-     "kind": "protected_regions_and_metadata",
-     "to": "56a2675c9474f0ef4c0f593aab79ad779616e635"
-    }
+    ]
    },
-   "updated_at": "2026-10-29T14:48:35+00:00"
+   "updated_at": "2026-12-03T11:00:32+00:00"
   },
   "_vector-search/optimizing-storage/binary-quantization.md": {
    "attempts": 1,
@@ -113421,7 +111679,7 @@
    "updated_at": "2026-10-29T14:54:07+00:00"
   },
   "_vector-search/vector-search-techniques/approximate-knn.md": {
-   "attempts": 2,
+   "attempts": 1,
    "last_error": null,
    "original_front_matter": {
     "parent": "Vector search techniques",
@@ -113429,87 +111687,34 @@
    },
    "reviewer": {
     "approved": true,
-    "at": "2026-10-29T14:53:24+00:00",
-    "family": "xai:grok",
-    "issues": [
-     {
-      "id": "section.001",
-      "problem": "「restructure indexes」譯為「重建索引結構」，與後文 full graph rebuild（完整重建）用詞重疊，且原意是重組索引結構而非重建。",
-      "severity": "minor",
-      "suggestion": "近似 k-NN 搜尋方法可透過採用能更有效率地重組索引結構並降低可搜尋向量維度的工具來克服此問題。"
-     },
-     {
-      "id": "section.001",
-      "problem": "HNSW／DiskANN 的 graph 譯為「圖形」，在繁體中文技術語境易理解成圖檔或幾何圖形；同一頁應作「圖」。",
-      "severity": "minor",
-      "suggestion": "此引擎支援執行緒安全的並行匯入、無需完整重建圖的增量索引更新，以及原生乘積量化 (PQ)。……在上述查詢中，`k` 代表搜尋每個圖所傳回的鄰居數量。"
-     },
-     {
-      "id": "section.004",
-      "problem": "同一頁的 native library 在前段作「函式庫」，本段改作「程式庫」，同一術語不一致。",
-      "severity": "minor",
-      "suggestion": "將本段所有「原生程式庫索引」改為「原生函式庫索引」，與前文一致。"
-     }
-    ],
-    "model": "grok-4.7-build-fast",
-    "prompt_version": "862d758d2919ce04",
-    "provider": "grok",
-    "target_sha256": "19eb68a7382e9935f096e2ea42b0a26d9b5664484785acaf6ed55ae7f1d64853"
+    "at": "2026-12-03T11:01:49+00:00",
+    "family": "codex:gpt-6-sol",
+    "issues": [],
+    "model": "gpt-6-sol",
+    "prompt_version": "4f8403782b79438d",
+    "provider": "codex-review",
+    "target_sha256": "1b2ff765360309d777afc431420c80ea26e8580d09e106363976b5edcaeb18a0"
    },
-   "source_sha256": "28c104a09d0af417e6f95de336c6336bd12320b61d3af4250bd7b7f387c70f5e",
+   "source_sha256": "ba608a324d2d2d625ac24805ad69be2c068c7cc64fe56d849a11de238c39d01e",
    "status": "reviewed",
-   "target_sha256": "19eb68a7382e9935f096e2ea42b0a26d9b5664484785acaf6ed55ae7f1d64853",
-   "translated_source_sha256": "28c104a09d0af417e6f95de336c6336bd12320b61d3af4250bd7b7f387c70f5e",
+   "target_sha256": "1b2ff765360309d777afc431420c80ea26e8580d09e106363976b5edcaeb18a0",
+   "translated_source_sha256": "ba608a324d2d2d625ac24805ad69be2c068c7cc64fe56d849a11de238c39d01e",
    "translator": {
-    "at": "2026-10-29T14:52:26+00:00",
-    "prompt_version": "862d758d2919ce04",
+    "at": "2026-12-03T11:01:31+00:00",
+    "prompt_version": "4f8403782b79438d",
     "providers": [
      {
       "chunks": [
-       0
+       0,
+       1
       ],
-      "family": "ollama",
-      "model": "deepseek-v4.1-flash:cloud",
-      "provider": "ollama-cloud"
-     },
-     {
-      "family": "ollama",
-      "model": "glm-5.3-flash:cloud",
-      "provider": "ollama-cloud-glm",
-      "upstream_section": 3
-     },
-     {
-      "family": "ollama",
-      "model": "glm-5.3-flash:cloud",
-      "provider": "ollama-cloud-glm",
-      "upstream_section": 4
-     },
-     {
-      "family": "claude",
-      "model": "claude-opus-5-5",
-      "provider": "claude",
-      "repairs": [
-       "section.004"
-      ]
+      "family": "xai:grok",
+      "model": "grok-4.7-build-fast",
+      "provider": "grok"
      }
-    ],
-    "upstream_patch": {
-     "from": "740178ce4bb1b02ee6212d162cd9773011708952",
-     "from_path": "_vector-search/vector-search-techniques/approximate-knn.md",
-     "kind": "unchanged_sections_reused",
-     "reused_sections": [
-      0,
-      1,
-      2
-     ],
-     "to": "56a2675c9474f0ef4c0f593aab79ad779616e635",
-     "translated_sections": [
-      3,
-      4
-     ]
-    }
+    ]
    },
-   "updated_at": "2026-10-29T14:53:24+00:00"
+   "updated_at": "2026-12-03T11:01:49+00:00"
   },
   "_vector-search/vector-search-techniques/index.md": {
    "attempts": 2,

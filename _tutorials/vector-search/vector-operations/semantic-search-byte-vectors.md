@@ -12,23 +12,23 @@ redirect_from:
 
 # 使用位元組量化向量的語意搜尋
 
-本教學說明如何使用 [Cohere Embed 模型](https://docs.cohere.com/reference/embed)與位元組量化向量建立語意搜尋。如需使用位元組量化向量的更多資訊，請參閱 [位元組向量]({{site.url}}{{site.baseurl}}/mappings/supported-field-types/knn-memory-optimized/#byte-vectors) 與 [語意搜尋]({{site.url}}{{site.baseurl}}/vector-search/ai-search/semantic-search/)。
+本教學說明如何使用 [Cohere Embed 模型](https://docs.cohere.com/reference/embed) 與位元組量化向量建立語意搜尋。如需使用位元組量化向量的更多資訊，請參閱 [位元組向量]({{site.url}}{{site.baseurl}}/mappings/supported-field-types/knn-memory-optimized/#byte-vectors) 與 [語意搜尋]({{site.url}}{{site.baseurl}}/vector-search/ai-search/semantic-search/)。
 
-Cohere Embed v3 模型支援數種 `embedding_types`。在本教學中，您將使用 `INT8` 類型來編碼位元組量化向量。
+Cohere Embed v3 模型支援多種 `embedding_types`。在本教學中，您將使用 `INT8` 類型來編碼位元組量化向量。
 
-Cohere Embed v3 模型支援數種輸入類型。本教學使用下列輸入類型：
+Cohere Embed v3 模型支援多種輸入類型。本教學使用下列輸入類型：
 
-- `search_document`：當您有想要儲存在向量資料庫中的文字（以文件形式）時，請使用此輸入類型。
-- `search_query`：當您在結構化搜尋查詢以找出向量資料庫中最相關的文件時，請使用此輸入類型。
+- `search_document`：當您有文字（以文件形式）要儲存在向量資料庫時，請使用此輸入類型。
+- `search_query`：當您要組織搜尋查詢，以便在向量資料庫中找出最相關的文件時，請使用此輸入類型。
 
-如需輸入類型的更多資訊，請參閱 [Cohere 文件](https://docs.cohere.com/docs/embed-api#the-input_type-parameter)。
+如需輸入類型的更多資訊，請參閱 [Cohere 說明文件](https://docs.cohere.com/docs/embed-api)。
 
 在本教學中，您將建立兩個模型：
 
-- 一個用於匯入的模型，其 `input_type` 為 `search_document`
-- 一個用於搜尋的模型，其 `input_type` 為 `search_query`
+- 用於匯入的模型，其 `input_type` 為 `search_document` 
+- 用於搜尋的模型，其 `input_type` 為 `search_query`
 
-請將以 `your_` 為前綴的預留位置替換為您自己的值。
+請將開頭為前綴 `your_` 的預留位置替換為您自己的值。
 {: .note}
 
 ## 步驟 1：建立用於匯入的嵌入模型
@@ -68,10 +68,10 @@ POST /_plugins/_ml/connectors/_create
 ```
 {% include copy-curl.html %}
 
-為確保與 OpenSearch 相容，`data_type`（在回應的 `inference_results.output.data_type` 欄位中輸出）必須在後處理函式中設為 `FLOAT32`，即使實際的嵌入類型將是 `INT8`。
+為確保與 OpenSearch 相容，即使實際的嵌入類型將是 `INT8`，後處理函式中的 `data_type`（回應 `inference_results.output.data_type` 欄位中的輸出）仍必須設為 `FLOAT32`。
 {: .important}
 
-請記下回應中的連接器 ID；您將用它來註冊模型。
+請記下回應中的連接器 ID；您將使用它來註冊模型。
 
 註冊模型，並提供其連接器 ID：
 
@@ -214,7 +214,7 @@ POST _bulk
 
 ## 步驟 3：設定語意搜尋
 
-使用 `search_query` 輸入類型，建立連接至嵌入模型的連接器：
+建立一個連接至嵌入模型的連接器，並使用 `search_query` 輸入類型：
 
 ```json
 POST /_plugins/_ml/connectors/_create
@@ -249,7 +249,7 @@ POST /_plugins/_ml/connectors/_create
 ```
 {% include copy-curl.html %}
 
-記下回應中的連接器 ID；您稍後會用它來註冊模型。
+請記下回應中的連接器 ID；您將使用它來註冊模型。
 
 註冊模型，並提供其連接器 ID：
 
@@ -264,7 +264,7 @@ POST /_plugins/_ml/models/_register?deploy=true
 ```
 {% include copy-curl.html %}
 
-記下回應中的模型 ID；您稍後會用它來執行查詢。
+請記下回應中的模型 ID；您將使用它來執行查詢。
 
 執行向量搜尋，並提供模型 ID：
 

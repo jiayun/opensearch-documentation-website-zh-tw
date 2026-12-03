@@ -14,17 +14,17 @@ redirect_from:
 
 # Geohex 網格彙總
 
-六角形階層式地理空間索引系統 (Hexagonal Hierarchical Geospatial Indexing System，H3) 會將地球的區域分割成可識別的六角形網格單元。
+六角形階層式地理空間索引系統（Hexagonal Hierarchical Geospatial Indexing System，H3）會將地球的區域劃分為可識別的六角形網格單元。
 
-H3 網格系統克服了 Geohash 分區不均勻的限制，因此非常適合用於鄰近性應用。Geohash 會對緯度與經度組合進行編碼，導致極點附近的分區明顯較小，而赤道附近的分區則約為一個經度。然而，H3 網格系統的失真程度很低，且僅限於 122 個分區中的 5 個。這五個分區位於使用率較低的區域（例如海洋中央），使重要區域不受誤差影響。因此，根據 H3 網格系統將文件分組，可提供比 Geohash 網格更好的彙總結果。
+H3 網格系統克服了 Geohash 劃分不均勻的限制，因此很適合鄰近性應用程式。Geohash 會對經緯度組合進行編碼，導致靠近兩極的分區明顯較小，而靠近赤道的分區則約為一個經度。相較之下，H3 網格系統的失真程度很低，且僅限於 122 個分區中的 5 個。這五個分區位於使用率低的區域（例如海洋中央），使重要區域不受誤差影響。因此，依據 H3 網格系統將文件分組，可提供比 Geohash 網格更好的彙總。
 
-Geohex 網格彙總會將[地理點]({{site.url}}{{site.baseurl}}/opensearch/supported-field-types/geo-point/)分組到網格單元中，以進行地理分析。每個網格單元都對應一個 [H3 網格單元](https://h3geo.org/docs/core-library/h3Indexing/#h3-cell-indexp)，並使用 [H3Index 表示法](https://h3geo.org/docs/core-library/h3Indexing/#h3index-representation)加以識別。
+Geohex 網格彙總會將[地理點]({{site.url}}{{site.baseurl}}/opensearch/supported-field-types/geo-point/)分組至網格單元中，以進行地理分析。每個網格單元都對應一個 [H3 網格單元](https://h3geo.org/docs/core-library/h3Indexing/#h3index-representation)，並使用 [H3Index 表示法](https://h3geo.org/docs/core-library/h3Indexing/#h3index-representation)加以識別。
 
 ## 精確度
 
-`precision` 參數控制決定網格單元大小的精細程度。精確度越低，網格單元就越大。
+`precision` 參數控制決定網格單元大小的精細度層級。精確度越低，網格單元就越大。
 
-下列範例說明低精確度與高精確度的彙總請求。
+以下範例說明低精確度與高精確度的彙總請求。
 
 首先，建立索引並將 `location` 欄位對應為 `geo_point`：
 
@@ -42,7 +42,7 @@ PUT national_parks
 ```
 {% include copy-curl.html %}
 
-將下列文件編製索引到範例索引中：
+將下列文件編製索引至範例索引中：
 
 ```json
 PUT national_parks/_doc/1
@@ -71,12 +71,12 @@ PUT national_parks/_doc/3
 ```
 {% include copy-curl.html %}
 
-您可以使用多種格式將地理點編製索引。如需所有支援格式的清單，請參閱[地理點文件]({{site.url}}{{site.baseurl}}/opensearch/supported-field-types/geo-point#formats)。
+您可以使用多種格式為地理點編製索引。如需所有支援格式的清單，請參閱[地理點文件]({{site.url}}{{site.baseurl}}/opensearch/supported-field-types/geo-point#formats)。
 {: .note}
 
 ## 低精確度請求
 
-執行低精確度請求，將這三份文件一起分桶 (bucket)：
+執行低精確度請求，將三份文件全部歸入同一個桶 (bucket)：
 
 ```json
 GET national_parks/_search
@@ -96,7 +96,7 @@ GET national_parks/_search
 您可以使用 `GET` 或 `POST` HTTP 方法執行 Geohex 網格彙總查詢。
 {: .note}
 
-回應將文件 2 與文件 3 分在同一組，因為它們的距離夠近，可以歸入同一個網格單元的桶中：
+回應將文件 2 和文件 3 分組在一起，因為兩者的距離近到足以歸入同一個網格單元的桶中：
 
 ```json
 {
@@ -163,7 +163,7 @@ GET national_parks/_search
 
 ## 高精確度請求
 
-現在執行高精確度請求：
+接著執行高精確度請求：
 
 ```json
 GET national_parks/_search
@@ -180,7 +180,7 @@ GET national_parks/_search
 ```
 {% include copy-curl.html %}
 
-由於精細程度較高，這三份文件會分別歸入不同的桶：
+由於精細度較高，三份文件都分別歸入不同的桶：
 
 ```json
 {
@@ -251,7 +251,7 @@ GET national_parks/_search
 
 ## 篩選請求
 
-高精確度請求會耗用大量資源，因此建議您使用 `geo_bounding_box` 之類的篩選條件來限制地理區域。例如，下列查詢套用篩選條件來限制搜尋區域：
+高精確度請求會耗用大量資源，因此建議您使用 `geo_bounding_box` 等篩選條件來限制地理區域。例如，下列查詢套用篩選條件來限制搜尋區域：
 
 ```json
 GET national_parks/_search
@@ -281,7 +281,7 @@ GET national_parks/_search
 ```
 {% include copy-curl.html %}
 
-回應包含位於 `geo_bounding_box` 邊界內的兩份文件：
+回應包含位於 `geo_bounding_box` 範圍內的兩份文件：
 
 ```json
 {
@@ -321,7 +321,7 @@ GET national_parks/_search
 }
 ```
 
-您也可以在 `bounds` 參數中提供邊界範圍的座標，以限制地理區域。`bounds` 與 `geo_bounding_box` 座標皆可使用任一種[地理點格式]({{site.url}}{{site.baseurl}}/opensearch/supported-field-types/geo-point#formats)指定。下列查詢對 `bounds` 參數使用 well-known text (WKT) "POINT(`longitude` `latitude`)" 格式：
+您也可以在 `bounds` 參數中提供邊界範圍的座標，以限制地理區域。`bounds` 和 `geo_bounding_box` 座標皆可使用任一種[地理點格式]({{site.url}}{{site.baseurl}}/opensearch/supported-field-types/geo-point#formats)指定。下列查詢對 `bounds` 參數使用 Well-Known Text（WKT）「POINT(`longitude` `latitude`)」格式：
 
 ```json
 GET national_parks/_search
@@ -343,7 +343,7 @@ GET national_parks/_search
 ```
 {% include copy-curl.html %}
 
-回應僅包含位於指定邊界內的兩筆結果：
+回應僅包含位於指定範圍內的兩筆結果：
 
 ```json
 {
@@ -388,8 +388,8 @@ Geohex 網格彙總請求支援下列參數。
 
 參數 | 資料類型 | 說明
 :--- | :--- | :---
-field | 字串 | 包含地理點的欄位。此欄位必須對應為 `geo_point` 欄位。若欄位包含陣列，則會彙總所有陣列值。必要。
-`precision` | 整數 | 用於決定網格單元以將結果分桶的精細程度。網格單元不得超過所需精確度的指定大小（對角線）。有效值範圍為 [0, 15]。選用。預設值為 5。
-`bounds` | 物件 | 用於篩選地理點的邊界方塊。邊界方塊由左上角與右下角頂點定義。頂點以地理點指定，格式可為下列其中一種：<br>- 包含緯度與經度的物件<br>- [`longitude`, `latitude`] 格式的陣列<br>- "`latitude`,`longitude`" 格式的字串<br>- Geohash <br>- WKT<br> 如需格式範例，請參閱[地理點格式]({{site.url}}{{site.baseurl}}/opensearch/supported-field-types/geo-point#formats)。選用。
-`size` | 整數 | 要傳回的桶數上限。當桶數多於 `size` 時，OpenSearch 會傳回包含較多文件的桶。選用。預設值為 10,000。
-`shard_size` | 整數 | 每個分片要傳回的桶數上限。選用。預設值為 max (10, `size` &middot; 分片數)，可為優先順序較高的桶提供較準確的計數。
+field | 字串 | 包含地理點的欄位。此欄位必須對應為 `geo_point` 欄位。如果欄位包含陣列，則會彙總所有陣列值。必要。
+`precision` | 整數 | 用於決定網格單元以將結果分桶的精細度層級。網格單元不得超過所需精確度的指定大小（對角線）。有效值範圍為 [0, 15]。選用。預設值為 5。
+`bounds` | 物件 | 用於篩選地理點的邊界框。邊界框由左上角與右下角頂點定義。頂點以地理點的形式指定，可使用下列任一格式：<br>- 包含緯度和經度的物件<br>- [`longitude`, `latitude`] 格式的陣列<br>- 「`latitude`,`longitude`」格式的字串<br>- Geohash <br>- WKT<br> 如需格式範例，請參閱[地理點格式]({{site.url}}{{site.baseurl}}/opensearch/supported-field-types/geo-point#formats)。選用。
+`size` | 整數 | 要傳回的桶數量上限。當桶的數量超過 `size` 時，OpenSearch 會傳回包含較多文件的桶。選用。預設值為 10,000。
+`shard_size` | 整數 | 從每個分片傳回的桶數量上限。選用。預設值為 max (10, `size` &middot; 分片數量)，可為優先順序較高的桶提供更準確的計數。

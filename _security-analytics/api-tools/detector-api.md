@@ -8,7 +8,7 @@ nav_order: 35
 
 # 偵測器 API
 
-下列 API 可用於多項與偵測器相關的工作，從建立偵測器到更新與搜尋偵測器。許多 API 呼叫會在請求中使用偵測器 ID，可透過 [Search detector API](#search-detector) 取得。
+以下 API 可用於與偵測器相關的多項工作，包括建立、更新及搜尋偵測器。許多 API 呼叫會在請求中使用偵測器 ID，您可以使用[搜尋偵測器 API](#search-detector) 取得該 ID。
 
 ---
 ## 建立偵測器
@@ -25,40 +25,40 @@ POST _plugins/_security_analytics/detectors
 
 欄位 | 類型 | 說明
 :--- | :--- |:--- |
-`enabled` | 布林值 | 將偵測器設為啟用 (true) 或停用 (false)。建立新偵測器時預設為 `true`。必要。
-`name` | 字串 | 偵測器的名稱。名稱只能由大小寫字母、數字 0--9、連字號、空格與底線組成。請使用 5--50 個字元。必要。
-`detector_type` | 字串 | 定義偵測器的記錄檔類型。選項包括 `linux`、`network`、`windows`、`ad_ldap`、`apache_access`、`cloudtrail`、`dns` 與 `s3`。必要。
-`schedule` | 物件 | 決定偵測器執行頻率的排程。關於在 API 中指定固定間隔的資訊，請參閱 [Cron 運算式]({{site.url}}{{site.baseurl}}/api-reference/cron-expressions/)。
+`enabled` | 布林值 | 將偵測器設定為啟用（true）或停用（false）。建立新的偵測器時，預設為 `true`。必要。
+`name` | 字串 | 偵測器的名稱。名稱只能由大小寫字母、數字 0--9、連字號、空格和底線組成。長度須為 5--50 個字元。必要。
+`detector_type` | 字串 | 定義偵測器的記錄類型。選項包括 `linux`、`network`、`windows`、`ad_ldap`、`apache_access`、`cloudtrail`、`dns` 和 `s3`。必要。
+`schedule` | 物件 | 決定偵測器執行頻率的排程。如需在 API 中指定固定間隔的相關資訊，請參閱 [Cron 運算式]({{site.url}}{{site.baseurl}}/api-reference/cron-expressions/)。
 `schedule.period` | 物件 | 排程頻率的詳細資訊。
-`schedule.period.interval` | 整數 | 偵測器的執行間隔。
+`schedule.period.interval` | 整數 | 偵測器執行的間隔。
 `schedule.period.unit` | 字串 | 間隔的時間單位。
-`inputs` | 物件 | 偵測器的輸入。
-`inputs.detector_input` | 陣列 | 包含用於建立偵測器的索引與定義的陣列。偵測器僅允許一個記錄資料來源。
-`inputs.detector_input.description` | 字串 | 偵測器的描述。選用。
+`inputs` | 物件 | 偵測器輸入。
+`inputs.detector_input` | 陣列 | 包含用於建立偵測器之索引與定義的陣列。偵測器只允許使用一個記錄資料來源。
+`inputs.detector_input.description` | 字串 | 偵測器的說明。選用。
 `inputs.detector_input.custom_rules` | 陣列 | 自訂規則的偵測器輸入。偵測器必須至少指定一條規則。若已指定預先封裝的規則，則為選用。
-`inputs.detector_input.custom_rules.id` | 字串 | 使用者為自訂規則產生的有效規則 ID。有效規則的格式為全域唯一識別碼 (UUID)。更多資訊請參閱 [通用唯一識別碼](https://en.wikipedia.org/wiki/Universally_unique_identifier)。
+`inputs.detector_input.custom_rules.id` | 字串 | 使用者所產生之自訂規則的有效規則 ID。有效規則的格式為全域唯一識別碼或通用唯一識別碼（UUID）。如需詳細資訊，請參閱[通用唯一識別碼](https://en.wikipedia.org/wiki/Universally_unique_identifier)。
 `inputs.detector_input.indices` | 陣列 | 偵測器使用的記錄資料來源，可以是索引名稱或索引模式。僅支援一個項目。必要。
-`inputs.detector_input.pre_packaged_rules` | 陣列 | 預先封裝規則 (相對於自訂規則) 的偵測器輸入。偵測器必須至少指定一條規則。若已指定自訂規則，則為選用。
-`inputs.detector_input.pre_packaged_rules.id` | 字串 | 預先封裝規則的規則 ID。關於使用 API 搜尋規則並在結果中取得規則 ID 的資訊，請參閱 [搜尋預先封裝的規則]({{site.url}}{{site.baseurl}}/security-analytics/api-tools/rule-api/#search-pre-packaged-rules)。
-`triggers` | 陣列 | 警示的觸發設定。
+`inputs.detector_input.pre_packaged_rules` | 陣列 | 預先封裝規則（相對於自訂規則）的偵測器輸入。偵測器必須至少指定一條規則。若已指定自訂規則，則為選用。
+`inputs.detector_input.pre_packaged_rules.id` | 字串 | 預先封裝規則的規則 ID。如需使用 API 搜尋規則並在結果中取得規則 ID 的相關資訊，請參閱[搜尋預先封裝的規則]({{site.url}}{{site.baseurl}}/security-analytics/api-tools/rule-api/#search-pre-packaged-rules)。
+`triggers` | 陣列 | 警示的觸發條件設定。
 `triggers.ids` | 陣列 | 成為觸發條件一部分的規則 ID 清單。
-`triggers.tags` | 陣列 | 標籤在安全性規則中指定。之後可選取標籤並套用至警示觸發條件，以聚焦警示的觸發條件。關於如何在 Sigma 規則中使用標籤的範例，請參閱 Sigma 的 [規則建立指南](https://github.com/SigmaHQ/sigma/wiki/Rule-Creation-Guide#tags)。
+`triggers.tags` | 陣列 | 標籤是在安全性規則中指定。接著可以選取標籤並套用至警示觸發條件，以聚焦警示的觸發條件。如需標籤在 Sigma 規則中的使用範例，請參閱 Sigma 的[規則建立指南](https://github.com/SigmaHQ/sigma-specification/blob/main/specification/sigma-rules-specification.md#tags)。
 `triggers.id` | 字串 | 觸發條件的唯一 ID。
-`triggers.sev_levels` | 陣列 | Sigma 規則嚴重性等級：`informational`；`low`；`medium`；`high`；`criticial`。請參閱 Sigma 規則建立指南中的 [等級](https://github.com/SigmaHQ/sigma/wiki/Rule-Creation-Guide#level)。
-`triggers.name` | 字串 | 觸發條件的名稱。名稱只能由大小寫字母、數字 0--9、連字號、空格與底線組成。請使用 5--50 個字元。必要。
+`triggers.sev_levels` | 陣列 | Sigma 規則嚴重性等級：`informational`；`low`；`medium`；`high`；`criticial`。請參閱 Sigma 規則建立指南中的[等級](https://github.com/SigmaHQ/sigma-specification/blob/main/specification/sigma-rules-specification.md#level)。
+`triggers.name` | 字串 | 觸發條件的名稱。名稱只能由大小寫字母、數字 0--9、連字號、空格和底線組成。長度須為 5--50 個字元。必要。
 `triggers.severity` | 整數 | 以整數表示的觸發條件嚴重性等級：1 = 最高；2 = 高；3 = 中；4 = 低；5 = 最低。觸發條件嚴重性是警示定義的一部分。
-`triggers.actions` | 物件 | 當符合觸發條件時，動作會傳送通知。選用，因為警示不一定需要通知訊息。
+`triggers.actions` | 物件 | 符合觸發條件時，動作會傳送通知。選用，因為警示不一定需要包含通知訊息。
 `triggers.actions.id` | 字串 | 動作的唯一 ID。由使用者產生。
 `triggers.actions.destination_id` | 字串 | 通知目的地的唯一 ID。由使用者產生。 
 `triggers.actions.subject_template` | 物件 | 包含通知訊息主旨欄位的資訊。選用。
 `triggers.actions.subject_template.source` | 字串 | 通知訊息的主旨。
-`triggers.actions.subject_template.lang` | 字串 | 用於定義主旨的指令碼語言。必須是 Mustache。關於範本的更多資訊，請參閱 [Mustache 手冊](https://mustache.github.io/mustache.5.html)。
-`triggers.actions.name` | 字串 | 觸發警示的名稱。名稱只能由大小寫字母、數字 0--9、連字號、空格與底線組成。請使用 5--50 個字元。
-`triggers.actions.message_template` | 字串 | 包含通知訊息內文的資訊。選用。
-`triggers.actions.message_template.source` | 字串 | 通知訊息的內文。
-`triggers.actions.message_template.lang` | 字串 | 用於定義訊息的指令碼語言。必須是 `Mustache`。
-`triggers.actions.throttle_enabled` | 布林值 | 啟用警示通知的節流。選用。預設為 `false`。
-`triggers.actions.throttle` | 物件 | 節流可限制您在特定時間範圍內收到的通知數量。
+`triggers.actions.subject_template.lang` | 字串 | 用於定義主旨的指令碼語言。必須為 Mustache。如需範本的詳細資訊，請參閱 [Mustache 手冊](https://mustache.github.io/mustache.5.html)。
+`triggers.actions.name` | 字串 | 觸發條件警示的名稱。名稱只能由大小寫字母、數字 0--9、連字號、空格和底線組成。長度須為 5--50 個字元。
+`triggers.actions.message_template` | 字串 | 包含通知訊息本文的資訊。選用。
+`triggers.actions.message_template.source` | 字串 | 通知訊息的本文。
+`triggers.actions.message_template.lang` | 字串 | 用於定義訊息的指令碼語言。必須為 `Mustache`。
+`triggers.actions.throttle_enabled` | 布林值 | 為警示通知啟用節流。選用。預設為 `false`。
+`triggers.actions.throttle` | 物件 | 節流會限制您在指定時間範圍內收到的通知數量。
 `triggers.actions.throttle.unit` | 字串 | 節流的時間單位。
 `triggers.actions.throttle.value` | 整數 | 時間單位的值。
 
@@ -137,7 +137,7 @@ POST _plugins/_security_analytics/detectors
 ```
 {% include copy-curl.html %}
 
-### 回應範例
+### 範例回應
 
 ```json
 {
@@ -219,7 +219,7 @@ POST _plugins/_security_analytics/detectors
 ---
 ## 更新偵測器
 
-更新偵測器定義。需要使用偵測器 ID 來指定偵測器。
+更新偵測器定義。必須提供偵測器 ID 以指定偵測器。
 
 ```json
 PUT /_plugins/_security_analytics/detectors/{detector_Id}
@@ -232,19 +232,19 @@ PUT /_plugins/_security_analytics/detectors/{detector_Id}
 欄位 | 類型 | 說明
 :--- | :--- |:--- |
 `detector_type` | 字串 | 定義偵測器的記錄類型。選項包括 `linux`、`network`、`windows`、`ad_ldap`、`apache_access`、`cloudtrail`、`dns` 和 `s3`。
-`name` | 字串 | 偵測器的名稱。名稱只能包含大小寫字母、數字 0--9、連字號、空格和底線。請使用 5--50 個字元。必要。
-`enabled` | 布林值 | 將偵測器設定為啟用 (true) 或停用 (false)。
-`schedule.period.interval` | 整數 | 偵測器的執行間隔。
+`name` | 字串 | 偵測器的名稱。名稱只能包含大寫和小寫字母、數字 0--9、連字號、空格和底線。長度為 5--50 個字元。必要。
+`enabled` | 布林值 | 將偵測器設為作用中（true）或非作用中（false）。
+`schedule.period.interval` | 整數 | 偵測器執行的間隔。
 `schedule.period.unit` | 字串 | 間隔的時間單位。
-`inputs.input.description` | 字串 | 偵測器的描述。
-`inputs.input.indices` | 陣列 | 偵測器使用的記錄資料來源。僅允許一個來源。
+`inputs.input.description` | 字串 | 偵測器的說明。
+`inputs.input.indices` | 陣列 | 偵測器所使用的記錄資料來源。僅允許一個來源。
 `inputs.input.rules.id` | 陣列 | 偵測器定義的安全性規則清單。
-`triggers.sev_levels` | 陣列 | Sigma 規則嚴重性等級：`informational`；`low`；`medium`；`high`；`criticial`。請參閱 Sigma 規則建立指南中的 [等級](https://github.com/SigmaHQ/sigma/wiki/Rule-Creation-Guide#level)。
-`triggers.tags` | 陣列 | 標籤在安全性規則中指定。之後可以選取標籤並套用至警示觸發條件，以聚焦警示的觸發條件。請參閱 Sigma 的 [規則建立指南](https://github.com/SigmaHQ/sigma/wiki/Rule-Creation-Guide#tags) 中如何在 Sigma 規則中使用標籤的範例。
-`triggers.actions` | 物件 | 當符合觸發條件時，動作會傳送通知。請參閱 [建立偵測器]({{site.url}}{{site.baseurl}}/security-analytics/api-tools/detector-api/#create-detector) 的觸發動作。
+`triggers.sev_levels` | 陣列 | Sigma 規則嚴重性等級：`informational`；`low`；`medium`；`high`；`criticial`。請參閱 Sigma 規則建立指南中的[等級](https://github.com/SigmaHQ/sigma-specification/blob/main/specification/sigma-rules-specification.md#level)。
+`triggers.tags` | 陣列 | 標籤是在安全性規則中指定的。接著可以選取標籤並將其套用至警示觸發條件，以聚焦警示的觸發條件。如需了解標籤在 Sigma 規則中的使用範例，請參閱 Sigma 的[規則建立指南](https://github.com/SigmaHQ/sigma-specification/blob/main/specification/sigma-rules-specification.md#tags)。
+`triggers.actions` | 物件 | 動作會在符合觸發條件時傳送通知。請參閱[建立偵測器]({{site.url}}{{site.baseurl}}/security-analytics/api-tools/detector-api/#create-detector)中的觸發動作。
 
 
-### 請求範例
+### 範例請求
 
 ```json
 PUT /_plugins/_security_analytics/detectors/J1RX1IMByX0LvTiGTddR
@@ -295,7 +295,7 @@ PUT /_plugins/_security_analytics/detectors/J1RX1IMByX0LvTiGTddR
 ```
 {% include copy-curl.html %}
 
-### 回應範例
+### 範例回應
 
 ```json
 {
@@ -352,14 +352,14 @@ PUT /_plugins/_security_analytics/detectors/J1RX1IMByX0LvTiGTddR
 DELETE /_plugins/_security_analytics/detectors/IJAXz4QBrmVplM4JYxx_
 ```
 
-### 請求範例
+### 範例請求
 
 ```json
 DELETE /_plugins/_security_analytics/detectors/<detector Id>
 ```
 {% include copy-curl.html %}
 
-### 回應範例
+### 範例回應
 
 ```json
 {
@@ -371,7 +371,7 @@ DELETE /_plugins/_security_analytics/detectors/<detector Id>
 ---
 ## 取得偵測器
 
-使用偵測器 ID 擷取偵測器詳細資訊。
+使用偵測器 ID 擷取偵測器的詳細資料。
 
 ### 端點
 
@@ -386,7 +386,7 @@ GET /_plugins/_security_analytics/detectors/<detector Id>
 ```
 {% include copy-curl.html %}
 
-### 範例回應
+### 回應範例
 
 ```json
 {
@@ -427,7 +427,7 @@ GET /_plugins/_security_analytics/detectors/<detector Id>
 ---
 ## 搜尋偵測器
 
-依偵測器 ID、偵測器名稱或偵測器類型搜尋偵測器相符項目。
+依偵測器 ID、偵測器名稱或偵測器類型搜尋符合的偵測器。
 
 ### 請求本文欄位
 
@@ -435,9 +435,9 @@ GET /_plugins/_security_analytics/detectors/<detector Id>
 :--- | :--- |:--- |
 `_id` | 字串 | 更新的版本號碼。
 `detector.name` | 字串 | 偵測器的名稱。
-`detector_type` | 字串 | 偵測器的記錄類型。選項為 `linux`、`network`、`windows`、`ad_ldap`、`apache_access`、`cloudtrail`、`dns` 及 `s3`。
+`detector_type` | 字串 | 偵測器的記錄類型。選項包括 `linux`、`network`、`windows`、`ad_ldap`、`apache_access`、`cloudtrail`、`dns` 和 `s3`。
 
-### 範例請求
+### 請求範例
 
 **偵測器 ID**
 ```json
@@ -473,7 +473,7 @@ POST /_plugins/_security_analytics/detectors/_search
 ```
 {% include copy-curl.html %}
 
-### 範例回應
+### 回應範例
 
 ```json
 {
