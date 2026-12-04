@@ -34,6 +34,15 @@ class TestSite(unittest.TestCase):
         self.write_page('api/index.html', '<link rel="stylesheet" href="../assets/site.css"><a href="../#intro">首頁</a>')
         self.assertEqual([], checker.check(self.site))
 
+    def test_theme_navigation_matches_rendered_sidebar(self):
+        (self.site / 'assets/just-the-docs.js').touch()
+        script = '<script src="assets/just-the-docs.js"></script>'
+        sidebar = '<header id="main-header"></header><nav id="site-nav"></nav><button id="menu-button"></button>'
+        for html, valid in [(script, False), (sidebar, False), (script + sidebar, True), ('', True)]:
+            with self.subTest(html=html):
+                self.write_page('index.html', html)
+                self.assertEqual(valid, not checker.check(self.site))
+
     def test_encoded_fragment_and_query_are_valid(self):
         self.write_page('index.html', '<a href="api/?q=foo#%E7%B4%A2%E5%BC%95">索引</a>')
         self.assertEqual([], checker.check(self.site))

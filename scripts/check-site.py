@@ -26,6 +26,7 @@ class Page:
     redirect: bool = False
     indexed: bool = False
     fragment: bool = False
+    theme_navigation: bool = False
     unsupported_warning: bool = False
     unsupported_text: str = ''
     unsupported_links: list = field(default_factory=list)
@@ -44,6 +45,8 @@ class Parser(HTMLParser):
         if tag == 'a' and self._in_unsupported_warning and data.get('href'):
             self.page.unsupported_links.append(data['href'])
         if data.get('id'): self.page.ids.add(data['id'])
+        if tag == 'script' and urlsplit(data.get('src') or '').path.endswith('/just-the-docs.js'):
+            self.page.theme_navigation = True
         if tag == 'a' and data.get('name'): self.page.ids.add(data['name'])
         if tag == 'html': self.page.lang = data.get('lang')
         if 'data-pagefind-body' in data: self.page.indexed = True
@@ -120,6 +123,10 @@ def check(site: Path, base=BASE, require_search=True, enforce_metadata=True):
     for page in pages.values():
         if not page.fragment and page.lang != 'zh-TW': fail(page, 'lang', 'missing or incorrect HTML language')
         if enforce_metadata and not page.redirect and not page.fragment:
+            if page.theme_navigation and not {'site-nav', 'main-header', 'menu-button'} <= page.ids:
+                fail(page, 'just-the-docs.js', 'theme navigation requires the sidebar and its menu controls')
+            elif 'site-nav' in page.ids and not page.theme_navigation:
+                fail(page, 'site-nav', 'sidebar is missing its theme navigation script')
             expected = ORIGIN + page.url
             if page.canonical != expected: fail(page, 'canonical', 'canonical URL is not the current page')
             if page.url.endswith(('/search.html', '/404.html')) and 'noindex' not in page.robots:
