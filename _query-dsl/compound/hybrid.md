@@ -8,15 +8,11 @@ nav_order: 70
 
 # 混合查詢
 
-您可以使用混合查詢，將多個查詢的相關性分數合併為特定文件的單一分數。混合查詢包含一個或多個查詢的清單，並在分片層級針對每個子查詢獨立計算文件分數。子查詢重寫會在協調節點層級執行，以避免重複計算。
+使用混合查詢，可將多個查詢的相關性分數合併為指定文件的單一分數。混合查詢包含一或多個查詢的清單，並在分片層級針對每個子查詢獨立計算文件分數。子查詢的重寫在協調節點層級執行，以避免重複計算。
 
-若要正規化並合併子查詢分數，請將[搜尋管線]({{site.url}}{{site.baseurl}}/search-plugins/search-pipelines/index/)附加至請求，或在查詢中加入 `fusion` 參數。如需詳細資訊，請參閱[融合模式]({{site.url}}{{site.baseurl}}/vector-search/ai-search/hybrid-search/fusion-mode/)。
+若要正規化並合併子查詢分數，請在請求中附加包含[正規化處理器]({{site.url}}{{site.baseurl}}/search-plugins/search-pipelines/normalization-processor/)或[分數排名處理器]({{site.url}}{{site.baseurl}}/search-plugins/search-pipelines/score-ranker-processor/)的[搜尋管線]({{site.url}}{{site.baseurl}}/search-plugins/search-pipelines/index/)，或在查詢中新增 `fusion` 參數。如需更多資訊，請參閱[融合模式]({{site.url}}{{site.baseurl}}/vector-search/ai-search/hybrid-search/fusion-mode/)。
 
-## 範例
-
-請依照[混合搜尋]({{site.url}}{{site.baseurl}}/vector-search/ai-search/hybrid-search/index/)中的步驟，瞭解如何使用 `hybrid` 查詢。
-
-如需完整範例，請參閱[語意與混合搜尋入門]({{site.url}}{{site.baseurl}}/ml-commons-plugin/semantic-search#tutorial)。
+如需混合搜尋的逐步指南，請參閱[混合搜尋]({{site.url}}{{site.baseurl}}/vector-search/ai-search/hybrid-search/index/)。如需使用嵌入模型的完整範例，請參閱[語意搜尋與混合搜尋入門]({{site.url}}{{site.baseurl}}/tutorials/vector-search/neural-search-tutorial/)。
 
 ## 參數
 
@@ -24,58 +20,103 @@ nav_order: 70
 
 參數 | 說明
 :--- | :---
-`queries` | 用於比對文件的一個或多個查詢子句陣列。文件必須符合至少一個查詢子句，才會在結果中傳回。系統會套用[搜尋管線]({{site.url}}{{site.baseurl}}/search-plugins/search-pipelines/index/)或指定 `fusion` 參數，將所有查詢子句的文件相關性分數合併為單一分數。查詢子句的數量上限為 5。必要。
-`weights` | 在合併分數時用於為查詢子句加權的數值陣列，每個查詢子句對應一個權重，順序與 `queries` 陣列相同。每個權重都必須介於 0.0--1.0 範圍內，且權重總和必須為 `1.0`（容許誤差為 `0.01`）。同時適用於使用搜尋管線的查詢與融合模式下的查詢。選用。若未提供，所有查詢子句的權重皆相同。如需詳細資訊，請參閱[為子查詢加權](#weighting-subqueries)。
-`filter` | 套用至混合查詢所有子查詢的篩選條件。此篩選條件必須是單一查詢物件。若要套用多個篩選條件，請將其組合在[布林查詢]({{site.url}}{{site.baseurl}}/query-dsl/compound/bool/)中。如需詳細資訊，請參閱[具備預先篩選的混合搜尋]({{site.url}}{{site.baseurl}}/vector-search/ai-search/hybrid-search/pre-filtering/)。
-`pagination_depth` | 每個子查詢從各個分片傳回的搜尋結果數量上限。這會限制搜尋管線進行正規化與合併的文件集合，因此會影響可分頁的深度以及最終排序。有效值為 `1` 到 [`index.max_result_window`]({{site.url}}{{site.baseurl}}/install-and-configure/configuring-opensearch/index-settings/) 值（預設為 10000）之間的整數。若 `from` 大於 `0` 則為必要；否則為選用。若未提供，每個子查詢從各個分片最多傳回 `size` 筆結果。如需詳細資訊，請參閱[將混合查詢結果分頁]({{site.url}}{{site.baseurl}}/vector-search/ai-search/hybrid-search/pagination/)。在融合模式下，無論 `from` 為何，此參數皆為選用；若在未指定 `fusion.window_size` 的情況下指定此參數，則會提高每個子查詢提供給融合處理的結果數量。如需詳細資訊，請參閱[候選視窗大小]({{site.url}}{{site.baseurl}}/vector-search/ai-search/hybrid-search/fusion-mode/#candidate-window-size)。
-`fusion` | 以融合模式執行查詢，在此模式下，OpenSearch 會在協調節點上正規化並合併子查詢分數。包含 `normalization`、`combination`、`window_size` 與 `source` 參數。指定 `fusion` 的混合查詢不需要搜尋管線。選用。如需詳細資訊，請參閱[融合模式]({{site.url}}{{site.baseurl}}/vector-search/ai-search/hybrid-search/fusion-mode/)。
+`queries` | 由一或多個查詢子句組成的陣列，用於比對文件。文件必須至少符合一個查詢子句，才會在結果中傳回。所有查詢子句的文件相關性分數會合併為單一分數，方法是套用[搜尋管線]({{site.url}}{{site.baseurl}}/search-plugins/search-pipelines/index/)或指定 `fusion` 參數。查詢子句的數量上限為 5。必要。
+`weights` | 數字陣列，用於在合併查詢子句分數時為各子句加權，每個查詢子句對應一個數字，順序與 `queries` 陣列相同。每個權重必須介於 0.0 到 1.0 之間，且權重總和必須為 `1.0`，容許誤差為 `0.01`。同時適用於使用搜尋管線的查詢及融合模式下的查詢。選用。若未提供，所有查詢子句的權重皆相同。如需更多資訊，請參閱[為子查詢加權](#weighting-subqueries)。
+`filter` | 套用至混合查詢所有子查詢的篩選條件。篩選條件必須是單一查詢物件。若要套用多個篩選條件，請將其合併於[布林查詢]({{site.url}}{{site.baseurl}}/query-dsl/compound/bool/)中。如需更多資訊，請參閱[使用預先篩選的混合搜尋]({{site.url}}{{site.baseurl}}/vector-search/ai-search/hybrid-search/pre-filtering/)。
+`pagination_depth` | 每個子查詢從每個分片傳回的搜尋結果數量上限。此參數會限制搜尋管線要正規化及合併的文件集合，因此會同時影響您可分頁的深度及最終排序。有效值為 `1` 到 [`index.max_result_window`]({{site.url}}{{site.baseurl}}/install-and-configure/configuring-opensearch/index-settings/) 值（預設為 10000）之間的整數。若 `from` 大於 `0`，則為必要。若未提供，每個子查詢從每個分片最多傳回 `size` 筆結果。如需更多資訊，請參閱[為混合查詢結果分頁]({{site.url}}{{site.baseurl}}/vector-search/ai-search/hybrid-search/pagination/)。在融合模式下，無論 `from` 為何值，此參數皆為選用。若您指定此參數但未指定 `fusion.window_size`，則會增加每個子查詢提供給融合的結果數量。如需更多資訊，請參閱[候選視窗大小]({{site.url}}{{site.baseurl}}/vector-search/ai-search/hybrid-search/fusion-mode/#candidate-window-size)。
+`fusion` | 以融合模式執行查詢，在此模式下，OpenSearch 會在協調節點上正規化並合併子查詢分數。包含 `normalization`、`combination`、`window_size` 和 `source` 參數。指定 `fusion` 的混合查詢不需要搜尋管線。選用。如需更多資訊，請參閱[融合模式]({{site.url}}{{site.baseurl}}/vector-search/ai-search/hybrid-search/fusion-mode/)。
 
-### 為子查詢加權
-**3.10 版新增**
-{: .label .label-purple }
+`hybrid` 查詢不接受 `boost` 參數。若要變更每個子查詢的貢獻度，請使用 `weights`。
 
-預設情況下，所有查詢子句對合併分數的比重皆相同。若要為其設定不同權重，請在頂層 `hybrid` 查詢中加入 `weights` 陣列，其中包含每個查詢子句對應的一個權重，順序與 `queries` 陣列相同。每個權重都必須介於 0.0--1.0 範圍內，且權重總和必須為 `1.0`。
+## 範例
 
-如果查詢使用搜尋管線，該管線必須包含正規化處理器（normalization processor）或分數排名處理器（score ranker processor），且只有請求的 `query` 欄位中的頂層 `hybrid` 查詢可以指定 `weights`。請求中其他位置的 `hybrid` 查詢（例如在 `post_filter` 中）則無法指定。如果管線未包含這兩種處理器，請新增其中一種，或以融合模式執行查詢。
+下列範例會在同一個索引上合併詞彙式 `match` 查詢與 [k-NN 查詢]({{site.url}}{{site.baseurl}}/query-dsl/specialized/k-nn/index/)。為了讓範例自成一體，向量為三維，並直接在文件與查詢中指定。在正式環境的應用程式中，向量由嵌入模型產生，您可以使用 [`neural` 查詢]({{site.url}}{{site.baseurl}}/query-dsl/specialized/neural/)從文字產生查詢向量。
 
-您可以在下列位置指定權重。
-
-位置 | 效果
-:--- | :---
-`hybrid` 查詢中的 `weights`（建議） | 僅適用於此請求（無論是使用搜尋管線或處於融合模式）。會覆寫管線的權重。
-管線的[正規化處理器]({{site.url}}{{site.baseurl}}/search-plugins/search-pipelines/normalization-processor/)或[分數排名處理器]({{site.url}}{{site.baseurl}}/search-plugins/search-pipelines/score-ranker-processor/)中的 `combination.parameters.weights` | 適用於使用該管線的每個請求。
-`fusion` 物件中的 `combination.parameters.weights` | 僅限融合模式。效果與 `hybrid` 查詢中的 `weights` 相同。請擇一指定，切勿同時指定兩者。
-
-以下請求使用在[混合搜尋]({{site.url}}{{site.baseurl}}/vector-search/ai-search/hybrid-search/index/#step-3-configure-a-search-pipeline)中建立的搜尋管線，並將 `0.3` 的權重指派給 `match` 查詢，將 `0.7` 的權重指派給 `neural` 查詢：
+建立包含文字欄位與向量欄位的索引：
 
 ```json
-GET /my-nlp-index/_search?search_pipeline=nlp-search-pipeline
+PUT /tech-articles
+{
+  "settings": {
+    "index.knn": true
+  },
+  "mappings": {
+    "properties": {
+      "title": { "type": "text" },
+      "description": { "type": "text" },
+      "category": { "type": "keyword" },
+      "popularity": { "type": "integer" },
+      "embedding": {
+        "type": "knn_vector",
+        "dimension": 3,
+        "space_type": "l2"
+      }
+    }
+  }
+}
+```
+{% include copy-curl.html %}
+
+將下列文件編製索引：
+
+```json
+POST /tech-articles/_bulk?refresh
+{ "index": { "_id": "1" } }
+{ "title": "Building a search engine", "description": "A guide to modern search engine architecture", "category": "guide", "popularity": 120, "embedding": [0.9, 0.2, 0.1] }
+{ "index": { "_id": "2" } }
+{ "title": "Introduction to search", "description": "Learn about search engine basics", "category": "tutorial", "popularity": 300, "embedding": [0.8, 0.3, 0.2] }
+{ "index": { "_id": "3" } }
+{ "title": "Database engine tuning", "description": "How to optimize your search queries", "category": "guide", "popularity": 80, "embedding": [0.3, 0.8, 0.4] }
+{ "index": { "_id": "4" } }
+{ "title": "Vector databases explained", "description": "How vector similarity powers semantic retrieval", "category": "tutorial", "popularity": 210, "embedding": [0.7, 0.4, 0.6] }
+{ "index": { "_id": "5" } }
+{ "title": "Caring for cast iron pans", "description": "Seasoning and cleaning tips", "category": "guide", "popularity": 45, "embedding": [0.1, 0.1, 0.9] }
+```
+{% include copy-curl.html %}
+
+建立包含正規化處理器的搜尋管線，該處理器使用 `min_max` 技術正規化子查詢分數，並使用 `arithmetic_mean` 技術合併分數：
+
+```json
+PUT /_search/pipeline/hybrid-search-pipeline
+{
+  "description": "Post-processor for hybrid search",
+  "phase_results_processors": [
+    {
+      "normalization-processor": {
+        "normalization": {
+          "technique": "min_max"
+        },
+        "combination": {
+          "technique": "arithmetic_mean"
+        }
+      }
+    }
+  ]
+}
+```
+{% include copy-curl.html %}
+
+使用混合查詢與搜尋管線搜尋索引：
+
+```json
+GET /tech-articles/_search?search_pipeline=hybrid-search-pipeline
 {
   "_source": {
-    "exclude": [
-      "passage_embedding"
-    ]
+    "excludes": ["embedding"]
   },
   "query": {
     "hybrid": {
-      "weights": [
-        0.3,
-        0.7
-      ],
       "queries": [
         {
           "match": {
-            "passage_text": {
-              "query": "Hi world"
-            }
+            "title": "search engine"
           }
         },
         {
-          "neural": {
-            "passage_embedding": {
-              "query_text": "Hi world",
-              "model_id": "bQ1J8ooBpBj3wT4HVUsb",
-              "k": 5
+          "knn": {
+            "embedding": {
+              "vector": [0.85, 0.25, 0.15],
+              "k": 3
             }
           }
         }
@@ -86,36 +127,237 @@ GET /my-nlp-index/_search?search_pipeline=nlp-search-pipeline
 ```
 {% include copy-curl.html %}
 
-這些權重套用至 `arithmetic_mean`、`geometric_mean`、`harmonic_mean` 與 `rrf` 合併技術的方式，與處理器本身的 `weights` 參數相同。如需融合模式範例，請參閱[為子查詢加權]({{site.url}}{{site.baseurl}}/vector-search/ai-search/hybrid-search/fusion-mode/#weighting-subqueries)。
+`match` 查詢符合文件 1、2 和 3，`knn` 查詢傳回文件 1、2 和 4。文件 1 在兩個子查詢中都有最高分數，因此其合併分數為 `1.0`。文件 3 和 4 在各自唯一符合的子查詢中分數最低，因此各自的正規化分數接近 `0`：
 
-當 `explain` 設為 `true` 時，解釋內容會列出套用至 `arithmetic_mean`、`geometric_mean` 與 `harmonic_mean` 技術的權重。如需詳細資訊，請參閱[混合搜尋解釋]({{site.url}}{{site.baseurl}}/vector-search/ai-search/hybrid-search/explain/)。
-
-### 為混合查詢重新計分
-**2.18 版新增**
-{: .label .label-purple }
-
-您可以將 [`rescore`]({{site.url}}{{site.baseurl}}/query-dsl/rescore/) 參數與混合查詢搭配使用。重新計分與混合查詢的互動方式，取決於查詢是使用搜尋管線還是以融合模式執行。
-
-對於標準查詢，每個分片會在查詢執行後對其前幾筆結果套用重新計分查詢，再由協調節點合併重新計分後的結果。對於使用搜尋管線的混合查詢，系統會在正規化與合併管線執行之前，於**分片層級**針對每個子查詢的結果**獨立**套用重新計分。對於處於[融合模式]({{site.url}}{{site.baseurl}}/vector-search/ai-search/hybrid-search/fusion-mode/#rescoring)的混合查詢，重新計分則會在正規化與合併之後套用至合併後的排名，與標準查詢相同。
-
-搭配重新計分並使用搜尋管線的混合查詢，其處理順序如下：
-
-1. 混合查詢中的每個子查詢在分片上執行，產生各自的結果集。
-2. 重新計分查詢獨立套用至每個子查詢的結果。
-3. 重新計分後的結果傳送至協調節點。
-4. 搜尋管線（正規化處理器或分數排名處理器）將重新計分後的子查詢分數進行正規化並合併。
-
-在對使用搜尋管線的混合查詢進行重新計分時，請注意下列事項：
-
-- `window_size` 會個別套用至每個子查詢的結果，而非合併後的結果。
-- 重新計分無法與明確排序搭配使用。如果您嘗試在混合搜尋中將排序與重新計分查詢結合，OpenSearch 會傳回錯誤。
-- 重新計分相容於[正規化處理器]({{site.url}}{{site.baseurl}}/search-plugins/search-pipelines/normalization-processor/)與[分數排名處理器]({{site.url}}{{site.baseurl}}/search-plugins/search-pipelines/score-ranker-processor/)支援的所有基於分數與基於排名的正規化及合併技術。
-
-以下範例在結合兩個欄位關鍵字比對的混合搜尋中，使用 `match_phrase` 重新計分查詢來提升包含完整片語「search engine」的文件權重：
+<details markdown="block">
+  <summary>
+    回應
+  </summary>
+  {: .text-delta}
 
 ```json
-POST /my-index/_search?search_pipeline=nlp-search-pipeline
 {
+  "took": 3,
+  "timed_out": false,
+  "_shards": {
+    "total": 1,
+    "successful": 1,
+    "skipped": 0,
+    "failed": 0
+  },
+  "hits": {
+    "total": {
+      "value": 4,
+      "relation": "eq"
+    },
+    "max_score": 1.0,
+    "hits": [
+      {
+        "_index": "tech-articles",
+        "_id": "1",
+        "_score": 1.0,
+        "_source": {
+          "popularity": 120,
+          "description": "A guide to modern search engine architecture",
+          "title": "Building a search engine",
+          "category": "guide"
+        }
+      },
+      {
+        "_index": "tech-articles",
+        "_id": "2",
+        "_score": 0.5005,
+        "_source": {
+          "popularity": 300,
+          "description": "Learn about search engine basics",
+          "title": "Introduction to search",
+          "category": "tutorial"
+        }
+      },
+      {
+        "_index": "tech-articles",
+        "_id": "3",
+        "_score": 0.0005,
+        "_source": {
+          "popularity": 80,
+          "description": "How to optimize your search queries",
+          "title": "Database engine tuning",
+          "category": "guide"
+        }
+      },
+      {
+        "_index": "tech-articles",
+        "_id": "4",
+        "_score": 0.0005,
+        "_source": {
+          "popularity": 210,
+          "description": "How vector similarity powers semantic retrieval",
+          "title": "Vector databases explained",
+          "category": "tutorial"
+        }
+      }
+    ]
+  }
+}
+```
+</details>
+
+## 為子查詢設定權重
+**3.10 版引入**
+{: .label .label-purple }
+
+根據預設，所有查詢子句對合併分數的貢獻相同。若要為它們設定不同的權重，請在最上層的 `hybrid` 查詢中新增 `weights` 陣列。此陣列為每個查詢子句各包含一個權重，順序與 `queries` 陣列相同。每個權重都必須在 0.0--1.0 範圍內，且權重總和必須為 `1.0`。
+
+如果查詢使用搜尋管線，該管線必須包含正規化處理器或分數排名器處理器，而且只有請求的 `query` 欄位中最上層的 `hybrid` 查詢可以指定 `weights`。請求中其他位置的 `hybrid` 查詢（例如 `post_filter` 中的查詢）不能指定 `weights`。如果管線不包含這兩種處理器，請新增其中一種，或以融合模式執行查詢。
+
+您可以在下列位置指定權重。
+
+位置 | 效果
+:--- | :---
+`hybrid` 查詢中的 `weights`（建議） | 僅套用至此請求，可搭配搜尋管線或在融合模式中使用。會覆寫管線的權重。
+管線的[正規化處理器]({{site.url}}{{site.baseurl}}/search-plugins/search-pipelines/normalization-processor/)或[分數排名器處理器]({{site.url}}{{site.baseurl}}/search-plugins/search-pipelines/score-ranker-processor/)中的 `combination.parameters.weights` | 套用至每個使用該管線的請求。
+`fusion` 物件中的 `combination.parameters.weights` | 僅限融合模式。效果與 `hybrid` 查詢中的 `weights` 相同。請指定此參數或 `hybrid` 查詢中的 `weights`，兩者擇一。
+
+下列請求使用[前一個範例](#example)中建立的搜尋管線，並將權重 `0.3` 指派給 `match` 查詢，將權重 `0.7` 指派給 `knn` 查詢：
+
+```json
+GET /tech-articles/_search?search_pipeline=hybrid-search-pipeline
+{
+  "_source": {
+    "excludes": ["embedding"]
+  },
+  "query": {
+    "hybrid": {
+      "weights": [0.3, 0.7],
+      "queries": [
+        {
+          "match": {
+            "title": "search engine"
+          }
+        },
+        {
+          "knn": {
+            "embedding": {
+              "vector": [0.85, 0.25, 0.15],
+              "k": 3
+            }
+          }
+        }
+      ]
+    }
+  }
+}
+```
+{% include copy-curl.html %}
+
+由於 `knn` 查詢的權重較高，與查詢向量相近的文件 2 得分會比在未加權查詢中更高：
+
+<details markdown="block">
+<summary>
+    回應
+</summary>
+{: .text-delta}
+
+```json
+{
+  "took": 2,
+  "timed_out": false,
+  "_shards": {
+    "total": 1,
+    "successful": 1,
+    "skipped": 0,
+    "failed": 0
+  },
+  "hits": {
+    "total": {
+      "value": 4,
+      "relation": "eq"
+    },
+    "max_score": 1.0,
+    "hits": [
+      {
+        "_index": "tech-articles",
+        "_id": "1",
+        "_score": 1.0,
+        "_source": {
+          "popularity": 120,
+          "description": "A guide to modern search engine architecture",
+          "title": "Building a search engine",
+          "category": "guide"
+        }
+      },
+      {
+        "_index": "tech-articles",
+        "_id": "2",
+        "_score": 0.7003,
+        "_source": {
+          "popularity": 300,
+          "description": "Learn about search engine basics",
+          "title": "Introduction to search",
+          "category": "tutorial"
+        }
+      },
+      {
+        "_index": "tech-articles",
+        "_id": "4",
+        "_score": 0.00070000003,
+        "_source": {
+          "popularity": 210,
+          "description": "How vector similarity powers semantic retrieval",
+          "title": "Vector databases explained",
+          "category": "tutorial"
+        }
+      },
+      {
+        "_index": "tech-articles",
+        "_id": "3",
+        "_score": 0.0003,
+        "_source": {
+          "popularity": 80,
+          "description": "How to optimize your search queries",
+          "title": "Database engine tuning",
+          "category": "guide"
+        }
+      }
+    ]
+  }
+}
+```
+</details>
+
+這些權重套用至 `arithmetic_mean`、`geometric_mean`、`harmonic_mean` 和 `rrf` 組合技術的方式，與處理器本身的 `weights` 參數相同。如需融合模式範例，請參閱[為子查詢設定權重]({{site.url}}{{site.baseurl}}/vector-search/ai-search/hybrid-search/fusion-mode/#weighting-subqueries)。
+
+當 `explain` 設為 `true` 時，說明結果會列出 `arithmetic_mean`、`geometric_mean` 和 `harmonic_mean` 技術所套用的權重。如需詳細資訊，請參閱[混合搜尋說明]({{site.url}}{{site.baseurl}}/vector-search/ai-search/hybrid-search/explain/)。
+
+## 重新評分混合查詢
+**2.18 版引入**
+{: .label .label-purple }
+
+您可以在混合查詢中使用 [`rescore`]({{site.url}}{{site.baseurl}}/query-dsl/rescore/) 參數。套用重新評分的階段，取決於查詢是使用搜尋管線，還是以融合模式執行。
+
+使用標準查詢時，每個分片會在查詢執行後，將重新評分查詢套用至其排名最前面的結果，再由協調節點合併重新評分後的結果。若混合查詢使用搜尋管線，重新評分會在**分片層級**套用，並在正規化與組合管線執行之前，**個別**套用至每個子查詢的結果。若混合查詢採用[融合模式]({{site.url}}{{site.baseurl}}/vector-search/ai-search/hybrid-search/fusion-mode/#rescoring)，重新評分會在正規化與組合之後套用至合併後的排名，與標準查詢相同。
+
+使用搜尋管線並搭配重新評分的混合查詢，其處理順序如下：
+
+1. 混合查詢中的每個子查詢都會在分片上執行，產生各自獨立的結果集。
+2. 重新評分查詢會個別套用至每個子查詢的結果。
+3. 重新評分後的結果會傳送至協調節點。
+4. 搜尋管線（正規化處理器或分數排名器處理器）會將重新評分後的子查詢分數正規化並加以組合。
+
+在使用搜尋管線的混合查詢中使用重新評分時，請注意下列事項：
+
+- `window_size` 會個別套用至每個子查詢的結果。
+- 重新評分不能與明確排序搭配使用。如果您在混合搜尋中將排序與重新評分查詢結合使用，OpenSearch 會傳回錯誤。
+- 重新評分與[正規化處理器]({{site.url}}{{site.baseurl}}/search-plugins/search-pipelines/normalization-processor/)和[分數排名器處理器]({{site.url}}{{site.baseurl}}/search-plugins/search-pipelines/score-ranker-processor/)支援的所有以分數為基礎及以排名為基礎的正規化與組合技術相容。
+
+下列範例在結合兩個欄位關鍵字比對的混合搜尋中，使用 `match_phrase` 重新評分查詢，提升 `title` 欄位中包含片語「search engine」的文件分數：
+
+```json
+GET /tech-articles/_search?search_pipeline=hybrid-search-pipeline
+{
+  "_source": {
+    "excludes": ["embedding"]
+  },
   "query": {
     "hybrid": {
       "queries": [
@@ -151,11 +393,17 @@ POST /my-index/_search?search_pipeline=nlp-search-pipeline
 ```
 {% include copy-curl.html %}
 
-回應中包含的文件分數會同時反映初始混合查詢比對結果與重新計分的權重提升：
+回應中包含的文件，其分數同時反映初始混合查詢的比對結果與重新評分的提升效果：
+
+<details markdown="block">
+<summary>
+    回應
+</summary>
+{: .text-delta}
 
 ```json
 {
-  "took": 30,
+  "took": 2,
   "timed_out": false,
   "_shards": {
     "total": 1,
@@ -168,76 +416,163 @@ POST /my-index/_search?search_pipeline=nlp-search-pipeline
       "value": 3,
       "relation": "eq"
     },
-    "max_score": 0.95,
+    "max_score": 1.0,
     "hits": [
       {
-        "_index": "my-index",
+        "_index": "tech-articles",
         "_id": "1",
-        "_score": 0.95,
+        "_score": 1.0,
         "_source": {
+          "popularity": 120,
+          "description": "A guide to modern search engine architecture",
           "title": "Building a search engine",
-          "description": "A guide to modern search engine architecture"
+          "category": "guide"
         }
       },
       {
-        "_index": "my-index",
+        "_index": "tech-articles",
         "_id": "2",
-        "_score": 0.67,
+        "_score": 0.13210388,
         "_source": {
+          "popularity": 300,
+          "description": "Learn about search engine basics",
           "title": "Introduction to search",
-          "description": "Learn about search engine basics"
+          "category": "tutorial"
         }
       },
       {
-        "_index": "my-index",
+        "_index": "tech-articles",
         "_id": "3",
-        "_score": 0.42,
+        "_score": 0.001,
         "_source": {
+          "popularity": 80,
+          "description": "How to optimize your search queries",
           "title": "Database engine tuning",
-          "description": "How to optimize your search queries"
+          "category": "guide"
         }
       }
     ]
   }
 }
 ```
+</details>
 
-在此範例中，文件 1 的排名最高，因為重新計分 `match_phrase` 查詢提升了它的分數（其 `title` 欄位包含完整片語「search engine」）。文件 2 僅在 `description` 欄位中包含該片語，因此從 `title` 的片語比對中獲得較低的權重提升。文件 3 在不同欄位中符合個別詞彙「search」與「engine」，但並非完整片語，因此獲得的權重提升最小。由於重新計分查詢會在正規化之前於分片層級獨立套用至每個子查詢的結果，因此片語權重提升會影響最終的合併分數。
+文件 1 排名最高：其 `title` 欄位包含片語「search engine」，因此重新評分查詢會在兩個子查詢中都提升它的分數。文件 2 和文件 3 的 `title` 欄位各只包含其中一個詞彙，因此這些文件不會獲得提升。由於重新評分查詢會在正規化之前，於分片層級個別套用至每個子查詢的結果，片語提升會在分數正規化之前，拉大文件 1 與其他文件之間的差距。
 
-<!-- vale off -->
-### 混合查詢的 min_score 支援
-<!-- vale on -->
+## 依最低分數篩選結果
 
-從 OpenSearch 3.5 開始，[`min_score`]({{site.url}}{{site.baseurl}}/api-reference/search-apis/search/#request-body) 參數會在分數正規化與組合之後套用。此參數僅能在依 `_score` 排序或未明確指定排序順序時使用。若將 `min_score` 與任何其他排序條件搭配使用，請求將會產生錯誤。
-{: .note}
+[`min_score`]({{site.url}}{{site.baseurl}}/api-reference/search-apis/search/#request-body) 參數會在分數正規化與組合之後，套用至組合分數。只有在依 `_score` 排序或未指定明確的排序順序時，您才能使用 `min_score`。若您將 `min_score` 與任何其他排序條件搭配使用，OpenSearch 會傳回錯誤。
 
-從 OpenSearch 3.5 開始，您可以在超過 512 個分片的索引上使用混合查詢。OpenSearch 會自動停用批次縮減，以確保在所有分片之間正確執行分數正規化。這不需要進行任何設定。請注意，對於具有大量分片的索引，協調節點上的記憶體使用量可能會較高。`_msearch` 端點不支援自動處理批次縮減。若要在跨越大量分片時使用混合查詢執行多重搜尋請求，請改用搭配索引模式或別名的 `_search` 端點。
-{: .note}
+以下請求只會傳回組合分數至少為 `0.3` 的文件：
+
+```json
+GET /tech-articles/_search?search_pipeline=hybrid-search-pipeline
+{
+  "_source": {
+    "excludes": ["embedding"]
+  },
+  "query": {
+    "hybrid": {
+      "queries": [
+        {
+          "match": {
+            "title": "search engine"
+          }
+        },
+        {
+          "match": {
+            "description": "search engine"
+          }
+        }
+      ]
+    }
+  },
+  "min_score": 0.3
+}
+```
+{% include copy-curl.html %}
+
+文件 3 符合兩個子查詢，但其組合分數低於 `0.3`，因此會從結果中排除：
+
+<details markdown="block">
+<summary>
+    回應
+</summary>
+{: .text-delta}
+
+```json
+{
+  "took": 1,
+  "timed_out": false,
+  "_shards": {
+    "total": 1,
+    "successful": 1,
+    "skipped": 0,
+    "failed": 0
+  },
+  "hits": {
+    "total": {
+      "value": 2,
+      "relation": "eq"
+    },
+    "max_score": 0.89740664,
+    "hits": [
+      {
+        "_index": "tech-articles",
+        "_id": "1",
+        "_score": 0.89740664,
+        "_source": {
+          "popularity": 120,
+          "description": "A guide to modern search engine architecture",
+          "title": "Building a search engine",
+          "category": "guide"
+        }
+      },
+      {
+        "_index": "tech-articles",
+        "_id": "2",
+        "_score": 0.5005,
+        "_source": {
+          "popularity": 300,
+          "description": "Learn about search engine basics",
+          "title": "Introduction to search",
+          "category": "tutorial"
+        }
+      }
+    ]
+  }
+}
+```
+</details>
+
+## 搜尋具有大量分片的索引
+
+您可以在超過 512 個分片的索引上使用混合查詢。OpenSearch 會自動停用批次歸約 (batched reduction)，以確保在所有分片間正確進行分數正規化。不需要任何組態。對於具有大量分片的索引，協調節點上的記憶體使用量可能較高。`_msearch` 端點不會自動處理批次歸約。若要對跨多個分片的混合查詢執行多重搜尋請求，請搭配索引模式或別名使用 `_search` 端點。
 
 ## 限制
 
-混合查詢的設計是作為搜尋請求中的頂層查詢。它不能巢狀置於其他複合查詢或包裝查詢（例如 `function_score`、`constant_score`、`script_score` 或 `boosting`）之內。此限制同樣適用於多層巢狀結構，例如在 `bool` 查詢中包含 `function_score` 查詢，而後者本身又包含 `hybrid` 查詢。將混合查詢巢狀置於這些包裝查詢內，可能會產生執行階段錯誤，或在無預警的情況下略過正規化管線。在[融合模式]({{site.url}}{{site.baseurl}}/vector-search/ai-search/hybrid-search/fusion-mode/#nesting-a-hybrid-query)下，混合查詢可以巢狀置於 `bool` 查詢、`dis_max` 查詢，或另一個處於融合模式的混合查詢之內。
+混合查詢必須是搜尋請求中的最上層查詢。它不能巢狀置於其他複合查詢或包裝查詢中，例如 `function_score`、`constant_score`、`script_score` 或 `boosting`。此限制也適用於多層巢狀，例如 `bool` 查詢包含 `function_score` 查詢，而該查詢本身又包含 `hybrid` 查詢。將混合查詢巢狀置於這些包裝查詢中，可能會產生執行階段錯誤，或在無任何提示的情況下略過正規化管線。在[融合模式]({{site.url}}{{site.baseurl}}/vector-search/ai-search/hybrid-search/fusion-mode/#nesting-a-hybrid-query)中，混合查詢可以巢狀置於 `bool` 查詢、`dis_max` 查詢，或另一個融合模式的混合查詢中。
 
-混合查詢使用專用的評分機制，與包裝查詢不相容。包裝查詢使用不同的內部評分器，會略過混合查詢針對各子查詢的分數收集，而這項收集機制是正規化與組合管線正常運作的必要條件。
+混合查詢使用與包裝查詢不相容的特殊評分機制。包裝查詢使用不同的內部評分器，會略過混合查詢逐一收集各子查詢分數的機制，而正規化與組合管線需要此機制。
 
-若要將分數加權函式套用至混合搜尋結果，請將 `hybrid` 查詢替換為 `bool` 查詢，並將您的子查詢移至 `should` 子句中。此替代方案適用於所有支援混合查詢的 OpenSearch 版本。
+若要將提升分數的函式套用至混合搜尋結果，請將 `hybrid` 查詢替換為 `bool` 查詢，並將您的子查詢移至 `should` 子句中。
 
-例如，以下查詢不受支援：
+例如，以下查詢不受支援，並會傳回錯誤：
 
 ```json
-GET /my-index/_search?search_pipeline=my-pipeline
+GET /tech-articles/_search?search_pipeline=hybrid-search-pipeline
 {
   "query": {
     "function_score": {
       "query": {
         "hybrid": {
           "queries": [
-            {"match": {"title": "search terms"}},
-            {"term": {"category": "books"}}
+            { "match": { "title": "search engine" } },
+            { "term": { "category": "guide" } }
           ]
         }
       },
-      "functions": [{"field_value_factor": {"field": "popularity"}}]
+      "functions": [{ "field_value_factor": { "field": "popularity" } }]
     }
   }
 }
@@ -246,24 +581,102 @@ GET /my-index/_search?search_pipeline=my-pipeline
 請改用以下等效查詢：
 
 ```json
-GET /my-index/_search
+GET /tech-articles/_search
 {
+  "_source": {
+    "excludes": ["embedding"]
+  },
   "query": {
     "function_score": {
       "query": {
         "bool": {
           "should": [
-            {"match": {"title": "search terms"}},
-            {"term": {"category": "books"}}
+            { "match": { "title": "search engine" } },
+            { "term": { "category": "guide" } }
           ]
         }
       },
-      "functions": [{"field_value_factor": {"field": "popularity"}}]
+      "functions": [{ "field_value_factor": { "field": "popularity" } }]
     }
   }
 }
 ```
 {% include copy-curl.html %}
 
-當使用 `bool` 查詢（內含 `should` 子句）來取代 `hybrid` 查詢時，不會套用搜尋管線的正規化與組合處理器。相對地，來自子查詢的分數會使用標準布林評分（相符子句的總和）進行組合，接著再將 `function_score` 函式套用至組合後的分數。
+在回應中，`should` 子句的分數會加總，再乘以每份文件的 `popularity` 值：
+
+<details markdown="block">
+<summary>
+    回應
+</summary>
+{: .text-delta}
+
+```json
+{
+  "took": 1,
+  "timed_out": false,
+  "_shards": {
+    "total": 1,
+    "successful": 1,
+    "skipped": 0,
+    "failed": 0
+  },
+  "hits": {
+    "total": {
+      "value": 4,
+      "relation": "eq"
+    },
+    "max_score": 211.35327,
+    "hits": [
+      {
+        "_index": "tech-articles",
+        "_id": "1",
+        "_score": 211.35327,
+        "_source": {
+          "popularity": 120,
+          "description": "A guide to modern search engine architecture",
+          "title": "Building a search engine",
+          "category": "guide"
+        }
+      },
+      {
+        "_index": "tech-articles",
+        "_id": "2",
+        "_score": 128.11737,
+        "_source": {
+          "popularity": 300,
+          "description": "Learn about search engine basics",
+          "title": "Introduction to search",
+          "category": "tutorial"
+        }
+      },
+      {
+        "_index": "tech-articles",
+        "_id": "3",
+        "_score": 114.16463,
+        "_source": {
+          "popularity": 80,
+          "description": "How to optimize your search queries",
+          "title": "Database engine tuning",
+          "category": "guide"
+        }
+      },
+      {
+        "_index": "tech-articles",
+        "_id": "5",
+        "_score": 45.0,
+        "_source": {
+          "popularity": 45,
+          "description": "Seasoning and cleaning tips",
+          "title": "Caring for cast iron pans",
+          "category": "guide"
+        }
+      }
+    ]
+  }
+}
+```
+</details>
+
+當您使用包含 `should` 子句的 `bool` 查詢取代 `hybrid` 查詢時，不會套用搜尋管線的正規化與組合處理器。相符子查詢的分數會如同任何布林查詢一樣相加，接著再將 `function_score` 函式套用至組合分數。
 {: .note}

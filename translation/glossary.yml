@@ -31,6 +31,8 @@ keep_in_english:
   - API, field, parameter, setting, plugin, processor and index names written in code
 
 terms:
+  - {en: assume an IAM role, zh: 擔任 IAM 角色, note: "動作的執行者是用戶端或外掛程式，所擔任的是 IAM 角色。STS 請求的標頭覆寫設定適用於該請求。保留 AssumeRole 等 API 名稱。"}
+  - {en: Kafka broker, zh: Kafka 代理伺服器, note: "指接收與提供 Kafka 訊息的伺服器節點，首次可附 broker。"}
   - {en: API key, zh: API 金鑰}
   - {en: API secret, zh: API 秘密值, note: "搭配 API 金鑰使用的另一項認證資訊。保留 api_key 和 api_secret 各自的設定名稱與用途。"}
   - {en: message payload, zh: 訊息酬載, note: "Kafka 訊息中供解碼或還原序列化的內容。"}

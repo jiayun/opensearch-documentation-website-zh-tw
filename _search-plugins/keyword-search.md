@@ -8,17 +8,19 @@ nav_order: 10
 
 # 關鍵字搜尋
 
-根據預設，OpenSearch 會使用 [Okapi BM25](https://en.wikipedia.org/wiki/Okapi_BM25) 演算法計算文件分數。BM25 是一種以關鍵字為基礎的演算法，會針對查詢中出現的詞彙執行詞彙搜尋。
+OpenSearch 預設使用 [Okapi BM25](https://en.wikipedia.org/wiki/Okapi_BM25) 演算法計算文件分數。BM25 是一種以關鍵字為基礎的演算法，會針對查詢中出現的字詞執行詞彙搜尋（lexical search）。
 
-在判斷文件的相關性時，BM25 會考量[詞頻／逆文件頻率 (TF/IDF)](https://en.wikipedia.org/wiki/Tf%E2%80%93idf)：
+在判定文件的相關性時，BM25 會根據[詞頻／逆向文件頻率 (TF/IDF)](https://en.wikipedia.org/wiki/Tf%E2%80%93idf) 考量下列因素：
 
-- _詞頻_ 指出搜尋詞彙出現頻率越高的文件越相關。
+- _詞頻_ 規定搜尋詞彙出現次數越多的文件，相關性越高。
 
-- _逆文件頻率_ 會降低語料庫中所有文件常見詞彙（例如「the」這類冠詞）的權重。
+- _逆向文件頻率_ 會對語料庫中所有文件都常出現的字詞（例如「the」之類的冠詞）給予較低的權重。
+
+- _欄位長度正規化_ 會對較短欄位中的相符項目給予較高的權重。出現在簡短標題中的詞彙，比出現在冗長描述中的相同詞彙更具意義。
 
 ## 範例
 
-下列範例查詢會在 `shakespeare` 索引中搜尋 `long live king` 這些詞彙：
+下列範例查詢會在 `shakespeare` 索引中搜尋字詞 `long live king`：
 
 ```json
 GET shakespeare/_search
@@ -32,11 +34,11 @@ GET shakespeare/_search
 ```
 {% include copy-curl.html %}
 
-回應會包含相符的文件，每份文件在 `_score` 欄位中都有相關性分數：
+回應包含相符的文件，每份文件的相關性分數位於 `_score` 欄位中。下列回應已縮減為兩份文件：
 
 ```json
 {
-  "took": 113,
+  "took": 7,
   "timed_out": false,
   "_shards": {
     "total": 1,
@@ -49,12 +51,12 @@ GET shakespeare/_search
       "value": 2352,
       "relation": "eq"
     },
-    "max_score": 18.781435,
+    "max_score": 8.537016,
     "hits": [
       {
         "_index": "shakespeare",
         "_id": "32437",
-        "_score": 18.781435,
+        "_score": 8.537016,
         "_source": {
           "type": "line",
           "line_id": 32438,
@@ -68,7 +70,7 @@ GET shakespeare/_search
       {
         "_index": "shakespeare",
         "_id": "83798",
-        "_score": 16.523308,
+        "_score": 7.510594,
         "_source": {
           "type": "line",
           "line_id": 83799,
@@ -78,36 +80,7 @@ GET shakespeare/_search
           "speaker": "BUCKINGHAM",
           "text_entry": "Long live Richard, Englands royal king!"
         }
-      },
-      {
-        "_index": "shakespeare",
-        "_id": "82994",
-        "_score": 15.588365,
-        "_source": {
-          "type": "line",
-          "line_id": 82995,
-          "play_name": "Richard III",
-          "speech_number": 24,
-          "line_number": "3.1.80",
-          "speaker": "GLOUCESTER",
-          "text_entry": "live long."
-        }
-      },
-      {
-        "_index": "shakespeare",
-        "_id": "7199",
-        "_score": 15.586321,
-        "_source": {
-          "type": "line",
-          "line_id": 7200,
-          "play_name": "Henry VI Part 2",
-          "speech_number": 12,
-          "line_number": "2.2.64",
-          "speaker": "BOTH",
-          "text_entry": "Long live our sovereign Richard, Englands king!"
-        }
       }
-      ...
     ]
   }
 }
@@ -115,48 +88,35 @@ GET shakespeare/_search
 
 ## 相似度演算法
 
-下表列出支援的相似度演算法。
+相似度演算法決定 OpenSearch 如何為相符的文件評分。下表列出您可以在欄位對應中依名稱指定的內建相似度演算法。
 
 演算法 | 說明
-`BM25` | 預設的 OpenSearch [Okapi BM25](https://en.wikipedia.org/wiki/Okapi_BM25) 相似度演算法。
-`LegacyBM25` (已棄用) | 較舊的 [LegacyBM25Similarity](https://github.com/opensearch-project/OpenSearch/blob/main/server/src/main/java/org/opensearch/lucene/similarity/LegacyBM25Similarity.java) 實作。為回溯相容性而保留。
-`boolean` | 為詞彙指派等於其 boost 值的分數。當您希望文件分數取決於詞彙是否相符的二元值時，請使用 `boolean` 相似度。
+:--- | :---
+`BM25` | 預設的 [Okapi BM25](https://en.wikipedia.org/wiki/Okapi_BM25) 相似度演算法，由 Lucene 的 `BM25Similarity` 實作。
+`boolean` | 為詞彙指派等於其提升值 (boost) 的分數。若您希望文件分數僅取決於詞彙是否相符，請使用 `boolean` 相似度。
 
+您也可以在索引設定中，使用 `BM25`、`LegacyBM25`、`DFR`、`DFI`、`IB`、`LMDirichlet`、`LMJelinekMercer` 或 `scripted` 類型設定自訂相似度。如需詳細資訊，請參閱[相似度]({{site.url}}{{site.baseurl}}/im-plugin/similarity/)。
 
-### OpenSearch 3.0 中 BM25 計分的重要變更
-
-在 OpenSearch 3.0 中，預設相似度演算法已從 `LegacyBM25Similarity` 變更為 Lucene 原生的 `BM25Similarity`。
-
-這項變更提升了與 Lucene 標準的一致性，並簡化了計分行為，但引進了一項重要差異：
-
-- 在 `LegacyBM25Similarity` 中，分數在 `BM25` 公式的分子中包含了額外的常數因子 `k₁ + 1`。
-
-- 在 `BM25Similarity` 中，此常數已移除，以獲得更簡潔的正規化（請參閱 [BM25](https://en.wikipedia.org/wiki/Okapi_BM25) 及對應的 [Lucene GitHub 問題](https://github.com/apache/lucene/issues/9609)）。
-
-- `BM25Similarity` 產生的分數低於 `LegacyBM25Similarity` 產生的分數，通常相差約 `2.2` 倍。
-
-- 排名不受影響，因為此常數因子不會改變文件的相對順序。
-
-- 若要保留舊的計分行為，請明確地將您的欄位或索引設定為使用 `LegacyBM25`（請參閱[設定舊版 BM25 相似度](#configuring-legacy-bm25-similarity)）。
-
+從 OpenSearch 3.0 開始，`BM25` 相似度使用 Lucene 的 `BM25Similarity`。此實作從 BM25 公式的分子中省略了常數因子 `k1 + 1`（請參閱對應的 [Lucene GitHub 問題](https://github.com/apache/lucene/issues/9609)）。因此，分數會比先前版本低；當 `k1` 為預設值 `1.2` 時，分數約為先前版本的 2.2 分之一。由於此常數因子會套用至每份文件，因此結果的順序不會改變。如果您的應用程式會將分數與固定閾值（例如 `min_score` 值）進行比較，請在升級時調整這些閾值。若要保留先前版本的分數，請使用 `LegacyBM25` 相似度。如需詳細資訊，請參閱[設定舊版 BM25 相似度](#configuring-legacy-bm25-similarity)。
+{: .note}
 
 ## 指定相似度
 
-您可以在欄位層級設定對應時，於 `similarity` 參數中指定相似度演算法。
+在欄位層級設定對應時，您可以在 `similarity` 參數中指定相似度演算法。
 
-例如，下列查詢會為 `boolean_field` 指定 `boolean` 相似度。`bm25_field` 則會指派預設的 `BM25` 相似度：
+例如，下列請求為 `boolean_field` 指定 `boolean` 相似度。`bm25_field` 則使用預設的 `BM25` 相似度：
 
 ```json
-PUT /testindex
+PUT /sample-index
 {
   "mappings": {
     "properties": {
-      "bm25_field": { 
+      "bm25_field": {
         "type": "text"
       },
       "boolean_field": {
         "type": "text",
-        "similarity": "boolean" 
+        "similarity": "boolean"
       }
     }
   }
@@ -164,12 +124,70 @@ PUT /testindex
 ```
 {% include copy-curl.html %}
 
-## 設定 BM25 相似度
-
-您可以在索引層級設定 BM25 相似度參數，如下所示：
+將一份在兩個欄位中都包含相同文字的文件編製索引：
 
 ```json
-PUT /testindex
+PUT /sample-index/_doc/1
+{
+  "bm25_field": "Wireless noise-canceling headphones with wireless charging case",
+  "boolean_field": "Wireless noise-canceling headphones with wireless charging case"
+}
+```
+{% include copy-curl.html %}
+
+在 `boolean_field` 中搜尋兩個字詞：
+
+```json
+GET /sample-index/_search
+{
+  "query": {
+    "match": {
+      "boolean_field": "wireless headphones"
+    }
+  }
+}
+```
+{% include copy-curl.html %}
+
+每個相符的詞彙都會為分數貢獻其提升值 `1`，因此文件的分數為 `2`。詞彙在欄位中出現的次數以及欄位的長度都不會影響分數：
+
+```json
+{
+  "took": 2,
+  "timed_out": false,
+  "_shards": {
+    "total": 1,
+    "successful": 1,
+    "skipped": 0,
+    "failed": 0
+  },
+  "hits": {
+    "total": {
+      "value": 1,
+      "relation": "eq"
+    },
+    "max_score": 2.0,
+    "hits": [
+      {
+        "_index": "sample-index",
+        "_id": "1",
+        "_score": 2.0,
+        "_source": {
+          "bm25_field": "Wireless noise-canceling headphones with wireless charging case",
+          "boolean_field": "Wireless noise-canceling headphones with wireless charging case"
+        }
+      }
+    ]
+  }
+}
+```
+
+## 設定 BM25 相似度
+
+若要變更 BM25 參數，請在索引設定中定義 `BM25` 類型的自訂相似度，然後將其套用至對應中的欄位：
+
+```json
+PUT /sample-index
 {
   "settings": {
     "index": {
@@ -178,28 +196,42 @@ PUT /testindex
           "type": "BM25",
           "k1": 1.2,
           "b": 0.75,
-          "discount_overlaps": "true"
+          "discount_overlaps": true
         }
+      }
+    }
+  },
+  "mappings": {
+    "properties": {
+      "title": {
+        "type": "text",
+        "similarity": "custom_similarity"
       }
     }
   }
 }
 ```
+{% include copy-curl.html %}
 
 `BM25` 相似度支援下列參數。
 
 參數 | 資料類型 | 說明
-`k1` | 浮點數 | 決定非線性詞頻正規化（飽和）屬性。預設值為 `1.2`。
-`b` | 浮點數 | 決定文件長度將 TF 值正規化的程度。預設值為 `0.75`。
-`discount_overlaps` | 布林值 | 決定計算正規化值時是否忽略重疊詞元（位置增量為零的詞元）。預設為 `true`（計算正規化值時不計入重疊詞元）。
+:--- | :--- | :---
+`k1` | 浮點數 | 決定非線性詞頻正規化（飽和）的特性。必須為 `0` 或更大。預設值為 `1.2`。
+`b` | 浮點數 | 決定文件長度對詞頻值進行正規化的程度。有效值介於 `0` 與 `1` 之間。預設值為 `0.75`。
+`discount_overlaps` | 布林值 | 決定計算正規化值 (norm) 時是否忽略重疊詞元（位置增量為零的詞元）。預設值為 `true`（計算正規化值時不計入重疊詞元）。
 
+若要將相似度套用至索引中的所有欄位，請將其命名為 `default`。如需詳細資訊，請參閱[相似度]({{site.url}}{{site.baseurl}}/im-plugin/similarity/)。
 
 ## 設定舊版 BM25 相似度
 
-如果您想保留較舊的相似度行為，請將 `LegacyBM25` 指定為相似度 `type`：
+`LegacyBM25` 相似度已淘汰，並將在未來版本中移除。
+{: .warning}
+
+`LegacyBM25` 相似度使用 OpenSearch 3.0 之前版本的 BM25 實作，其分數中包含常數因子 `k1 + 1`。若要保留先前版本的分數，請定義 `LegacyBM25` 類型的相似度。下列請求將相似度命名為 `default`，使其套用至索引中的所有欄位：
 
 ```json
-PUT /testindex
+PUT /sample-index
 {
   "settings": {
     "index": {
@@ -216,9 +248,7 @@ PUT /testindex
 ```
 {% include copy-curl.html %}
 
----
-
 ## 後續步驟
 
-- 瞭解[查詢與篩選情境]({{site.url}}{{site.baseurl}}/query-dsl/query-filter-context/)。
-- 瞭解 OpenSearch 支援的[查詢類型]({{site.url}}{{site.baseurl}}/query-dsl/index/)。
+- 了解[查詢與篩選脈絡]({{site.url}}{{site.baseurl}}/query-dsl/query-filter-context/)。
+- 了解 OpenSearch 支援的[查詢類型]({{site.url}}{{site.baseurl}}/query-dsl/index/)。

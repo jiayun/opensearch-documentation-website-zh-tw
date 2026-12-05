@@ -10,26 +10,28 @@ redirect_from:
 
 # 自動完成
 
-自動完成會在使用者輸入時顯示建議。
+自動完成會在使用者輸入時向其顯示建議。
 
-例如，當使用者輸入 "pop" 時，OpenSearch 會提供 "popcorn" 或 "popsicles" 之類的建議。這些建議能預先掌握使用者的意圖，更快引導他們找到可能的搜尋詞彙。
+例如，如果使用者輸入「pop」，OpenSearch 會提供「popcorn」或「popsicles」等建議。這些建議會預測使用者的意圖，引導他們更快找到可能的搜尋詞彙。
 
-OpenSearch 讓您設計的自動完成能隨著每次按鍵更新、提供幾個相關的建議，並容許拼字錯誤。
+OpenSearch 可讓您設計隨每次按鍵更新、提供少量相關建議並能容許拼字錯誤的自動完成功能。
 
-請使用下列其中一種方法來實作自動完成：
+請使用下列其中一種方法實作自動完成：
 
 - [前綴比對](#prefix-matching)
-- [邊緣 n-gram 比對](#edge-n-gram-matching)
-- [邊輸入邊搜尋](#search-as-you-type)
-- [完成建議器](#completion-suggester)
+- [Edge n-gram 比對](#edge-n-gram-matching)
+- [完成建議器（completion suggester）](#completion-suggester)
+- [邊輸入邊搜尋（search as you type）](#search-as-you-type)
 
-前綴比對發生在查詢時，其他三種方法則發生在索引時。所有方法都會在下列章節中說明。
+前綴比對在查詢時進行。其他三種方法則在編製索引時準備資料。
+
+本頁的範例使用 `shakespeare` 索引，其中包含莎士比亞劇作的台詞。每一行台詞都儲存在 `text_entry` 欄位中。前綴比對範例可搭配此欄位的預設對應使用。其他每種方法都需要不同的對應，因此在將資料編製索引之前，請使用該方法章節中所示的對應建立索引。
 
 ## 前綴比對
 
-前綴比對會找出與查詢字串中最後一個詞彙相符的文件。
+前綴比對會將查詢字串中的最後一個詞彙視為前綴，尋找與其相符的文件。
 
-例如，假設使用者在搜尋介面中輸入 "qui"。若要自動完成這個詞組，請使用 `match_phrase_prefix` 查詢來搜尋所有以前綴 "qui" 開頭的 `text_entry` 欄位值：
+例如，假設使用者在搜尋 UI 中輸入「qui」。若要自動完成此詞彙，請使用 `match_phrase_prefix` 查詢，搜尋所有包含以前綴「qui」開頭之單字的 `text_entry` 欄位值：
 
 ```json
 GET shakespeare/_search
@@ -37,19 +39,57 @@ GET shakespeare/_search
   "query": {
     "match_phrase_prefix": {
       "text_entry": {
-        "query": "qui",
-        "slop": 3
+        "query": "qui"
       }
     }
   }
 }
 ```
+{% include copy-curl.html %}
 
-若要讓字詞順序和相對位置保持彈性，請指定 `slop` 值。若要了解 `slop` 選項，請參閱 [Slop]({{site.url}}{{site.baseurl}}/query-dsl/full-text/match-phrase#slop)。
+回應包含相符的文件。下列回應已縮減為一份文件：
 
-前綴比對不需要任何特殊的對應，可直接搭配您現有的資料使用。
-不過，這是相當耗費資源的操作。`a` 這樣的前綴可能會比對到數十萬個詞彙，反而對使用者沒有幫助。
-若要限制前綴展開的影響，請將 `max_expansions` 設定為合理的數值：
+```json
+{
+  "took": 12,
+  "timed_out": false,
+  "_shards": {
+    "total": 1,
+    "successful": 1,
+    "skipped": 0,
+    "failed": 0
+  },
+  "hits": {
+    "total": {
+      "value": 532,
+      "relation": "eq"
+    },
+    "max_score": 8.97896,
+    "hits": [
+      {
+        "_index": "shakespeare",
+        "_id": "36004",
+        "_score": 8.97896,
+        "_source": {
+          "type": "line",
+          "line_id": 36005,
+          "play_name": "Hamlet",
+          "speech_number": 36,
+          "line_number": "5.1.99",
+          "speaker": "HAMLET",
+          "text_entry": "lawyer? Where be his quiddities now, his quillets,"
+        }
+      }
+    ]
+  }
+}
+```
+
+如果查詢包含多個單字，您可以設定 `slop` 參數，允許查詢詞彙之間出現其他單字，或允許詞彙以不同順序出現。如需更多資訊，請參閱[詞距]({{site.url}}{{site.baseurl}}/query-dsl/full-text/match-phrase/#slop)。
+
+前綴比對不需要任何特殊對應，可直接搭配您現有的資料使用。不過，前綴展開會耗用大量資源。`a` 這樣的前綴可能比對到數十萬個詞彙，而其中大多數對您的使用者並無用處。`max_expansions` 參數會設定 OpenSearch 將查詢中最後一個詞彙展開的詞彙數量上限。預設值為 `50`。
+
+下列請求將前綴的展開限制為 10 個詞彙：
 
 ```json
 GET shakespeare/_search
@@ -58,47 +98,81 @@ GET shakespeare/_search
     "match_phrase_prefix": {
       "text_entry": {
         "query": "qui",
-        "slop": 3,
         "max_expansions": 10
       }
     }
   }
 }
 ```
+{% include copy-curl.html %}
 
-這是查詢可展開的詞彙數量上限。查詢會將搜尋詞彙「展開」為 `fuzziness` 所指定距離內的多個相符詞彙。
+由於前綴展開的詞彙較少，相符的文件也較少。下列回應已縮減為一份文件：
 
-在查詢時實作自動完成雖然容易，但代價是效能。
-若要大規模實作此功能，我們建議採用索引時的解決方案。使用索引時的解決方案，索引速度可能會變慢，但這個代價只需支付一次，而不是每次查詢都要支付。邊緣 n-gram、邊輸入邊搜尋和完成建議器方法都是索引時的解決方案。
+```json
+{
+  "took": 3,
+  "timed_out": false,
+  "_shards": {
+    "total": 1,
+    "successful": 1,
+    "skipped": 0,
+    "failed": 0
+  },
+  "hits": {
+    "total": {
+      "value": 236,
+      "relation": "eq"
+    },
+    "max_score": 5.9494324,
+    "hits": [
+      {
+        "_index": "shakespeare",
+        "_id": "38572",
+        "_score": 5.9494324,
+        "_source": {
+          "type": "line",
+          "line_id": 38573,
+          "play_name": "Henry V",
+          "speech_number": 9,
+          "line_number": "4.1.36",
+          "speaker": "PISTOL",
+          "text_entry": "Qui va la?"
+        }
+      }
+    ]
+  }
+}
+```
 
-## 邊緣 n-gram 比對
+查詢時自動完成雖然容易實作，但代價是犧牲效能。在大規模實作此功能時，我們建議採用索引時解決方案。採用索引時解決方案時，編製索引的速度可能較慢，但您只需在編製索引時付出一次這項成本。Edge n-gram、完成建議器以及邊輸入邊搜尋方法都屬於索引時解決方案。
 
-在編製索引期間，邊緣 n-gram 會將一個單字拆解成 n 個字元的序列，以支援更快速地查詢部分搜尋詞彙。
+## Edge n-gram 比對
 
-若對 "quick" 這個單字進行 n-gram 處理，結果取決於 n 的值。
+在編製索引期間，edge n-gram 會將單字分割為由 n 個字元組成的序列，以支援更快速地查詢部分搜尋詞彙。
 
-n | 類型 | n-gram
+如果將單字「quiet」分割為 n-gram，結果取決於 n 的值。
+
+n 的值 | 類型 | N-gram
 :--- | :--- | :---
-1 | Unigram | [ `q`, `u`, `i`, `c`, `k` ]
-2 | Bigram | [ `qu`, `ui`, `ic`, `ck` ]
-3 | Trigram | [ `qui`, `uic`, `ick` ]
-4 | Four-gram | [ `quic`, `uick` ]
-5 | Five-gram | [ `quick` ]
+1 | 一元語法（unigram） | [ `q`, `u`, `i`, `e`, `t` ]
+2 | 二元語法（bigram） | [ `qu`, `ui`, `ie`, `et` ]
+3 | 三元語法（trigram） | [ `qui`, `uie`, `iet` ]
+4 | 四元語法（four-gram） | [ `quie`, `uiet` ]
+5 | 五元語法（five-gram） | [ `quiet` ]
 
-自動完成只需要搜尋詞組開頭的 n-gram，因此 OpenSearch 使用一種稱為*邊緣 n-gram* 的特殊 n-gram 類型。
+自動完成只需要單字開頭的 n-gram，因此 OpenSearch 使用一種稱為 *edge n-gram* 的特殊 n-gram 類型。
 
-對 "quick" 進行邊緣 n-gram 處理的結果如下：
+將單字「quiet」分割為 edge n-gram 會產生下列詞元：
 
 - `q`
 - `qu`
 - `qui`
-- `quic`
-- `quick`
+- `quie`
+- `quiet`
 
-這與使用者輸入的順序一致。
+這與使用者輸入的順序相同。
 
-若要將欄位設定為使用邊緣 n-gram，請建立一個帶有 `edge_ngram` 篩選器的自動完成分析器：
-
+若要設定欄位使用 edge n-gram，請建立一個索引，其中包含使用 [`edge_ngram` 詞元篩選器]({{site.url}}{{site.baseurl}}/analyzers/token-filters/edge-ngram/)的 `autocomplete` 分析器：
 
 ```json
 PUT shakespeare
@@ -134,12 +208,11 @@ PUT shakespeare
   }
 }
 ```
+{% include copy-curl.html %}
 
-此範例會建立索引，並具體化邊緣 n-gram 篩選器與分析器。
+`edge_ngram_filter` 會產生最小長度為 1（單一字母）、最大長度為 20 的 edge n-gram，因此可為最多 20 個字母的單字提供建議。
 
-`edge_ngram_filter` 會產生最小 n-gram 長度為 1（單一字母）、最大長度為 20 的邊緣 n-gram。因此它可為最多 20 個字母的單字提供建議。
-
-`autocomplete` 分析器會將字串斷詞成個別詞彙、將詞彙轉為小寫，然後使用 `edge_ngram_filter` 為每個詞彙產生邊緣 n-gram。
+`autocomplete` 分析器會將字串分割為個別詞彙，將詞彙轉換為小寫，然後使用 `edge_ngram_filter` 為每個詞彙產生 edge n-gram。
 
 請使用 `analyze` 操作來測試此分析器：
 
@@ -147,20 +220,56 @@ PUT shakespeare
 POST shakespeare/_analyze
 {
   "analyzer": "autocomplete",
-  "text": "quick"
+  "text": "quiet"
+}
+```
+{% include copy-curl.html %}
+
+回應會以詞元形式包含 edge n-gram：
+
+```json
+{
+  "tokens": [
+    {
+      "token": "q",
+      "start_offset": 0,
+      "end_offset": 5,
+      "type": "<ALPHANUM>",
+      "position": 0
+    },
+    {
+      "token": "qu",
+      "start_offset": 0,
+      "end_offset": 5,
+      "type": "<ALPHANUM>",
+      "position": 0
+    },
+    {
+      "token": "qui",
+      "start_offset": 0,
+      "end_offset": 5,
+      "type": "<ALPHANUM>",
+      "position": 0
+    },
+    {
+      "token": "quie",
+      "start_offset": 0,
+      "end_offset": 5,
+      "type": "<ALPHANUM>",
+      "position": 0
+    },
+    {
+      "token": "quiet",
+      "start_offset": 0,
+      "end_offset": 5,
+      "type": "<ALPHANUM>",
+      "position": 0
+    }
+  ]
 }
 ```
 
-它會以詞元形式傳回邊緣 n-gram：
-
-* `q`
-* `qu`
-* `qui`
-* `quic`
-* `quick`
-
-請在搜尋時使用 `standard` 分析器。否則，搜尋查詢會被拆解成邊緣 n-gram，您會得到所有符合 `q`、`u` 和 `i` 的結果。
-這是少數幾個在索引時和查詢時使用不同分析器的情況之一：
+在搜尋時，請使用 `standard` 分析器。如果您在搜尋時使用 `autocomplete` 分析器，OpenSearch 也會將查詢分割為 edge n-gram（`q`、`qu` 和 `qui`），且結果會包含所有含有以 `q` 開頭之單字的文件。這是少數需要在編製索引時與搜尋時使用不同分析器的情況之一：
 
 ```json
 GET shakespeare/_search
@@ -175,12 +284,13 @@ GET shakespeare/_search
   }
 }
 ```
+{% include copy-curl.html %}
 
-回應包含相符的文件：
+回應包含相符的文件。下列回應已縮減為兩份文件：
 
 ```json
 {
-  "took": 5,
+  "took": 4,
   "timed_out": false,
   "_shards": {
     "total": 1,
@@ -193,12 +303,12 @@ GET shakespeare/_search
       "value": 533,
       "relation": "eq"
     },
-    "max_score": 9.712725,
+    "max_score": 4.414875,
     "hits": [
       {
         "_index": "shakespeare",
         "_id": "22006",
-        "_score": 9.712725,
+        "_score": 4.414875,
         "_source": {
           "type": "line",
           "line_id": 22007,
@@ -212,7 +322,7 @@ GET shakespeare/_search
       {
         "_index": "shakespeare",
         "_id": "54665",
-        "_score": 9.712725,
+        "_score": 4.414875,
         "_source": {
           "type": "line",
           "line_id": 54666,
@@ -223,13 +333,12 @@ GET shakespeare/_search
           "text_entry": "Quis, quis, thou consonant?"
         }
       }
-      ...
     ]
   }
 }
 ```
 
-或者，您也可以直接在對應中指定 `search_analyzer`：
+或者，您也可以為欄位設定 `search_analyzer` 對應參數，這樣就不需要在每個查詢中指定分析器：
 
 ```json
 "mappings": {
@@ -243,15 +352,17 @@ GET shakespeare/_search
 }
 ```
 
-## 完成建議器
+如需更多資訊，請參閱[搜尋分析器]({{site.url}}{{site.baseurl}}/analyzers/search-analyzers/)。
 
-完成建議器會接受一份建議清單，並將其建構成有限狀態轉換器 (FST)，這是一種本質上為圖形的最佳化資料結構。此資料結構存放在記憶體中，並針對快速的前綴查詢進行最佳化。若要進一步了解 FST，請參閱 [Wikipedia](https://en.wikipedia.org/wiki/Finite-state_transducer)。
+## 自動完成建議器
 
-當使用者輸入時，完成建議器會沿著相符路徑在 FST 圖形中一次移動一個字元。當使用者輸入用完後，它會檢查剩餘的結尾，以產生建議清單。
+自動完成建議器（completion suggester）會接受一份建議清單，並將其建構為有限狀態轉換器（finite-state transducer，FST）。FST 是一種經過最佳化的資料結構，本質上是一種圖形。此資料結構儲存在記憶體中，並針對快速的前綴查詢進行最佳化。若要深入了解 FST，請參閱[維基百科](https://en.wikipedia.org/wiki/Finite-state_transducer)。
 
-完成建議器能讓您的自動完成解決方案盡可能高效，並讓您明確控制其建議內容。
+在使用者輸入的同時，自動完成建議器會沿著相符的路徑，在 FST 圖形中一次移動一個字元。使用者的輸入用盡後，它會檢查其餘的結尾，以產生建議清單。
 
-請使用名為 [`completion`]({{site.url}}{{site.baseurl}}/opensearch/supported-field-types/completion/) 的專用欄位類型，它會將類似 FST 的資料結構儲存在索引中：
+自動完成建議器針對速度進行了最佳化，並可讓您明確控制其建議內容。
+
+自動完成建議器需要一種名為 [`completion`]({{site.url}}{{site.baseurl}}/mappings/supported-field-types/completion/) 的專用欄位類型，此類型會將 FST 資料結構儲存在索引中。建立一個索引，並將其中的 `text_entry` 欄位對應為 `completion`：
 
 ```json
 PUT shakespeare
@@ -265,8 +376,9 @@ PUT shakespeare
   }
 }
 ```
+{% include copy-curl.html %}
 
-若要取得建議，請使用 `search` 端點搭配 `suggest` 參數：
+若要取得建議，請使用 `_search` 端點搭配 `suggest` 參數：
 
 ```json
 GET shakespeare/_search
@@ -281,107 +393,108 @@ GET shakespeare/_search
   }
 }
 ```
+{% include copy-curl.html %}
 
-詞組 "to be" 會與 `text_entry` 欄位的 FST 進行前綴比對：
+自動完成建議器會將片語「To be」作為前綴，與 `text_entry` 欄位的 FST 進行比對。根據預設，它會傳回五個建議：
 
 ```json
 {
-  "took" : 29,
-  "timed_out" : false,
-  "_shards" : {
-    "total" : 1,
-    "successful" : 1,
-    "skipped" : 0,
-    "failed" : 0
+  "took": 12,
+  "timed_out": false,
+  "_shards": {
+    "total": 1,
+    "successful": 1,
+    "skipped": 0,
+    "failed": 0
   },
-  "hits" : {
-    "total" : {
-      "value" : 0,
-      "relation" : "eq"
+  "hits": {
+    "total": {
+      "value": 0,
+      "relation": "eq"
     },
-    "max_score" : null,
-    "hits" : [ ]
+    "max_score": null,
+    "hits": []
   },
-  "suggest" : {
-    "autocomplete" : [
+  "suggest": {
+    "autocomplete": [
       {
-        "text" : "To be",
-        "offset" : 0,
-        "length" : 5,
-        "options" : [
+        "text": "To be",
+        "offset": 0,
+        "length": 5,
+        "options": [
           {
-            "text" : "To be a comrade with the wolf and owl,--",
-            "_index" : "shakespeare",
-            "_id" : "50652",
-            "_score" : 1.0,
-            "_source" : {
-              "type" : "line",
-              "line_id" : 50653,
-              "play_name" : "King Lear",
-              "speech_number" : 68,
-              "line_number" : "2.4.230",
-              "speaker" : "KING LEAR",
-              "text_entry" : "To be a comrade with the wolf and owl,--"
+            "text": "To be a comrade with the wolf and owl,--",
+            "_index": "shakespeare",
+            "_id": "50652",
+            "_score": 1.0,
+            "_source": {
+              "type": "line",
+              "line_id": 50653,
+              "play_name": "King Lear",
+              "speech_number": 68,
+              "line_number": "2.4.230",
+              "speaker": "KING LEAR",
+              "text_entry": "To be a comrade with the wolf and owl,--"
             }
           },
           {
-            "text" : "To be a make-peace shall become my age:",
-            "_index" : "shakespeare",
-            "_id" : "78566",
-            "_score" : 1.0,
-            "_source" : {
-              "type" : "line",
-              "line_id" : 78567,
-              "play_name" : "Richard II",
-              "speech_number" : 20,
-              "line_number" : "1.1.160",
-              "speaker" : "JOHN OF GAUNT",
-              "text_entry" : "To be a make-peace shall become my age:"
+            "text": "To be a make-peace shall become my age:",
+            "_index": "shakespeare",
+            "_id": "78566",
+            "_score": 1.0,
+            "_source": {
+              "type": "line",
+              "line_id": 78567,
+              "play_name": "Richard II",
+              "speech_number": 20,
+              "line_number": "1.1.160",
+              "speaker": "JOHN OF GAUNT",
+              "text_entry": "To be a make-peace shall become my age:"
             }
           },
           {
-            "text" : "To be a party in this injury.",
-            "_index" : "shakespeare",
-            "_id" : "75259",
-            "_score" : 1.0,
-            "_source" : {
-              "type" : "line",
-              "line_id" : 75260,
-              "play_name" : "Othello",
-              "speech_number" : 57,
-              "line_number" : "5.1.93",
-              "speaker" : "IAGO",
-              "text_entry" : "To be a party in this injury."
+            "text": "To be a party in this injury.",
+            "_index": "shakespeare",
+            "_id": "75259",
+            "_score": 1.0,
+            "_source": {
+              "type": "line",
+              "line_id": 75260,
+              "play_name": "Othello",
+              "speech_number": 57,
+              "line_number": "5.1.93",
+              "speaker": "IAGO",
+              "text_entry": "To be a party in this injury."
             }
           },
           {
-            "text" : "To be a preparation gainst the Polack;",
-            "_index" : "shakespeare",
-            "_id" : "33591",
-            "_score" : 1.0,
-            "_source" : {
-              "type" : "line",
-              "line_id" : 33592,
-              "play_name" : "Hamlet",
-              "speech_number" : 17,
-              "line_number" : "2.2.67",
-              "speaker" : "VOLTIMAND",
-              "text_entry" : "To be a preparation gainst the Polack;"
+            "text": "To be a preparation gainst the Polack;",
+            "_index": "shakespeare",
+            "_id": "33591",
+            "_score": 1.0,
+            "_source": {
+              "type": "line",
+              "line_id": 33592,
+              "play_name": "Hamlet",
+              "speech_number": 17,
+              "line_number": "2.2.67",
+              "speaker": "VOLTIMAND",
+              "text_entry": "To be a preparation gainst the Polack;"
             }
           },
           {
-            "text" : "To be a public spectacle to all:",
-            "_index" : "shakespeare",
-            "_id" : "3709",
-            "_score" : 1.0,
-            "_source" : {
-              "type" : "line",
-              "line_id" : 3710,
-              "play_name" : "Henry VI Part 1",
-              "speech_number" : 6,
-              "line_number" : "1.4.41",
-              "speaker" : "TALBOT",
-              "text_entry" : "To be a public spectacle to all:"
+            "text": "To be a public spectacle to all:",
+            "_index": "shakespeare",
+            "_id": "3709",
+            "_score": 1.0,
+            "_source": {
+              "type": "line",
+              "line_id": 3710,
+              "play_name": "Henry VI Part 1",
+              "speech_number": 6,
+              "line_number": "1.4.41",
+              "speaker": "TALBOT",
+              "text_entry": "To be a public spectacle to all:"
             }
           }
         ]
@@ -391,7 +504,7 @@ GET shakespeare/_search
 }
 ```
 
-若要指定要傳回的建議數量，請使用 `size` 參數：
+若要指定想要傳回的建議數量，請使用 `size` 參數：
 
 ```json
 GET shakespeare/_search
@@ -407,77 +520,78 @@ GET shakespeare/_search
   }
 }
 ```
+{% include copy-curl.html %}
 
-最多會傳回三份文件：
+回應最多包含三個建議：
 
 ```json
 {
-  "took" : 4109,
-  "timed_out" : false,
-  "_shards" : {
-    "total" : 1,
-    "successful" : 1,
-    "skipped" : 0,
-    "failed" : 0
+  "took": 3,
+  "timed_out": false,
+  "_shards": {
+    "total": 1,
+    "successful": 1,
+    "skipped": 0,
+    "failed": 0
   },
-  "hits" : {
-    "total" : {
-      "value" : 0,
-      "relation" : "eq"
+  "hits": {
+    "total": {
+      "value": 0,
+      "relation": "eq"
     },
-    "max_score" : null,
-    "hits" : [ ]
+    "max_score": null,
+    "hits": []
   },
-  "suggest" : {
-    "autocomplete" : [
+  "suggest": {
+    "autocomplete": [
       {
-        "text" : "To n",
-        "offset" : 0,
-        "length" : 4,
-        "options" : [
+        "text": "To n",
+        "offset": 0,
+        "length": 4,
+        "options": [
           {
-            "text" : "To NESTOR",
-            "_index" : "shakespeare",
-            "_id" : "99707",
-            "_score" : 1.0,
-            "_source" : {
-              "type" : "line",
-              "line_id" : 99708,
-              "play_name" : "Troilus and Cressida",
-              "speech_number" : 3,
-              "line_number" : "",
-              "speaker" : "ULYSSES",
-              "text_entry" : "To NESTOR"
+            "text": "To NESTOR",
+            "_index": "shakespeare",
+            "_id": "99707",
+            "_score": 1.0,
+            "_source": {
+              "type": "line",
+              "line_id": 99708,
+              "play_name": "Troilus and Cressida",
+              "speech_number": 3,
+              "line_number": "",
+              "speaker": "ULYSSES",
+              "text_entry": "To NESTOR"
             }
           },
           {
-            "text" : "To name the bigger light, and how the less,",
-            "_index" : "shakespeare",
-            "_id" : "91884",
-            "_score" : 1.0,
-            "_source" : {
-              "type" : "line",
-              "line_id" : 91885,
-              "play_name" : "The Tempest",
-              "speech_number" : 91,
-              "line_number" : "1.2.394",
-              "speaker" : "CALIBAN",
-              "text_entry" : "To name the bigger light, and how the less,"
+            "text": "To North",
+            "_index": "shakespeare",
+            "_id": "349",
+            "_score": 1.0,
+            "_source": {
+              "type": "line",
+              "line_id": 350,
+              "play_name": "Henry IV",
+              "speech_number": 4,
+              "line_number": "",
+              "speaker": "KING HENRY IV",
+              "text_entry": "To North"
             }
           },
           {
-            "text" : "To nature none more bound; his training such,",
-            "_index" : "shakespeare",
-            "_id" : "40510",
-            "_score" : 1.0,
-            "_source" : {
-              "type" : "line",
-              "line_id" : 40511,
-              "play_name" : "Henry VIII",
-              "speech_number" : 18,
-              "line_number" : "1.2.126",
-              "speaker" : "KING HENRY VIII",
-              "text_entry" : "To nature none more bound; his training such,"
+            "text": "To Northumberland",
+            "_index": "shakespeare",
+            "_id": "604",
+            "_score": 1.0,
+            "_source": {
+              "type": "line",
+              "line_id": 605,
+              "play_name": "Henry IV",
+              "speech_number": 42,
+              "line_number": "",
+              "speaker": "EARL OF WORCESTER",
+              "text_entry": "To Northumberland"
             }
           }
         ]
@@ -487,31 +601,32 @@ GET shakespeare/_search
 }
 ```
 
-`suggest` 參數只使用前綴比對來尋找建議。
-例如，文件「To be, or not to be」不會出現在結果中。如果您想要特定文件以建議的形式傳回，可以手動新增精選建議，並新增權重來排定建議的優先順序。
+自動完成建議器只會比對每個輸入的開頭。例如，輸入「that is the」的使用者不會收到「To be, or not to be: that is the question:」這一行作為建議。若要針對其他前綴傳回特定文件，您可以使用多個輸入將該文件編製索引。若要讓您精選的建議排名高於其他建議，請為其指派權重。
 
-將含有輸入建議的文件編製索引並指派權重：
+將一份包含兩個輸入且權重為 `10` 的文件編製索引：
 
 ```json
-PUT shakespeare/_doc/1?refresh=true
+PUT shakespeare/_doc/hamlet-soliloquy?refresh=true
 {
   "text_entry": {
     "input": [
-      "To n", "To be, or not to be: that is the question:"
+      "To be, or not to be: that is the question:",
+      "That is the question"
     ],
     "weight": 10
   }
 }
 ```
+{% include copy-curl.html %}
 
-執行相同的搜尋：
+接著搜尋前綴「that is the」：
 
 ```json
 GET shakespeare/_search
 {
   "suggest": {
     "autocomplete": {
-      "prefix": "To n",
+      "prefix": "that is the",
       "completion": {
         "field": "text_entry",
         "size": 3
@@ -520,77 +635,78 @@ GET shakespeare/_search
   }
 }
 ```
+{% include copy-curl.html %}
 
-您會看到已編製索引的文件成為第一個結果：
+由於權重的關係，該精選文件成為第一個建議。每個建議的 `text` 欄位都包含與前綴相符的輸入：
 
 ```json
 {
-  "took" : 1,
-  "timed_out" : false,
-  "_shards" : {
-    "total" : 1,
-    "successful" : 1,
-    "skipped" : 0,
-    "failed" : 0
+  "took": 1,
+  "timed_out": false,
+  "_shards": {
+    "total": 1,
+    "successful": 1,
+    "skipped": 0,
+    "failed": 0
   },
-  "hits" : {
-    "total" : {
-      "value" : 0,
-      "relation" : "eq"
+  "hits": {
+    "total": {
+      "value": 0,
+      "relation": "eq"
     },
-    "max_score" : null,
-    "hits" : [ ]
+    "max_score": null,
+    "hits": []
   },
-  "suggest" : {
-    "autocomplete" : [
+  "suggest": {
+    "autocomplete": [
       {
-        "text" : "To n",
-        "offset" : 0,
-        "length" : 4,
-        "options" : [
+        "text": "that is the",
+        "offset": 0,
+        "length": 11,
+        "options": [
           {
-            "text" : "To n",
-            "_index" : "shakespeare",
-            "_id" : "1",
-            "_score" : 10.0,
-            "_source" : {
-              "text_entry" : {
-                "input" : [
-                  "To n",
-                  "To be, or not to be: that is the question:"
+            "text": "That is the question",
+            "_index": "shakespeare",
+            "_id": "hamlet-soliloquy",
+            "_score": 10.0,
+            "_source": {
+              "text_entry": {
+                "input": [
+                  "To be, or not to be: that is the question:",
+                  "That is the question"
                 ],
-                "weight" : 10
+                "weight": 10
               }
             }
           },
           {
-            "text" : "To NESTOR",
-            "_index" : "shakespeare",
-            "_id" : "99707",
-            "_score" : 1.0,
-            "_source" : {
-              "type" : "line",
-              "line_id" : 99708,
-              "play_name" : "Troilus and Cressida",
-              "speech_number" : 3,
-              "line_number" : "",
-              "speaker" : "ULYSSES",
-              "text_entry" : "To NESTOR"
+            "text": "That is the best news: that the Earl of Richmond",
+            "_index": "shakespeare",
+            "_id": "84713",
+            "_score": 1.0,
+            "_source": {
+              "type": "line",
+              "line_id": 84714,
+              "play_name": "Richard III",
+              "speech_number": 176,
+              "line_number": "4.4.554",
+              "speaker": "CATESBY",
+              "text_entry": "That is the best news: that the Earl of Richmond"
             }
           },
           {
-            "text" : "To name the bigger light, and how the less,",
-            "_index" : "shakespeare",
-            "_id" : "91884",
-            "_score" : 1.0,
-            "_source" : {
-              "type" : "line",
-              "line_id" : 91885,
-              "play_name" : "The Tempest",
-              "speech_number" : 91,
-              "line_number" : "1.2.394",
-              "speaker" : "CALIBAN",
-              "text_entry" : "To name the bigger light, and how the less,"
+            "text": "That is the butt-end of a mothers blessing:",
+            "_index": "shakespeare",
+            "_id": "82726",
+            "_score": 1.0,
+            "_source": {
+              "type": "line",
+              "line_id": 82727,
+              "play_name": "Richard III",
+              "speech_number": 33,
+              "line_number": "2.2.110",
+              "speaker": "GLOUCESTER",
+              "text_entry": "That is the butt-end of a mothers blessing:"
             }
           }
         ]
@@ -600,7 +716,7 @@ GET shakespeare/_search
 }
 ```
 
-您也可以在查詢中允許拼字錯誤，方法是指定 `fuzzy` 參數：
+若要允許查詢中出現拼寫錯誤，請指定 `fuzzy` 參數：
 
 ```json
 GET shakespeare/_search
@@ -611,55 +727,56 @@ GET shakespeare/_search
       "completion": {
         "field": "text_entry",
         "size": 3,
-        "fuzzy" : {
-            "fuzziness" : "AUTO"
+        "fuzzy": {
+          "fuzziness": "AUTO"
         }
       }
     }
   }
 }
 ```
+{% include copy-curl.html %}
 
-結果會符合正確的拼字：
+回應包含拼寫正確的名稱：
 
 ```json
 {
-  "took" : 1,
-  "timed_out" : false,
-  "_shards" : {
-    "total" : 1,
-    "successful" : 1,
-    "skipped" : 0,
-    "failed" : 0
+  "took": 2,
+  "timed_out": false,
+  "_shards": {
+    "total": 1,
+    "successful": 1,
+    "skipped": 0,
+    "failed": 0
   },
-  "hits" : {
-    "total" : {
-      "value" : 0,
-      "relation" : "eq"
+  "hits": {
+    "total": {
+      "value": 0,
+      "relation": "eq"
     },
-    "max_score" : null,
-    "hits" : [ ]
+    "max_score": null,
+    "hits": []
   },
-  "suggest" : {
-    "autocomplete" : [
+  "suggest": {
+    "autocomplete": [
       {
-        "text" : "rosenkrantz",
-        "offset" : 0,
-        "length" : 11,
-        "options" : [
+        "text": "rosenkrantz",
+        "offset": 0,
+        "length": 11,
+        "options": [
           {
-            "text" : "ROSENCRANTZ:",
-            "_index" : "shakespeare",
-            "_id" : "35196",
-            "_score" : 5.0,
-            "_source" : {
-              "type" : "line",
-              "line_id" : 35197,
-              "play_name" : "Hamlet",
-              "speech_number" : 2,
-              "line_number" : "4.2.1",
-              "speaker" : "HAMLET",
-              "text_entry" : "ROSENCRANTZ:"
+            "text": "ROSENCRANTZ:",
+            "_index": "shakespeare",
+            "_id": "35196",
+            "_score": 5.0,
+            "_source": {
+              "type": "line",
+              "line_id": 35197,
+              "play_name": "Hamlet",
+              "speech_number": 2,
+              "line_number": "4.2.1",
+              "speaker": "HAMLET",
+              "text_entry": "ROSENCRANTZ:"
             }
           }
         ]
@@ -669,14 +786,14 @@ GET shakespeare/_search
 }
 ```
 
-您可以使用規則運算式來定義完成建議器查詢的前綴：
+若要依據規則運算式比對建議，請指定 `regex` 參數來取代 `prefix` 參數。規則運算式必須符合輸入的開頭。下列請求會傳回以「rosencrantz」或「guildenstern」開頭的建議：
 
 ```json
 GET shakespeare/_search
 {
   "suggest": {
     "autocomplete": {
-      "prefix": "rosen*",
+      "regex": "(rosencrantz|guildenstern).*",
       "completion": {
         "field": "text_entry",
         "size": 3
@@ -685,14 +802,94 @@ GET shakespeare/_search
   }
 }
 ```
+{% include copy-curl.html %}
 
-如需詳細資訊，請參閱 [`completion` 欄位類型文件]({{site.url}}{{site.baseurl}}/opensearch/supported-field-types/completion/)。
+回應包含符合規則運算式的建議。根據預設，OpenSearch 最多只會為每個輸入的 50 個字元編製索引，因此較長建議的 `text` 會遭到截斷：
+
+```json
+{
+  "took": 1,
+  "timed_out": false,
+  "_shards": {
+    "total": 1,
+    "successful": 1,
+    "skipped": 0,
+    "failed": 0
+  },
+  "hits": {
+    "total": {
+      "value": 0,
+      "relation": "eq"
+    },
+    "max_score": null,
+    "hits": []
+  },
+  "suggest": {
+    "autocomplete": [
+      {
+        "text": "(rosencrantz|guildenstern).*",
+        "offset": 0,
+        "length": 28,
+        "options": [
+          {
+            "text": "GUILDENSTERN:",
+            "_index": "shakespeare",
+            "_id": "35197",
+            "_score": 1.0,
+            "_source": {
+              "type": "line",
+              "line_id": 35198,
+              "play_name": "Hamlet",
+              "speech_number": 3,
+              "line_number": "4.2.1",
+              "speaker": "HAMLET",
+              "text_entry": "GUILDENSTERN:"
+            }
+          },
+          {
+            "text": "Guildenstern? Ah, Rosencrantz! Good lads, how do y",
+            "_index": "shakespeare",
+            "_id": "33775",
+            "_score": 1.0,
+            "_source": {
+              "type": "line",
+              "line_id": 33776,
+              "play_name": "Hamlet",
+              "speech_number": 67,
+              "line_number": "2.2.241",
+              "speaker": "HAMLET",
+              "text_entry": "Guildenstern? Ah, Rosencrantz! Good lads, how do ye both?"
+            }
+          },
+          {
+            "text": "ROSENCRANTZ:",
+            "_index": "shakespeare",
+            "_id": "35196",
+            "_score": 1.0,
+            "_source": {
+              "type": "line",
+              "line_id": 35197,
+              "play_name": "Hamlet",
+              "speech_number": 2,
+              "line_number": "4.2.1",
+              "speaker": "HAMLET",
+              "text_entry": "ROSENCRANTZ:"
+            }
+          }
+        ]
+      }
+    ]
+  }
+}
+```
+
+如需詳細資訊，請參閱[完成欄位類型]({{site.url}}{{site.baseurl}}/mappings/supported-field-types/completion/)。
 
 ## 邊輸入邊搜尋
 
-OpenSearch 有專用的 [`search_as_you_type`]({{site.url}}{{site.baseurl}}/opensearch/supported-field-types/search-as-you-type/) 欄位類型，已針對邊輸入邊搜尋功能最佳化，並可使用前綴與中綴完成來比對詞彙。`search_as_you_type` 欄位不需要您事先設定自訂分析器，也不需要事先將建議編製索引。
+[`search_as_you_type`]({{site.url}}{{site.baseurl}}/mappings/supported-field-types/search-as-you-type/) 欄位類型會同時使用前綴與中綴補全來比對詞彙。`search_as_you_type` 欄位不需要您事先設定自訂分析器或為建議編製索引。
 
-首先，將欄位對應為 `search_as_you_type`：
+首先，建立一個索引，並將其中的 `text_entry` 欄位對應為 `search_as_you_type`：
 
 ```json
 PUT shakespeare
@@ -706,50 +903,54 @@ PUT shakespeare
   }
 }
 ```
+{% include copy-curl.html %}
 
-將文件編製索引後，OpenSearch 會自動建立並儲存其 n-gram 與邊緣 n-gram。例如，假設有字串 `that is the question`。首先，會使用標準分析器將其分割成詞彙，並將這些詞彙儲存在 `text_entry` 欄位中：
-
-```json
-[
-    "that",
-    "is",
-    "the",
-    "question"
-]
-```
-
-除了儲存這些詞彙之外，此欄位的下列 2-gram 會儲存在 `text_entry._2gram` 欄位中：
+當您將文件編製索引時，OpenSearch 會自動建立欄位值的 n-gram 與 edge n-gram，並將其儲存在子欄位中。例如，以字串 `that is the question` 為例。首先，系統會使用標準分析器將其拆分為詞彙，並將這些詞彙儲存在 `text_entry` 欄位中：
 
 ```json
 [
-    "that is",
-    "is the",
-    "the question"
+  "that",
+  "is",
+  "the",
+  "question"
 ]
 ```
 
-此欄位的下列 3-gram 會儲存在 `text_entry._3gram` 欄位中：
+除了儲存這些詞彙之外，OpenSearch 還會在 `text_entry._2gram` 欄位中儲存下列 2-gram：
 
 ```json
 [
-    "that is the",
-    "is the question"
+  "that is",
+  "is the",
+  "the question"
 ]
 ```
 
-最後，套用邊緣 n-gram 詞元篩選器之後，產生的詞彙會儲存在 `text_entry._index_prefix` 欄位中：
+OpenSearch 會在 `text_entry._3gram` 欄位中儲存下列 3-gram：
 
 ```json
 [
-    "t", 
-    "th", 
-    "tha", 
-    "that", 
-    ...
+  "that is the",
+  "is the question"
 ]
 ```
 
-接著，您可以使用 `multi-match` 查詢的 `bool_prefix` 類型，以任何順序比對詞彙：
+最後，OpenSearch 會對 3-gram 套用 edge n-gram 詞元篩選器，並將產生的詞彙儲存在 `text_entry._index_prefix` 欄位中：
+
+```json
+[
+  "t",
+  "th",
+  "tha",
+  "that",
+  "that ",
+  "that i",
+  "that is",
+  ...
+]
+```
+
+接著，您可以使用 `multi_match` 查詢的 `bool_prefix` 類型，以任意順序比對詞彙：
 
 ```json
 GET shakespeare/_search
@@ -768,66 +969,67 @@ GET shakespeare/_search
   "size": 3
 }
 ```
+{% include copy-curl.html %}
 
-在結果中，字詞出現順序與查詢中相同的文件會排在較前面：
+字詞出現順序與查詢中順序相同的文件，在結果中的排名會較高：
 
 ```json
 {
-  "took" : 1,
-  "timed_out" : false,
-  "_shards" : {
-    "total" : 1,
-    "successful" : 1,
-    "skipped" : 0,
-    "failed" : 0
+  "took": 10,
+  "timed_out": false,
+  "_shards": {
+    "total": 1,
+    "successful": 1,
+    "skipped": 0,
+    "failed": 0
   },
-  "hits" : {
-    "total" : {
-      "value" : 4759,
-      "relation" : "eq"
+  "hits": {
+    "total": {
+      "value": 4759,
+      "relation": "eq"
     },
-    "max_score" : 10.437667,
-    "hits" : [
+    "max_score": 5.8353033,
+    "hits": [
       {
-        "_index" : "shakespeare",
-        "_id" : "2817",
-        "_score" : 10.437667,
-        "_source" : {
-          "type" : "line",
-          "line_id" : 2818,
-          "play_name" : "Henry IV",
-          "speech_number" : 5,
-          "line_number" : "5.2.31",
-          "speaker" : "HOTSPUR",
-          "text_entry" : "Uncle, what news?"
+        "_index": "shakespeare",
+        "_id": "2817",
+        "_score": 5.8353033,
+        "_source": {
+          "type": "line",
+          "line_id": 2818,
+          "play_name": "Henry IV",
+          "speech_number": 5,
+          "line_number": "5.2.31",
+          "speaker": "HOTSPUR",
+          "text_entry": "Uncle, what news?"
         }
       },
       {
-        "_index" : "shakespeare",
-        "_id" : "37085",
-        "_score" : 9.437667,
-        "_source" : {
-          "type" : "line",
-          "line_id" : 37086,
-          "play_name" : "Henry V",
-          "speech_number" : 26,
-          "line_number" : "1.2.262",
-          "speaker" : "KING HENRY V",
-          "text_entry" : "What treasure, uncle?"
+        "_index": "shakespeare",
+        "_id": "79274",
+        "_score": 5.3446827,
+        "_source": {
+          "type": "line",
+          "line_id": 79275,
+          "play_name": "Richard II",
+          "speech_number": 29,
+          "line_number": "2.1.187",
+          "speaker": "KING RICHARD II",
+          "text_entry": "Why, uncle, whats the matter?"
         }
       },
       {
-        "_index" : "shakespeare",
-        "_id" : "79274",
-        "_score" : 9.358302,
-        "_source" : {
-          "type" : "line",
-          "line_id" : 79275,
-          "play_name" : "Richard II",
-          "speech_number" : 29,
-          "line_number" : "2.1.187",
-          "speaker" : "KING RICHARD II",
-          "text_entry" : "Why, uncle, whats the matter?"
+        "_index": "shakespeare",
+        "_id": "101583",
+        "_score": 4.965349,
+        "_source": {
+          "type": "line",
+          "line_id": 101584,
+          "play_name": "Troilus and Cressida",
+          "speech_number": 39,
+          "line_number": "4.2.87",
+          "speaker": "CRESSIDA",
+          "text_entry": "Tell me, sweet uncle, whats the matter?"
         }
       }
     ]
@@ -835,7 +1037,7 @@ GET shakespeare/_search
 }
 ```
 
-若要依序比對詞彙，您可以使用 `match_phrase_prefix` 查詢：
+若要依順序比對詞彙，請使用 `match_phrase_prefix` 查詢：
 
 ```json
 GET shakespeare/_search
@@ -848,66 +1050,67 @@ GET shakespeare/_search
   "size": 3
 }
 ```
+{% include copy-curl.html %}
 
-回應會包含符合前綴的文件：
+回應中包含符合該前綴的文件：
 
 ```json
 {
-  "took" : 1,
-  "timed_out" : false,
-  "_shards" : {
-    "total" : 1,
-    "successful" : 1,
-    "skipped" : 0,
-    "failed" : 0
+  "took": 2,
+  "timed_out": false,
+  "_shards": {
+    "total": 1,
+    "successful": 1,
+    "skipped": 0,
+    "failed": 0
   },
-  "hits" : {
-    "total" : {
-      "value" : 6,
-      "relation" : "eq"
+  "hits": {
+    "total": {
+      "value": 6,
+      "relation": "eq"
     },
-    "max_score" : 16.37664,
-    "hits" : [
+    "max_score": 7.443927,
+    "hits": [
       {
-        "_index" : "shakespeare",
-        "_id" : "2817",
-        "_score" : 16.37664,
-        "_source" : {
-          "type" : "line",
-          "line_id" : 2818,
-          "play_name" : "Henry IV",
-          "speech_number" : 5,
-          "line_number" : "5.2.31",
-          "speaker" : "HOTSPUR",
-          "text_entry" : "Uncle, what news?"
+        "_index": "shakespeare",
+        "_id": "2817",
+        "_score": 7.443927,
+        "_source": {
+          "type": "line",
+          "line_id": 2818,
+          "play_name": "Henry IV",
+          "speech_number": 5,
+          "line_number": "5.2.31",
+          "speaker": "HOTSPUR",
+          "text_entry": "Uncle, what news?"
         }
       },
       {
-        "_index" : "shakespeare",
-        "_id" : "6789",
-        "_score" : 16.37664,
-        "_source" : {
-          "type" : "line",
-          "line_id" : 6790,
-          "play_name" : "Henry VI Part 2",
-          "speech_number" : 60,
-          "line_number" : "1.3.202",
-          "speaker" : "KING HENRY VI",
-          "text_entry" : "Uncle, what shall we say to this in law?"
+        "_index": "shakespeare",
+        "_id": "6789",
+        "_score": 7.443927,
+        "_source": {
+          "type": "line",
+          "line_id": 6790,
+          "play_name": "Henry VI Part 2",
+          "speech_number": 60,
+          "line_number": "1.3.202",
+          "speaker": "KING HENRY VI",
+          "text_entry": "Uncle, what shall we say to this in law?"
         }
       },
       {
-        "_index" : "shakespeare",
-        "_id" : "7877",
-        "_score" : 16.37664,
-        "_source" : {
-          "type" : "line",
-          "line_id" : 7878,
-          "play_name" : "Henry VI Part 2",
-          "speech_number" : 13,
-          "line_number" : "3.2.28",
-          "speaker" : "KING HENRY VI",
-          "text_entry" : "Where is our uncle? whats the matter, Suffolk?"
+        "_index": "shakespeare",
+        "_id": "7877",
+        "_score": 7.443927,
+        "_source": {
+          "type": "line",
+          "line_id": 7878,
+          "play_name": "Henry VI Part 2",
+          "speech_number": 13,
+          "line_number": "3.2.28",
+          "speaker": "KING HENRY VI",
+          "text_entry": "Where is our uncle? whats the matter, Suffolk?"
         }
       }
     ]
@@ -915,7 +1118,7 @@ GET shakespeare/_search
 }
 ```
 
-最後，若要完全比對最後一個詞彙而非以前綴比對，您可以使用 `match_phrase` 查詢：
+若要將最後一個詞彙視為完整單字進行比對，請使用 `match_phrase` 查詢：
 
 ```json
 GET shakespeare/_search
@@ -928,66 +1131,67 @@ GET shakespeare/_search
   "size": 5
 }
 ```
+{% include copy-curl.html %}
 
-回應會包含完全相符的項目：
+回應中包含完全相符的結果：
 
 ```json
 {
-  "took" : 1,
-  "timed_out" : false,
-  "_shards" : {
-    "total" : 1,
-    "successful" : 1,
-    "skipped" : 0,
-    "failed" : 0
+  "took": 1,
+  "timed_out": false,
+  "_shards": {
+    "total": 1,
+    "successful": 1,
+    "skipped": 0,
+    "failed": 0
   },
-  "hits" : {
-    "total" : {
-      "value" : 3,
-      "relation" : "eq"
+  "hits": {
+    "total": {
+      "value": 3,
+      "relation": "eq"
     },
-    "max_score" : 14.437452,
-    "hits" : [
+    "max_score": 6.5624785,
+    "hits": [
       {
-        "_index" : "shakespeare",
-        "_id" : "2817",
-        "_score" : 14.437452,
-        "_source" : {
-          "type" : "line",
-          "line_id" : 2818,
-          "play_name" : "Henry IV",
-          "speech_number" : 5,
-          "line_number" : "5.2.31",
-          "speaker" : "HOTSPUR",
-          "text_entry" : "Uncle, what news?"
+        "_index": "shakespeare",
+        "_id": "2817",
+        "_score": 6.5624785,
+        "_source": {
+          "type": "line",
+          "line_id": 2818,
+          "play_name": "Henry IV",
+          "speech_number": 5,
+          "line_number": "5.2.31",
+          "speaker": "HOTSPUR",
+          "text_entry": "Uncle, what news?"
         }
       },
       {
-        "_index" : "shakespeare",
-        "_id" : "6789",
-        "_score" : 9.461917,
-        "_source" : {
-          "type" : "line",
-          "line_id" : 6790,
-          "play_name" : "Henry VI Part 2",
-          "speech_number" : 60,
-          "line_number" : "1.3.202",
-          "speaker" : "KING HENRY VI",
-          "text_entry" : "Uncle, what shall we say to this in law?"
+        "_index": "shakespeare",
+        "_id": "6789",
+        "_score": 4.3008714,
+        "_source": {
+          "type": "line",
+          "line_id": 6790,
+          "play_name": "Henry VI Part 2",
+          "speech_number": 60,
+          "line_number": "1.3.202",
+          "speaker": "KING HENRY VI",
+          "text_entry": "Uncle, what shall we say to this in law?"
         }
       },
       {
-        "_index" : "shakespeare",
-        "_id" : "100955",
-        "_score" : 8.947967,
-        "_source" : {
-          "type" : "line",
-          "line_id" : 100956,
-          "play_name" : "Troilus and Cressida",
-          "speech_number" : 28,
-          "line_number" : "3.2.98",
-          "speaker" : "CRESSIDA",
-          "text_entry" : "Well, uncle, what folly I commit, I dedicate to you."
+        "_index": "shakespeare",
+        "_id": "100955",
+        "_score": 4.067258,
+        "_source": {
+          "type": "line",
+          "line_id": 100956,
+          "play_name": "Troilus and Cressida",
+          "speech_number": 28,
+          "line_number": "3.2.98",
+          "speaker": "CRESSIDA",
+          "text_entry": "Well, uncle, what folly I commit, I dedicate to you."
         }
       }
     ]
@@ -995,7 +1199,7 @@ GET shakespeare/_search
 }
 ```
 
-如果您修改前一個 `match_phrase` 查詢中的文字並省略最後一個字母，則前一個回應中的所有文件都不會被傳回：
+如果您從先前的 `match_phrase` 查詢中移除查詢的最後一個字母，則先前回應中的文件都不會傳回：
 
 ```json
 GET shakespeare/_search
@@ -1007,28 +1211,29 @@ GET shakespeare/_search
   }
 }
 ```
+{% include copy-curl.html %}
 
-結果為空：
+回應中不包含任何文件：
 
 ```json
 {
-  "took" : 1,
-  "timed_out" : false,
-  "_shards" : {
-    "total" : 1,
-    "successful" : 1,
-    "skipped" : 0,
-    "failed" : 0
+  "took": 1,
+  "timed_out": false,
+  "_shards": {
+    "total": 1,
+    "successful": 1,
+    "skipped": 0,
+    "failed": 0
   },
-  "hits" : {
-    "total" : {
-      "value" : 0,
-      "relation" : "eq"
+  "hits": {
+    "total": {
+      "value": 0,
+      "relation": "eq"
     },
-    "max_score" : null,
-    "hits" : [ ]
+    "max_score": null,
+    "hits": []
   }
 }
 ```
 
-如需更多資訊，請參閱 [`search_as_you_type` 欄位類型文件]({{site.url}}{{site.baseurl}}/opensearch/supported-field-types/search-as-you-type/)。
+如需詳細資訊，請參閱[邊輸入邊搜尋欄位類型]({{site.url}}{{site.baseurl}}/mappings/supported-field-types/search-as-you-type/)。
