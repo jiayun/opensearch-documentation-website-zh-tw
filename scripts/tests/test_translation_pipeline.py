@@ -545,6 +545,7 @@ class PipelineTests(unittest.TestCase):
         claude = self.claude()
         self.assertEqual(self.runner([claude], [self.agy()]).run([LANDING]), {"reviewed": 1})
         sent = {s["id"]: s["text"] for s in request_payload(claude.calls[0])["segments"]}
+        self.assertIn("fm.more_cards.0.link_text", sent)
         self.assertIn("fm.flows.0.list.0", sent)
         self.assertNotIn("<b>", sent["fm.flows.0.list.0"], "inline HTML is sent as placeholders")
         text = self.read(LANDING)

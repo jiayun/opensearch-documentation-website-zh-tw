@@ -272,7 +272,7 @@ DEPENDENCIES
   rubocop (~> 1.44)
   rubocop-rake
   ruby-enum
-  ruby-link-checker (~> 0.7.0)
+  ruby-link-checker
   typhoeus
   tzinfo-data
   webrick (~> 1.7)

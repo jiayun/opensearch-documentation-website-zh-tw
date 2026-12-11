@@ -18,15 +18,15 @@ storage_cards:
 
 # 最佳化向量儲存空間
 
-向量搜尋作業可能相當耗費資源，尤其是在處理大規模向量資料集時。OpenSearch 提供數種最佳化技術來減少記憶體用量。
+向量搜尋作業可能會耗用大量資源，尤其是在處理大規模向量資料集時。OpenSearch 提供多種最佳化技術來減少記憶體用量。
 
-{% include cards.html cards=page.storage_cards %}
+{% include cards.html cards=page.storage_cards variant="spaced" %}
 
-## 使用 opensearch-jvector 外掛程式的磁碟友善量化
+## 使用 opensearch-jvector 外掛程式進行適合磁碟的量化
 
-由 [`opensearch-jvector` 外掛程式]({{site.url}}{{site.baseurl}}/install-and-configure/additional-plugins/opensearch-jvector/) 提供的 `jvector` 引擎採用 DiskANN 風格的索引方式：它將向量儲存在磁碟上而非記憶體中，並直接從量化後的向量建立索引。如此一來便能減少記憶體用量，且不需要另外設定量化。
+由 [`opensearch-jvector` 外掛程式]({{site.url}}{{site.baseurl}}/install-and-configure/additional-plugins/opensearch-jvector/)提供的 `jvector` 引擎實作了 DiskANN 式的索引編製：它將向量儲存在磁碟上而非記憶體中，並直接從量化向量建置索引。如此一來，無需另外設定量化組態即可減少記憶體用量。
 
-與內建引擎相比，`jvector` 引擎提供下列儲存空間優勢：
+與內建引擎相比，`jvector` 引擎在儲存方面具有下列優勢：
 
-- 它從量化後的向量建立索引，減少建立索引期間所需的記憶體。
-- 它在合併期間以增量方式精進量化編碼簿，不需要完整重建。
+- 它從量化向量建置索引，減少編製索引期間所需的記憶體。
+- 它在合併期間以漸進方式精進量化碼本 (codebook)，無需完整重建。

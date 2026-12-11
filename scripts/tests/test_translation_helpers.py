@@ -80,6 +80,7 @@ more_cards:
   - heading: "Vector search"
     description: "Discover <b>semantic</b> search with `knn` at {{site.url}}{{site.baseurl}}/vector-search/"
     link: "/vector-search/"
+    link_text: Try the demos
   - heading: Getting started
     description: Start here
     link: /getting-started/

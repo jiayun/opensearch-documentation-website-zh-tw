@@ -31,17 +31,17 @@ redirect_from:
 
 欄位 | 資料類型 | 必要/選用 | 說明
 :--- | :--- | :--- | :---
-`vector` | 浮點數或位元組陣列 | 必要 | 用於向量搜尋的查詢向量。向量元素的資料類型必須與所搜尋之 [`knn_vector` 欄位]({{site.url}}{{site.baseurl}}/mappings/supported-field-types/knn-vector/)中已編製索引向量的資料類型相符。
-`k` | 整數 | 選用 | 要傳回的最近鄰數量。有效值範圍為 [1, 10,000]。`k`、`max_distance` 和 `min_score` 必須且只能指定其中一個。
-`max_distance` | 浮點數 | 選用 | 搜尋結果的最大距離閾值。除非欄位使用 `innerproduct` 空間類型，否則必須大於或等於 0。`k`、`max_distance` 和 `min_score` 必須且只能指定其中一個。如需更多資訊，請參閱[徑向搜尋]({{site.url}}{{site.baseurl}}/vector-search/specialized-operations/radial-search-knn/)。
-`min_score` | 浮點數 | 選用 | 搜尋結果的最小分數閾值。必須大於 0。除非欄位使用 `innerproduct` 空間類型，否則必須小於或等於 1。`k`、`max_distance` 和 `min_score` 必須且只能指定其中一個。如需更多資訊，請參閱[徑向搜尋]({{site.url}}{{site.baseurl}}/vector-search/specialized-operations/radial-search-knn/)。
-`filter` | 物件 | 選用 | 要套用至 k-NN 搜尋的篩選條件。篩選條件只能搭配 `faiss` 和 `lucene` 引擎使用。如需更多資訊，請參閱[使用篩選條件的向量搜尋]({{site.url}}{{site.baseurl}}/vector-search/filter-search-knn/)。
-`method_parameters` | 物件 | 選用 | 用於微調搜尋的其他參數：<br>- `ef_search`（整數）：要檢查的向量數量（適用於 `hnsw` 方法）<br>- `nprobes`（整數）：要檢查的桶 (bucket) 數量（適用於 `ivf` 方法）。如需更多資訊，請參閱[在查詢中指定方法參數](#specifying-method-parameters-in-the-query)。
-`rescore` | 物件或布林值 | 選用 | 用於設定重新評分功能的參數：<br>- `oversample_factor`（浮點數）：控制在重新評分前要擷取多少候選向量。有效值範圍為 `[1.0, 100.0]`。對於使用 `in_memory` 模式的欄位，預設為 `false`（不重新評分）；對於使用 `on_disk` 模式的欄位，預設為啟用（使用動態值）。在 `on_disk` 模式下，預設的 `oversample_factor` 由 `compression_level` 決定。如需更多資訊，請參閱[壓縮等級表]({{site.url}}{{site.baseurl}}/mappings/supported-field-types/knn-memory-optimized/#rescoring-quantized-results-to-full-precision)。若要以預設的 `oversample_factor` 值 `1.0` 明確啟用重新評分，請將 `rescore` 設為 `true`。如需更多資訊，請參閱[重新評分結果](#rescoring-results)。
-`expand_nested_docs` | 布林值 | 選用 | 若為 `true`，則擷取每個父文件中所有巢狀欄位文件的分數。搭配巢狀查詢使用。如需更多資訊，請參閱[使用巢狀欄位的向量搜尋]({{site.url}}{{site.baseurl}}/vector-search/specialized-operations/nested-search-knn/)。
-`ignore_unmapped` | 布林值 | 選用 | 若為 `true`，則對於未對應向量欄位的索引，查詢不會傳回任何結果。若為 `false`，則查詢在任何未對應向量欄位的索引上都會失敗。預設為 `false`。
+`vector` | 浮點數或位元組陣列 | 必要 | 用於向量搜尋的查詢向量。向量元素的資料類型必須與所搜尋之 [`knn_vector` 欄位]({{site.url}}{{site.baseurl}}/mappings/supported-field-types/knn-vector/)中已編製索引之向量的資料類型相符。
+`k` | 整數 | 選用 | 要傳回的最近鄰數量。有效值範圍為 [1, 10,000]。`k`、`max_distance` 或 `min_score` 必須只指定其中一個。
+`max_distance` | 浮點數 | 選用 | 搜尋結果的最大距離閾值。除非欄位使用 `innerproduct` 空間類型，否則必須大於或等於 0。`k`、`max_distance` 或 `min_score` 必須只指定其中一個。如需詳細資訊，請參閱[半徑搜尋]({{site.url}}{{site.baseurl}}/vector-search/specialized-operations/radial-search-knn/)。
+`min_score` | 浮點數 | 選用 | 搜尋結果的最低分數閾值。必須大於 0。除非欄位使用 `innerproduct` 空間類型，否則必須小於或等於 1。`k`、`max_distance` 或 `min_score` 必須只指定其中一個。如需詳細資訊，請參閱[半徑搜尋]({{site.url}}{{site.baseurl}}/vector-search/specialized-operations/radial-search-knn/)。
+`filter` | 物件 | 選用 | 要套用至 k-NN 搜尋的篩選條件。篩選條件只能搭配 `faiss` 和 `lucene` 引擎使用。如需詳細資訊，請參閱[使用篩選條件進行向量搜尋]({{site.url}}{{site.baseurl}}/vector-search/filter-search-knn/)。
+`method_parameters` | 物件 | 選用 | 用於微調搜尋的其他參數：<br>- `ef_search`（整數）：要檢查的向量數量（適用於 `hnsw` 方法）<br>- `nprobes`（整數）：要檢查的桶 (bucket) 數量（適用於 `ivf` 方法）。如需詳細資訊，請參閱[在查詢中指定方法參數](#specifying-method-parameters-in-the-query)。
+`rescore` | 物件或布林值 | 選用 | 用於設定重新評分功能的參數：<br>- `oversample_factor`（浮點數）：控制重新評分前要擷取多少候選向量。有效值範圍為 `[1.0, 100.0]`。對於 `compression_level` 為 `4x` 或更高的欄位，預設會啟用重新評分，且預設的 `oversample_factor` 由 `compression_level` 決定。`compression_level` 為 `1x` 或 `2x` 的欄位預設不會重新評分。如需詳細資訊，請參閱[壓縮層級表]({{site.url}}{{site.baseurl}}/mappings/supported-field-types/knn-memory-optimized/#rescoring-quantized-results-to-full-precision)。若您將 `rescore` 設為 `true`，則 `oversample_factor` 由向量維度決定：少於 768 維時為 `3.0`，768--999 維時為 `2.0`，1,000 維或以上時為 `1.0`。如需詳細資訊，請參閱[重新評分結果](#rescoring-results)。
+`expand_nested_docs` | 布林值 | 選用 | 為 `true` 時，擷取每個父文件內所有巢狀欄位文件的分數。搭配巢狀查詢使用。如需詳細資訊，請參閱[使用巢狀欄位進行向量搜尋]({{site.url}}{{site.baseurl}}/vector-search/specialized-operations/nested-search-knn/)。
+`ignore_unmapped` | 布林值 | 選用 | 若為 `true`，查詢對未對應向量欄位的索引不會傳回任何結果。若為 `false`，查詢會在任何未對應向量欄位的索引上失敗。預設為 `false`。
 `boost` | 浮點數 | 選用 | 套用至查詢相關性分數的乘數。預設為 `1.0`。
-`_name` | 字串 | 選用 | 用於查詢標記的查詢名稱。如需更多資訊，請參閱[具名查詢]({{site.url}}{{site.baseurl}}/query-dsl/named-queries/)。
+`_name` | 字串 | 選用 | 用於查詢標記的查詢名稱。如需詳細資訊，請參閱[具名查詢]({{site.url}}{{site.baseurl}}/query-dsl/named-queries/)。
 
 ## 範例資料
 
@@ -167,7 +167,7 @@ GET /my-vector-index/_search
 
 ## 範例請求：巢狀欄位
 
-下列請求會搜尋 `nested_field` 物件中的向量，並傳回包含最接近巢狀向量的兩份文件。由於 `expand_nested_docs` 為 `true`，內部命中結果會包含每份傳回文件中所有巢狀物件的分數：
+下列請求會搜尋 `nested_field` 物件中的向量，並傳回包含最接近之巢狀向量的兩份文件。由於 `expand_nested_docs` 為 `true`，內部命中結果 (inner hits) 會包含每份傳回文件中所有巢狀物件的分數：
 
 ```json
 GET /my-vector-index/_search
@@ -319,9 +319,9 @@ GET /my-vector-index/_search
 ```
 </details>
 
-## 範例請求：使用 max_distance 進行半徑搜尋
+## 請求範例：使用 max_distance 進行半徑搜尋
 
-下列範例示範使用 `max_distance` 執行的半徑搜尋。此請求會傳回所有向量與查詢向量之間的歐氏距離平方在 `2` 以內的文件：
+下列範例示範使用 `max_distance` 執行的半徑搜尋。此請求會傳回向量與查詢向量之間的歐幾里得距離平方在 `2` 以內的所有文件：
 
 ```json
 GET /my-vector-index/_search
@@ -339,7 +339,7 @@ GET /my-vector-index/_search
 ```
 {% include copy-curl.html %}
 
-回應包含文件 `5` 和 `6`，這些文件位於查詢向量的最大距離以內：
+回應包含文件 `5` 和 `6`，這些文件與查詢向量的距離都在最大距離以內：
 
 ```json
 {
@@ -373,7 +373,7 @@ GET /my-vector-index/_search
 }
 ```
 
-## 範例請求：使用 min_score 進行半徑搜尋
+## 請求範例：使用 min_score 進行半徑搜尋
 
 下列範例示範使用 `min_score` 執行的半徑搜尋：
 
@@ -480,38 +480,38 @@ GET /my-vector-index/_search
 }
 ```
 
-這些參數取決於建立索引時所使用的引擎與方法組合。下列各節提供所支援 `method_parameters` 的相關資訊。
+這些參數取決於建立索引時所使用的引擎與方法組合。下列各節提供支援的 `method_parameters` 相關資訊。
 
 ### ef_search
 
-搜尋使用 `hnsw` 方法建立的索引時，您可以提供 `ef_search` 參數。`ef_search` 參數指定為了找出前 k 個最近鄰而要檢查的向量數量。較高的 `ef_search` 值可提升召回率，但代價是增加搜尋延遲。此值必須為正數。
+搜尋以 `hnsw` 方法建立的索引時，您可以提供 `ef_search` 參數。`ef_search` 參數指定為找出前 k 個最近鄰而要檢查的向量數量。`ef_search` 值越高，召回率越好，但搜尋延遲也會增加。此值必須為正數。
 
-下表提供所支援引擎的 `ef_search` 參數相關資訊。
+下表提供支援的引擎中 `ef_search` 參數的相關資訊。
 
 引擎 | 半徑查詢支援 | 注意事項
 :--- | :--- | :---
-`faiss` | 是 | 若查詢中包含 `ef_search`，則會覆寫 `index.knn.algo_param.ef_search` 索引設定。
-`lucene` | 否 | 建立搜尋查詢時，您必須指定 `k`。若您同時提供 `k` 和 `ef_search`，則會將較大的值傳遞給引擎。若 `ef_search` 大於 `k`，您可以提供 `size` 參數，將最終結果數量限制為 `k`。
+`faiss` | 是 | 如果查詢中有 `ef_search`，它會覆寫 `index.knn.algo_param.ef_search` 索引設定。
+`lucene` | 否 | 建立搜尋查詢時，您必須指定 `k`。如果您同時提供 `k` 和 `ef_search`，則會將較大的值傳遞給引擎。如果 `ef_search` 大於 `k`，您可以提供 `size` 參數，將最終結果數量限制為 `k`。
 
 <!-- vale off -->
 ### nprobes
 <!-- vale on -->
 
-搜尋使用 `ivf` 方法建立的索引時，您可以提供 `nprobes` 參數。`nprobes` 參數指定為了找出前 k 個最近鄰而要檢查的桶 (bucket) 數量。較高的 `nprobes` 值可提升召回率，但代價是增加搜尋延遲。此值必須為正數。
+搜尋以 `ivf` 方法建立的索引時，您可以提供 `nprobes` 參數。`nprobes` 參數指定為找出前 k 個最近鄰而要檢查的桶數量。`nprobes` 值越高，召回率越好，但搜尋延遲也會增加。此值必須為正數。
 
-下表提供所支援引擎的 `nprobes` 參數相關資訊。
+下表提供支援的引擎中 `nprobes` 參數的相關資訊。
 
 引擎 | 注意事項
 :--- | :---
-`faiss` | 若查詢中包含 `nprobes`，則會覆寫建立索引時所提供的值。
+`faiss` | 如果查詢中有 `nprobes`，它會覆寫建立索引時所提供的值。
 
 ## 重新評分結果
 
 您可以提供 `ef_search` 和 `oversample_factor` 參數來微調搜尋。
 
-`oversample_factor` 參數控制搜尋在排名之前對候選向量進行過度取樣的倍數。使用較高的過度取樣倍數，表示在排名前會考量更多候選項目，可提升準確度，但也會增加搜尋時間。選擇 `oversample_factor` 值時，請權衡準確度與效率。例如，將 `oversample_factor` 設為 `2.0` 會使排名階段所考量的候選項目數量加倍，有助於獲得更好的結果。
+`oversample_factor` 參數控制搜尋在排名之前對候選向量進行過度取樣的倍數。使用較高的過度取樣倍數，表示在排名之前會考量更多候選項目，可提升準確度，但也會增加搜尋時間。選擇 `oversample_factor` 值時，請考量準確度與效率之間的取捨。例如，將 `oversample_factor` 設為 `2.0`，會使排名階段考量的候選項目數量加倍，可能有助於獲得更好的結果。
 
-重新評分適用於儲存量化向量的向量欄位，例如使用[磁碟型向量搜尋]({{site.url}}{{site.baseurl}}/vector-search/optimizing-storage/disk-based-vector-search/)的欄位。下列請求會建立一個索引，其中包含 `on_disk` 模式的向量欄位：
+重新評分適用於儲存量化向量的向量欄位，例如使用[磁碟型向量搜尋]({{site.url}}{{site.baseurl}}/vector-search/optimizing-storage/disk-based-vector-search/)的欄位。下列請求會建立一個索引，其中包含使用 `32x` 壓縮的向量欄位：
 
 ```json
 PUT /my-disk-index
@@ -525,7 +525,7 @@ PUT /my-disk-index
         "type": "knn_vector",
         "dimension": 8,
         "space_type": "l2",
-        "mode": "on_disk"
+        "compression_level": "32x"
       }
     }
   }
@@ -573,7 +573,7 @@ GET /my-disk-index/_search
 ```
 {% include copy-curl.html %}
 
-回應中的分數是使用完整精確度向量計算而得：
+回應中的分數是使用全精確度向量計算而得：
 
 ```json
 {
@@ -610,4 +610,4 @@ GET /my-disk-index/_search
 ## 後續步驟
 
 - [k-NN 向量]({{site.url}}{{site.baseurl}}/mappings/supported-field-types/knn-vector/)
-- [將量化結果重新評分為完整精確度]({{site.url}}{{site.baseurl}}/mappings/supported-field-types/knn-memory-optimized/#rescoring-quantized-results-to-full-precision)
+- [將量化結果重新評分為全精確度]({{site.url}}{{site.baseurl}}/mappings/supported-field-types/knn-memory-optimized/#rescoring-quantized-results-to-full-precision)

@@ -10,26 +10,26 @@ grand_parent: Agents and tools
 ---
 
 # 規劃-執行-反思代理程式
-**3.0 版新增**
+**3.0 版推出**
 {: .label .label-purple }
 
-規劃-執行-反思代理程式專為解決需要反覆推理與逐步執行的複雜任務而設計。這類代理程式使用一個大型語言模型 (LLM)——即 _規劃器_——來建立與更新計畫，並使用另一個 LLM（預設為同一個模型）透過內建的對話代理程式執行每個步驟。
+規劃-執行-反思代理程式專為解決需要反覆推理與逐步執行的複雜任務而設計。這類代理程式使用一個大型語言模型（LLM），也就是_規劃器_（planner），來建立與更新計畫，並使用另一個 LLM（預設為同一個）透過內建的對話式代理程式執行每個個別步驟。
 
-規劃-執行-反思代理程式的運作分為三個階段：
+規劃-執行-反思代理程式分為三個階段運作：
 
 - **規劃** – 規劃器 LLM 使用可用的工具產生初始的逐步計畫。
-- **執行** – 使用對話代理程式與可用的工具依序執行每個步驟。
-- **重新評估** – 執行每個步驟後，規劃器 LLM 會使用中間結果重新評估計畫。LLM 可以根據新的脈絡動態調整計畫，以跳過、新增或變更步驟。
+- **執行** – 使用對話式代理程式與可用的工具，依序執行每個步驟。
+- **重新評估** – 執行每個步驟後，規劃器 LLM 會使用中間結果重新評估計畫。LLM 可根據新的脈絡動態調整計畫，以略過、新增或變更步驟。
 
-與對話代理程式類似，規劃-執行-反思代理程式會將 LLM 與代理程式之間的互動儲存在記憶索引中。在以下範例中，代理程式使用 `conversation_index` 來保存執行歷程，包括使用者的問題、中間結果與最終輸出。
+與對話式代理程式類似，規劃-執行-反思代理程式會將 LLM 與代理程式之間的互動儲存在記憶索引中。在以下範例中，代理程式使用 `conversation_index` 來保存執行歷程，包括使用者的問題、中間結果與最終輸出。
 
-代理程式會根據工具描述與目前脈絡，自動為每個步驟選擇最合適的工具。
+代理程式會根據工具描述與目前的脈絡，自動為每個步驟選取最合適的工具。
 
-代理程式僅在每個步驟完成後支援重新評估。這讓代理程式能在進行下一個步驟之前，根據中間結果動態調整計畫。
+代理程式僅支援在每個步驟之後進行重新評估。這讓代理程式能在進行下一個步驟之前，根據中間結果動態調整計畫。
 
 ## 建立規劃-執行-反思代理程式
 
-下列範例請求會建立一個包含三個工具的規劃-執行-反思代理程式：
+以下範例請求會建立一個具有三個工具的規劃-執行-反思代理程式：
 
 ```json
 POST /_plugins/_ml/agents/_register
@@ -59,24 +59,24 @@ POST /_plugins/_ml/agents/_register
 ```
 {% include copy-curl.html %}
 
-請務必提供詳盡的工具描述，讓 LLM 能判斷在哪些情況下使用這些工具。
+請務必提供完整的工具描述，讓 LLM 能判斷在哪些情況下使用這些工具。
 {: .tip}
 
 如需 Register Agent API 請求欄位的詳細資訊，請參閱[請求本文欄位]({{site.url}}{{site.baseurl}}/ml-commons-plugin/api/agent-apis/register-agent/#request-body-fields)。
 
 ## 支援的 LLM
 
-規劃-執行-反思代理程式 (plan-execute-reflect agent) 為下列 LLM 提供內建的函式呼叫介面：
+規劃-執行-反思代理程式為以下 LLM 提供內建的函式呼叫介面：
 
-- [Amazon Bedrock 託管的 Anthropic Claude Sonnet 4.6 模型](https://aws.amazon.com/bedrock/claude/)
+- [託管於 Amazon Bedrock 的 Anthropic Claude Sonnet 4.6 模型](https://aws.amazon.com/bedrock/claude/)
 - OpenAI GPT-4o 模型
-- Amazon Bedrock 託管的 DeepSeek-R1 模型
+- 託管於 Amazon Bedrock 的 DeepSeek-R1 模型
 
-若要請求預設支援某個 LLM，請[在 ML Commons 儲存庫中建立功能請求 issue](https://github.com/opensearch-project/ml-commons/issues)。
+若要請求為某個 LLM 提供預設支援，請[在 ML Commons 儲存庫中建立功能請求議題](https://github.com/opensearch-project/ml-commons/issues)。
 
-如需使用規劃-執行-反思代理程式的逐步教學，請參閱[建立規劃-執行-反思代理程式]({{site.url}}{{site.baseurl}}/tutorials/gen-ai/agents/build-plan-execute-reflect-agent/)。
+如需使用規劃-執行-反思代理程式的逐步教學，請參閱[建置規劃-執行-反思代理程式]({{site.url}}{{site.baseurl}}/tutorials/gen-ai/agents/build-plan-execute-reflect-agent/)。
 
-若要使用特定模型設定規劃-執行-反思代理程式，您需要修改[步驟 1(a)：建立連接器]({{site.url}}{{site.baseurl}}/tutorials/gen-ai/agents/build-plan-execute-reflect-agent/#step-1a-create-a-connector)中的連接器，並在[步驟 2：建立代理程式]({{site.url}}{{site.baseurl}}/tutorials/gen-ai/agents/build-plan-execute-reflect-agent/#step-2-create-an-agent)中提供該模型專屬的 `llm_interface` 參數：
+若要使用特定模型設定規劃-執行-反思代理程式，您需要修改[步驟 1(a)：建立連接器]({{site.url}}{{site.baseurl}}/tutorials/gen-ai/agents/build-plan-execute-reflect-agent/#step-1a-create-a-connector)中的連接器，並在[步驟 2：建立代理程式]({{site.url}}{{site.baseurl}}/tutorials/gen-ai/agents/build-plan-execute-reflect-agent/#step-2-create-an-agent)中提供模型專屬的 `llm_interface` 參數：
 
 ```json
 "parameters": {
@@ -86,11 +86,11 @@ POST /_plugins/_ml/agents/_register
 
 如需 `_llm_interface` 欄位的有效值，請參閱[請求本文欄位]({{site.url}}{{site.baseurl}}/ml-commons-plugin/api/agent-apis/register-agent/#request-body-fields)。
 
-下列範例提供支援模型的連接器與代理程式建立請求。
+以下範例提供支援模型的連接器與代理程式建立請求。
 
 ### Amazon Bedrock 上的 Anthropic Claude
 
-若要為託管於 Amazon Bedrock 的 Anthropic Claude Sonnet 4.6 模型建立連接器，請使用下列請求：
+若要為託管於 Amazon Bedrock 的 Anthropic Claude Sonnet 4.6 模型建立連接器，請使用以下請求：
 
 ```json
 POST /_plugins/_ml/connectors/_create
@@ -124,7 +124,7 @@ POST /_plugins/_ml/connectors/_create
 ```
 {% include copy-curl.html %}
 
-若要使用 Anthropic Claude Sonnet 4.6 模型建立規劃-執行-反思代理程式，請使用下列請求：
+若要使用 Anthropic Claude Sonnet 4.6 模型建立規劃-執行-反思代理程式，請使用以下請求：
 
 ```json
 POST /_plugins/_ml/agents/_register
@@ -229,7 +229,7 @@ POST /_plugins/_ml/connectors/_create
 {% include copy-curl.html %}
 
 接著註冊模型並註冊代理程式，在 `_llm_interface` 欄位中指定 `bedrock/converse/deepseek_r1`。
- 
+
 由於託管於 Amazon Bedrock 的 Deepseek-R1 模型缺乏預設的函式呼叫支援，請在註冊代理程式時提供以下提示作為 `executor_system_prompt`：
 
 ```json
@@ -239,60 +239,60 @@ POST /_plugins/_ml/connectors/_create
 
 ## 追蹤代理程式執行與記憶
 
-當您使用 [Agent Execute API]({{site.url}}{{site.baseurl}}/ml-commons-plugin/api/agent-apis/execute-agent/) 以非同步方式執行規劃-執行-反思代理程式時，代理程式啟動後，API 會傳回規劃器代理程式的 `memory_id` 與 `parent_interaction_id`。
+當您使用 [Agent Execute API]({{site.url}}{{site.baseurl}}/ml-commons-plugin/api/agent-apis/execute-agent/) 以非同步方式執行規劃-執行-反思代理程式時，代理程式一啟動，API 就會傳回規劃器代理程式的 `memory_id` 和 `parent_interaction_id`。
 
-在最終回應中，API 也會傳回 `executor_agent_memory_id` 與 `executor_agent_parent_interaction_id`，其對應於負責執行計畫中每個步驟的內部執行器代理程式。`executor_agent_memory_id` 與 `executor_agent_parent_interaction_id` 會在可用時立即於任務中更新，甚至在代理程式完成執行之前就會更新。這可讓您即時追蹤執行程序。
+在最終回應中，API 也會傳回 `executor_agent_memory_id` 和 `executor_agent_parent_interaction_id`，兩者對應負責執行計畫中每個步驟的內部執行器代理程式。`executor_agent_memory_id` 和 `executor_agent_parent_interaction_id` 一旦可用，就會立即在任務中更新，即使代理程式尚未完成執行也是如此。這樣即可即時追蹤執行過程。
 
-如需完整範例，請參閱[建立規劃-執行-反思代理程式]({{site.url}}{{site.baseurl}}/tutorials/gen-ai/agents/build-plan-execute-reflect-agent/#test-the-agent)。
+如需完整範例，請參閱[建置規劃-執行-反思代理程式]({{site.url}}{{site.baseurl}}/tutorials/gen-ai/agents/build-plan-execute-reflect-agent/#test-the-agent)。
 
 ## 預設提示
 
-規劃-執行-反思代理程式使用下列預先定義的提示。您可以透過下列方式提供新的提示來自訂提示：
+規劃-執行-反思代理程式使用下列預先定義的提示。您可以透過下列方式提供新的提示，以自訂提示：
 
-- 在註冊代理程式期間，於 `parameters` 物件中
+- 在代理程式註冊期間，於 `parameters` 物件中提供
 - 在代理程式執行期間動態提供
 
 ### 規劃器範本與提示
 
-若要建立自訂的規劃器提示範本，請修改 `planner_prompt_template` 參數。下列範本用於要求 LLM 為指定任務擬定計畫：
+若要建立自訂規劃器提示範本，請修改 `planner_prompt_template` 參數。下列範本用於要求 LLM 為指定任務擬定計畫：
 
 ```json
 ${parameters.tools_prompt} \n${parameters.planner_prompt} \nObjective: ```${parameters.user_prompt}``` \n\nRemember: Respond only in JSON format following the required schema.
 ```
 
-若要建立自訂的規劃器提示，請修改 `planner_prompt` 參數。
+若要建立自訂規劃器提示，請修改 `planner_prompt` 參數。
 下列提示用於要求 LLM 為指定任務擬定計畫：
 
 ```
 For the given objective, generate a step-by-step plan composed of simple, self-contained steps. The final step should directly yield the final answer. Avoid unnecessary steps.
 ```
 
-### 含歷史記錄範本的規劃器提示
+### 含歷程範本的規劃器提示
 
-若要建立含歷史記錄範本的自訂規劃器提示，請修改 `planner_with_history_template` 參數。當代理程式執行期間提供 `memory_id` 時，會使用下列範本，為 LLM 提供先前任務的脈絡：
+若要建立含歷程範本的自訂規劃器提示，請修改 `planner_with_history_template` 參數。在代理程式執行期間提供 `memory_id` 時，會使用下列範本，為 LLM 提供先前任務的脈絡：
 
 ```json
 ${parameters.tools_prompt} \n${parameters.planner_prompt} \nObjective: ```${parameters.user_prompt}``` \n\nYou have currently executed the following steps: \n[${parameters.completed_steps}] \n\nRemember: Respond only in JSON format following the required schema.
 ```
 
-### 反思提示詞與範本
+### 反思提示與範本
 
-若要建立自訂的反思提示詞範本，請修改 `reflect_prompt_template` 參數。下列範本用於要求 LLM 根據已完成的步驟重新思考原始規劃：
+若要建立自訂反思提示範本，請修改 `reflect_prompt_template` 參數。下列範本用於要求 LLM 根據已完成的步驟重新思考原始計畫：
 
 ```json
 ${parameters.tools_prompt} \n${parameters.planner_prompt} \n\nObjective: ```${parameters.user_prompt}```\n\nPrevious plan:\n[${parameters.steps}] \n\nYou have currently executed the following steps: \n[${parameters.completed_steps}] \n\n${parameters.reflect_prompt} \n\n.Remember: Respond only in JSON format following the required schema.
 ```
 
-若要建立自訂的反思提示詞，請修改 `reflect_prompt` 參數。
-下列提示詞用於要求 LLM 重新思考原始規劃：
+若要建立自訂反思提示，請修改 `reflect_prompt` 參數。
+下列提示用於要求 LLM 重新思考原始計畫：
 
 ```
 Update your plan based on the latest step results. If the task is complete, return the final answer. Otherwise, include only the remaining steps. Do not repeat previously completed steps.
 ```
 
-### 規劃器系統提示詞
+### 規劃器系統提示
 
-若要建立自訂的規劃器系統提示詞，請修改 `system_prompt` 參數。以下是規劃器系統提示詞：
+若要建立自訂規劃器系統提示，請修改 `system_prompt` 參數。以下是規劃器系統提示：
 
 ````
 # Investigation Planner Agent
@@ -360,22 +360,22 @@ When you deliver your final result, include a comprehensive report. This report 
 6. The final response should be fully self-contained and detailed, allowing a user to understand the full investigation without needing to reference prior messages and steps.
 ````
 
-我們不建議修改回應格式指示。如果您打算修改任何提示詞，可以使用 `${parameters.plan_execute_reflect_response_format}` 參數來注入回應格式指示。
+我們不建議修改回應格式指示。如果您打算修改任何提示，可以使用 `${parameters.plan_execute_reflect_response_format}` 參數插入回應格式指示。
 {: .tip}
 
 ### 自訂規劃器系統提示的部分內容
 
-若要變更規劃器系統提示的部分內容，同時保留核心規劃規則與回應格式，請使用下列參數：
+若要變更規劃器系統提示的部分內容，同時保留核心規劃規則與回應格式，請使用下列參數。
 
 參數 | 資料類型 | 說明
 :--- | :--- | :---
-`planner_system_prompt_prefix` | 字串 | 取代規劃器系統提示的開頭部分，此部分由 `# Investigation Planner Agent` 標題及其後的段落組成。預設為該標題與段落。
-`result_expand_and_override` | 字串 | 附加至回應格式中 `result` 欄位指示的文字。設定此參數時，提示會省略範例回應（以 `Here are examples of valid responses` 開頭的文字）。預設為空白。
-`important_rules_expand` | 字串 | 附加至回應格式中 `## Critical Rules` 清單的文字，例如額外的編號規則。預設為空白。
+`planner_system_prompt_prefix` | 字串 | 取代規劃器系統提示的開頭，也就是 `# Investigation Planner Agent` 標題及其後的段落。預設為該標題與段落。
+`result_expand_and_override` | 字串 | 附加至回應格式中 `result` 欄位指示的文字。設定此參數時，提示會省略範例回應（以 `Here are examples of valid responses` 開頭的文字）。預設為空。
+`important_rules_expand` | 字串 | 附加至回應格式中 `## Critical Rules` 清單的文字，例如額外的編號規則。預設為空。
 
-當您設定上述任一參數時，代理程式會以前置文字、核心規劃規則與回應格式建構規劃器系統提示，並對三個參數中您未設定者使用預設值。產生的提示會取代 `system_prompt` 值，且不包含最終結果報告指示（以 `When you deliver your final result` 開頭的文字）。
+當您設定上述任一參數時，代理程式會以前綴、核心規劃規則及回應格式建構規劃器系統提示，並對這三個參數中您未設定的參數使用預設值。產生的提示會取代 `system_prompt` 值，且不包含最終結果報告指示（以 `When you deliver your final result` 開頭的文字）。
 
-下列請求會在代理程式執行期間設定全部三個參數：
+下列請求會在執行代理程式時設定這三個參數：
 
 ```json
 POST /_plugins/_ml/agents/your_agent_id/_execute?async=true
@@ -412,7 +412,7 @@ Instructions:
 
 ## 修改預設提示
 
-若要修改提示，請在註冊代理程式時提供：
+若要修改提示，請在註冊代理程式時提供這些提示：
 
 ```json
 POST /_plugins/_ml/agents/_register
@@ -453,7 +453,7 @@ POST /_plugins/_ml/agents/_register
 ```
 {% include copy-curl.html %}
 
-您也可以在代理程式執行期間修改提示：
+您也可以在執行代理程式時修改提示：
 
 ```json
 POST /_plugins/_ml/agents/your_agent_id/_execute?async=true
@@ -467,18 +467,18 @@ POST /_plugins/_ml/agents/your_agent_id/_execute?async=true
 ```
 {% include copy-curl.html %}
 
-## 追蹤詞元使用量
-**3.6 版新增**
+## 追蹤詞元用量
+**3.6 版推出**
 {: .label .label-purple }
 
-規劃-執行-反思代理程式支援詞元使用量追蹤，可提供代理程式執行期間每次 LLM 呼叫的詞元消耗詳細指標，包括規劃、執行（使用子代理程式）與反思的 LLM 呼叫。子代理程式的詞元資料會自動合併至父代理程式的詞元使用量報告中。
+規劃-執行-反思代理程式支援詞元用量追蹤，可提供代理程式執行期間每次 LLM 呼叫的詳細詞元消耗指標，包括規劃、執行（使用子代理程式）及反思的 LLM 呼叫。子代理程式的詞元資料會自動合併至父代理程式的詞元用量報告。
 
-若要啟用詞元使用量追蹤，請在執行代理程式時將 `include_token_usage` 參數設為 `true`。回應將包含 `token_usage` 輸出，其中提供每輪與每個模型的彙總指標。有關詞元使用量欄位的詳細資訊，以及不同模型供應商如何計算詞元，請參閱 Execute Agent API 文件中的 [追蹤詞元使用量]({{site.url}}{{site.baseurl}}/ml-commons-plugin/api/agent-apis/execute-agent/#tracking-token-usage)。
+若要啟用詞元用量追蹤，請在執行代理程式時將 `include_token_usage` 參數設為 `true`。回應將包含 `token_usage` 輸出，其中包含依回合及依模型彙總的指標。如需詞元用量欄位，以及不同模型供應商如何計算詞元的詳細資訊，請參閱 Execute Agent API 文件中的[追蹤詞元用量]({{site.url}}{{site.baseurl}}/ml-commons-plugin/api/agent-apis/execute-agent/#tracking-token-usage)。
 
 ## 後續步驟
 
 - 若要進一步了解如何註冊代理程式，請參閱 [Register Agent API]({{site.url}}{{site.baseurl}}/ml-commons-plugin/api/agent-apis/register-agent/)。
-- 如需支援的工具清單，請參閱 [工具]({{site.url}}{{site.baseurl}}/ml-commons-plugin/agents-tools/tools/index/)。
-- 如需使用規劃-執行-反思代理程式的逐步教學，請參閱 [建立規劃-執行-反思代理程式]({{site.url}}{{site.baseurl}}/tutorials/gen-ai/agents/build-plan-execute-reflect-agent/)。
-- 如需支援的 API，請參閱 [Agent APIs]({{site.url}}{{site.baseurl}}/ml-commons-plugin/api/agent-apis/)。
-- 若要使用工作流程範本建立代理程式和工具，請參閱 [AI 搜尋工作流程]({{site.url}}{{site.baseurl}}/vector-search/ai-search/workflows/index/)。
+- 如需支援的工具清單，請參閱[工具]({{site.url}}{{site.baseurl}}/ml-commons-plugin/agents-tools/tools/index/)。
+- 如需使用規劃-執行-反思代理程式的逐步教學，請參閱[建置規劃-執行-反思代理程式]({{site.url}}{{site.baseurl}}/tutorials/gen-ai/agents/build-plan-execute-reflect-agent/)。
+- 如需支援的 API，請參閱[代理程式 API]({{site.url}}{{site.baseurl}}/ml-commons-plugin/api/agent-apis/)。
+- 若要使用工作流程範本建立代理程式與工具，請參閱 [AI 搜尋工作流程]({{site.url}}{{site.baseurl}}/vector-search/ai-search/workflows/index/)。

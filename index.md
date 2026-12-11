@@ -10,6 +10,11 @@ seo:
   type: "WebSite" # override the site-wide TechArticle default
 ---
 
-{% include banner.html %}
+# OpenSearch 文件
+
+探索 OpenSearch 引擎及其搭配工具的文件。
+
+[入門]({{site.url}}{{site.baseurl}}/getting-started/){: .btn-dark-blue}
+{: .home-get-started}
 
 {% include home_cards.html %}

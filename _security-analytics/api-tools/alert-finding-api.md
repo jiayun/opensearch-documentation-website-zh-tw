@@ -1,21 +1,21 @@
 ---
 # Modified by the jiayun zh-TW fork: Taiwan Traditional Chinese translation and website adaptations.
 layout: default
-title: "警示與結果 API"
+title: "警示與發現項目 API"
 parent: Security Analytics APIs
 nav_order: 50
 ---
 
 
-# 警示與結果 API
+# 警示與發現項目 API
 
-下列 API 可用於處理與警示和結果相關的工作。
+下列 API 可用於執行與警示和發現項目相關的工作。
 
 ---
 
 ## 取得警示
 
-提供擷取與特定偵測器類型或偵測器 ID 相關之警示的選項。
+提供選項，讓您擷取與特定偵測器類型或偵測器 ID 相關的警示。
 
 ### 參數
 
@@ -25,22 +25,22 @@ nav_order: 50
 :--- | :---
 `detector_id` | 用於擷取警示的偵測器 ID。指定 `detectorType` 時為選用，否則為必要。
 `detectorType` | 用於擷取警示的偵測器類型。指定 `detector_Id` 時為選用，否則為必要。
-`severityLevel` | 用於依警示嚴重性等級篩選。選用。
-`alertState` | 用於依警示狀態篩選。可能的值為 ACTIVE、ACKNOWLEDGED、COMPLETED、ERROR 或 DELETED。選用。
+`severityLevel` | 用於依警示嚴重性等級進行篩選。選用。
+`alertState` | 用於依警示狀態進行篩選。可能的值為 ACTIVE、ACKNOWLEDGED、COMPLETED、ERROR 或 DELETED。選用。
 `sortString` | 此欄位指定 Security Analytics 用來排序警示的字串。選用。
-`sortOrder` | 用於排序結果清單的順序。可能的值為 `asc` 或 `desc`。選用。
-`missing` | 沒有找到別名對應的欄位清單。選用。
-`size` | 選用的限制，指定回應中傳回結果的最大數量。選用。
+`sortOrder` | 用於排序發現項目清單的順序。可能的值為 `asc` 或 `desc`。選用。
+`missing` | 找不到別名對應的欄位清單。選用。
+`size` | 回應中傳回結果數量上限的選用限制。選用。
 `startIndex` | 分頁指標。選用。
-`searchString` | 您希望在搜尋中傳回的警示屬性。選用。
+`searchString` | 您要在搜尋中傳回的警示屬性。選用。
 
-### 範例請求
+### 請求範例
 
 ```json
 GET /_plugins/_security_analytics/alerts?detectorType=windows
 ```
 
-### 範例回應
+### 回應範例
 
 ```json
 {
@@ -74,15 +74,15 @@ GET /_plugins/_security_analytics/alerts?detectorType=windows
 
 #### 回應本文欄位
 
-警示會持續存在，直到您解決根本原因為止，並具有下列狀態：
+警示會持續存在，直到您解決根本原因為止，並具有下列狀態。
 
 狀態 | 說明
 :--- | :---
-`ACTIVE` | 警示仍在進行中且未經確認。警示會保持此狀態，直到您確認警示、刪除與警示相關聯的觸發條件，或完全刪除監視器為止。
-`ACKNOWLEDGED` | 有人已確認警示，但尚未修正根本原因。
-`COMPLETED` | 警示已不再進行中。在對應的觸發條件評估為 false 之後，警示會進入此狀態。
-`ERROR` | 執行觸發條件時發生錯誤。此錯誤通常是由於觸發條件或目的地設定不當所致。
-`DELETED` | 在警示進行期間，有人刪除了與此警示相關聯的偵測器或觸發條件。
+`ACTIVE` | 警示正在持續中且尚未確認。警示會維持在此狀態，直到您確認警示、刪除與警示相關聯的觸發條件，或完全刪除監視器為止。
+`ACKNOWLEDGED` | 已有人確認警示，但尚未修正根本原因。
+`COMPLETED` | 警示已不再持續。對應的觸發條件評估為 false 後，警示即會進入此狀態。
+`ERROR` | 執行觸發條件時發生錯誤。此錯誤通常是由錯誤的觸發條件或目的地所造成。
+`DELETED` | 有人在警示持續期間刪除了與此警示相關聯的偵測器或觸發條件。
 
 ---
 
@@ -90,7 +90,7 @@ GET /_plugins/_security_analytics/alerts?detectorType=windows
 
 在觸發警示時傳送確認。
 
-### 範例請求
+### 請求範例
 
 ```json
 POST /_plugins/_security_analytics/detectors/{detector_id}/_acknowledge/alerts
@@ -98,7 +98,7 @@ POST /_plugins/_security_analytics/detectors/{detector_id}/_acknowledge/alerts
 {"alerts":["4dc7f5a9-2c82-4786-81ca-433a209d5205"]}
 ```
 
-### 範例回應
+### 回應範例
 
 ```json
 {
@@ -140,25 +140,25 @@ POST /_plugins/_security_analytics/detectors/{detector_id}/_acknowledge/alerts
 
 ---
 
-## 取得結果
+## 取得發現項目
 
-Get Findings API 會根據偵測器屬性傳回結果。
+Get Findings API 會根據偵測器屬性傳回發現項目。
 
 ### 參數
 
-取得結果時，您可以指定下列參數。
+取得發現項目時，您可以指定下列參數。
 
 參數 | 說明 
 :--- | :---
 `detector_id` | 用於擷取警示的偵測器 ID。選用。
 `detectorType` | 用於擷取警示的偵測器類型。選用。
-`sortOrder` | 用於排序結果清單的順序。可能的值為 `asc` 或 `desc`。選用。
-`size` | 選用的限制，指定回應中傳回結果的最大數量。選用。
+`sortOrder` | 用於排序發現項目清單的順序。可能的值為 `asc` 或 `desc`。選用。
+`size` | 回應中傳回結果數量上限的選用限制。選用。
 `startIndex` | 分頁指標。選用。
-`detectionType` |  決定結果擷取方式的偵測規則類型。當偵測類型為 `threat` 時，會擷取威脅情報資料來源。當偵測類型為 `rule` 時，會根據偵測器的規則擷取結果。選用。
+`detectionType` |  決定發現項目擷取類型的偵測規則類型。當偵測類型為 `threat` 時，會擷取威脅情資來源 (threat intelligence feeds)。當偵測類型為 `rule` 時，會根據偵測器的規則擷取發現項目。選用。
 `severity` |  用於擷取警示的偵測器規則嚴重性。嚴重性可以是 `critical`、`high`、`medium` 或 `low`。選用。
 
-### 範例請求
+### 請求範例
 
 ```json
 GET /_plugins/_security_analytics/findings/_search

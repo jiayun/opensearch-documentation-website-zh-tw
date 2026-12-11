@@ -1,22 +1,24 @@
 ---
 # Modified by the jiayun zh-TW fork: Taiwan Traditional Chinese translation and website adaptations.
 layout: default
-title: "使用 Amazon Nova Multimodal Embeddings 的多模態搜尋"
+title: "使用 Amazon Nova Multimodal Embeddings 進行多模態搜尋"
 parent: Semantic search
 grand_parent: Vector search
 nav_order: 96
 ---
 
-# 使用 Amazon Nova Multimodal Embeddings 的多模態搜尋
+# 使用 Amazon Nova Multimodal Embeddings 進行多模態搜尋
 
-本教學說明如何使用 Amazon Bedrock 上的 [Amazon Nova Multimodal Embeddings 模型](https://docs.aws.amazon.com/nova/latest/nova2-userguide/embeddings.html)（`amazon.nova-2-multimodal-embeddings-v1:0`）搜尋文字、影像、影片與音訊。此模型會將這些內容類型全部嵌入同一個語意空間，因此您可以跨模態搜尋，例如使用文字描述找出影片。您也可以選擇將搜尋結果作為檢索增強生成（RAG）的脈絡。如需多模態搜尋的詳細資訊，請參閱 [多模態搜尋]({{site.url}}{{site.baseurl}}/vector-search/ai-search/multimodal-search/)。
+本教學說明如何使用 Amazon Bedrock 上的 [Amazon Nova Multimodal Embeddings 模型](https://docs.aws.amazon.com/nova/latest/nova2-userguide/embeddings.html)（`amazon.nova-2-multimodal-embeddings-v1:0`）搜尋文字、影像、影片和音訊。此模型會將所有這些內容類型嵌入到單一語意空間中，因此您可以跨模態搜尋，例如使用文字描述尋找影片。您也可以選擇將搜尋結果作為檢索增強生成 (RAG) 的脈絡。如需多模態搜尋的詳細資訊，請參閱[多模態搜尋]({{site.url}}{{site.baseurl}}/vector-search/ai-search/multimodal-search/)。
+
+您可以為每種模態使用個別的連接器，或使用單一的統一連接器來產生嵌入。步驟 1--7 使用個別模態連接器。若要使用統一連接器，請參閱[使用統一連接器](#using-the-unified-connector)。
 
 在本教學中，您將使用下列 OpenSearch 元件：
 - [文字嵌入處理器]({{site.url}}{{site.baseurl}}/ingest-pipelines/processors/text-embedding/)
-- [神經查詢]({{site.url}}{{site.baseurl}}/query-dsl/specialized/neural/)
+- [Neural 查詢]({{site.url}}{{site.baseurl}}/query-dsl/specialized/neural/)
 - [檢索增強生成處理器]({{site.url}}{{site.baseurl}}/search-plugins/search-pipelines/rag-processor/)（選用）
 
-本教學的步驟使用自我管理的 OpenSearch 3.3 或更新版本，並在連接器認證資訊中使用 AWS 存取金鑰。如果您使用 OpenSearch Service，請參閱 [使用 Amazon OpenSearch Service](#using-amazon-opensearch-service)。
+本教學中的步驟使用自行管理的 OpenSearch 3.3 或更新版本，並在連接器認證資訊中使用 AWS 存取金鑰。若您使用 OpenSearch Service，請參閱[使用 Amazon OpenSearch Service](#using-amazon-opensearch-service)。
 {: .note}
 
 請將開頭為前綴 `your_` 的預留位置替換為您自己的值。
@@ -24,18 +26,18 @@ nav_order: 96
 
 ## 使用 Nova Multimodal Embeddings 的注意事項
 
-使用 Nova Multimodal Embeddings 搭配 OpenSearch 時，請注意下列事項：
+搭配 OpenSearch 使用 Nova Multimodal Embeddings 時，請注意下列事項：
 
-- 每個 Nova Multimodal Embeddings 請求只接受一種輸入類型，因此本教學會分別為文字、影像、影片與音訊建立連接器與模型。每個連接器都使用特定模態的前置處理函式。您也可以改用單一的統一連接器。如需詳細資訊，請參閱 [Nova Multimodal Embeddings 連接器藍圖](https://github.com/opensearch-project/ml-commons/blob/main/docs/remote_inference_blueprints/bedrock_connector_nova_multimodal_model_blueprint.md)。
-- Nova Multimodal Embeddings 前置處理函式只會使用收到的第一個輸入，因此請為每個欄位使用個別的 `text_embedding` 處理器。`text_image_embedding` 處理器會同時傳送文字與影像：搭配文字模型時，處理器會忽略影像；搭配影像模型時，請求會失敗。
-- 在神經查詢中，請在 `query_text` 欄位傳入 Base64 編碼的影像、影片或音訊。依模態區分的連接器不支援 `query_image` 欄位。
-- 每個連接器會指定一種媒體格式（例如影像使用 `jpeg`），模型會拒絕格式不符的輸入。如果內容使用多種格式，請為每種格式建立一個模型，或在匯入前將媒體轉換為單一格式。
-- AWS 建議對要編製索引的內容使用 `GENERIC_INDEX` 嵌入用途，並對查詢使用檢索用途（例如 `VIDEO_RETRIEVAL`）。因為神經查詢會使用模型已設定的參數，您將在 [步驟 2](#step-2-register-query-models) 註冊個別的查詢模型。
-- 本教學中的連接器會呼叫同步的 Nova Multimodal Embeddings API，每次請求最多接受 30 秒的影片或音訊，以及最多 25 MB 的內嵌內容（以 Base64 編碼後的大小計算）。對於較長的檔案，請在匯入前分割，或使用非同步 API。如需詳細資訊，請參閱 [Nova Multimodal Embeddings 請求結構描述](https://docs.aws.amazon.com/nova/latest/userguide/embeddings-schema.html)。
+- 每個 Nova Multimodal Embeddings 請求只接受一種輸入類型，因此每個個別模態連接器都會使用該模態專屬的前置處理函式。
+- Nova Multimodal Embeddings 前置處理函式只會使用收到的第一個輸入，因此請為每個欄位使用個別的 `text_embedding` 處理器。`text_image_embedding` 處理器會同時傳送文字和影像：搭配文字模型時，處理器會忽略影像；搭配影像模型時，請求會失敗。
+- 在 neural 查詢中，請在 `query_text` 欄位中傳遞 Base64 編碼的影像、影片或音訊。個別模態連接器不支援 `query_image` 欄位。使用統一連接器時，請依照[使用統一連接器](#using-the-unified-connector)中的說明，將媒體包裝在 JSON 中。
+- 每個連接器指定一種媒體格式（例如影像為 `jpeg`），模型會拒絕格式不符的輸入。若您的內容使用多種格式，請為每種格式建立一個模型，或在匯入前將媒體轉換為單一格式。
+- AWS 建議對您編製索引的內容使用 `GENERIC_INDEX` 嵌入用途，對查詢則使用檢索用途（例如 `VIDEO_RETRIEVAL`）。由於 neural 查詢會使用模型所設定的參數，因此您將在[步驟 2](#step-2-register-query-models) 中註冊個別的查詢模型。
+- 本教學中的連接器會呼叫同步的 Nova Multimodal Embeddings API，每個請求最多接受 30 秒的影片或音訊，以及最多 25 MB 的內嵌內容（以 Base64 編碼後的大小計算）。若檔案較長，請在匯入前將其分割，或使用非同步 API。如需詳細資訊，請參閱 [Nova Multimodal Embeddings 請求結構描述](https://docs.aws.amazon.com/nova/latest/userguide/embeddings-schema.html)。
 
 ## 步驟 1：註冊嵌入模型
 
-請為每個模態註冊一個模型。每個連接器會將 `embeddingPurpose` 參數設為 `GENERIC_INDEX`，並在請求本文中使用它，因此您可以在下一個步驟只變更此參數來建立查詢模型。設定 `deploy=true` 會在一個步驟中註冊並部署每個模型。
+為每種模態註冊一個模型。每個連接器都會將 `embeddingPurpose` 參數設為 `GENERIC_INDEX`，並在請求本文中使用該參數，因此您在下一個步驟中只需變更此參數即可建立查詢模型。設定 `deploy=true` 會在一個步驟中註冊並部署每個模型。
 
 ### 步驟 1.1：註冊文字嵌入模型
 
@@ -97,7 +99,7 @@ POST /_plugins/_ml/models/_register?deploy=true
 }
 ```
 
-請記下 `model_id`，因為後續步驟會用到它。如果回應未包含 `model_id`，請使用傳回的 `task_id` 搭配 [Get Task API]({{site.url}}{{site.baseurl}}/ml-commons-plugin/api/tasks-apis/get-task/) 取得。
+請記下 `model_id`，因為您將在後續步驟中使用它。若回應未包含 `model_id`，請使用 [Get Task API]({{site.url}}{{site.baseurl}}/ml-commons-plugin/api/tasks-apis/get-task/) 搭配傳回的 `task_id` 來擷取。
 
 測試模型：
 
@@ -138,7 +140,7 @@ POST /_plugins/_ml/models/your_text_model_id/_predict
 
 ### 步驟 1.2：註冊影像嵌入模型
 
-註冊影像嵌入模型。將 `imageFormat` 設為影像的格式（`png`、`jpeg`、`gif` 或 `webp`）。對於文件影像（例如掃描頁面），請將 `detailLevel` 設為 `DOCUMENT_IMAGE`：
+註冊影像嵌入模型。將 `imageFormat` 設為您影像的格式（`png`、`jpeg`、`gif` 或 `webp`）。對於文件影像（例如掃描頁面），請將 `detailLevel` 設為 `DOCUMENT_IMAGE`：
 
 ```json
 POST /_plugins/_ml/models/_register?deploy=true
@@ -201,7 +203,7 @@ POST /_plugins/_ml/models/your_image_model_id/_predict
 
 ### 步驟 1.3：註冊影片嵌入模型
 
-請註冊影片嵌入模型。`AUDIO_VIDEO_COMBINED` 嵌入模式會產生單一嵌入，同時代表影片的視覺與音訊內容：
+註冊影片嵌入模型。`AUDIO_VIDEO_COMBINED` 嵌入模式會產生單一嵌入，同時代表影片的視覺與音訊內容：
 
 ```json
 POST /_plugins/_ml/models/_register?deploy=true
@@ -264,7 +266,7 @@ POST /_plugins/_ml/models/your_video_model_id/_predict
 
 ### 步驟 1.4：註冊音訊嵌入模型
 
-請註冊音訊嵌入模型：
+註冊音訊嵌入模型：
 
 ```json
 POST /_plugins/_ml/models/_register?deploy=true
@@ -326,16 +328,16 @@ POST /_plugins/_ml/models/your_audio_model_id/_predict
 
 ## 步驟 2：註冊查詢模型
 
-請為您計畫搜尋的每種查詢類型與向量欄位組合註冊一個查詢模型。每個查詢模型使用與其依據的嵌入模型相同的請求，但使用不同的 `name` 與 `embeddingPurpose`。本教學使用下列查詢模型。
+針對您打算搜尋的每一種查詢類型與向量欄位組合，各註冊一個查詢模型。每個查詢模型都使用與其所依據之嵌入模型相同的請求，但 `name` 與 `embeddingPurpose` 不同。本教學使用下列查詢模型。
 
-模型 ID | 依據 | `embeddingPurpose` | 搜尋
+模型 ID | 依據的模型 | `embeddingPurpose` | 搜尋對象
 :--- | :--- | :--- | :---
-`your_text_query_model_id` | 文字嵌入模型 | `TEXT_RETRIEVAL` | 使用文字查詢的文字嵌入
-`your_image_query_model_id` | 影像嵌入模型 | `IMAGE_RETRIEVAL` | 使用影像查詢的影像嵌入
-`your_text_to_image_query_model_id` | 文字嵌入模型 | `IMAGE_RETRIEVAL` | 使用文字查詢的影像嵌入
-`your_text_to_video_query_model_id` | 文字嵌入模型 | `VIDEO_RETRIEVAL` | 使用文字查詢的影片嵌入
+`your_text_query_model_id` | 文字嵌入模型 | `TEXT_RETRIEVAL` | 使用文字查詢搜尋文字嵌入
+`your_image_query_model_id` | 圖片嵌入模型 | `IMAGE_RETRIEVAL` | 使用圖片查詢搜尋圖片嵌入
+`your_text_to_image_query_model_id` | 文字嵌入模型 | `IMAGE_RETRIEVAL` | 使用文字查詢搜尋圖片嵌入
+`your_text_to_video_query_model_id` | 文字嵌入模型 | `VIDEO_RETRIEVAL` | 使用文字查詢搜尋影片嵌入
 
-例如，下列請求會註冊文字轉影片查詢模型：
+例如，下列請求會註冊文字到影片的查詢模型：
 
 ```json
 POST /_plugins/_ml/models/_register?deploy=true
@@ -385,7 +387,7 @@ POST /_plugins/_ml/models/_register?deploy=true
 
 ## 步驟 3：建立資料匯入管線
 
-請建立資料匯入管線，為每個模態產生嵌入。每個 `text_embedding` 處理器會將一個欄位傳送到對應的模型，並將結果儲存在向量欄位中。處理器會略過不含其欄位的文件。最後的 `remove` 處理器會刪除 Base64 編碼的媒體，使其不會儲存在索引中：
+建立一個為每種模態產生嵌入的資料匯入管線。每個 `text_embedding` 處理器會將一個欄位傳送至對應的模型，並將結果儲存在向量欄位中。處理器會略過不含其欄位的文件。最後的 `remove` 處理器會刪除 Base64 編碼的媒體，使其不會儲存在索引中：
 
 ```json
 PUT /_ingest/pipeline/nova-multimodal-pipeline
@@ -437,7 +439,7 @@ PUT /_ingest/pipeline/nova-multimodal-pipeline
 
 ## 步驟 4：建立索引
 
-建立預設使用資料匯入管線的向量索引。所有模型都會在相同的語意空間中產生 1,024 維嵌入，因此您可以使用不同模態的查詢來搜尋任何向量欄位：
+建立一個預設使用資料匯入管線的向量索引。所有模型產生的 1,024 維嵌入都位於相同的語意空間中，因此您可以使用不同模態的查詢來搜尋任何向量欄位：
 
 ```json
 PUT /nova-multimodal-index
@@ -464,7 +466,7 @@ PUT /nova-multimodal-index
 
 ## 步驟 5：匯入資料
 
-匯入包含文字 `description` 以及 Base64 編碼的 `image`、`video` 或 `audio` 欄位的文件。下列請求會匯入產品影像、短片與音訊片段。此範例中的 Base64 字串已經截斷：
+匯入包含文字 `description` 欄位，以及 Base64 編碼之 `image`、`video` 或 `audio` 欄位的文件。下列請求會匯入產品圖片、短片和音訊片段。此範例中的 Base64 字串已截斷：
 
 ```json
 POST /_bulk
@@ -489,16 +491,16 @@ POST /_bulk
 ```
 {% include copy-curl.html %}
 
-Base64 編碼的影片與音訊可能使 bulk 請求變得很大。請確認每個 bulk 請求都不超過叢集的 HTTP 請求大小上限（`http.max_content_length`），並以較小的批次匯入大型檔案。
+Base64 編碼的影片和音訊可能會使大量請求變得很大。請確保每個大量請求都不超過叢集的 HTTP 請求大小上限（`http.max_content_length`），並以較小的批次匯入大型檔案。
 {: .tip}
 
 ## 步驟 6：搜尋索引
 
-使用 [neural 查詢]({{site.url}}{{site.baseurl}}/query-dsl/specialized/neural/)，並搭配符合查詢類型與您要搜尋之向量欄位的查詢模型。若要使用影像、影片或音訊檔案進行搜尋，請在 `query_text` 欄位中傳入 Base64 編碼的檔案。
+使用 [neural 查詢]({{site.url}}{{site.baseurl}}/query-dsl/specialized/neural/)，並搭配與查詢類型相符的查詢模型，以及您要搜尋的向量欄位。若要使用圖片、影片或音訊檔案進行搜尋，請在 `query_text` 欄位中傳入 Base64 編碼的檔案。
 
 ### 使用文字搜尋影片
 
-下列請求使用文字描述搜尋影片嵌入。`video_embedding` 欄位只包含影片嵌入，因此排名只反映影片內容。回應包含 `description` 欄位，用以識別每個結果：
+下列請求會使用文字描述來搜尋影片嵌入。`video_embedding` 欄位只包含影片嵌入，因此排名僅反映影片內容。回應中包含 `description` 欄位，用於識別每個結果：
 
 ```json
 GET /nova-multimodal-index/_search
@@ -566,9 +568,9 @@ GET /nova-multimodal-index/_search
 }
 ```
 
-### 使用影像搜尋影像
+### 使用圖片搜尋圖片
 
-下列請求使用 Base64 編碼的影像搜尋影像嵌入：
+下列請求會使用 Base64 編碼的圖片來搜尋圖片嵌入：
 
 ```json
 GET /nova-multimodal-index/_search
@@ -590,7 +592,7 @@ GET /nova-multimodal-index/_search
 
 ### 搜尋多種模態
 
-若要在一個請求中搜尋多個向量欄位，請在 `bool` 查詢中組合多個 neural 查詢。下列請求使用文字「bike」搜尋描述、影像與影片：
+若要在一個請求中搜尋多個向量欄位，請在 `bool` 查詢中組合多個 neural 查詢。下列請求會使用文字「bike」搜尋描述、圖片和影片：
 
 ```json
 GET /nova-multimodal-index/_search
@@ -679,7 +681,7 @@ POST /_plugins/_ml/models/_register?deploy=true
 ```
 {% include copy-curl.html %}
 
-`us.anthropic.claude-haiku-4-5-20251001-v1:0` 模型 ID 是適用於美國區域的跨區域推論設定檔。如果您的區域不在美國，請使用對應您所在地理區域的推論設定檔。
+`us.anthropic.claude-haiku-4-5-20251001-v1:0` 模型 ID 是適用於美國區域的跨區域推論設定檔。如果您的區域位於美國以外，請使用與您所在地理區域對應的推論設定檔。
 {: .note}
 
 ### 步驟 7.2：建立搜尋管線
@@ -706,7 +708,7 @@ PUT /_search/pipeline/nova-rag-pipeline
 
 ### 步驟 7.3：搜尋並產生答案
 
-搭配搜尋管線傳送神經查詢，並在 `generative_qa_parameters` 中提供問題。`llm_model` 中的 `bedrock-converse/` 前綴指定處理器會針對 Converse API 格式化請求：
+搭配此搜尋管線傳送 neural 查詢，並在 `generative_qa_parameters` 中提供問題。`llm_model` 中的 `bedrock-converse/` 前綴指定處理器要將請求格式化為適用於 Converse API 的格式：
 
 ```json
 GET /nova-multimodal-index/_search?search_pipeline=nova-rag-pipeline
@@ -734,7 +736,7 @@ GET /nova-multimodal-index/_search?search_pipeline=nova-rag-pipeline
 ```
 {% include copy-curl.html %}
 
-回應包含搜尋結果，以及 `ext.retrieval_augmented_generation.answer` 中產生的答案：
+回應包含搜尋結果，以及位於 `ext.retrieval_augmented_generation.answer` 中的產生答案：
 
 ```json
 {
@@ -787,13 +789,203 @@ GET /nova-multimodal-index/_search?search_pipeline=nova-rag-pipeline
 }
 ```
 
+## 使用統一連接器
+**3.5 版新增**
+{: .label .label-purple }
+
+您可以針對所有內容類型使用單一的統一連接器。統一連接器使用 `connector.pre_process.bedrock.nova.embedding` 前置處理函式，此函式會根據輸入值中的 JSON 包裝（例如 `{"image": "<Base64-encoded image>"}`）判斷內容類型。此函式會將任何未以 JSON 包裝的值（包括原始 Base64 字串）視為文字。
+
+使用統一連接器時，請注意下列事項：
+
+- 無論是匯入文件或進行搜尋，都必須以 JSON 包裝影像、影片和音訊。如果您傳送原始 Base64 編碼的媒體，模型會將其視為文字接收，並因長度過長而拒絕。
+- 連接器仍會為每種模態指定一種格式（例如 `imageFormat` 參數），因此同一模態的所有檔案都必須使用相同的格式。
+- [Nova Multimodal Embeddings 連接器藍圖](https://github.com/opensearch-project/ml-commons/blob/main/docs/remote_inference_blueprints/bedrock_connector_nova_multimodal_model_blueprint.md)會在請求本文中將嵌入用途設為 `GENERIC_INDEX`。[步驟 1](#step-1-register-a-unified-embedding-model) 中的請求則在 `embeddingPurpose` 參數中設定嵌入用途，讓您只需變更此參數即可建立查詢模型。
+
+若要使用統一連接器，請依照下列步驟進行。這些步驟會取代本教學前面針對各模態的步驟。
+
+### 步驟 1：註冊統一嵌入模型
+
+註冊用於編製索引的統一模型：
+
+```json
+POST /_plugins/_ml/models/_register?deploy=true
+{
+  "name": "Amazon Nova Multimodal Embeddings - unified",
+  "function_name": "remote",
+  "description": "Nova unified embedding model for indexing",
+  "connector": {
+    "name": "Amazon Bedrock connector: Nova unified embedding",
+    "description": "Unified connector to the Amazon Nova Multimodal Embeddings model for all content types",
+    "version": 1,
+    "protocol": "aws_sigv4",
+    "credential": {
+      "access_key": "your_aws_access_key",
+      "secret_key": "your_aws_secret_key",
+      "session_token": "your_aws_session_token"
+    },
+    "parameters": {
+      "region": "your_aws_region",
+      "service_name": "bedrock",
+      "model": "amazon.nova-2-multimodal-embeddings-v1:0",
+      "input_docs_processed_step_size": 1,
+      "dimensions": 1024,
+      "normalize": true,
+      "embeddingTypes": [
+        "float"
+      ],
+      "truncationMode": "END",
+      "imageFormat": "jpeg",
+      "detailLevel": "STANDARD_IMAGE",
+      "videoFormat": "mp4",
+      "embeddingMode": "AUDIO_VIDEO_COMBINED",
+      "audioFormat": "mp3",
+      "embeddingPurpose": "GENERIC_INDEX"
+    },
+    "actions": [
+      {
+        "action_type": "predict",
+        "method": "POST",
+        "headers": {
+          "content-type": "application/json",
+          "x-amz-content-sha256": "required"
+        },
+        "url": "https://bedrock-runtime.${parameters.region}.amazonaws.com/model/${parameters.model}/invoke",
+        "request_body": "{\n  \"taskType\": \"SINGLE_EMBEDDING\",\n  \"singleEmbeddingParams\": {\n    \"embeddingPurpose\": \"${parameters.embeddingPurpose}\",\n    \"embeddingDimension\": ${parameters.dimensions},\n    \"text\": {\n      \"truncationMode\": \"${parameters.truncationMode:-null}\",\n      \"value\": \"${parameters.text:-null}\"\n    },\n    \"image\": {\n      \"detailLevel\": \"${parameters.detailLevel:-null}\",\n      \"format\": \"${parameters.imageFormat:-null}\",\n      \"source\": {\n        \"bytes\": \"${parameters.image:-null}\"\n      }\n    },\n    \"video\": {\n      \"format\": \"${parameters.videoFormat:-null}\",\n      \"source\": {\n        \"bytes\": \"${parameters.video:-null}\"\n      },\n      \"embeddingMode\": \"${parameters.embeddingMode:-null}\"\n    },\n    \"audio\": {\n      \"format\": \"${parameters.audioFormat:-null}\",\n      \"source\": {\n        \"bytes\": \"${parameters.audio:-null}\"\n      }\n    }\n  }\n}",
+        "pre_process_function": "connector.pre_process.bedrock.nova.embedding",
+        "post_process_function": "connector.post_process.bedrock.nova.embedding"
+      }
+    ]
+  }
+}
+```
+{% include copy-curl.html %}
+
+請記下回應中的 `model_id`，因為您會在[步驟 3](#step-3-create-a-unified-ingest-pipeline) 中使用它。
+
+### 步驟 2：註冊統一查詢模型
+
+由於統一模型接受所有內容類型，因此您搜尋的每種內容類型只需要一個查詢模型。例如，使用 `VIDEO_RETRIEVAL` 的模型可以使用文字查詢或影像查詢來搜尋影片嵌入。若要註冊每個查詢模型，請傳送與註冊統一嵌入模型時相同的請求，只變更 `name` 和 `embeddingPurpose` 參數。本節使用下列查詢模型。
+
+模型 ID | `embeddingPurpose` | 搜尋對象
+:--- | :--- | :---
+`your_unified_image_query_model_id` | `IMAGE_RETRIEVAL` | 影像嵌入
+`your_unified_video_query_model_id` | `VIDEO_RETRIEVAL` | 影片嵌入
+
+### 步驟 3：建立統一資料匯入管線
+
+下列管線使用 `script` 處理器，將每個媒體欄位包裝成統一連接器所需的 JSON 格式。接著，管線會使用統一模型為所有欄位產生嵌入，並移除媒體欄位：
+
+```json
+PUT /_ingest/pipeline/nova-unified-pipeline
+{
+  "description": "Generates Nova embeddings for text, images, video, and audio using the unified connector",
+  "processors": [
+    {
+      "script": {
+        "description": "Wrap media in the JSON format that the unified connector expects",
+        "source": "for (String f : ['image', 'video', 'audio']) { if (ctx[f] != null) { ctx[f] = '{\"' + f + '\": \"' + ctx[f] + '\"}'; } }"
+      }
+    },
+    {
+      "text_embedding": {
+        "model_id": "your_unified_model_id",
+        "field_map": {
+          "description": "description_embedding",
+          "image": "image_embedding",
+          "video": "video_embedding",
+          "audio": "audio_embedding"
+        }
+      }
+    },
+    {
+      "remove": {
+        "field": ["image", "video", "audio"],
+        "ignore_missing": true
+      }
+    }
+  ]
+}
+```
+{% include copy-curl.html %}
+
+### 步驟 4：建立統一索引
+
+建立使用統一管線的索引。對應與[步驟 4：建立索引](#step-4-create-an-index)中的相同：
+
+```json
+PUT /nova-unified-index
+{
+  "settings": {
+    "index.knn": true,
+    "default_pipeline": "nova-unified-pipeline"
+  },
+  "mappings": {
+    "properties": {
+      "description": { "type": "text" },
+      "image": { "type": "binary" },
+      "video": { "type": "binary" },
+      "audio": { "type": "binary" },
+      "description_embedding": { "type": "knn_vector", "dimension": 1024 },
+      "image_embedding": { "type": "knn_vector", "dimension": 1024 },
+      "video_embedding": { "type": "knn_vector", "dimension": 1024 },
+      "audio_embedding": { "type": "knn_vector", "dimension": 1024 }
+    }
+  }
+}
+```
+{% include copy-curl.html %}
+
+### 步驟 5：將資料匯入統一索引
+
+傳送[步驟 5：匯入資料](#step-5-ingest-data)中的批次請求，並在每一行動作行中將 `nova-multimodal-index` 取代為 `nova-unified-index`。這些文件包含原始的 Base64 編碼媒體。`script` 處理器會在 `text_embedding` 處理器執行之前，先將媒體包裝成 JSON。
+
+### 步驟 6：搜尋統一索引
+
+以純字串傳遞文字查詢。下列請求使用文字描述搜尋影片嵌入：
+
+```json
+GET /nova-unified-index/_search
+{
+  "query": {
+    "neural": {
+      "video_embedding": {
+        "query_text": "emergency vehicle",
+        "model_id": "your_unified_video_query_model_id",
+        "k": 3
+      }
+    }
+  }
+}
+```
+{% include copy-curl.html %}
+
+若要使用影像、影片或音訊檔案進行搜尋，請在 `query_text` 欄位中提供包裝成 JSON 的 Base64 編碼檔案。下列請求使用影像搜尋影像嵌入：
+
+```json
+GET /nova-unified-index/_search
+{
+  "query": {
+    "neural": {
+      "image_embedding": {
+        "query_text": "{\"image\": \"/9j/4AAQSkZJRgABAQAAAQABAAD...\"}",
+        "model_id": "your_unified_image_query_model_id",
+        "k": 3
+      }
+    }
+  }
+}
+```
+{% include copy-curl.html %}
+
+若要使用 RAG 產生答案，請依照[步驟 7（選用）：使用 RAG 產生答案](#step-7-optional-generate-answers-using-rag)操作，並將 `nova-multimodal-index` 取代為 `nova-unified-index`，將 `your_text_to_video_query_model_id` 取代為 `your_unified_video_query_model_id`。
+
 ## 使用 Amazon OpenSearch Service
 
-在 Amazon OpenSearch Service 中，連接器會使用 AWS Identity and Access Management (IAM) 角色，在 Amazon Bedrock 上叫用模型。本教學的步驟相同，但有下列變更：
+在 Amazon OpenSearch Service 中，連接器會使用 AWS Identity and Access Management（IAM）角色來叫用 Amazon Bedrock 上的模型。本教學中的步驟相同，但有下列變更：
 
-- 使用 Amazon OpenSearch Service 2.17 或更新版本。若要使用專用的 `audio_embedding` 前置處理函式，請使用 3.3 或更新版本。在較早的版本中，請在音訊連接器中使用 `connector.pre_process.bedrock.nova.video_embedding`，並在連接器請求本文與 `_predict` 請求中，以 `inputVideo` 取代 `inputAudio`。
-- 建立允許 Amazon OpenSearch Service 叫用 Nova Multimodal Embeddings 與 LLM 的 IAM 角色。如需說明，請參閱 [適用於 AWS 服務的 Amazon OpenSearch Service 連接器](https://docs.aws.amazon.com/opensearch-service/latest/developerguide/ml-amazon-connector.html)。
-- 在每個連接器中，以 IAM 角色的 Amazon Resource Name (ARN) 取代存取金鑰：
+- 使用 Amazon OpenSearch Service 2.17 或更新版本。若要使用專用的 `audio_embedding` 前處理函式，請使用 3.3 或更新版本。在較早的版本中，請在音訊連接器中使用 `connector.pre_process.bedrock.nova.video_embedding`，並在連接器請求本文和 `_predict` 請求中，使用 `inputVideo` 取代 `inputAudio`。
+- 建立允許 Amazon OpenSearch Service 叫用 Nova Multimodal Embeddings 和 LLM 的 IAM 角色。如需相關說明，請參閱[適用於 AWS 服務的 Amazon OpenSearch Service 連接器](https://docs.aws.amazon.com/opensearch-service/latest/developerguide/ml-amazon-connector.html)。
+- 在每個連接器中，將存取金鑰取代為 IAM 角色的 Amazon Resource Name（ARN）：
 
 ```json
 "credential": {
@@ -805,6 +997,6 @@ GET /nova-multimodal-index/_search?search_pipeline=nova-rag-pipeline
 ## 相關文件
 
 - [多模態搜尋]({{site.url}}{{site.baseurl}}/vector-search/ai-search/multimodal-search/)
-- [神經查詢]({{site.url}}{{site.baseurl}}/query-dsl/specialized/neural/)
+- [神經網路查詢]({{site.url}}{{site.baseurl}}/query-dsl/specialized/neural/)
 - [Nova Multimodal Embeddings 連接器藍圖](https://github.com/opensearch-project/ml-commons/blob/main/docs/remote_inference_blueprints/bedrock_connector_nova_multimodal_model_blueprint.md)
 - [對話式搜尋]({{site.url}}{{site.baseurl}}/vector-search/ai-search/conversational-search/)

@@ -11,20 +11,22 @@ nav_order: 30
 
 # 記憶體最佳化向量
 
-向量搜尋作業可能相當耗用記憶體，尤其是在處理大規模部署時。OpenSearch 提供多種策略，可在維持搜尋效能的同時最佳化記憶體使用量。您可以選擇以低延遲或低成本為優先的不同工作負載模式、套用各種壓縮層級以減少記憶體佔用量，或使用位元組向量或二進位向量等替代向量表示法。這些最佳化技術可讓您根據特定使用案例需求，在記憶體耗用量、搜尋效能與成本之間取得平衡。
+向量搜尋作業可能會耗用大量記憶體，在大規模部署中尤其如此。OpenSearch 提供數種策略，可在維持搜尋效能的同時最佳化記憶體使用量。您可以套用以低延遲或低成本為優先的壓縮等級，或改用位元組向量或二進位向量等替代向量表示法。這些最佳化技術可讓您根據特定使用案例的需求，在記憶體耗用量、搜尋效能與成本之間取得平衡。
 
-## 向量工作負載模式
+## 記憶體內搜尋與磁碟式搜尋
 
-向量搜尋需要在搜尋效能與營運成本之間取得平衡。記憶體內搜尋可提供最低延遲，而[磁碟式搜尋]({{site.url}}{{site.baseurl}}/vector-search/optimizing-storage/disk-based-vector-search/)則透過減少記憶體使用量提供更具成本效益的方法，但會導致搜尋延遲略微提高。若要在這些方法之間選擇，請在您的 `knn_vector` 欄位組態中使用 `mode` 對應參數。此參數會根據您的優先順序 (低延遲或低成本)，為 k-NN 參數設定適當的預設值。如需進一步最佳化，您可以在 k-NN 欄位對應中覆寫這些預設參數值。
+向量搜尋需要在搜尋效能與營運成本之間取得平衡。記憶體內搜尋可提供最低的延遲。[磁碟式搜尋]({{site.url}}{{site.baseurl}}/vector-search/optimizing-storage/disk-based-vector-search/)可降低記憶體使用量與成本，但搜尋延遲略高。若要在這兩種方式之間做選擇，請在 `knn_vector` 欄位組態中設定 [`compression_level`](#compression-levels) 對應參數。
 
-OpenSearch 支援下列向量工作負載模式。
+下表列出各方式的壓縮等級。
 
-| 模式    | 預設引擎 | 說明                                                                                                                                                                                                                                             |
+| 搜尋類型 | 壓縮等級 | 說明 |
 |:---|:---|:---|
-| `in_memory` (預設) | `faiss`        | 以低延遲搜尋為優先。此模式使用 `faiss` 引擎，且不套用任何量化。其設定為 OpenSearch 中向量搜尋的預設參數值。                                                                 |
-| `on_disk`             | `faiss`        | 以低成本向量搜尋為優先，同時維持良好的召回率。根據預設，`on_disk` 模式會使用量化與重新評分來執行兩階段方法，以擷取最相近的鄰居。`on_disk` 模式僅支援 `float` 與 `half_float` 向量類型。 |
+| 記憶體內 | `1x` 和 `2x` | 以低延遲搜尋為優先。未指定 `compression_level` 的欄位會使用記憶體內搜尋，搭配 `faiss` 引擎，且不進行量化。 |
+| 磁碟式 | `4x`、`8x`、`16x` 和 `32x` | 以低成本搜尋為優先，同時維持良好的召回率。磁碟式搜尋會將量化向量保留在記憶體中，並將全精確度向量保留在磁碟上。它採用兩階段方式：先搜尋量化向量，再使用全精確度向量對結果重新評分。磁碟式搜尋僅支援 `float` 和 `half_float` 向量。 |
 
-若要建立使用 `on_disk` 模式進行低成本搜尋的向量索引，請傳送下列請求：
+對於 `8x`、`16x` 和 `32x` 壓縮等級，`ef_construction` 和 `ef_search` 參數預設為 `256`。您可以在 k-NN 欄位對應中覆寫這些預設值。
+
+若要建立使用磁碟式搜尋的向量索引，請將 `compression_level` 設為 `32x`：
 
 ```json
 PUT test-index
@@ -40,7 +42,7 @@ PUT test-index
         "type": "knn_vector",
         "dimension": 3,
         "space_type": "l2",
-        "mode": "on_disk"
+        "compression_level": "32x"
       }
     }
   }
@@ -48,36 +50,40 @@ PUT test-index
 ```
 {% include copy-curl.html %}
 
-### 壓縮層級
+### `mode` 參數
+**3.9 版已淘汰**
+{: .label .label-red }
 
-`compression_level` 對應參數會選取量化編碼器，以指定的倍數減少向量記憶體耗用量。壓縮倍數是相對於向量資料類型的儲存大小來衡量：`float` 向量為每維度 32 位元，`half_float` 向量為每維度 16 位元。因此，相同的 `compression_level` 值會對每種資料類型套用不同的量化。下表列出可用的 `compression_level` 值、支援這些值的引擎與資料類型，以及各自套用的量化。
+`mode` 對應參數已淘汰，並將在未來的版本中移除。請改為指定 `compression_level` 參數。
+{: .warning}
 
-| 壓縮層級 | 支援的引擎                            | `float` 向量的量化 | `half_float` 向量的量化 |
+明確將 `mode` 參數設為 `in_memory` 或 `on_disk` 的現有對應仍可繼續運作。在下列情況中，明確指定的 `mode` 值會變更欄位組態：
+
+- 若您將 `mode` 設為 `on_disk` 而未設定 `compression_level`，該欄位會使用 1 位元量化：`float` 向量採用 `32x` 壓縮，`half_float` 向量採用 `16x` 壓縮。
+- 若您將 `mode` 設為 `on_disk`，並將 `compression_level` 設為 `1x`，該欄位會使用[記憶體最佳化搜尋]({{site.url}}{{site.baseurl}}/vector-search/optimizing-storage/memory-optimized-search/)。在此模式下，引擎會在搜尋期間依需求載入資料，而不是一次將所有資料載入記憶體。此組合需要使用 `faiss` 引擎，且即使已停用 `index.knn.memory_optimized_search` 設定也會套用。
+- 若您將 `mode` 設為 `in_memory`，並將 `compression_level` 設為 `4x`，該欄位預設不會重新評分。如需詳細資訊，請參閱[將量化結果重新評分為全精確度](#rescoring-quantized-results-to-full-precision)。
+
+在其他所有情況下，明確指定的 `mode` 值不會變更欄位組態。
+
+### 壓縮等級
+
+`compression_level` 對應參數會選取一個量化編碼器，依指定倍數降低向量的記憶體耗用量。壓縮倍數是相對於向量資料類型的儲存大小來衡量：`float` 向量每個維度為 32 位元，`half_float` 向量每個維度為 16 位元。因此，相同的 `compression_level` 值會對各資料類型套用不同的量化。下表列出可用的 `compression_level` 值、支援這些值的引擎與資料類型，以及各值所套用的量化。
+
+| 壓縮等級 | 支援的引擎                            | `float` 向量的量化 | `half_float` 向量的量化 |
 |:------------------|:---------------------------------------------|:---------------------------------|:--------------------------------------|
-| `1x`              | `faiss`、`lucene` 及 `nmslib` (已棄用) | 無 (32 位元儲存)            | 無 (16 位元 FP16 儲存)；僅限 `faiss` 與 `lucene` |
+| `1x`              | `faiss`、`lucene` 和 `nmslib`（已淘汰） | 無（32 位元儲存）            | 無（16 位元 FP16 儲存）；僅限 `faiss` 和 `lucene` |
 | `2x`              | `faiss`                                      | 16 位元                           | 不支援                         |
 | `4x`              | `lucene`                                     | 7 位元                            | 不支援                         |
-| `8x`              | `faiss` 與 `lucene`                         | 4 位元                            | 不支援                         |
-| `16x`             | `faiss` 與 `lucene`                         | 2 位元                            | 1 位元                                 |
-| `32x`             | `faiss` 與 `lucene`                         | 1 位元                            | 不支援                         |
+| `8x`              | `faiss` 和 `lucene`                         | 4 位元                            | 不支援                         |
+| `16x`             | `faiss` 和 `lucene`                         | 2 位元                            | 1 位元                                 |
+| `32x`             | `faiss` 和 `lucene`                         | 1 位元                            | 不支援                         |
 
-例如，若為 768 維向量的 `float32` 索引傳入 `32x` 的 `compression_level`，則每個向量的記憶體會從 `4 * 768 = 3072` 位元組減少為 `3072 / 32 = 96` 位元組。在內部，可能會使用二進位量化 (將 `float` 對應至 `bit`) 來達成此壓縮。
+例如，若對包含 768 維向量的 `float32` 索引傳入值為 `32x` 的 `compression_level`，每個向量的記憶體會從 `4 * 768 = 3072` 位元組減少至 `3072 / 32 = 96` 位元組。在內部，此壓縮是透過 1 位元量化達成，也就是將每個 `float` 維度對應到單一位元。
 
-如果您設定了 `compression_level` 參數，就無法在 `method` 對應中指定 `encoder`。`compression_level` 參數僅支援 `float` 與 [`half_float`](#half-float-vectors) 向量。對於 `half_float` 向量，壓縮層級是相對於其 16 位元基準來衡量。
+若您設定了 `compression_level` 參數，就無法在 `method` 對應中指定 `encoder`。`compression_level` 參數僅支援 `float` 和 [`half_float`](#half-float-vectors) 向量。對於 `half_float` 向量，壓縮等級是相對於其 16 位元基準來衡量。
 {: .note}
 
-啟用 `on_disk` 模式並搭配 `1x` 壓縮層級，即會啟用[記憶體最佳化搜尋]({{site.url}}{{site.baseurl}}/vector-search/optimizing-storage/memory-optimized-search/)。在此模式中，引擎會在搜尋期間視需要載入資料，而不是一次將所有資料載入記憶體。
-{: .important}
-
-下表列出可用工作負載模式的預設 `compression_level` 值。對於這兩種資料類型，`on_disk` 預設會套用 1 位元量化；層級不同是因為壓縮倍數是相對於資料類型的儲存大小來衡量。
-
-| 模式 | `float` 的預設壓縮層級 | `half_float` 的預設壓縮層級 |
-|:------------------|:-------------------------------|:-------------------------------|
-| `in_memory`       | `1x` | `1x` |
-| `on_disk`         | `32x` | `16x` |
-
-
-若要建立具有 `16x` 的 `compression_level` 的向量欄位，請在對應中指定 `compression_level` 參數。此參數會將 `on_disk` 模式的預設壓縮層級從 `32x` 覆寫為 `16x`，以更大的記憶體佔用量換取更高的召回率與準確度：
+若要建立 `compression_level` 為 `16x` 的向量欄位，請在對應中指定 `compression_level` 參數。相較於 `32x`，`16x` 壓縮等級能產生較高的召回率與準確度，代價是佔用較多記憶體：
 
 ```json
 PUT test-index
@@ -93,7 +99,6 @@ PUT test-index
         "type": "knn_vector",
         "dimension": 3,
         "space_type": "l2",
-        "mode": "on_disk",
         "compression_level": "16x"
       }
     }
@@ -102,24 +107,25 @@ PUT test-index
 ```
 {% include copy-curl.html %}
 
-## 將量化結果重新評分至完整精確度
+## 將量化結果重新評分為全精確度
 
-若要在維持量化所節省的記憶體之餘改善召回率，您可以使用兩階段搜尋方法。在第一階段，會使用量化向量從索引擷取 `oversample_factor * k` 筆結果，並近似計算分數。在第二階段，會從磁碟將這些 `oversample_factor * k` 筆結果的完整精確度向量載入記憶體，並針對完整精確度的查詢向量重新計算分數。接著再將結果縮減為前 k 筆。
+若要在保有量化所節省之記憶體的同時提高召回率，您可以使用兩階段搜尋方式。在第一階段，會使用量化向量從索引擷取 `oversample_factor * k` 個結果，並以近似方式計算分數。在第二階段，會從磁碟將這 `oversample_factor * k` 個結果的全精確度向量載入記憶體，並對照全精確度查詢向量重新計算分數。接著，結果會縮減為前 k 個。
 
-預設的重新評分行為取決於後端 k-NN 向量欄位的 `mode` 與 `compression_level`：
+預設的重新評分方式取決於底層 k-NN 向量欄位的 `compression_level`。每個 `compression_level` 都提供預設的 `oversample_factor`，如下表所示。
 
-- 對於 `in_memory` 模式，預設不會套用重新評分。
-- 對於 `on_disk` 模式，預設重新評分會以設定的 `compression_level` 為依據。每個 `compression_level` 都會提供預設的 `oversample_factor`，如下表所示。
-
-| 壓縮層級 | 預設重新評分 `oversample_factor` |
+| 壓縮等級 | 預設重新評分 `oversample_factor` |
 |:------------------|:------------------------------------|
-| `32x` (預設)   | 2.0                                 |
+| `32x`             | 2.0                                 |
 | `16x`             | 1.0                                 |
 | `8x`              | 1.0                                 |
-| `4x`              | 1.0                                 |
+| `4x`              | 取決於向量維度     |
 | `2x`              | 無預設重新評分                |
 
-若要明確套用重新評分，請在量化索引的查詢中提供 `rescore` 參數，並指定 `oversample_factor`：
+對於 `4x` 欄位，預設的 `oversample_factor` 在維度少於 768 的向量為 `3.0`，在 768 至 999 維的向量為 `2.0`，在 1,000 維以上的向量為 `1.0`。
+
+若您明確將已淘汰的 `mode` 參數設為 `in_memory`，`4x` 欄位預設不會重新評分。
+
+若要明確套用重新評分，請在對量化索引執行的查詢中提供 `rescore` 參數，並指定 `oversample_factor`：
 
 ```json
 GET /my-vector-index/_search
@@ -140,7 +146,7 @@ GET /my-vector-index/_search
 ```
 {% include copy-curl.html %}
 
-或者，將 `rescore` 參數設為 `true`，以使用 `1.0` 的預設 `oversample_factor`：
+或者，將 `rescore` 參數設為 `true`。在此情況下，`oversample_factor` 由向量維度決定：少於 768 維為 `3.0`，768 至 999 維為 `2.0`，1,000 維以上為 `1.0`。此值會取代欄位的預設 `oversample_factor`：
 
 ```json
 GET /my-vector-index/_search
@@ -159,36 +165,36 @@ GET /my-vector-index/_search
 ```
 {% include copy-curl.html %}
 
-`oversample_factor` 是介於 1.0 與 100.0 (含) 之間的浮點數。第一階段傳回的結果數目計算方式為 `oversample_factor * k`，並保證介於 100 與 10,000 (含) 之間。如果計算出的結果數目小於 100，則結果數目會設為 100。如果計算出的結果數目大於 10,000，則結果數目會設為 10,000。
+`oversample_factor` 是介於 1.0 到 100.0（含）之間的浮點數。第一輪的結果數量計算方式為 `oversample_factor * k`，並保證介於 100 到 10,000（含）之間。若計算出的結果數量小於 100，結果數量會設為 100。若計算出的結果數量大於 10,000，結果數量會設為 10,000。
 
-重新評分僅適用於 Faiss 與 Lucene 引擎。
+重新評分僅適用於 Faiss 和 Lucene 引擎。
 {: .note}
 
-如果未使用量化，則不需要重新評分，因為傳回的分數已經是完整精確度。
+若未使用量化，則不需要重新評分，因為傳回的分數已經是完全精確的。
 {: .note}
 
 
-## 半浮點數向量
-**3.9 版新增**
+## 半精度浮點數向量
+**3.9 版推出**
 {: .label .label-purple }
 
-預設情況下，k-NN 向量是 `float` 向量，每個維度佔 4 位元組。如果您想將記憶體與儲存需求減半，可以使用 `half_float` 向量。在 `half_float` 向量中，每個維度是一個 16 位元浮點數 (FP16) 值，範圍為 [-65504.0, 65504.0]。如果任何向量值超出此範圍，請求將被拒絕。
+根據預設，k-NN 向量為 `float` 向量，每個維度佔 4 個位元組。若您想將記憶體與儲存空間需求減半，可以使用 `half_float` 向量。在 `half_float` 向量中，每個維度都是 16 位元浮點數（FP16）值，範圍為 [-65504.0, 65504.0]。若有任何向量值超出此範圍，請求將遭到拒絕。
 
-若要使用 `half_float` 向量，請在為索引建立對應時，將 `data_type` 參數設為 `half_float`。`half_float` 向量的匯入與查詢方式與 `float` 向量相同；OpenSearch 會以 FP16 格式原生儲存這些向量。
+若要使用 `half_float` 向量，請在為索引建立對應時，將 `data_type` 參數設定為 `half_float`。匯入與查詢 `half_float` 向量的方式與 `float` 向量相同；OpenSearch 會以 FP16 格式原生儲存這些向量。
 
-半浮點數向量支援搭配 `faiss` 或 `lucene` 引擎的 `hnsw` 方法，以及搭配 `flat` 方法的[使用純量量化進行精確搜尋]({{site.url}}{{site.baseurl}}/vector-search/optimizing-storage/exact-search-scalar-quantization/)。上述每種組態都支援 `1x` 與 `16x` 壓縮層級。
+半精度浮點數向量支援搭配 `faiss` 或 `lucene` 引擎的 `hnsw` 方法，以及搭配 `flat` 方法的[使用純量量化的精確搜尋]({{site.url}}{{site.baseurl}}/vector-search/optimizing-storage/exact-search-scalar-quantization/)。上述每種組態都支援 `1x` 與 `16x` 壓縮等級。
 
-半浮點數向量不支援 `nmslib` 引擎、`ivf` 方法或[已訓練模型]({{site.url}}{{site.baseurl}}/mappings/supported-field-types/knn-vector/#model-ids)。
+半精度浮點數向量不支援 `nmslib` 引擎、`ivf` 方法或[已訓練的模型]({{site.url}}{{site.baseurl}}/mappings/supported-field-types/knn-vector/#model-ids)。
 {: .note}
 
-由於向量已經是 16 位元，`half_float` 欄位在 `method` 對應中不接受 `encoder`。若要套用量化，請改用 `compression_level` 對應參數。壓縮層級是以 `half_float` 向量的 16 位元基準來衡量：
+由於這些向量已是 16 位元，`half_float` 欄位不接受在 `method` 對應中指定 `encoder`。若要套用量化，請改用 `compression_level` 對應參數。壓縮等級是以 `half_float` 向量的 16 位元基準來衡量：
 
-- `1x` 將向量儲存為未量化的 FP16 值，每個維度使用 2 位元組。
-- `16x` 套用 1 位元純量量化，將每個維度對應到單一位元。
+- `1x` 會將向量儲存為未量化的 FP16 值，每個維度使用 2 個位元組。
+- `16x` 會套用 1 位元純量量化，將每個維度對應至單一位元。
 
 ### 範例：HNSW
 
-下列範例使用 `faiss` 引擎與 `hnsw` 演算法建立半浮點數向量索引：
+以下範例會使用 `faiss` 引擎與 `hnsw` 演算法建立半精度浮點數向量索引：
 
 ```json
 PUT test-index
@@ -218,9 +224,9 @@ PUT test-index
 
 ### 記憶體估算
 
-半浮點數向量所需的記憶體是 `float` 向量的一半。HNSW 所需的記憶體可估算為 `1.1 * (2 * dimension + 8 * m)` 位元組/向量，其中 `m` 是圖形建構期間為每個元素建立的最大雙向連結數。
+半精度浮點數向量所需的記憶體為 `float` 向量的一半。HNSW 所需的記憶體可估算為 `1.1 * (2 * dimension + 8 * m)` 位元組/向量，其中 `m` 是在圖形建構期間為每個元素建立的雙向連結數量上限。
 
-舉例來說，假設您有 100 萬個半浮點數向量，`dimension` 為 `256`，`m` 為 `16`。記憶體需求可估算如下：
+舉例來說，假設您有 100 萬個半精度浮點數向量，其 `dimension` 為 `256`，`m` 為 `16`。記憶體需求可估算如下：
 
 ```r
 1.1 * (2 * 256 + 8 * 16) * 1,000,000 ~= 0.656 GB
@@ -228,26 +234,26 @@ PUT test-index
 
 ## 位元組向量
 
-根據預設，k-NN 向量是 `float` 向量，其中每個維度佔 4 個位元組。如果您想節省儲存空間，可以搭配 `faiss` 或 `lucene` 引擎使用 `byte` 向量。在 `byte` 向量中，每個維度是範圍為 [-128, 127] 的帶正負號 8 位元整數。
- 
-位元組向量僅支援 `lucene` 和 `faiss` 引擎。不支援 `nmslib` 引擎。
+根據預設，k-NN 向量為 `float` 向量，每個維度佔 4 個位元組。若您想節省儲存空間，可以搭配 `faiss` 或 `lucene` 引擎使用 `byte` 向量。在 `byte` 向量中，每個維度都是帶正負號的 8 位元整數，範圍為 [-128, 127]。
+
+位元組向量僅支援 `lucene` 與 `faiss` 引擎，不支援 `nmslib` 引擎。
 {: .note}
 
-在 [k-NN 基準測試](https://github.com/opensearch-project/opensearch-benchmark-workloads/tree/main/vectorsearch)中，使用 `byte` 而非 `float` 向量可大幅減少儲存空間與記憶體用量，同時提升編製索引的輸送量並降低查詢延遲。此外，召回率精確度並未受到太大影響（請注意，召回率可能取決於多種因素，例如所使用的[量化技術](#quantization-techniques)以及資料分佈）。
+在 [k-NN 效能基準測試](https://github.com/opensearch-project/opensearch-benchmark-workloads/tree/main/vectorsearch)中，使用 `byte` 向量而非 `float` 向量，可大幅減少儲存空間與記憶體用量，同時提升編製索引的輸送量並降低查詢延遲。此外，召回精確度並未受到太大影響（請注意，召回率可能取決於多種因素，例如所使用的[量化技術](#quantization-techniques)及資料分布）。
 
-使用 `byte` 向量時，相較於使用 `float` 向量，預期召回率精確度會有些許損失。位元組向量適用於優先考慮降低記憶體佔用量、以換取極小召回率損失的大規模應用程式和使用案例。
+使用 `byte` 向量時，與使用 `float` 向量相比，預期召回精確度會有些許損失。位元組向量適用於大規模應用程式，以及優先考量降低記憶體使用量、並以些微召回率損失作為交換的使用案例。
 {: .important}
 
-搭配 `faiss` 引擎使用 `byte` 向量時，我們建議使用[單指令多資料 (SIMD) 最佳化]({{site.url}}{{site.baseurl}}/mappings/supported-field-types/knn-methods-engines/#simd-optimization)，這有助於大幅降低搜尋延遲並提升編製索引的輸送量。
-{: .important} 
+搭配 `faiss` 引擎使用 `byte` 向量時，建議您使用[單一指令多重資料（SIMD）最佳化]({{site.url}}{{site.baseurl}}/mappings/supported-field-types/knn-methods-engines/#simd-optimization)，這有助於大幅降低搜尋延遲並提升編製索引的輸送量。
+{: .important}
 
-選用的 `data_type` 參數於 k-NN 外掛程式 2.9 版引進，用於定義向量的資料類型。此參數的預設值為 `float`。
+選用的 `data_type` 參數於 k-NN 外掛程式 2.9 版推出，用於定義向量的資料類型。此參數的預設值為 `float`。
 
-如要使用 `byte` 向量，請在為索引建立對應時，將 `data_type` 參數設為 `byte`。如需匯入 Cohere 模型所產生位元組量化嵌入的完整範例，請參閱[使用位元組量化向量的語意搜尋]({{site.url}}{{site.baseurl}}/tutorials/vector-search/vector-operations/semantic-search-byte-vectors/)。
+若要使用 `byte` 向量，請在為索引建立對應時，將 `data_type` 參數設定為 `byte`。如需匯入由 Cohere 模型產生之位元組量化嵌入的完整範例，請參閱[使用位元組量化向量的語意搜尋]({{site.url}}{{site.baseurl}}/tutorials/vector-search/vector-operations/semantic-search-byte-vectors/)。
 
 ### 範例：HNSW
 
-下列範例使用 `lucene` 引擎與 `hnsw` 演算法建立位元組向量索引：
+以下範例會使用 `lucene` 引擎與 `hnsw` 演算法建立位元組向量索引：
 
 ```json
 PUT test-index
@@ -280,7 +286,7 @@ PUT test-index
 ```
 {% include copy-curl.html %}
 
-建立索引後，照常匯入文件。請確定向量的每個維度都在支援的 [-128, 127] 範圍內：
+建立索引後，請照常匯入文件。請確保向量中的每個維度都位於支援的 [-128, 127] 範圍內：
 
 ```json
 PUT test-index/_doc/1
@@ -318,9 +324,9 @@ GET test-index/_search
 
 ### 範例：IVF
 
-`ivf` 方法需要一個訓練步驟，以建立模型並加以訓練，從而在建立分段時初始化原生程式庫索引。如需更多資訊，請參閱[從模型建立向量索引]({{site.url}}{{site.baseurl}}/search-plugins/knn/approximate-knn/#building-a-vector-index-from-a-model)。
+`ivf` 方法需要一個訓練步驟，用來建立模型並加以訓練，以便在建立分段時初始化原生函式庫索引。如需詳細資訊，請參閱[從模型建置向量索引]({{site.url}}{{site.baseurl}}/search-plugins/knn/approximate-knn/#building-a-vector-index-from-a-model)。
 
-首先，建立一個將包含位元組向量訓練資料的索引。指定 `faiss` 引擎與 `ivf` 演算法，並確保 `dimension` 與您要建立的模型維度相符：
+首先，建立將包含位元組向量訓練資料的索引。請指定 `faiss` 引擎與 `ivf` 演算法，並確保 `dimension` 與您要建立之模型的維度相符：
 
 ```json
 PUT train-index
@@ -338,7 +344,7 @@ PUT train-index
 ```
 {% include copy-curl.html %}
 
-接著，將包含位元組向量的訓練資料匯入訓練索引：
+首先，將包含位元組向量的訓練資料匯入訓練索引：
 
 ```json
 PUT _bulk
@@ -353,7 +359,7 @@ PUT _bulk
 ```
 {% include copy-curl.html %}
 
-然後，建立並訓練名為 `byte-vector-model` 的模型。模型將使用 `train-index` 中 `train-field` 的訓練資料進行訓練。請指定 `byte` 資料類型：
+接著，建立並訓練名為 `byte-vector-model` 的模型。模型將使用 `train-index` 中 `train-field` 的訓練資料進行訓練。請指定 `byte` 資料類型：
 
 ```json
 POST _plugins/_knn/models/byte-vector-model/_train
@@ -385,7 +391,7 @@ GET _plugins/_knn/models/byte-vector-model?filter_path=state
 
 訓練完成後，`state` 會變更為 `created`。
 
-接下來，建立一個索引，使用已訓練的模型來初始化其原生程式庫索引：
+接下來，建立一個將使用已訓練模型初始化其原生函式庫索引的索引：
 
 ```json
 PUT test-byte-ivf
@@ -444,13 +450,13 @@ GET test-byte-ivf/_search
 
 ### 記憶體估算
 
-在最佳情況下，位元組向量所需的記憶體為 32 位元向量所需記憶體的 25%。
+在最理想的情況下，位元組向量所需的記憶體為 32 位元向量的 25%。
 
 #### HNSW 記憶體估算
 
-階層式可導覽小世界 (Hierarchical Navigable Small World，HNSW) 所需的記憶體估計為每個向量 `1.1 * (dimension + 8 * m)` 位元組，其中 `m` 是在建構圖形期間為每個元素建立的最大雙向連結數。
+Hierarchical Navigable Small World (HNSW) 所需的記憶體估計為 `1.1 * (dimension + 8 * m)` 位元組/向量，其中 `m` 是建構圖形期間為每個元素建立的雙向連結數量上限。
 
-舉例來說，假設您有 100 萬個向量，`dimension` 為 `256`，且 `m` 為 `16`。記憶體需求可估算如下：
+舉例來說，假設您有 100 萬個向量，其 `dimension` 為 `256`，`m` 為 `16`。記憶體需求可估算如下：
 
 ```r
 1.1 * (256 + 8 * 16) * 1,000,000 ~= 0.39 GB
@@ -458,9 +464,9 @@ GET test-byte-ivf/_search
 
 #### IVF 記憶體估算
 
-倒排檔案索引 (Inverted File Index，IVF) 所需的記憶體估計為每個向量 `1.1 * ((dimension * num_vectors) + (4 * nlist * dimension))` 位元組，其中 `nlist` 是要將向量分割成的桶數。
+Inverted File Index (IVF) 所需的記憶體估計為 `1.1 * ((dimension * num_vectors) + (4 * nlist * dimension))` 位元組/向量，其中 `nlist` 是用來分割向量的桶 (bucket) 數量。
 
-舉例來說，假設您有 100 萬個向量，`dimension` 為 `256`，且 `nlist` 為 `128`。記憶體需求可估算如下：
+舉例來說，假設您有 100 萬個向量，其 `dimension` 為 `256`，`nlist` 為 `128`。記憶體需求可估算如下：
 
 ```r
 1.1 * ((256 * 1,000,000) + (4 * 128 * 256))  ~= 0.27 GB
@@ -469,11 +475,11 @@ GET test-byte-ivf/_search
 
 ### 量化技術
 
-如果您的向量類型為 `float`，您必須先將其轉換為 `byte` 類型，再匯入文件。此轉換是透過_量化資料集_來完成——降低其向量的精確度。Faiss 引擎支援多種量化技術，例如純量量化 (SQ) 與乘積量化 (PQ)。量化技術的選擇取決於您使用的資料類型，並可能影響召回值的準確度。下列各節說明用於量化 [k-NN 基準測試](https://github.com/opensearch-project/opensearch-benchmark-workloads/tree/main/vectorsearch)資料 (針對 [L2](#scalar-quantization-for-the-l2-space-type) 與 [餘弦相似度](#scalar-quantization-for-the-cosine-similarity-space-type) 空間類型) 的純量量化演算法。所提供的虛擬碼僅供說明之用。
+如果您的向量類型為 `float`，則必須先將其轉換為 `byte` 類型，才能匯入文件。此轉換是透過 _量化資料集_ 完成的，也就是降低資料集向量的精確度。Faiss 引擎支援多種量化技術，例如純量量化 (SQ) 和乘積量化 (PQ)。量化技術的選擇取決於您所使用的資料類型，並可能影響召回率數值的準確度。以下各節說明用於量化 [k-NN 基準測試](https://github.com/opensearch-project/opensearch-benchmark-workloads/tree/main/vectorsearch)資料的純量量化演算法，適用於 [L2](#scalar-quantization-for-the-l2-space-type) 和[餘弦相似度](#scalar-quantization-for-the-cosine-similarity-space-type)空間類型。所提供的虛擬程式碼僅供說明之用。
 
 #### L2 空間類型的純量量化
 
-下列範例虛擬碼說明用於 L2 空間類型歐幾里得資料集基準測試的純量量化技術。歐幾里得距離具有平移不變性。如果您將 $$x$$ 與 $$y$$ 同時平移相同的 $$z$$，則距離保持不變 ($$\lVert x-y\rVert =\lVert (x-z)-(y-z)\rVert$$)。
+以下範例虛擬程式碼說明在使用 L2 空間類型的歐氏資料集上進行基準測試時所採用的純量量化技術。歐氏距離具有平移不變性。如果將 $$x$$ 和 $$y$$ 平移相同的 $$z$$，距離仍維持不變（$$\lVert x-y\rVert =\lVert (x-z)-(y-z)\rVert$$）。
 
 ```python
 # Random dataset (Example to create a random dataset)
@@ -508,9 +514,9 @@ queryset = np.floor(queryset * (B - 1)) - int(B / 2)
 
 #### 餘弦相似度空間類型的純量量化
 
-下列範例虛擬碼說明用於餘弦相似度空間類型角度資料集基準測試的純量量化技術。餘弦相似度不具平移不變性 ($$cos(x, y) \neq cos(x-z, y-z)$$)。
+以下範例虛擬程式碼說明在使用餘弦相似度空間類型的角度資料集上進行基準測試時所採用的純量量化技術。餘弦相似度不具有平移不變性（$$cos(x, y) \neq cos(x-z, y-z)$$）。
 
-下列虛擬碼適用於正數：
+以下虛擬程式碼適用於正數：
 
 ```python
 # For Positive Numbers
@@ -539,7 +545,7 @@ return Byte(bval)
 ```
 {% include copy.html %}
 
-下列虛擬碼適用於負數：
+以下虛擬程式碼適用於負數：
 
 ```python
 # For Negative Numbers
@@ -570,28 +576,28 @@ return Byte(bval)
 
 ## 二進位向量
 
-您可以從浮點數向量改用二進位向量，將記憶體成本降低為 32 分之一。使用二進位向量索引可降低營運成本，同時維持高召回效能，讓大規模部署更經濟且有效率。
+從浮點數向量改用二進位向量，可將記憶體成本降低為原本的 32 分之 1。使用二進位向量索引可在維持高召回率效能的同時降低營運成本，讓大規模部署更加經濟且有效率。
 
 二進位格式適用於下列 k-NN 搜尋類型：
 
-- [近似 k-NN]({{site.url}}{{site.baseurl}}/search-plugins/knn/approximate-knn/)：僅支援使用 HNSW 與 IVF 演算法的 Faiss 引擎的二進位向量。
-- [指令碼分數 k-NN]({{site.url}}{{site.baseurl}}/search-plugins/knn/knn-score-script/)：可在指令碼評分中使用二進位向量。
-- [Painless 擴充功能]({{site.url}}{{site.baseurl}}/search-plugins/knn/painless-functions/)：允許搭配 Painless 指令碼擴充功能使用二進位向量。
+- [近似 k-NN]({{site.url}}{{site.baseurl}}/search-plugins/knn/approximate-knn/)：僅在 Faiss 引擎搭配 HNSW 和 IVF 演算法時支援二進位向量。
+- [指令碼評分 k-NN]({{site.url}}{{site.baseurl}}/search-plugins/knn/knn-score-script/)：可在指令碼評分中使用二進位向量。
+- [Painless 擴充功能]({{site.url}}{{site.baseurl}}/search-plugins/knn/painless-functions/)：可搭配 Painless 指令碼擴充功能使用二進位向量。
 
 ### 需求
 
-在 OpenSearch k-NN 外掛程式中使用二進位向量有幾項需求：
+在 OpenSearch k-NN 外掛程式中使用二進位向量有以下幾項需求：
 
-- 二進位向量索引的 `data_type` 必須是 `binary`。
-- 二進位向量索引的 `space_type` 必須是 `hamming`。
-- 二進位向量索引的 `dimension` 必須是 8 的倍數。
-- 您必須將二進位資料轉換為 [-128, 127] 範圍內的 8 位元有號整數（`int8`）。例如，8 位元的二進位序列 `0, 1, 1, 0, 0, 0, 1, 1` 必須轉換為對應的位元組值 `99`，才能作為二進位向量輸入。
+- 二進位向量索引的 `data_type` 必須為 `binary`。
+- 二進位向量索引的 `space_type` 必須為 `hamming`。
+- 二進位向量索引的 `dimension` 必須為 8 的倍數。
+- 您必須將二進位資料轉換為 [-128, 127] 範圍內的 8 位元有號整數（`int8`）。例如，8 位元的二進位序列 `0, 1, 1, 0, 0, 0, 1, 1` 必須轉換為對應的位元組值 `99`，才能作為二進位向量輸入使用。
 
-如需匯入由 Cohere 模型產生的二進位嵌入的完整範例，請參閱[使用 Cohere 壓縮嵌入最佳化向量搜尋]({{site.url}}{{site.baseurl}}/tutorials/vector-search/vector-operations/optimize-compression/)。
+如需匯入 Cohere 模型所產生之二進位嵌入的完整範例，請參閱[使用 Cohere 壓縮嵌入最佳化向量搜尋]({{site.url}}{{site.baseurl}}/tutorials/vector-search/vector-operations/optimize-compression/)。
 
 ### 範例：HNSW
 
-若要使用 Faiss 引擎與 HNSW 演算法建立二進位向量索引，請傳送下列請求：
+若要使用 Faiss 引擎和 HNSW 演算法建立二進位向量索引，請傳送下列請求：
 
 ```json
 PUT /test-binary-hnsw
@@ -654,7 +660,7 @@ GET /test-binary-hnsw/_search
 ```
 {% include copy-curl.html %}
 
-回應包含最接近查詢向量的兩個向量：
+回應包含與查詢向量最接近的兩個向量：
 
 <details markdown="block">
 <summary>
@@ -709,9 +715,9 @@ GET /test-binary-hnsw/_search
 
 ### 範例：IVF
 
-IVF 方法需要一個訓練步驟，以建立模型並訓練模型，以便在建立分段時初始化原生程式庫索引。如需更多資訊，請參閱[從模型建立向量索引]({{site.url}}{{site.baseurl}}/search-plugins/knn/approximate-knn/#building-a-vector-index-from-a-model)。
+IVF 方法需要一個訓練步驟，以建立模型並加以訓練，以便在建立分段時初始化原生程式庫索引。如需詳細資訊，請參閱[從模型建置向量索引]({{site.url}}{{site.baseurl}}/search-plugins/knn/approximate-knn/#building-a-vector-index-from-a-model)。
 
-首先，建立一個將包含二進位向量訓練資料的索引。指定 Faiss 引擎與 IVF 演算法，並確保 `dimension` 與您要建立的模型維度相符：
+首先，建立一個將包含二進位向量訓練資料的索引。請指定 Faiss 引擎與 IVF 演算法，並確認 `dimension` 與您要建立的模型維度相符：
 
 ```json
 PUT train-index
@@ -733,7 +739,7 @@ PUT train-index
 
 <details markdown="block">
 <summary>
-    批次匯入請求
+    大量匯入請求
 </summary>
 {: .text-delta}
 
@@ -823,7 +829,7 @@ PUT _bulk
 {% include copy-curl.html %}
 </details>
 
-接著，建立並訓練名為 `test-binary-model` 的模型。模型將使用 `train-index` 中 `train_field` 的訓練資料進行訓練。請指定 `binary` 資料類型與 `hamming` 空間類型：
+接著，建立並訓練名為 `test-binary-model` 的模型。此模型將使用 `train-index` 中 `train_field` 的訓練資料進行訓練。請指定 `binary` 資料類型與 `hamming` 空間類型：
 
 ```json
 POST _plugins/_knn/models/test-binary-model/_train
@@ -855,7 +861,7 @@ GET _plugins/_knn/models/test-binary-model?filter_path=state
 
 訓練完成後，`state` 會變更為 `created`。
 
-接下來，建立一個將使用已訓練模型來初始化其原生程式庫索引的索引：
+接下來，建立一個將使用已訓練模型初始化其原生程式庫索引的索引：
 
 ```json
 PUT test-binary-ivf
@@ -912,7 +918,7 @@ GET test-binary-ivf/_search
 ```
 {% include copy-curl.html %}
 
-回應包含與查詢向量最接近的兩個向量：
+回應包含最接近查詢向量的兩個向量：
 
 <details markdown="block">
 <summary>
@@ -968,11 +974,11 @@ GET /_plugins/_knn/models/my-model?filter_path=state
 
 ### 記憶體估算
 
-使用下列公式來估算二進位向量所需的記憶體量。
+請使用下列公式估算二進位向量所需的記憶體量。
 
 #### HNSW 記憶體估算
 
-HNSW 所需的記憶體可使用下列公式估算，其中 `m` 是在建構圖形時為每個元素建立的最大雙向連結數：
+HNSW 所需的記憶體可使用下列公式估算，其中 `m` 是建構圖形期間為每個元素建立的雙向連結數量上限：
 
 ```r
 1.1 * (dimension / 8 + 8 * m) bytes/vector
@@ -980,7 +986,7 @@ HNSW 所需的記憶體可使用下列公式估算，其中 `m` 是在建構圖�
 
 #### IVF 記憶體估算
 
-IVF 所需的記憶體可使用下列公式估算，其中 `nlist` 是要將向量分割成的桶數：
+IVF 所需的記憶體可使用下列公式估算，其中 `nlist` 是用來分割向量的桶 (bucket) 數量：
 
 ```r
 1.1 * (((dimension / 8) * num_vectors) + (nlist * dimension / 8))

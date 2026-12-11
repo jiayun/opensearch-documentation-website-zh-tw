@@ -13,13 +13,13 @@ model_controls:
 - heading: Amazon Bedrock 防護機制
   link: /tutorials/gen-ai/model-controls/bedrock-guardrails/
   list:
-  - <b>平台：</b> OpenSearch
-  - <b>模型：</b> Anthropic Claude
-  - <b>部署：</b> Amazon Bedrock
+  - <b>平台：</b>OpenSearch
+  - <b>模型：</b>Anthropic Claude
+  - <b>部署：</b>Amazon Bedrock
 ---
 
 # 模型防護機制教學
 
-了解如何在 OpenSearch 中為已部署的機器學習模型新增防護機制，以控制輸入驗證、輸出篩選與內容安全。
+了解如何為部署在 OpenSearch 中的機器學習模型加入防護機制，以控管輸入驗證、輸出篩選及內容安全。
 
-{% include cards.html cards=page.model_controls %}
+{% include cards.html cards=page.model_controls variant="spaced" %}

@@ -13,11 +13,11 @@ redirect_from:
 
 # SQL
 
-OpenSearch 中的 SQL 銜接了傳統關聯式資料庫概念與 OpenSearch 文件導向資料儲存之間的落差。這項整合讓您能夠運用 SQL 知識，查詢、分析並從 OpenSearch 資料中萃取洞察。
+OpenSearch 中的 SQL 銜接了傳統關聯式資料庫概念與 OpenSearch 文件導向資料儲存的彈性。透過這項整合，您可以運用既有的 SQL 知識，對 OpenSearch 資料進行查詢、分析並從中取得洞見。
 
 ## SQL 與 OpenSearch 術語
 
-以下是核心 SQL 概念對應至 OpenSearch 的方式：
+以下說明核心 SQL 概念如何對應至 OpenSearch。
 
 SQL | OpenSearch
 :--- | :---
@@ -27,7 +27,7 @@ SQL | OpenSearch
 
 ## REST API
 
-如需 SQL 外掛程式的完整 REST API 參考，請參閱 [SQL/PPL API]({{site.url}}{{site.baseurl}}/search-plugins/sql/sql-ppl-api/)。
+如需 SQL 外掛程式完整的 REST API 參考資料，請參閱 [SQL/PPL API]({{site.url}}{{site.baseurl}}/search-plugins/sql/sql-ppl-api/)。
 
 若要在您自己的應用程式中使用 SQL 外掛程式，請將請求傳送至 `_plugins/_sql` 端點：
 
@@ -39,7 +39,7 @@ POST _plugins/_sql
 ```
 {% include copy-curl.html %}
 
-您可以使用以逗號分隔的清單來查詢多個索引：
+您可以使用以逗號分隔的清單查詢多個索引：
 
 ```json
 POST _plugins/_sql
@@ -59,7 +59,7 @@ POST _plugins/_sql
 ```
 {% include copy-curl.html %}
 
-若要在命令列執行上述查詢，請使用 [cURL](https://curl.haxx.se/) 命令：
+若要在命令列中執行上述查詢，請使用 [cURL](https://curl.haxx.se/) 命令：
 
 ```bash
 curl -XPOST https://localhost:9200/_plugins/_sql -u 'admin:<custom-admin-password>' -k -H 'Content-Type: application/json' -d '{"query": "SELECT * FROM my-index* LIMIT 50"}'
@@ -67,7 +67,7 @@ curl -XPOST https://localhost:9200/_plugins/_sql -u 'admin:<custom-admin-passwor
 {% include copy.html %}
 
 
-您可以將[回應格式]({{site.url}}{{site.baseurl}}/search-plugins/sql/response-formats/)指定為 JDBC、CSV 或 raw。預設情況下，查詢會以 JDBC 格式傳回資料。下列查詢會將格式設為 CSV：
+您可以將[回應格式]({{site.url}}{{site.baseurl}}/search-plugins/sql/response-formats/)指定為 JDBC、CSV 或 raw。根據預設，查詢會以 JDBC 格式傳回資料。下列查詢將格式設定為 CSV：
 
 ```json
 POST _plugins/_sql?format=csv

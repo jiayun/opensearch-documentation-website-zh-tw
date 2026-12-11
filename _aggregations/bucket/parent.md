@@ -8,26 +8,26 @@ nav_order: 145
 
 # Parent 彙總
 
-`parent` 彙總是一種桶 (bucket) 彙總，它會根據您索引中定義的父子關係，建立一個包含父文件的單一桶。此彙總使您能夠對具有相同匹配子文件的父文件執行分析，從而實現強大的階層式資料分析。
+`parent` 彙總是一種桶 (bucket) 彙總，會根據您在索引中定義的父子關係，建立一個包含父文件的單一桶。此彙總可讓您對具有相同相符子文件的父文件執行分析，進而實現強大的階層式資料分析。
 
-`parent` 彙總與 [`join` 欄位類型]({{site.url}}{{site.baseurl}}/mappings/supported-field-types/join/) 配合使用，該類型可在同一索引的文件之間建立父子關係。
+`parent` 彙總搭配 [`join` 欄位類型]({{site.url}}{{site.baseurl}}/mappings/supported-field-types/join/) 使用，此欄位類型會在同一個索引內的文件之間建立父子關係。
 
-`parent` 彙總會識別具有匹配子文件的父文件，而 [`children` 彙總]({{site.url}}{{site.baseurl}}/aggregations/bucket/children/) 則會識別匹配特定子關係的子文件。這兩種彙總都將子關係名稱作為輸入。
+`parent` 彙總會識別具有相符子文件的父文件，而 [`children` 彙總]({{site.url}}{{site.baseurl}}/aggregations/bucket/children/) 則會識別符合特定子關係的子文件。這兩種彙總都以子關係名稱作為輸入。
 
 
 ## 參數
 
-`parent` 彙總使用以下參數：
+`parent` 彙總接受下列參數。
 
-| 參數 | 必要/選用 | 資料類型 | 說明 |
-| :-- | :-- | :-- | :-- |
-| `type` | 必要 | String | 來自 `join` 欄位的子類型名稱。 |
+| 參數             | 必要/選用 | 資料類型       | 說明 |
+| :--                   | :--               |  :--            | :--         |
+| `type`                | 必要          | 字串          | `join` 欄位中的子類型名稱。 |
 
 ## 範例
 
-以下範例建立了一個包含三名員工的小型公司資料庫。每筆員工記錄都與父部門記錄具有子 `join` 關係。
+下列範例建立一個包含三名員工的小型公司資料庫。每筆員工記錄都與一筆父部門記錄具有子 `join` 關係。
 
-首先，建立一個 `company` 索引，其中包含一個將部門 (父) 對應到員工 (子) 的 `join` 欄位：
+首先，建立一個 `company` 索引，其中包含一個將部門（父）對應至員工（子）的 `join` 欄位：
 
 ```json
 PUT /company
@@ -58,15 +58,15 @@ PUT /company
 ```
 {% include copy-curl.html %}
 
-接下來，填入三個部門和三名員工的資料。父子分配情況如下表所示。
+接著，填入三個部門與三名員工的資料。父子指派如下表所示。
 
-| 部門 (父) | 員工 (子) |
+| 部門（父） | 員工（子） |
 | :-- | :-- |
-| `Accounting` | `Abel Anderson`, `Betty Billings` |
+| `Accounting` | `Abel Anderson`、`Betty Billings` |
 | `Engineering` | `Carl Carter` |
 | `HR` | 無 |
 
-`routing` 參數可確保父文件和子文件都儲存在同一分片中，這是 OpenSearch 中父子關係能正確運作的必要條件：
+`routing` 參數可確保父文件與子文件都儲存在同一個分片上，這是 OpenSearch 中父子關係正常運作的必要條件：
 
 ```json
 POST _bulk?routing=1
@@ -109,9 +109,9 @@ GET /company/_search
 ```
 {% include copy-curl.html %}
 
-## 範例回應
+## 回應範例
 
-`all_departments` 父彙總會回傳所有具有員工子文件的部門。請注意，HR 部門未被列出：
+`all_departments` parent 彙總會傳回所有具有員工子文件的部門。請注意，結果中不包含 HR 部門：
 
 ```json
 {

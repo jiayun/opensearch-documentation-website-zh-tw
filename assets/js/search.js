@@ -65,11 +65,23 @@
       const href = safeResultURL(item.url, location.origin);
       if (!href) continue;
       const row = document.createElement(dropdown ? 'div' : 'article');
-      row.className = dropdown ? 'top-banner-search--field-with-results--field--wrapper--search-component--search-results--result' : 'search-page--results--result';
+      row.className = dropdown ? 'top-banner-search--field-with-results--field--wrapper--search-component--search-results--result' : 'search-page--results--display--container--item';
       const anchor = document.createElement('a'); anchor.href = href; anchor.textContent = item.meta?.title || '文件';
       if (dropdown) row.appendChild(anchor);
-      else { const heading = document.createElement('h3'); heading.appendChild(anchor); row.appendChild(heading); }
-      const summary = document.createElement(dropdown ? 'span' : 'p'); summary.appendChild(snippet(item.excerpt)); row.appendChild(summary);
+      else {
+        anchor.className = 'search-page--results--display--container--item--link';
+        row.appendChild(anchor);
+        const section = item.filters?.section?.[0];
+        if (section) {
+          const meta = document.createElement('div');
+          meta.className = 'search-page--results--display--container--item--meta';
+          meta.textContent = section;
+          row.appendChild(meta);
+        }
+      }
+      const summary = document.createElement(dropdown ? 'span' : 'p');
+      if (!dropdown) summary.className = 'search-page--results--display--container--item--snippet';
+      summary.appendChild(snippet(item.excerpt)); row.appendChild(summary);
       nodes.push(row);
     }
     container.replaceChildren(...nodes);

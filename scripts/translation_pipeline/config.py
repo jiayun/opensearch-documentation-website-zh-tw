@@ -6,7 +6,7 @@ import os
 from pathlib import Path
 
 SCHEMA_VERSION = 1
-BASELINE_COMMIT = "b334f6834fa820d0ec3fa33b704a0c3c11ac5bd0"
+BASELINE_COMMIT = "6170c1b4c182dc3c54be00bcf7995091020ed522"
 TARGET_LANGUAGE = "zh-TW"
 
 # Root-level pages rendered by Jekyll in addition to the output collections.
@@ -41,7 +41,7 @@ TRANSLATABLE_FM_FIELDS = ("title", "description", "summary")
 # Inside nested mappings/lists under any other root (card lists, next_steps,
 # flows...), string values under these keys are translated, as are the string
 # items of a `list` key. Everything else (link, url, image, id, icon...) is kept.
-TRANSLATABLE_NESTED_KEYS = frozenset({"heading", "title", "description", "summary", "text", "image_alt", "alt"})
+TRANSLATABLE_NESTED_KEYS = frozenset({"heading", "title", "description", "summary", "text", "link_text", "image_alt", "alt"})
 TRANSLATABLE_LIST_KEY = "list"
 # Roots never searched for visible text.
 STRUCTURAL_FM_ROOTS = frozenset({

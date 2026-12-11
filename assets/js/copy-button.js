@@ -34,7 +34,6 @@ function addButtons(labels, curl) {
         }
         
         snippet.style.marginBottom = 0;
-        snippet.style.paddingBottom = 0;
         snippet.parentNode.replaceChild(buttonWrap, snippet.nextElementSibling);
     });
 }

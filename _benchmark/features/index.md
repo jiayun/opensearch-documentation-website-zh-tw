@@ -15,6 +15,6 @@ more_cards:
 
 # 其他功能
 
-除了一般基準測試之外，OpenSearch Benchmark 還提供數項專門功能。
+除了一般的基準測試之外，OpenSearch Benchmark 還提供數項專門功能。
 
-{% include cards.html cards=page.more_cards %}
+{% include cards.html cards=page.more_cards variant="spaced" %}

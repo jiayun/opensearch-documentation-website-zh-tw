@@ -1,27 +1,27 @@
 ---
 # Modified by the jiayun zh-TW fork: Taiwan Traditional Chinese translation and website adaptations.
 layout: default
-title: "轉換相關 API"
+title: "轉換 API"
 nav_order: 10
 parent: Index transforms
 has_toc: true
 ---
 
-# 轉換相關 API
+# 轉換 API
 
-除了使用 OpenSearch Dashboards 之外，您也可以使用 REST API 來建立、啟動、停止轉換任務，以及執行其他相關操作。
+除了使用 OpenSearch Dashboards 之外，您也可以使用 REST API 建立、啟動、停止轉換作業，以及執行其他與轉換作業相關的操作。
 
-本頁的範例使用 OpenSearch Dashboards 的電子商務範例資料。若要新增該資料，請前往 OpenSearch Dashboards 首頁，選取 **Try our sample data**，然後在 **Sample eCommerce orders** 中選取 **Add data**。
+本頁範例使用 OpenSearch Dashboards 的電子商務範例資料。若要新增這些資料，請前往 OpenSearch Dashboards 首頁，選取 **Try our sample data**，然後在 **Sample eCommerce orders** 中選取 **Add data**。
 
 #### 目錄
 - TOC
 {:toc}
 
-## 建立轉換任務
-**於 1.0 版推出**
+## 建立轉換作業
+**1.0 版引入**
 {: .label .label-purple }
 
-建立轉換任務。
+建立轉換作業。
 
 ### 端點
 
@@ -37,24 +37,24 @@ PUT _plugins/_transform/{transform_id}
 
 ### 請求本文欄位
 
-您可以在 HTTP 請求本文中指定以下選項：
+您可以在 HTTP 請求本文中指定下列選項。
 
 選項 | 資料類型 | 說明 | 必要
 :--- | :--- | :--- | :---
-`enabled` | 布林值 | 轉換任務在建立時是否啟用。預設為 `true`。 | 否
-`continuous` | 布林值 | 指定轉換任務是否應為連續型。連續型任務會在每次依據 `schedule` 欄位排定的時間執行，並根據新轉換的桶以及新增至來源索引的任何新資料執行。非連續型任務只執行一次。預設為 `false`。 | 否
-`schedule` | 物件 | 轉換任務的排程。包含一個 `interval` 物件，其中有 `period`、`unit` 和 `start_time` 欄位。 | 是
-`description` | 字串 | 描述轉換任務。 | 是
-`source_index` | 字串 | 包含待轉換資料的來源索引。 | 是
-`target_index` | 字串 | 新轉換資料要加入的目標索引。您可以建立新索引或更新現有索引。 | 是
-`data_selection_query` | 物件 | 用於篩選轉換任務來源索引子集的 Query DSL。若省略此欄位，任務會轉換來源索引中的每份文件。如需更多資訊，請參閱 [Query DSL]({{site.url}}{{site.baseurl}}/query-dsl/)。 | 否
-`page_size` | 整數 | IM 同時處理並編製索引的桶數。數值越高效能越好，但需要更多記憶體。若您的機器記憶體不足，Index Management (IM) 會自動調整此欄位並重試，直到操作成功為止。 | 是
-`groups` | 陣列 | 指定轉換任務要使用的分組。每個項目會指定來源索引中的一個 `source_field` 以及要寫入的 `target_field`。支援的分組為 `terms`、`histogram` 和 `date_histogram`。任務必須定義至少一個分組。如需更多資訊，請參閱 [桶彙總]({{site.url}}{{site.baseurl}}/aggregations/bucket/index/)。 | 是
-`aggregations` | 物件 | 轉換任務要使用的彙總。支援的彙總為 `sum`、`max`、`min`、`value_count`、`avg`、`scripted_metric` 和 `percentiles`。如需更多資訊，請參閱 [指標彙總]({{site.url}}{{site.baseurl}}/aggregations/metric/index/)。 | 否
+`enabled` | 布林值 | 轉換作業在建立時是否啟用。預設為 `true`。 | 否
+`continuous` | 布林值 | 指定轉換作業是否應為連續作業。連續作業會在每次依 `schedule` 欄位排定的時間執行，並根據新轉換的桶 (bucket) 以及新增至來源索引的任何新資料執行。非連續作業只會執行一次。預設為 `false`。 | 否
+`schedule` | 物件 | 轉換作業的排程。包含一個具有 `period`、`unit` 和 `start_time` 欄位的 `interval` 物件。 | 是
+`description` | 字串 | 描述轉換作業。 | 是
+`source_index` | 字串 | 包含要轉換之資料的來源索引。 | 是
+`target_index` | 字串 | 新轉換資料所要新增至的目標索引。您可以建立新索引，或更新現有索引。 | 是
+`data_selection_query` | 物件 | 用於篩選來源索引子集以供轉換作業使用的 Query DSL。若省略此欄位，作業會轉換來源索引中的每份文件。如需更多資訊，請參閱 [Query DSL]({{site.url}}{{site.baseurl}}/query-dsl/)。 | 否
+`page_size` | 整數 | IM 同時處理並編製索引的桶數。數值越高，效能越好，但需要更多記憶體。若您的機器記憶體不足，Index Management (IM) 會自動調整此欄位並重試，直到操作成功為止。 | 是
+`groups` | 陣列 | 指定轉換作業中要使用的分組。每個項目都會指定來源索引中的 `source_field`，以及要寫入的 `target_field`。支援的分組為 `terms`、`histogram` 和 `date_histogram`。作業必須至少定義一個分組。如需更多資訊，請參閱[桶彙總]({{site.url}}{{site.baseurl}}/aggregations/bucket/index/)。 | 是
+`aggregations` | 物件 | 轉換作業中要使用的彙總。支援的彙總為 `sum`、`max`、`min`、`value_count`、`avg`、`scripted_metric` 和 `percentiles`。如需更多資訊，請參閱[指標彙總]({{site.url}}{{site.baseurl}}/aggregations/metric/index/)。 | 否
 
-#### 請求範例
+#### 範例請求
 
-以下請求會建立 ID 為 `sample` 的轉換任務：
+下列請求會建立 ID 為 `sample` 的轉換作業：
 
 ```json
 PUT _plugins/_transform/sample
@@ -102,7 +102,7 @@ PUT _plugins/_transform/sample
 ```
 {% include copy-curl.html %}
 
-#### 回應範例
+#### 範例回應
 
 ```json
 {
@@ -159,14 +159,14 @@ PUT _plugins/_transform/sample
 }
 ```
 
-`metadata_id` 欄位由 OpenSearch 指派，在任務首次執行前為 `null`。在請求中設定此欄位不會產生任何作用。
+`metadata_id` 欄位由 OpenSearch 指派，在作業首次執行之前為 `null`。在請求中設定此欄位不會有任何作用。
 {: .note}
 
-## 更新轉換任務
-**於 1.0 版推出**
+## 更新轉換作業
+**1.0 版引入**
 {: .label .label-purple }
 
-若 `transform_id` 已存在，則更新該轉換任務。此請求必須指定要更新之轉換的序號與主要分片任期。若要取得這些值，請使用 [取得轉換任務的詳細資料](#get-a-transform-jobs-details) API 呼叫。
+若 `transform_id` 已存在，則更新該轉換作業。此請求必須指定要更新之轉換的序號與主要分片任期。若要取得這些值，請使用[取得轉換作業詳細資料](#get-a-transform-jobs-details) API 呼叫。
 
 ### 端點
 
@@ -176,33 +176,33 @@ PUT _plugins/_transform/{transform_id}?if_seq_no={seq_no}&if_primary_term={prima
 
 ### 查詢參數
 
-更新操作支援以下查詢參數：
+更新操作支援下列查詢參數。
 
 參數 | 說明 | 必要
 :---| :--- | :---
-`if_seq_no` | 僅在上一次變更轉換任務的操作具有指定序號時，才執行轉換操作。 | 是
-`if_primary_term` | 僅在上一次變更轉換任務的操作具有指定的主要分片任期時，才執行轉換操作。 | 是
+`if_seq_no` | 僅在最後一次變更轉換作業的操作具有指定序號時，才執行轉換操作。 | 是
+`if_primary_term` | 僅在最後一次變更轉換作業的操作具有指定的主要分片任期時，才執行轉換操作。 | 是
 
 ### 請求本文欄位
 
-請在請求本文中傳送完整的轉換物件。您只能變更以下欄位。
+在請求本文中傳送完整的轉換物件。您只能變更下列欄位。
 
 選項 | 資料類型 | 說明
 :--- | :--- | :---
-`enabled` | 布林值 | 轉換任務是否啟用。
-`schedule` | 物件 | 轉換任務的排程。包含 `interval.start_time`、`interval.period` 和 `interval.unit` 欄位。
-`interval.start_time` | 整數 | 轉換任務的 Unix epoch 開始時間。
-`interval.period` | 整數 | 轉換任務的執行頻率。
+`enabled` | 布林值 | 轉換作業是否啟用。
+`schedule` | 物件 | 轉換作業的排程。包含 `interval.start_time`、`interval.period` 和 `interval.unit` 欄位。
+`interval.start_time` | 整數 | 轉換作業的 Unix epoch 開始時間。
+`interval.period` | 整數 | 轉換作業的執行頻率。
 `interval.unit` | 字串 | 與執行週期相關的時間單位。可用選項為 `Minutes`、`Hours` 和 `Days`。
-`description` | 字串 | 描述轉換任務。
-`page_size` | 整數 | IM 同時處理並編製索引的桶數。數值越高效能越好，但需要更多記憶體。若您的機器記憶體不足，IM 會自動調整此欄位並重試，直到操作成功為止。
+`description` | 字串 | 描述轉換作業。
+`page_size` | 整數 | IM 同時處理並編製索引的桶數。數值越高，效能越好，但需要更多記憶體。若您的機器記憶體不足，IM 會自動調整此欄位並重試，直到操作成功為止。
 
-其餘欄位請以任務現有的值重複填入。變更 `continuous`、`source_index`、`target_index`、`data_selection_query`、`groups` 或 `aggregations` 會被拒絕並傳回 `400`，而省略其中任一欄位也視為變更。例如，對於以 `"continuous": true` 建立的任務，若在本文中省略 `continuous`，將會失敗。
+其餘欄位請重複填入作業既有的值。變更 `continuous`、`source_index`、`target_index`、`data_selection_query`、`groups` 或 `aggregations` 會遭到拒絕並傳回 `400`，而省略其中任何一個欄位也會被視為變更。例如，若作業是以 `"continuous": true` 建立，而請求本文中省略了 `continuous`，請求就會失敗。
 {: .note}
 
 #### 範例請求
 
-下列請求會以 ID `sample`、序號 `13` 及主要分片任期 `1` 更新轉換任務：
+下列請求會更新 ID 為 `sample`、序號為 `13`、主要分片任期為 `1` 的轉換作業：
 
 ```json
 PUT _plugins/_transform/sample?if_seq_no=13&if_primary_term=1
@@ -307,11 +307,11 @@ PUT _plugins/_transform/sample?if_seq_no=13&if_primary_term=1
 }
 ```
 
-## 取得轉換任務的詳細資料
+## 取得轉換作業的詳細資料
 **於 1.0 版推出**
 {: .label .label-purple }
 
-傳回轉換任務的詳細資料。
+傳回轉換作業的詳細資料。
 
 ### 端點
 
@@ -321,7 +321,7 @@ GET _plugins/_transform/{transform_id}
 
 #### 範例請求
 
-下列請求會傳回 ID 為 `sample` 的轉換任務詳細資料：
+下列請求會傳回 ID 為 `sample` 之轉換作業的詳細資料：
 
 ```json
 GET _plugins/_transform/sample
@@ -385,11 +385,11 @@ GET _plugins/_transform/sample
 }
 ```
 
-您也可以省略 `transform_id` 來取得所有轉換任務的詳細資料。
+您也可以省略 `transform_id`，以取得所有轉換作業的詳細資料。
 
 #### 範例請求
 
-下列請求會傳回所有轉換任務的詳細資料：
+下列請求會傳回所有轉換作業的詳細資料：
 
 ```json
 GET _plugins/_transform/
@@ -457,7 +457,7 @@ GET _plugins/_transform/
 }
 ```
 
-每個項目都會省略 `_version`，只有在您請求單一轉換任務時，回應才會傳回該欄位。
+每個項目都會省略 `_version`，只有在您請求單一轉換作業時，回應才會傳回此內容。
 
 ### 查詢參數
 
@@ -465,15 +465,15 @@ GET _plugins/_transform/
 
 參數 | 說明 | 必要
 :--- | :--- | :---
-`from` | 要傳回的起始轉換任務。預設為 0。 | 否
-`size` | 指定要傳回的轉換任務數量。預設為 10。 | 否
-`search` | 用來篩選結果的搜尋詞彙。 | 否
-`sortField` | 用來排序結果的欄位，以存放的轉換任務文件中的路徑表示，例如 `transform.transform_id.keyword` 或 `transform.updated_at`。未對應的名稱（例如 `transform_id`）會遭到拒絕並傳回 `500`。 | 否
-`sortDirection` | 指定排序結果的方向。可為 `ASC` 或 `DESC`。預設為 `ASC`。 | 否
+`from` | 要傳回的起始轉換。預設為 0。 | 否
+`size` | 指定要傳回的轉換數量。預設為 10。 | 否
+`search` |用於篩選結果的搜尋詞彙。 | 否
+`sortField` | 用於排序結果的欄位，以儲存的轉換文件中的路徑表示，例如 `transform.transform_id.keyword` 或 `transform.updated_at`。未對應的名稱（例如 `transform_id`）會遭到拒絕，並傳回 `500`。 | 否
+`sortDirection` | 指定結果的排序方向。可以是 `ASC` 或 `DESC`。預設為 `ASC`。 | 否
 
 #### 範例請求
 
-下列請求會從轉換任務 `8` 開始傳回兩筆結果，並依轉換任務 ID 排序：
+下列請求會從轉換 `8` 開始傳回兩筆結果，並依轉換 ID 排序：
 
 ```json
 GET _plugins/_transform?size=2&from=8&sortField=transform.transform_id.keyword
@@ -592,11 +592,11 @@ GET _plugins/_transform?size=2&from=8&sortField=transform.transform_id.keyword
 }
 ```
 
-## 啟動轉換作業
-**於 1.0 版引入**
+## 啟動轉換工作
+**1.0 版推出**
 {: .label .label-purple }
 
-使用 API 建立的轉換作業會自動啟用，但如果您需要啟用作業，可以使用 start API 操作。 
+使用 API 建立的轉換工作會自動啟用，但如果您需要啟用工作，可以使用啟動 API 操作。
 
 ### 端點
 
@@ -604,16 +604,16 @@ GET _plugins/_transform?size=2&from=8&sortField=transform.transform_id.keyword
 POST _plugins/_transform/{transform_id}/_start
 ```
 
-#### 請求範例
+#### 範例請求
 
-下列請求會啟動 ID 為 `sample` 的轉換作業：
+下列請求會啟動 ID 為 `sample` 的轉換工作：
 
 ```json
 POST _plugins/_transform/sample/_start
 ```
 {% include copy-curl.html %}
 
-#### 回應範例
+#### 範例回應
 
 ```json
 {
@@ -621,11 +621,11 @@ POST _plugins/_transform/sample/_start
 }
 ```
 
-## 停止轉換作業
-**於 1.0 版引入**
+## 停止轉換工作
+**1.0 版推出**
 {: .label .label-purple }
 
-停止轉換作業。 
+停止轉換工作。
 
 ### 端點
 
@@ -633,16 +633,16 @@ POST _plugins/_transform/sample/_start
 POST _plugins/_transform/{transform_id}/_stop
 ```
 
-#### 請求範例
+#### 範例請求
 
-下列請求會停止 ID 為 `sample` 的轉換作業：
+下列請求會停止 ID 為 `sample` 的轉換工作：
 
 ```json
 POST _plugins/_transform/sample/_stop
 ```
 {% include copy-curl.html %}
 
-#### 回應範例
+#### 範例回應
 
 ```json
 {
@@ -650,11 +650,11 @@ POST _plugins/_transform/sample/_stop
 }
 ```
 
-## 取得轉換作業的狀態
-**於 1.0 版引入**
+## 取得轉換工作的狀態
+**1.0 版推出**
 {: .label .label-purple }
 
-傳回轉換作業的狀態與中繼資料。 
+傳回轉換工作的狀態與中繼資料。
 
 ### 端點
 
@@ -662,16 +662,16 @@ POST _plugins/_transform/sample/_stop
 GET _plugins/_transform/{transform_id}/_explain
 ```
 
-#### 請求範例
+#### 範例請求
 
-下列請求會傳回 ID 為 `sample` 的轉換作業詳細資訊：
+下列請求會傳回 ID 為 `sample` 的轉換工作詳細資訊：
 
 ```json
 GET _plugins/_transform/sample/_explain
 ```
 {% include copy-curl.html %}
 
-#### 回應範例
+#### 範例回應
 
 ```json
 {
@@ -700,16 +700,16 @@ GET _plugins/_transform/sample/_explain
 }
 ```
 
-作業執行時，`status` 欄位為 `started`；非持續性作業完成後為 `finished`；您停止作業後為 `stopped`；作業失敗時則為 `failed`，此時 `failure_reason` 會包含訊息，例如 `Failed to index the documents`。`continuous_stats` 物件僅存在於持續性作業中，其中 `documents_behind` 會計算作業尚未轉換的來源文件數量。
+工作執行期間，`status` 欄位為 `started`；非連續工作完成後為 `finished`；您停止工作後為 `stopped`；工作失敗時則為 `failed`，此時 `failure_reason` 會保存錯誤訊息，例如 `Failed to index the documents`。`continuous_stats` 物件僅會出現在連續工作中，其中 `documents_behind` 會計算工作尚未轉換的來源文件數量。
 
-在作業首次執行之前，`metadata_id` 和 `transform_metadata` 都是 `null`。
+在工作首次執行之前，`metadata_id` 與 `transform_metadata` 皆為 `null`。
 {: .note}
 
-## 預覽轉換作業的結果
-**於 1.0 版引入**
+## 預覽轉換工作的結果
+**1.0 版推出**
 {: .label .label-purple }
 
-傳回轉換後索引的預覽。預覽不會建立作業，也不會寫入目標索引。
+傳回轉換後索引外觀的預覽。預覽不會建立工作，也不會寫入目標索引。
 
 ### 端點
 
@@ -717,7 +717,7 @@ GET _plugins/_transform/sample/_explain
 POST _plugins/_transform/_preview
 ```
 
-#### 請求範例
+#### 範例請求
 
 ```json
 POST _plugins/_transform/_preview
@@ -764,9 +764,9 @@ POST _plugins/_transform/_preview
 ```
 {% include copy-curl.html %}
 
-#### 回應範例
+#### 範例回應
 
-每份文件都包含分組欄位、彙總值，以及桶中的來源文件數量，此數量會同時在 `_doc_count` 和 `transform._doc_count` 中回報：
+每份文件都包含分組欄位、彙總值，以及該桶 (bucket) 中的來源文件數量，此數量會同時在 `_doc_count` 與 `transform._doc_count` 中回報：
 
 ```json
 {
@@ -845,16 +845,16 @@ POST _plugins/_transform/_preview
 }
 ```
 
-預覽最多會傳回 `page_size` 份文件，因此請提高 `page_size` 的值以檢視其餘的桶。
+預覽最多傳回 `page_size` 份文件，因此請提高 `page_size` 以檢視其餘的桶。
 {: .note}
 
-## 刪除轉換作業
-**於 1.0 版引入**
+## 刪除轉換工作
+**1.0 版推出**
 {: .label .label-purple }
 
-刪除轉換作業。此操作不會刪除來源或目標索引。 
+刪除轉換工作。此操作不會刪除來源索引或目標索引。
 
-已啟用的作業無法刪除。請先[停止作業](#stop-a-transform-job)，或將 `force` 設為 `true`，以在作業仍啟用時將其刪除。
+已啟用的工作無法刪除。請先[停止工作](#stop-a-transform-job)，或將 `force` 設定為 `true`，以便在工作仍啟用時將其刪除。
 
 ### 端點
 
@@ -866,18 +866,18 @@ DELETE _plugins/_transform/{transform_id}
 
 參數 | 說明 | 必要
 :--- | :--- | :---
-`force` | 即使轉換作業已啟用，仍會將其刪除。預設值為 `false`。 | 否
+`force` | 即使轉換工作已啟用，仍將其刪除。預設為 `false`。 | 否
 
-#### 請求範例
+#### 範例請求
 
-下列請求會刪除 ID 為 `sample` 的轉換作業：
+下列請求會刪除 ID 為 `sample` 的轉換工作：
 
 ```json
 DELETE _plugins/_transform/sample
 ```
 {% include copy-curl.html %}
 
-#### 回應範例
+#### 範例回應
 
 ```json
 {
@@ -905,5 +905,5 @@ DELETE _plugins/_transform/sample
 }
 ```
 
-刪除仍啟用的作業會失敗，並傳回 `409`。刪除不存在的作業會傳回 `200`，且項目中會包含 `"result": "not_found"` 和 `"status": 404`。
+刪除仍處於啟用狀態的工作會失敗，並傳回 `409`。刪除不存在的工作會傳回 `200`，且項目中會包含 `"result": "not_found"` 與 `"status": 404`。
 {: .note}

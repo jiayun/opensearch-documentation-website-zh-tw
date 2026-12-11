@@ -12,11 +12,11 @@ redirect_from:
 flows:
 - heading: 建立與自訂 AI 搜尋工作流程
   link: /vector-search/ai-search/workflows/workflow-builder/
-  description: 瞭解如何在 OpenSearch Dashboards 中建置 AI 搜尋流程
+  description: 了解如何在 OpenSearch Dashboards 中建置 AI 搜尋流程
 ---
 
 # AI 搜尋工作流程教學
 
-瞭解如何建立 AI 驅動的搜尋工作流程，將嵌入模型、向量索引和搜尋管線結合為端對端搜尋解決方案。
+了解如何建立 AI 驅動的搜尋工作流程，將嵌入模型、向量索引和搜尋管線結合成端對端的搜尋解決方案。
 
-{% include cards.html cards=page.flows %}
+{% include cards.html cards=page.flows variant="spaced" %}

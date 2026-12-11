@@ -1,7 +1,7 @@
 ---
 # Modified by the jiayun zh-TW fork: Taiwan Traditional Chinese translation and website adaptations.
 layout: default
-title: "代理搜尋"
+title: "代理式搜尋"
 parent: AI search
 nav_order: 75
 has_children: true
@@ -10,45 +10,32 @@ redirect_from:
   - /vector-search/ai-search/agentic-search/
 ---
 
-# 代理搜尋
-**自 3.2 版導入**
+# 代理式搜尋
+**3.2 版引入**
 {: .label .label-purple }
 
-代理搜尋可讓您以自然語言提問，並由 OpenSearch 自動規劃並執行檢索。預先設定的代理程式會讀取問題、規劃搜尋，並傳回相關結果。
+代理式搜尋（agentic search）可讓您以自然語言提出問題，並由 OpenSearch 自動規劃與執行檢索。預先設定的代理程式會讀取問題、規劃搜尋，並傳回相關結果。
 
-您可以使用 API 或 OpenSearch Dashboards 設定代理搜尋。本指南說明如何使用 API 設定代理搜尋。若要了解如何在 OpenSearch Dashboards 中設定，請參閱 [建立代理搜尋流程]({{site.url}}{{site.baseurl}}/vector-search/ai-search/workflows/building-agentic-search-flows/)。
+您可以使用 API 或 OpenSearch Dashboards 設定代理式搜尋。本指南說明如何使用 API 設定代理式搜尋。若要了解如何在 OpenSearch Dashboards 中設定，請參閱[設定代理式搜尋]({{site.url}}{{site.baseurl}}/vector-search/ai-search/workflows/building-agentic-search-flows/)。
 
 ## 代理程式類型
 
-代理搜尋支援兩種類型的代理程式，各自針對不同的使用情境進行最佳化。
+代理式搜尋支援下列代理程式類型。
 
-### 對話式代理程式
+代理程式類型 | 工具 | 對話記憶 | 適用情況
+:--- | :--- | :--- | :---
+`conversational` | `QueryPlanningTool` 及其他工具，例如用於探索索引、擷取索引對應及存取外部資料的工具 | 支援。若要延續對話，請在下一個查詢中提供記憶 ID。 | 您需要多步驟推理、自動選取索引、對話脈絡，或需要針對複雜或語意模糊的問題提供詳細的推理追蹤。
+`flow` | 僅 `QueryPlanningTool` | 不支援 | 您需要較低的延遲與成本、問題較為直接，且您會在請求中指定目標索引。
 
-對話式代理程式提供最有彈性且功能最強大的代理搜尋體驗。它們支援多種工具、對話記憶，以及詳細的推理追蹤。當您需要下列功能時，請使用對話式代理程式：
-
-- **多工具工作流程**：自動探索索引、分析結構描述，以及整合外部資料。
-- **對話記憶**：使用記憶 ID 在多次查詢之間延續對話的能力。
-- **複雜推理**：詳細的逐步推理追蹤與工具協調。
-- **最高查詢品質**：以最大彈性處理複雜或含糊的查詢。
-
-### 流程代理程式
-
-流程代理程式 (flow agent) 提供精簡的替代方案，只專注於查詢規劃。它們只使用 `QueryPlanningTool`，因此回應時間更快、成本更低。當您需要下列功能時，請使用流程代理程式：
-
-- **低延遲**：以較少的大型語言模型 (LLM) 呼叫，更快處理查詢。
-- **成本效益**：降低運算負擔與 API 成本。
-- **簡單查詢**：不需要複雜推理的直接搜尋需求。
-- **已知索引**：當您可以在請求中直接指定目標索引時。
-
-下列教學使用對話式代理程式。若要了解流程代理程式，請參閱 [使用流程代理程式進行代理搜尋]({{site.url}}{{site.baseurl}}/vector-search/ai-search/agentic-search/flow-agent/)。
+流程代理程式（flow agent）呼叫大型語言模型（LLM）的次數較少，因此回應速度較快且執行成本較低。下列教學使用對話式代理程式。若要了解流程代理程式，請參閱[將流程代理程式用於代理式搜尋]({{site.url}}{{site.baseurl}}/vector-search/ai-search/agentic-search/flow-agent/)。
 
 ## 先決條件
 
-使用代理搜尋之前，您必須使用 [`QueryPlanningTool`]({{site.url}}{{site.baseurl}}/ml-commons-plugin/agents-tools/tools/query-planning-tool/) 設定代理程式。
+代理式搜尋需要一個已設定 [`QueryPlanningTool`]({{site.url}}{{site.baseurl}}/ml-commons-plugin/agents-tools/tools/query-planning-tool/) 的代理程式。下列步驟會建立此代理程式。
 
-## 步驟 1：建立用於匯入的索引
+## 步驟 1：建立索引
 
-建立用於匯入的索引：
+為您要搜尋的文件建立索引：
 
 ```json
 PUT /iris-index
@@ -84,7 +71,7 @@ PUT /iris-index
 
 ## 步驟 2：將文件匯入索引
 
-若要將文件匯入上一個步驟所建立的索引，請傳送下列請求：
+若要將文件匯入上一個步驟建立的索引，請傳送下列請求：
 
 ```json
 POST _bulk
@@ -97,7 +84,9 @@ POST _bulk
 
 ## 步驟 3：為代理程式與 QueryPlanningTool 建立模型
 
-註冊單一模型，供對話式代理程式與 `QueryPlanningTool` 共用。此模型會分析自然語言問題、協調工具使用，並產生 OpenSearch Query DSL 查詢。如需可用的模型選項，請參閱 [模型組態]({{site.url}}{{site.baseurl}}/vector-search/ai-search/agentic-search/agent-customization/#model-configuration)：
+為對話式代理程式與 `QueryPlanningTool` 註冊一個模型。此模型會分析自然語言問題、協調工具的使用，並產生 OpenSearch Query DSL（查詢領域特定語言）。如需其他模型組態，請參閱[模型組態]({{site.url}}{{site.baseurl}}/vector-search/ai-search/agentic-search/agent-customization/#model-configuration)。
+
+下列請求會註冊 OpenAI GPT-5 模型：
 
 ```json
 POST /_plugins/_ml/models/_register
@@ -114,7 +103,7 @@ POST /_plugins/_ml/models/_register
             "model": "gpt-5"
         },
         "credential": {
-            "openAI_key": "<OPEN AI KEY>"    
+            "openAI_key": "<OPENAI_API_KEY>"
         },
         "actions": [
             {
@@ -132,13 +121,23 @@ POST /_plugins/_ml/models/_register
 ```
 {% include copy-curl.html %}
 
+回應包含模型 ID：
+
+```json
+{
+  "task_id": "2g_FPKIB_goH4sf39bgS",
+  "status": "CREATED",
+  "model_id": "2w_FPKIB_goH4sf39rg5"
+}
+```
+
 ## 步驟 4：建立代理程式
 
-建立具備 `QueryPlannerTool`（必要）的 `conversational` 代理程式。您可以視需要新增其他工具。
+建立一個包含 `QueryPlanningTool` 的 `conversational` 代理程式，此工具為必要項目。您可以視需要新增其他工具。代理程式可以使用對話索引記憶或代理記憶。
 
-### 使用對話索引記憶建立代理程式
+### 建立使用對話索引記憶的代理程式
 
-下列範例會建立使用 `conversation_index` 記憶的 `conversational` 代理程式：
+下列請求會建立使用 `conversation_index` 記憶的 `conversational` 代理程式：
 
 ```json
 POST /_plugins/_ml/agents/_register
@@ -147,10 +146,9 @@ POST /_plugins/_ml/agents/_register
   "type": "conversational",
   "description": "Use this for Agentic Search",
   "llm": {
-    "model_id": <Model ID from Step 3>,
+    "model_id": "<model ID from step 3>",
     "parameters": {
-      "max_iteration": 15,
-      "embedding_model_id": "<Provide if you want to use semantic search>"
+      "max_iteration": 15
     }
   },
   "memory": {
@@ -169,9 +167,9 @@ POST /_plugins/_ml/agents/_register
 ```
 {% include copy-curl.html %}
 
-### 使用代理記憶建立代理程式
+### 建立使用代理記憶的代理程式
 
-若要儲存記憶與互動，您可以設定代理程式使用 [代理記憶 (agentic memory)]({{site.url}}{{site.baseurl}}/ml-commons-plugin/agentic-memory/)。如需詳細資訊，請參閱 [使用代理記憶]({{site.url}}{{site.baseurl}}/vector-search/ai-search/agentic-search/agentic-memory/)。下列範例會建立使用 `agentic_memory` 記憶的 `conversational` 代理程式：
+若要將記憶與互動儲存在記憶容器中，請將代理程式設定為使用[代理記憶（agentic memory）]({{site.url}}{{site.baseurl}}/ml-commons-plugin/agentic-memory/)。下列請求會建立使用 `agentic_memory` 記憶的 `conversational` 代理程式。請提供現有記憶容器的 ID：
 
 ```json
 POST /_plugins/_ml/agents/_register
@@ -180,15 +178,14 @@ POST /_plugins/_ml/agents/_register
   "type": "conversational",
   "description": "Use this for Agentic Search",
   "llm": {
-    "model_id": <Model ID from Step 3>,
+    "model_id": "<model ID from step 3>",
     "parameters": {
-      "max_iteration": 15,
-      "embedding_model_id": "<Provide if you want to use semantic search>"
+      "max_iteration": 15
     }
   },
   "memory": {
     "type": "agentic_memory",
-    "memory_container_id": <Memory Container ID>
+    "memory_container_id": "<memory container ID>"
   },
   "parameters": {
     "_llm_interface": "openai/v1/chat/completions"
@@ -203,9 +200,19 @@ POST /_plugins/_ml/agents/_register
 ```
 {% include copy-curl.html %}
 
+如需詳細資訊，請參閱[使用代理記憶]({{site.url}}{{site.baseurl}}/vector-search/ai-search/agentic-search/agentic-memory/)。
+
+兩個請求都會傳回代理程式 ID：
+
+```json
+{
+  "agent_id": "4w_GPKIB_goH4sf3LLiV"
+}
+```
+
 ## 步驟 5：建立搜尋管線
 
-建立包含代理查詢轉譯器搜尋請求處理器的搜尋管線，並傳入上一個步驟所建立的代理程式 ID：
+建立包含 [`agentic_query_translator`]({{site.url}}{{site.baseurl}}/search-plugins/search-pipelines/agentic-query-translator-processor/) 搜尋請求處理器的搜尋管線，並提供上一個步驟取得的代理程式 ID。`embedding_model_id` 參數為選用。若您希望代理程式產生語意（`neural`）查詢，請提供此參數：
 
 ```json
 PUT _search/pipeline/agentic-pipeline
@@ -213,7 +220,8 @@ PUT _search/pipeline/agentic-pipeline
   "request_processors": [
     {
       "agentic_query_translator": {
-        "agent_id": "<Agent ID from Step 4>"
+        "agent_id": "<Agent ID from Step 4>",
+        "embedding_model_id": "<embedding model ID for semantic search>"
       }
     }
   ]
@@ -221,9 +229,11 @@ PUT _search/pipeline/agentic-pipeline
 ```
 {% include copy-curl.html %}
 
+如需詳細資訊，請參閱[設定代理程式以進行語意搜尋]({{site.url}}{{site.baseurl}}/vector-search/ai-search/agentic-search/neural-search/)。
+
 ## 步驟 6：搜尋索引
 
-若要執行代理搜尋，請使用 `agentic` 查詢。`query_text` 參數包含自然語言問題，`query_fields` 參數則列出代理程式在產生搜尋查詢時應考量的欄位：
+若要執行代理式搜尋，請使用 [`agentic` 查詢]({{site.url}}{{site.baseurl}}/query-dsl/specialized/agentic/)。`query_text` 參數包含自然語言問題（最多 1,000 個字元）。選用的 `query_fields` 參數會列出代理程式在產生搜尋查詢時應考量的欄位，最多 25 個：
 
 ```json
 GET iris-index/_search?search_pipeline=agentic-pipeline
@@ -238,7 +248,9 @@ GET iris-index/_search?search_pipeline=agentic-pipeline
 ```
 {% include copy-curl.html %}
 
-代理搜尋請求會以 `QueryPlanningTool` 執行代理程式，並將自然語言問題連同索引對應與預設提示傳送給 LLM，以產生 DSL 查詢。傳回的 DSL 查詢接著會在 OpenSearch 中作為搜尋請求執行：
+搜尋管線會執行代理程式，該代理程式會使用 `QueryPlanningTool` 將自然語言問題、索引對應及預設提示傳送至 LLM。LLM 會產生以 Query DSL 撰寫的查詢，接著 OpenSearch 會在索引上執行此查詢。`agentic` 查詢必須是最上層查詢，且您無法在同一個請求中將其與彙總、排序、醒目提示、後置篩選器（post filter）、建議器（suggester）、重新評分（rescoring）或欄位摺疊（field collapsing）結合使用。
+
+回應包含相符的文件：
 
 ```json
 "hits": {
@@ -278,26 +290,26 @@ GET iris-index/_search?search_pipeline=agentic-pipeline
 
 ## 進階組態
 
-設定好基本的代理搜尋之後，您可以使用下列進階功能強化實作：
+設定基本的代理式搜尋後，您可以新增下列功能：
 
-- [設定代理搜尋代理程式]({{site.url}}{{site.baseurl}}/vector-search/ai-search/agentic-search/agent-customization/) -- 了解如何使用不同的模型、工具與組態來設定您的代理搜尋代理程式。
+- [設定代理式搜尋代理程式]({{site.url}}{{site.baseurl}}/vector-search/ai-search/agentic-search/agent-customization/)：使用不同的模型、工具與提示設定您的代理程式。
 
-- [使用流程代理程式]({{site.url}}{{site.baseurl}}/vector-search/ai-search/agentic-search/flow-agent/) -- 當您不需要對話記憶或複雜的工具協調時，使用精簡的流程代理程式，以更快速且更具成本效益的方式進行查詢規劃。
+- [使用流程代理程式]({{site.url}}{{site.baseurl}}/vector-search/ai-search/agentic-search/flow-agent/)：當您不需要對話記憶或多個工具時，可使用流程代理程式進行更快速、成本更低的查詢規劃。
 
-- [設定語意搜尋]({{site.url}}{{site.baseurl}}/vector-search/ai-search/agentic-search/neural-search/) -- 設定代理程式根據使用者意圖，自動在關鍵字搜尋與語意向量搜尋之間選擇，為概念性問題提供更相關的結果。
+- [設定語意搜尋]({{site.url}}{{site.baseurl}}/vector-search/ai-search/agentic-search/neural-search/)：設定代理程式，使其根據問題在關鍵字搜尋與語意搜尋之間做選擇。
 
-- [使用搜尋範本作為範例]({{site.url}}{{site.baseurl}}/vector-search/ai-search/agentic-search/search-templates/) -- 新增預先定義的搜尋範本，以處理 LLM 難以一致產生的複雜查詢模式，確保可預測的查詢結構並提升可靠性。
+- [將搜尋範本作為範例]({{site.url}}{{site.baseurl}}/vector-search/ai-search/agentic-search/search-templates/)：提供搜尋範本，讓 LLM 將其作為難以穩定產生之查詢模式的範例。
 
-- [填入搜尋範本]({{site.url}}{{site.baseurl}}/vector-search/ai-search/agentic-search/agentic-search-templates/index/) -- 讓 LLM 填入已註冊搜尋範本的參數，而不是撰寫完整查詢；此功能可在 OpenSearch 或 OpenSearch Agent Server 中使用。
+- [填入搜尋範本]({{site.url}}{{site.baseurl}}/vector-search/ai-search/agentic-search/agentic-search-templates/index/)：讓 LLM 填入 OpenSearch 或 OpenSearch Agent Server 中已註冊搜尋範本的參數。
 
-- [連接外部 MCP 伺服器]({{site.url}}{{site.baseurl}}/vector-search/ai-search/agentic-search/mcp-server/) -- 透過模型脈絡協定 (Model Context Protocol, MCP) 伺服器，以外部工具與資料來源擴充代理搜尋，強化功能並即時存取資訊。
+- [連接外部 MCP 伺服器]({{site.url}}{{site.baseurl}}/vector-search/ai-search/agentic-search/mcp-server/)：透過 Model Context Protocol（MCP）伺服器，讓代理程式存取外部工具與資料來源。
 
-- [建立代理搜尋流程]({{site.url}}{{site.baseurl}}/vector-search/ai-search/workflows/building-agentic-search-flows/) -- 在 OpenSearch Dashboards 中使用 AI 搜尋流程來設定代理程式並執行代理搜尋。
+- [建置代理式搜尋流程]({{site.url}}{{site.baseurl}}/vector-search/ai-search/workflows/building-agentic-search-flows/)：在 OpenSearch Dashboards 中使用 AI 搜尋流程設定代理程式並執行代理式搜尋。
 
-- [重新排名代理搜尋結果]({{site.url}}{{site.baseurl}}/vector-search/ai-search/agentic-search/rerank-agentic-search-results/) -- 在代理搜尋管線中新增重新排名搜尋回應處理器，以進一步重新排名搜尋結果。
+- [重新排名代理式搜尋結果]({{site.url}}{{site.baseurl}}/vector-search/ai-search/agentic-search/rerank-agentic-search-results/)：在您的代理式搜尋管線中新增重新排名搜尋回應處理器。
 
-- [使用代理記憶]({{site.url}}{{site.baseurl}}/vector-search/ai-search/agentic-search/agentic-memory/) -- 設定代理搜尋使用記憶容器 (memory container) 儲存記憶與互動，使對話之間保有持續的脈絡 (context)。
+- [使用代理記憶]({{site.url}}{{site.baseurl}}/vector-search/ai-search/agentic-search/agentic-memory/)：將記憶與互動儲存在記憶容器中，以便跨對話保留脈絡。
 
 ## 後續步驟
 
-- [檢查代理搜尋並延續對話]({{site.url}}{{site.baseurl}}/vector-search/ai-search/agentic-search/agent-converse/) -- 檢查代理程式行為、檢視產生的 DSL，並使用記憶 ID 延續對話。
+- [檢查代理式搜尋並延續對話]({{site.url}}{{site.baseurl}}/vector-search/ai-search/agentic-search/agent-converse/)：檢視代理程式的推理步驟與產生的 Query DSL，並使用記憶 ID 延續對話。

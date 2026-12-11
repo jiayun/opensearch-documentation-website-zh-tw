@@ -25,7 +25,7 @@ function applyTheme(theme) {
 }
 
 function updateToggleButton(theme) {
-  const toggleButtons = document.querySelectorAll('#theme-toggle');
+  const toggleButtons = document.querySelectorAll('button.theme-toggle');
   toggleButtons.forEach(button => {
     const title = theme === LIGHT_THEME ? '切換為深色模式' : '切換為亮色模式';
     button.setAttribute('title', title);
@@ -45,7 +45,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const currentTheme = getCurrentTheme();
   updateToggleButton(currentTheme);
 
-  const toggleButtons = document.querySelectorAll('#theme-toggle');
+  const toggleButtons = document.querySelectorAll('button.theme-toggle');
   toggleButtons.forEach(button => {
     button.addEventListener('click', handleThemeToggle);
   });

@@ -11,6 +11,7 @@ const versionPanel = document.getElementById('version-panel');
 const actionHandlers = {
     submit_issue_click: () => typeof gtag === 'function' && gtag('event', 'submit_issue_click'),
     edit_page_click: () => typeof gtag === 'function' && gtag('event', 'edit_page_click'),
+    view_markdown_click: () => typeof gtag === 'function' && gtag('event', 'view_markdown_click'),
     forum_link_click: () => typeof gtag === 'function' && gtag('event', 'forum_link_click'),
     enable_send_button: () => { if (sendButton) sendButton.disabled = false; },
     send_feedback: () => sendFeedback(),

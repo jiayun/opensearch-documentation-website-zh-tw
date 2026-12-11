@@ -17,7 +17,7 @@ tutorial_cards:
   link: /vector-search/tutorials/neural-search-tutorial/
 pre_items:
 - heading: 產生嵌入
-  description: 使用您慣用的嵌入工具在 OpenSearch 外部產生嵌入。
+  description: 使用您慣用的嵌入工具，在 OpenSearch 外部產生嵌入。
 - heading: 建立 OpenSearch 索引
   description: 建立 OpenSearch 索引以儲存您的嵌入。
   link: /vector-search/creating-vector-index/#storing-raw-vectors-or-embeddings-generated-outside-of-opensearch
@@ -44,15 +44,15 @@ auto_items:
 
 # 準備向量
 
-在 OpenSearch 中，您可以自行攜帶向量，或讓 OpenSearch 從您的資料自動產生向量。讓 OpenSearch 自動產生嵌入可減少匯入與搜尋時的資料前置處理工作。
+在 OpenSearch 中，您可以自備向量，也可以讓 OpenSearch 從您的資料自動產生向量。讓 OpenSearch 自動產生嵌入，可減少匯入與搜尋時的資料前置處理工作。
 
-### 選項 1：自行攜帶原始向量或產生的嵌入
+### 選項 1：自備原始向量或已產生的嵌入
 
-您已經有來自外部工具或服務的預先計算嵌入或原始向量。
-  - **匯入**：將預先產生的嵌入直接匯入 OpenSearch。 
+您已經擁有來自外部工具或服務的預先計算嵌入或原始向量。
+  - **匯入**：將預先產生的嵌入直接匯入 OpenSearch。
 
       ![預先產生的嵌入匯入]({{site.url}}{{site.baseurl}}/images/vector-search/raw-vector-ingest.png)
-  - **搜尋**：執行向量搜尋，找出最接近查詢向量的向量。
+  - **搜尋**：執行向量搜尋，以找出最接近查詢向量的向量。
 
       ![預先產生的嵌入搜尋]({{site.url}}{{site.baseurl}}/images/vector-search/raw-vector-search.png)
 
@@ -68,15 +68,15 @@ auto_items:
 
 </details>
 
-{% include cards.html cards=page.quickstart_cards %}
+{% include cards.html cards=page.quickstart_cards variant="spaced" %}
 
 ### 選項 2：在 OpenSearch 內產生嵌入
 
-使用此選項可讓 OpenSearch 使用機器學習 (ML) 模型，從您的資料自動產生向量嵌入。
-  - **匯入**：您匯入純資料，OpenSearch 會使用 ML 模型動態產生嵌入。 
+使用此選項，讓 OpenSearch 使用機器學習 (ML) 模型從您的資料自動產生向量嵌入。
+  - **匯入**：您匯入一般資料，OpenSearch 會使用 ML 模型動態產生嵌入。
 
       ![自動產生的嵌入匯入]({{site.url}}{{site.baseurl}}/images/vector-search/auto-vector-ingest.png)
-  - **搜尋**：查詢時，OpenSearch 會使用相同的 ML 模型將您的輸入資料轉換為嵌入，並使用這些嵌入進行向量搜尋。
+  - **搜尋**：在查詢時，OpenSearch 會使用相同的 ML 模型將您的輸入資料轉換為嵌入，並將這些嵌入用於向量搜尋。
 
       ![自動產生的嵌入搜尋]({{site.url}}{{site.baseurl}}/images/vector-search/auto-vector-search.png)
 
@@ -92,4 +92,4 @@ auto_items:
 
 </details>
 
-{% include cards.html cards=page.tutorial_cards %}
+{% include cards.html cards=page.tutorial_cards variant="spaced" %}

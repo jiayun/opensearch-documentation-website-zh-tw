@@ -72,9 +72,6 @@ layout: table_wrappers
           {% else %}
             <a href="{{site.url}}{{site.baseurl}}{{ section_href }}" class="site-category">{{ page.section-name }}</a>
           {% endif %}
-          
-          <a href="{{site.url}}{{site.latesturl}}/" class="back-link">&#x2190; 回到文件首頁</a>
-          
           {% if page.section == "opensearch" %}
             <span class="static-version-label" style="font-weight: bold; margin-left: 10px;">{{ site.opensearch_major_minor_version }}</span>
           {% endif %}
@@ -253,13 +250,12 @@ layout: table_wrappers
             {{ content }}
           {% endif %}
           
-          <a class="top-link" href="#top">
+          <a class="top-link" href="#top" aria-label="回到頁首">
             <svg viewBox="0 0 24 24"><use xlink:href="#svg-arrow-right"></use></svg>
           </a>
 
           {% if page.has_children == true and page.has_toc != false %}
-            <hr>
-            <h2>相關文件</h2>
+            <h2 class="related-documentation">相關文件</h2>
             <ul>
               {% for child in toc_list %}
                 <li>
@@ -268,6 +264,8 @@ layout: table_wrappers
               {% endfor %}
             </ul>
           {% endif %}
+
+          <div id="page-end" class="page-end" data-pagefind-ignore hidden></div>
 
           {% capture footer_custom %}
             {%- include footer_custom.html -%}
@@ -308,12 +306,38 @@ layout: table_wrappers
       </div>
       <div class="toc-wrap">
         <div class="sticky-wrap">
+          {% include page-actions.html %}
           <div class="toc">
             {% include toc.html html=content h_min=2 h_max=3 class="toc-list" item_class="toc-item" sanitize=true %}
           </div>
           {% include feedback.html %}
         </div>
       </div>
+      <script>
+        (function () {
+          /* Below xl (79.75rem), move the feedback form and page actions to the end of the content. */
+          var wide = window.matchMedia('(min-width: 79.75rem)');
+          var column = document.querySelector('.toc-wrap .sticky-wrap');
+          var end = document.getElementById('page-end');
+          var actions = document.querySelector('.page-actions');
+          var feedback = document.querySelector('.div-feedback');
+          if (!column || !end || !actions || !feedback) return;
+          var toc = column.querySelector('.toc');
+          var place = function () {
+            if (wide.matches) {
+              column.insertBefore(actions, toc);
+              column.appendChild(feedback);
+              end.hidden = true;
+            } else {
+              end.appendChild(feedback);
+              end.appendChild(actions);
+              end.hidden = false;
+            }
+          };
+          place();
+          wide.addEventListener('change', place);
+        })();
+      </script>
       {% if site.search_enabled != false %}
         {% if site.search.button %}
           <a href="#" id="search-button" class="search-button">

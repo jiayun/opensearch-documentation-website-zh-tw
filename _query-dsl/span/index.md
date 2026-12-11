@@ -1,7 +1,7 @@
 ---
 # Modified by the jiayun zh-TW fork: Taiwan Traditional Chinese translation and website adaptations.
 layout: default
-title: "Span 查詢"
+title: "跨度查詢"
 has_children: true
 has_toc: false
 nav_order: 75
@@ -12,31 +12,31 @@ redirect_from:
   - /query-dsl/span/
 ---
 
-# Span 查詢
+# 跨度查詢
 
-您可以使用 span 查詢來執行精確的位置搜尋。Span 查詢是低階、特定的查詢，可控制指定查詢詞彙的順序與鄰近程度。它們主要用於搜尋法律文件和專利。
+您可以使用跨度查詢 (span query) 執行精確的位置搜尋。跨度查詢是低階且特定的查詢，可讓您控制指定查詢詞彙的順序與鄰近程度。跨度查詢主要用於搜尋法律文件與專利。
 
-Span 查詢包含下列查詢類型：
+跨度查詢包含下列查詢類型。
 
 | 查詢類型 | 說明 |
 | :--- | :--- |
-| [Span containing]({{site.url}}{{site.baseurl}}/query-dsl/span/span-containing/) | 傳回包含較小 span 的較大 span。與 `span_within` 查詢相反。 |
-| [Span field masking]({{site.url}}{{site.baseurl}}/query-dsl/span/span-field-masking/) | 讓 span 查詢可跨不同欄位運作，方式是讓某個欄位看起來像另一個欄位。當相同文字使用不同分析器編製索引時很有用。 |
-| [Span first]({{site.url}}{{site.baseurl}}/query-dsl/span/span-first/) | 比對從欄位開頭起算的指定位置數內出現的詞彙或片語。 |
-| [Span multi-term]({{site.url}}{{site.baseurl}}/query-dsl/span/span-multi-term/) | 讓多詞彙查詢 (例如 `prefix`、`wildcard` 或 `fuzzy`) 可在 span 查詢內運作。 |
-| [Span near]({{site.url}}{{site.baseurl}}/query-dsl/span/span-near/) | 尋找彼此距離在指定範圍內出現的詞彙或片語。支援要求比對結果必須以特定順序出現。 |
-| [Span not]({{site.url}}{{site.baseurl}}/query-dsl/span/span-not/) | 排除與另一個 span 查詢重疊的比對結果。 |
-| [Span or]({{site.url}}{{site.baseurl}}/query-dsl/span/span-or/) | 比對符合任何所提供 span 查詢的文件。 |
-| [Span term]({{site.url}}{{site.baseurl}}/query-dsl/span/span-term/) | 比對單一詞彙，同時保留位置資訊以供其他 span 查詢使用。 |
-| [Span within]({{site.url}}{{site.baseurl}}/query-dsl/span/span-within/) | 傳回被較大 span 包圍的較小 span。與 `span_containing` 查詢相反。 |
+| [包含跨度查詢]({{site.url}}{{site.baseurl}}/query-dsl/span/span-containing/) | 傳回內含較小跨度的較大跨度。與 `span_within` 查詢相反。 |
+| [欄位遮蔽跨度查詢]({{site.url}}{{site.baseurl}}/query-dsl/span/span-field-masking/) | 讓某個欄位看起來像另一個欄位，使跨度查詢能跨不同欄位運作。當相同文字使用不同分析器編製索引時很實用。 |
+| [起始跨度查詢]({{site.url}}{{site.baseurl}}/query-dsl/span/span-first/) | 比對出現在距欄位開頭指定位置數以內的詞彙或片語。 |
+| [多詞彙跨度查詢]({{site.url}}{{site.baseurl}}/query-dsl/span/span-multi-term/) | 讓多詞彙查詢（例如 `prefix`、`wildcard` 或 `fuzzy`）能在跨度查詢中運作。 |
+| [鄰近跨度查詢]({{site.url}}{{site.baseurl}}/query-dsl/span/span-near/) | 尋找彼此相距在指定距離以內的詞彙或片語。支援要求比對結果依特定順序出現。 |
+| [排除跨度查詢]({{site.url}}{{site.baseurl}}/query-dsl/span/span-not/) | 排除與另一個跨度查詢重疊的比對結果。 |
+| [或跨度查詢]({{site.url}}{{site.baseurl}}/query-dsl/span/span-or/) | 比對符合任一所提供跨度查詢的文件。 |
+| [詞彙跨度查詢]({{site.url}}{{site.baseurl}}/query-dsl/span/span-term/) | 比對單一詞彙，同時保留位置資訊，以供其他跨度查詢使用。 |
+| [內含跨度查詢]({{site.url}}{{site.baseurl}}/query-dsl/span/span-within/) | 傳回被較大跨度包含的較小跨度。與 `span_containing` 查詢相反。 |
 
 ## 設定
 
-若要試用本節的範例，請使用下列步驟來設定範例索引。
+若要試用本節中的範例，請依照下列步驟設定範例索引。
 
 ### 步驟 1：建立索引
 
-首先，為電子商務服飾網站建立索引。`description` 欄位使用預設的 `standard` 分析器，而 `description.stemmed` 子欄位則套用 `english` 分析器以啟用詞幹擷取：
+首先，為電子商務服飾網站建立索引。`description` 欄位使用預設的 `standard` 分析器，而 `description.stemmed` 子欄位則套用 `english` 分析器以啟用詞幹提取：
 
 ```json
 PUT /clothing

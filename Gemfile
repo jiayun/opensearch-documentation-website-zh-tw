@@ -43,7 +43,7 @@ gem 'webrick', '~> 1.7'
 
 # Link checker
 gem 'ruby-enum'
-gem 'ruby-link-checker', '~> 0.7.0'
+gem 'ruby-link-checker'
 gem 'typhoeus'
 
 # Spec Insert

@@ -1,72 +1,48 @@
 ---
 # Modified by the jiayun zh-TW fork: Taiwan Traditional Chinese translation and website adaptations.
 layout: default
-title: "在 OpenSearch Dashboards 中管理機器學習模型"
+title: "在 OpenSearch Dashboards 中管理 ML 模型"
 parent: Integrating ML models
 nav_order: 120
 redirect_from:
   - /ml-commons-plugin/ml-dashbaord/
 ---
 
-# 在 OpenSearch Dashboards 中管理機器學習模型
-**2.9 版新增**
+# 在 OpenSearch Dashboards 中管理 ML 模型
+**2.9 版引入**
 {: .label .label-purple }
 
-機器學習 (ML) 叢集的管理員可以使用 OpenSearch Dashboards 來管理並檢查叢集內執行中的 ML 模型狀態。這能協助 ML 開發人員佈建節點，以確保其模型有效率地執行。
+機器學習 (ML) 叢集的管理員可以使用 OpenSearch Dashboards 檢查叢集中已部署 ML 模型的狀態。狀態會顯示每個模型在哪些節點上有回應，協助您找出沒有回應的節點，並佈建節點，讓您的模型有效率地執行。
 
-您只能使用 API 來註冊及部署模型。如需更多資訊，請參閱[在 OpenSearch 中使用 ML 模型]({{site.url}}{{site.baseurl}}/ml-commons-plugin/model-serving-framework/)。
+您只能使用 API 註冊及部署模型。如需詳細資訊，請參閱[在 OpenSearch 中使用 ML 模型]({{site.url}}{{site.baseurl}}/ml-commons-plugin/using-ml-models/)。
 
-## 在 OpenSearch Dashboards 中啟用機器學習
+## 檢視已部署的模型
 
-在 OpenSearch 2.6 中，機器學習功能預設為停用。若要啟用，您需要編輯 `opensearch_dashboards.yml` 中的組態，然後重新啟動叢集。
+若要檢視叢集中已部署的模型，請在頂端選單中選取 **OpenSearch Plugins** > **Machine Learning**。**Overview** 頁面上的 **Models** 表格會列出每個已部署、部分部署或部署失敗的模型。
 
-若要啟用此功能：
+如果已啟用 **Use New Home Page** 進階設定，請選取左側導覽列底部的 **Settings** 圖示，然後選取 **Data administration**。在 **Machine learning** 區段中，選取 **AI models** 卡片。**AI models** 頁面會列出相同的模型。
 
-1. 在您的 OpenSearch 叢集中，前往 Dashboards 主目錄；例如在 Docker 中為 `/usr/share/opensearch-dashboards`。
-2. 開啟 Dashboards 組態檔 `opensearch_dashboards.yml` 的本機副本。如果您沒有副本，可以從 GitHub 取得：[`opensearch_dashboards.yml`](https://github.com/opensearch-project/OpenSearch-Dashboards/blob/main/config/opensearch_dashboards.yml)。
-3. 將設定 `ml_commons_dashboards.enabled:` 新增至 `opensearch_dashboards.yml`。然後將其設為 `ml_commons_dashboards.enabled: true` 並儲存組態檔。
-4. 重新啟動 Dashboards 容器。
-5. 啟動 OpenSearch Dashboards，驗證功能組態設定已正確建立及設定。Machine Learning 區段應會出現在 **OpenSearch plugins** 下方。
+表格包含下列欄。
 
-## 在 OpenSearch Dashboards 中存取機器學習功能
+| 欄 | 說明 |
+| :--- | :--- |
+| **Name** | 模型名稱。 |
+| **Source** | 部署於叢集中的模型為 **Local**，[外部託管的模型]({{site.url}}{{site.baseurl}}/ml-commons-plugin/remote-models/)則為 **External**。 |
+| **Connector name** | 外部託管模型所使用的連接器名稱。 |
+| **Status** | 如果模型在其部署的所有節點上都有回應，則為 **Responding**；如果在其中部分節點上有回應，則為 **Partially responding**；如果在任何節點上都沒有回應，則為 **Not responding**。 |
+| **Model ID** | 模型 ID。 |
+| **Action** | 您可以對模型執行的動作。 |
 
-若要在 OpenSearch Dashboards 中存取機器學習功能，請選取 **OpenSearch plugins** > **Machine Learning**。
+若要尋找模型，請在搜尋方塊中輸入模型名稱或 ID。若要縮小清單範圍，請使用 **Source**、**Connector name** 和 **Status** 篩選條件。若要自動更新表格，請設定重新整理間隔。
 
-![OpenSearch Dashboards 中的 Machine Learning 區段]({{site.url}}{{site.baseurl}}/images/ml/ml-dashboard/ml-dashboard.png)
+## 依節點檢視模型狀態
 
-在 Machine Learning 區段中，您現在可以存取 **Deployed models** 儀表板。
+若要檢視模型的詳細資料，請在 **Action** 欄中選取 **View status details** 圖示。詳細資料面板會顯示模型的狀態、來源和模型 ID。
 
-## Deployed models 儀表板
+對於本機模型，面板還包含 **Status by node** 區段，其中會顯示模型有回應的節點數量，並列出每個節點的 ID 和狀態。請使用節點 ID 調查節點沒有回應的原因。
 
-Deployed models 儀表板讓管理員能夠檢查儲存在 OpenSearch 叢集中任何模型的狀態。
-
-![Deployed models 檢視畫面。]({{site.url}}{{site.baseurl}}/images/ml/ml-dashboard/deployed-models.png)
-
-儀表板包含下列有關模型的資訊：
-
-- **Name**：上傳時所指定的模型名稱。
-- **Status**：模型有回應的節點數量。
-   - 當所有節點都有回應時，狀態為 **Green**。
-   - 當部分節點有回應時，狀態為 **Yellow**。
-   - 當所有節點都無回應時，狀態為 **Red**。
-- **Model ID**：模型 ID。
-- **Action**：您可以對模型執行的動作。
-
-唯一可用的動作是 **View Status Details**，如下圖所示。
-
-![您可以在動作選單中檢視狀態詳細資訊。]({{site.url}}{{site.baseurl}}/images/ml/ml-dashboard/view-status-details.png)
-
-選取後，會出現 Status Details 面板。
-
-面板內提供下列詳細資訊：
-
-- **Model ID**
-- **Model status by node**：模型有回應的節點數量。
-
-節點清單可讓您檢視模型執行所在的每個節點，包括每個節點的 **Node ID** 與狀態，如下圖所示。當您想使用節點的 **Node ID** 來判斷節點為何無回應時，這項功能非常實用。
-
-![執行模型的各節點狀態。]({{site.url}}{{site.baseurl}}/images/ml/ml-dashboard/model-node-details.png)
+對於外部託管的模型，面板包含 **Connector details** 區段，其中會顯示連接器的名稱、ID 和說明。
 
 ## 後續步驟
 
-如需如何在 OpenSearch 中管理 ML 模型的更多資訊，請參閱[在 OpenSearch 中使用 ML 模型]({{site.url}}{{site.baseurl}}/ml-commons-plugin/model-serving-framework/)。
+如需如何在 OpenSearch 中管理 ML 模型的詳細資訊，請參閱[在 OpenSearch 中使用 ML 模型]({{site.url}}{{site.baseurl}}/ml-commons-plugin/using-ml-models/)。

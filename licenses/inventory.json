@@ -10,7 +10,7 @@
     "Pagefind-MIT.txt": "f7499d8f9a345ba2846f39325271de0fdf54c1d2968eadfde7998625cc45add0",
     "THIRD-PARTY": "fa2a8d655204e33002afd58425d494883754521a245014e6ab57a2c3977e3a87",
     "vscode-ripgrep-MIT.txt": "ccf06b70760761ae1437395117bcf911501e3dc85385d84c7eba20d5dfab55dd",
-    "Font-Notices.txt": "996ddaa24f470cecd6438e591b3c8d6dea1263df230018acc3449860a50d4161",
+    "Font-Notices.txt": "8d0cf5b7d27e84dc26a9348a678d72d6d3320ba3b0361b8720e994d0834faf25",
     "SIL-OFL-1.1.txt": "80f0359f789f58f90880441a2b788ceb02a0bf6ea03e3b706913c594ad09a487",
     "Font-Awesome-Code-MIT.txt": "2cbaa2eabdc3b70e85ab1c64a1f20c74dc8f2a7db279c39494963ae4de033785"
   },
@@ -151,6 +151,18 @@
     "assets/fonts/open-sans-condensed/opensanscondensed-cyrillic-italic-300-v15.woff2": "700319ef1abf000110cfe163c2b4169fbac3ec5bf29ba6e3ccc6a6891b229260",
     "assets/fonts/open-sans-condensed/opensanscondensed-cyrillic-normal-700-v15.woff2": "b1f40fd9ed4d659396d0701ab0dddf98ad2c6c516a6078971d6e8a2beab46b63",
     "assets/fonts/open-sans-condensed/opensanscondensed-vietnamese-italic-300-v15.woff2": "63a1d93b46195c8d2210751a227b6b0bf5af8c77362a941de91db7c94d511daa",
-    "assets/fonts/open-sans-condensed/opensanscondensed-latin-ext-italic-300-v15.woff2": "3d16e4f568eb4a9cad12291e2fb597bd090758496b22b58c56c29f57149fd71d"
+    "assets/fonts/open-sans-condensed/opensanscondensed-latin-ext-italic-300-v15.woff2": "3d16e4f568eb4a9cad12291e2fb597bd090758496b22b58c56c29f57149fd71d",
+    "assets/fonts/noto-sans/noto-sans-latin-ext-italic-variable.woff2": "5951bfbd34996269787a8f1f2419bca2ca4380662d4fd492efc76c0cd6c3862f",
+    "assets/fonts/noto-sans/noto-sans-latin-ext-normal-variable.woff2": "be4f6d04a074f3887553c9b1c09e563470f3fe975456a13fc5bf7e20b5612976",
+    "assets/fonts/noto-sans/noto-sans-latin-italic-variable.woff2": "fc468dfc2ef6b34e9893188f0cd0999985c22b95d977ae84d60d39741de6e73f",
+    "assets/fonts/noto-sans/noto-sans-latin-normal-variable.woff2": "afc7a910f4ff04ee2ff7b3a2ef8b24f8340b8ea8d8125f2779f1f0b69d1b56b9",
+    "assets/fonts/roboto-mono/roboto-mono-latin-ext-italic-variable.woff2": "b983965f0899ebc79a826adc2a527fc8ffe81aa204dcdca1a355fffdb0b3a6c9",
+    "assets/fonts/roboto-mono/roboto-mono-latin-ext-normal-variable.woff2": "2cb74c78294bf69bb4c40e56d703014eecb0776df9a23418be836392fc7fdf89",
+    "assets/fonts/roboto-mono/roboto-mono-latin-italic-variable.woff2": "52cf6d1b27b1fd0ee92ac6fb753f046fcb0a7e9bf60b1c477744db09e2c48fc9",
+    "assets/fonts/roboto-mono/roboto-mono-latin-normal-variable.woff2": "2ed6ac9efae6d21f51b2946176a0eef79a4043d643f9ac976e66d7fc4d57803a",
+    "assets/fonts/source-sans-3/source-sans-3-latin-ext-italic-variable.woff2": "daff22b9d8482f797b1ffb84f253cad6f7d61ca35afa7a46bba0884ee9e31998",
+    "assets/fonts/source-sans-3/source-sans-3-latin-ext-normal-variable.woff2": "ed3571ea9ff752f1c846f1c9ad2b0006de42f478a2db9163a74db0729a4eb281",
+    "assets/fonts/source-sans-3/source-sans-3-latin-italic-variable.woff2": "bf6aa2f7b9a411fe5f7e489ad2b54b69594ccb656f54b3abacca2b69a945384d",
+    "assets/fonts/source-sans-3/source-sans-3-latin-normal-variable.woff2": "587435ca9d90732b8c1ce4958222c6ad3ade2b875500188e1d318efbcb61f4c5"
   }
 }

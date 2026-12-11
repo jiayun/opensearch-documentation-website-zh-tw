@@ -12,24 +12,25 @@ redirect_from:
   - /search-plugins/vector-search/
 tutorial_cards:
 - heading: 開始使用向量搜尋
-  description: 使用您現有的向量或嵌入，建置功能強大的相似度搜尋應用程式
+  description: 使用您現有的向量或嵌入，建置強大的相似度搜尋應用程式
   link: /vector-search/getting-started/
 - heading: 自動產生嵌入
   description: 使用 OpenSearch 內建的嵌入產生功能，簡化您的向量搜尋
   link: /vector-search/getting-started/auto-generated-embeddings/
 demo_cards:
 - heading: 探索 AI 搜尋與 RAG 示範
-  description: 試用互動式 Hugging Face 示範，體驗 AI 搜尋、多模態 RAG 與代理式 RAG
+  description: 試用互動式 Hugging Face 示範，體驗 AI 搜尋、多模態 RAG 及代理式 RAG
   link: https://huggingface.co/spaces/opensearch-project/OpenSearch-AI
+  link_text: 試用示範
 more_cards:
 - heading: AI 搜尋
-  description: 探索 AI 搜尋，從<b>語意</b>、<b>混合</b>與<b>多模態</b>搜尋到 <b>RAG</b>
+  description: 探索 AI 搜尋，從<b>語意</b>、<b>混合</b>及<b>多模態</b>搜尋，到<b>RAG</b>
   link: /vector-search/ai-search/
 - heading: 教學
-  description: 依照逐步教學，為您的應用程式建置 AI 驅動的搜尋功能
+  description: 依照逐步教學，為您的應用程式建置 AI 驅動的搜尋
   link: /vector-search/tutorials/
 - heading: 進階篩選
-  description: 在維持語意相關性的同時，精化搜尋結果
+  description: 精簡搜尋結果，同時維持語意相關性
   link: /vector-search/filter-search-knn/
 - heading: 節省記憶體的搜尋
   description: 使用向量壓縮方法減少記憶體用量
@@ -38,31 +39,31 @@ more_cards:
   description: 使用<b>神經稀疏搜尋</b>，結合語意理解與傳統搜尋的效率
   link: /vector-search/ai-search/neural-sparse-search/
 - heading: 多向量支援
-  description: 使用巢狀欄位，儲存並搜尋每份文件中的多個向量
+  description: 使用巢狀欄位，為每份文件儲存及搜尋多個向量
   link: /vector-search/specialized-operations/nested-search-knn/
 items:
 - heading: 建立索引
-  description: 建立向量索引以儲存您的嵌入。
+  description: 建立用於儲存嵌入的向量索引。
   link: /vector-search/creating-vector-index/
 - heading: 匯入資料
   description: 將您的資料匯入索引。
   link: /vector-search/ingesting-data/
 - heading: 搜尋資料
-  description: 使用原始向量搜尋，或語意、混合、多模態、神經稀疏搜尋等 AI 驅動的方法。加入 RAG 以建置對話式搜尋。
+  description: 使用原始向量搜尋，或語意、混合、多模態或神經稀疏搜尋等 AI 驅動的方法。加入 RAG 以建置對話式搜尋。
   link: /vector-search/searching-data/
 ---
 
 # 向量搜尋
 
-OpenSearch [向量搜尋]({{site.url}}{{site.baseurl}}/vector-search/getting-started/vector-search-basics/)提供完整的向量資料庫解決方案，可用於建置高效率的 AI 應用程式。將向量嵌入與您現有的資料一併儲存及搜尋，輕鬆實作語意搜尋、檢索增強生成（RAG）、推薦系統及其他 AI 驅動的應用程式。
+OpenSearch [向量搜尋]({{site.url}}{{site.baseurl}}/vector-search/getting-started/vector-search-basics/)提供完整的向量資料庫解決方案，可用於建置高效率的 AI 應用程式。您可以將向量嵌入與現有資料一起儲存及搜尋，輕鬆實作語意搜尋、檢索增強生成（RAG）、推薦系統及其他 AI 驅動的應用程式。
 
 ## 觀看示範
 
-觀看這段影片，瞭解 OpenSearch 中的主要向量搜尋功能，並透過逐步示範，探索如何將 OpenSearch 用作向量資料庫。
+觀看這段影片，了解 OpenSearch 的主要向量搜尋功能，並透過逐步示範，探索如何將 OpenSearch 作為向量資料庫使用。
 
 {% include youtube-player.html id='oX0HMAztP8E' %}
 
-請依照下列步驟操作示範。
+若要跟著示範操作，請使用下列步驟。
 
 <details markdown="block">
 <summary>
@@ -80,14 +81,14 @@ wget https://amazon-pqa.s3.amazonaws.com/amazon_pqa_headsets.json
 ```
 {% include copy.html %}
 
-準備資料，以在 OpenSearch 中批次編製索引：
+準備要大量編製索引至 OpenSearch 的資料：
 
 ```bash
-head -n 5000 amazon_pqa_headsets.json |  awk '{ print "{\"index\":{\"_index\":\"neural_search_pqa\"}}"; print;}'  > neural_search_amazon_pqa_headsets.json
+head -n 5000 amazon_pqa_headsets.json | awk '{ print "{\"index\":{\"_index\":\"neural-search-pqa\"}}"; print;}' > neural-search-amazon-pqa-headsets.json
 ```
 {% include copy.html %}
 
-啟用在資料節點上執行機器學習（ML）模型的功能（不建議用於正式環境）：
+啟用在資料節點上執行機器學習（ML）模型（不建議用於生產環境）：
 
 ```json
 PUT /_cluster/settings
@@ -114,19 +115,19 @@ POST /_plugins/_ml/models/_register?deploy=true
 ```
 {% include copy-curl.html %}
 
-註冊模型是一項非同步任務。OpenSearch 會傳回此任務的任務 ID。使用 [Get ML Task API]({{site.url}}{{site.baseurl}}/ml-commons-plugin/api/tasks-apis/get-task/) 檢查任務狀態：
+註冊模型是非同步任務。OpenSearch 會傳回此任務的任務 ID。請使用 [Get ML Task API]({{site.url}}{{site.baseurl}}/ml-commons-plugin/api/tasks-apis/get-task/) 檢查任務狀態：
 
 ```json
 GET /_plugins/_ml/tasks/{task_id}
 ```
 {% include copy-curl.html %}
 
-任務完成後，任務狀態會變更為 `COMPLETED`，而 ML Tasks API 回應會包含已註冊模型的模型 ID。請記下模型 ID；您將在後續步驟中使用它。
+任務完成後，任務狀態會變更為 `COMPLETED`，且 Get ML Task API 回應會包含已註冊模型的模型 ID。請記下此模型 ID，您將在後續步驟中使用。
 
-### 步驟 2：建立資料匯入管線 
+### 步驟 2：建立資料匯入管線
 {:.no_toc}
 
-建立資料匯入管線，以從文字產生向量嵌入：
+建立會從文字產生向量嵌入的資料匯入管線：
 
 ```json
 PUT _ingest/pipeline/nlp-index-pipeline
@@ -145,7 +146,7 @@ PUT _ingest/pipeline/nlp-index-pipeline
 ```
 {% include copy-curl.html %}
 
-測試資料匯入管線：
+若要確認模型會產生嵌入，請將範例問題傳送至 Predict API：
 
 ```json
 POST /_plugins/_ml/_predict/text_embedding/{model_id}
@@ -160,10 +161,10 @@ POST /_plugins/_ml/_predict/text_embedding/{model_id}
 ### 步驟 3：建立索引
 {:.no_toc}
 
-建立向量索引，並將預設資料匯入管線設為上一步建立的資料匯入管線：
+建立向量索引，並將預設資料匯入管線設定為上一個步驟中建立的資料匯入管線：
 
 ```json
-PUT /neural_search_pqa
+PUT /neural-search-pqa
 {
   "settings": {
     "index.knn": true,
@@ -187,35 +188,33 @@ PUT /neural_search_pqa
 匯入您在[先決條件](#prerequisites)一節中準備的資料：
 
 ```bash
-curl -XPOST -u "<username>:<password>" -k https://localhost:9200/_bulk --data-binary @neural_search_amazon_pqa_headsets.json  -H 'Content-Type: application/json'
+curl -XPOST -u "<username>:<password>" -k https://localhost:9200/_bulk --data-binary @neural-search-amazon-pqa-headsets.json -H 'Content-Type: application/json'
 ```
 {% include copy.html %}
 
-如果您未執行 Security 外掛程式，請省略使用者名稱與密碼：
+若您未執行 Security 外掛程式，請省略使用者名稱和密碼：
 
 ```bash
-curl -XPOST http://localhost:9200/_bulk --data-binary @neural_search_amazon_pqa_headsets.json  -H 'Content-Type: application/json'
+curl -XPOST http://localhost:9200/_bulk --data-binary @neural-search-amazon-pqa-headsets.json -H 'Content-Type: application/json'
 ```
 {% include copy.html %}
 
-測試向量產生功能：
+測試向量產生：
 
 ```json
-GET /neural_search_pqa/_search
+GET /neural-search-pqa/_search
 ```
 {% include copy-curl.html %}
 
 ### 步驟 5：搜尋資料
 {:.no_toc}
 
-現在使用下列搜尋方法搜尋資料。
-
-#### 語意搜尋
+您可以使用下列任一方法搜尋資料。
 
 若要執行語意搜尋，請傳送下列請求：
 
 ```json
-GET /neural_search_pqa/_search
+GET /neural-search-pqa/_search
 {
   "size": 5, 
   "query": {
@@ -231,9 +230,7 @@ GET /neural_search_pqa/_search
 ```
 {% include copy-curl.html %}
 
-#### 原始向量搜尋 
-
-若要使用測試嵌入執行原始向量搜尋，請傳送下列請求：
+若要執行原始向量搜尋，請提供查詢向量。下列請求使用模型為查詢文字 `what does the package contain?` 產生的嵌入：
 
 <details markdown="block">
 <summary>
@@ -241,8 +238,9 @@ GET /neural_search_pqa/_search
 </summary>
 
 ```json
-GET /neural_search_pqa/_search
+GET /neural-search-pqa/_search
 {
+  "size": 5,
   "query": {
     "knn": {
       "question_vector": {
@@ -1025,12 +1023,10 @@ GET /neural_search_pqa/_search
 {% include copy-curl.html %}
 </details>
 
-#### 詞彙搜尋
-
 若要執行詞彙搜尋，請傳送下列請求：
 
 ```json
-GET /neural_search_pqa/_search
+GET /neural-search-pqa/_search
 {
   "query": {
     "match": {
@@ -1041,9 +1037,7 @@ GET /neural_search_pqa/_search
 ```
 {% include copy-curl.html %}
 
-#### 混合搜尋
-
-為混合搜尋建立搜尋管線：
+若要執行混合搜尋，請先建立搜尋管線，用來正規化並結合詞彙子查詢與語意子查詢的分數：
 
 ```json
 PUT /_search/pipeline/hybrid-search-pipeline
@@ -1070,20 +1064,20 @@ PUT /_search/pipeline/hybrid-search-pipeline
 ```
 {% include copy-curl.html %}
 
-將此管線設為該索引的預設搜尋管線：
+將此管線設定為該索引的預設搜尋管線：
 
 ```json
-PUT /neural_search_pqa/_settings
+PUT /neural-search-pqa/_settings
 {
   "index.search.default_pipeline": "hybrid-search-pipeline"
 }
 ```
 {% include copy-curl.html %}
 
-若要執行混合搜尋，請傳送下列請求：
+接著傳送混合查詢：
 
 ```json
-GET /neural_search_pqa/_search
+GET /neural-search-pqa/_search
 {
   "_source": "question_text",
   "query": {
@@ -1097,9 +1091,9 @@ GET /neural_search_pqa/_search
         {
           "neural": {
             "question_vector": {
-            "query_text": "what does the package contain?",
-            "model_id": "<model_id>",
-            "k": 5
+              "query_text": "what does the package contain?",
+              "model_id": "<model_id>",
+              "k": 5
             }
           }
         }
@@ -1110,8 +1104,8 @@ GET /neural_search_pqa/_search
 ```
 {% include copy-curl.html %}
 
-### 清理
-{:.no_toc} 
+### 清除
+{:.no_toc}
 
 取消部署模型：
 
@@ -1130,7 +1124,19 @@ DELETE /_plugins/_ml/models/{model_id}
 刪除索引：
 
 ```json
-DELETE /neural_search_pqa
+DELETE /neural-search-pqa
+```
+{% include copy-curl.html %}
+
+刪除資料匯入管線與搜尋管線：
+
+```json
+DELETE /_ingest/pipeline/nlp-index-pipeline
+```
+{% include copy-curl.html %}
+
+```json
+DELETE /_search/pipeline/hybrid-search-pipeline
 ```
 {% include copy-curl.html %}
 
@@ -1138,14 +1144,14 @@ DELETE /neural_search_pqa
 
 ## 互動式示範
 
-{% include cards.html cards=page.demo_cards %}
+{% include cards.html cards=page.demo_cards variant="spaced" %}
 
 ## 入門
 
-您可以自備向量，或讓 OpenSearch 從您的資料自動產生嵌入。請參閱[準備向量]({{site.url}}{{site.baseurl}}/vector-search/getting-started/vector-search-options/)。
+您可以使用自己的向量，或讓 OpenSearch 從您的資料自動產生嵌入。如需詳細資訊，請參閱[準備向量]({{site.url}}{{site.baseurl}}/vector-search/getting-started/vector-search-options/)。
 {: .info }
 
-{% include cards.html cards=page.tutorial_cards %}
+{% include cards.html cards=page.tutorial_cards variant="spaced" %}
 
 {% include list.html list_items=page.items%}
 
@@ -1153,6 +1159,6 @@ DELETE /neural_search_pqa
 [開始使用]({{site.url}}{{site.baseurl}}/vector-search/getting-started/){: .btn-dark-blue}
 </span>
 
-## 建置您的解決方案 
+## 建置您的解決方案
 
 {% include cards.html cards=page.more_cards %}

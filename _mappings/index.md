@@ -16,19 +16,19 @@ redirect_from:
 
 # 對應
 
-對應 (mapping) 告訴 OpenSearch 如何儲存您的文件及其欄位，並為其編製索引。您可以為每個欄位指定資料類型 (例如將 `year` 指定為 `date`)，讓儲存與查詢更有效率。
+對應會告訴 OpenSearch 如何儲存您的文件及其欄位，並為其編製索引。您可以為每個欄位指定資料類型（例如將 `year` 指定為 `date`），讓儲存與查詢更有效率。
 
-雖然[動態對應](#dynamic-mapping)會自動新增資料與欄位，但仍建議使用明確對應。明確對應讓您能預先定義確切的結構與資料類型。這有助於維持資料一致性並最佳化效能，尤其是在大型資料集或高量編製索引作業時。
+雖然[動態對應](#dynamic-mapping)會自動新增資料與欄位，但仍建議使用明確對應。明確對應可讓您預先定義確切的結構與資料類型。這有助於維持資料一致性並最佳化效能，對大型資料集或大量編製索引作業尤其如此。
 
-例如，透過明確對應，您可以確保 `year` 被視為文字，而 `age` 被視為整數，而不是兩者都被動態對應解讀為整數。
+例如，使用明確對應時，您可以確保 `year` 被視為文字、`age` 被視為整數，而不是兩者都被動態對應解讀為整數。
 
 ## 對應結構與概念
 
-在學習如何建立對應之前，請先了解對應的結構，以及本文件中使用的關鍵術語。
+在學習如何建立對應之前，請務必先了解對應的結構方式，以及本文件中使用的關鍵術語。
 
 ### 對應結構與範例
 
-OpenSearch 對應採用階層式 JSON 結構。下列範例示範使用 `text` 與 `date` 欄位及其對應參數。此外，它還包含一個具有自身屬性的巢狀 `director` 物件：
+OpenSearch 對應採用階層式 JSON 結構。下列範例示範如何使用 `text` 與 `date` 欄位及其對應參數。此外，其中還包含一個具有自身屬性的巢狀 `director` 物件：
 
 ```json
 PUT /movies
@@ -60,14 +60,14 @@ PUT /movies
 ### 關鍵術語
 
 - **對應 (Mappings)**：索引的整體結構描述定義。
-- **屬性 (Properties)**：對應中所有欄位定義的容器。
-- **欄位 (Field)**：個別的資料元素 (例如 `title` 或 `year`)。
-- **欄位類型 (Field type)**：定義欄位資料如何儲存與編製索引 (例如 `text`、`integer`、`date`)。如需更多資訊，請參閱[支援的欄位類型]({{site.url}}{{site.baseurl}}/mappings/supported-field-types/)。
-- **對應參數 (Mapping parameters)**：修改欄位行為的組態選項 (例如 `analyzer`、`coerce`、`format`)。如需更多資訊，請參閱[對應參數]({{site.url}}{{site.baseurl}}/mappings/mapping-parameters/)。
+- **屬性 (Properties)**：在對應中容納所有欄位定義的容器。
+- **欄位 (Field)**：個別的資料元素（例如 `title` 或 `year`）。
+- **欄位類型 (Field type)**：定義欄位資料的儲存與編製索引方式（例如 `text`、`integer`、`date`）。如需詳細資訊，請參閱[支援的欄位類型]({{site.url}}{{site.baseurl}}/mappings/supported-field-types/)。
+- **對應參數 (Mapping parameters)**：用來修改欄位行為的組態選項（例如 `analyzer`、`coerce`、`format`）。如需詳細資訊，請參閱[對應參數]({{site.url}}{{site.baseurl}}/mappings/mapping-parameters/)。
 
 ## 明確對應
 
-如果您確切知道需要使用哪些欄位資料類型，就可以在建立索引時於請求本文中指定它們，如下列範例請求所示：
+如果您確切知道需要使用哪些欄位資料類型，可以在建立索引時於請求本文中指定，如下列範例請求所示：
 
 ```json
 PUT sample-index1
@@ -83,10 +83,10 @@ PUT sample-index1
 ```
 {% include copy-curl.html %}
 
-您無法變更現有欄位的對應；只能修改該欄位的對應參數。
+您無法變更現有欄位的對應，只能修改該欄位的對應參數。
 {: .note}
 
-若要為現有索引或資料串流新增對應，您可以使用 `PUT` 或 `POST` HTTP 方法向 `_mapping` 端點傳送請求，如下列範例請求所示：
+若要將對應新增至現有索引或資料串流，您可以使用 `PUT` 或 `POST` HTTP 方法向 `_mapping` 端點傳送請求，如下列範例請求所示：
 
 ```json
 POST sample-index1/_mapping
@@ -100,39 +100,39 @@ POST sample-index1/_mapping
 ```
 {% include copy-curl.html %}
 
-如需 Mapping API 的更多資訊，請參閱[更新對應]({{site.url}}{{site.baseurl}}/api-reference/index-apis/put-mapping/)。
+如需 Mapping API 的詳細資訊，請參閱[更新對應]({{site.url}}{{site.baseurl}}/api-reference/index-apis/put-mapping/)。
 
 ## 動態對應
 
-當您為文件編製索引時，OpenSearch 可以使用動態對應自動偵測並新增欄位。此行為與明確對應不同，後者需要您預先定義欄位類型。
+當您將文件編製索引時，OpenSearch 可以使用動態對應自動偵測並新增欄位。此行為與使用明確對應不同，後者需要您事先定義欄位類型。
 
 ### 動態對應規則
 
-當 OpenSearch 在編製索引時遇到新欄位，會使用下列規則來判斷欄位類型：
+當 OpenSearch 在編製索引期間遇到新欄位時，會使用下列規則來決定欄位類型。
 
 JSON 資料類型 | OpenSearch 欄位類型 | 說明
 :--- | :--- | :---
-`null` | 不會新增欄位 | `null` 欄位無法編製索引或搜尋。當欄位被設為 null 時，OpenSearch 的行為如同該欄位沒有值。
-`true` 或 `false` | [`boolean`]({{site.url}}{{site.baseurl}}/mappings/supported-field-types/boolean/) 欄位 | OpenSearch 接受 `true` 與 `false` 作為布林值。空字串等於 `false`。
-雙精度浮點數（例如 `1.5`） | [`float`]({{site.url}}{{site.baseurl}}/mappings/supported-field-types/numeric/) 欄位 | 單精度 32 位元 IEEE 754 浮點數，僅限有限值。JSON 浮點數會對應至此類型。
-長整數（例如 `1`）| [`long`]({{site.url}}{{site.baseurl}}/mappings/supported-field-types/numeric/) 欄位 | 帶正負號的 64 位元數字。JSON 整數會對應至此類型。
-物件 (`{}`) | [`object`]({{site.url}}{{site.baseurl}}/mappings/supported-field-types/object/) 欄位 | 物件是標準 JSON 物件，可以擁有自己的欄位與對應。例如，`movies` 物件可以擁有 `title`、`year` 與 `director` 等額外屬性。
-陣列 (`[]`)| 取決於陣列中第一個非 null 值 | OpenSearch 沒有專屬的陣列資料類型。陣列是以與某個欄位相關聯、屬於相同資料類型 (例如整數或字串) 的一組值來表示。編製索引時，您可以為一個欄位傳遞多個值，OpenSearch 會將其視為陣列。空陣列是有效的，並會被識別為零個元素的陣列欄位---而不是沒有值的欄位。
-字串 (`""`) | 帶有 [`keyword`]({{site.url}}{{site.baseurl}}/mappings/supported-field-types/keyword/) 子欄位的 [`text`]({{site.url}}{{site.baseurl}}/mappings/supported-field-types/text/) 欄位、[`date`]({{site.url}}{{site.baseurl}}/mappings/supported-field-types/date/) 欄位，或數值欄位 | 字元組成的字串序列。預設情況下，字串會對應為帶有 `keyword` 子欄位的 `text` 欄位。不過，如果字串符合日期格式 (且已啟用日期偵測)，它會變成 `date` 欄位。如果已啟用數值偵測且字串代表數字，它會變成適當的數值欄位類型。
+`null` | 不會新增欄位 | `null` 欄位無法編製索引或搜尋。當欄位設為 null 時，OpenSearch 會將其視為該欄位沒有值。
+`true` 或 `false` | [`boolean`]({{site.url}}{{site.baseurl}}/mappings/supported-field-types/boolean/) 欄位 | OpenSearch 接受 `true` 與 `false` 作為布林值。空字串等同於 `false`。
+浮點數 (Double)（例如 `1.5`） | [`float`]({{site.url}}{{site.baseurl}}/mappings/supported-field-types/numeric/) 欄位 | 單精確度 32 位元 IEEE 754 浮點數，僅限有限值。JSON 浮點數會對應至此類型。
+長整數（例如 `1`）| [`long`]({{site.url}}{{site.baseurl}}/mappings/supported-field-types/numeric/) 欄位 | 有正負號的 64 位元數字。JSON 整數會對應至此類型。
+物件（`{}`） | [`object`]({{site.url}}{{site.baseurl}}/mappings/supported-field-types/object/) 欄位 | 物件是標準的 JSON 物件，可以擁有自己的欄位與對應。例如，`movies` 物件可以有其他屬性，例如 `title`、`year` 與 `director`。
+陣列（`[]`）| 取決於陣列中第一個非 null 值 | OpenSearch 沒有專用的陣列資料類型。陣列表示為與某個欄位關聯、相同資料類型的一組值（例如整數或字串）。編製索引時，您可以為某個欄位傳入多個值，OpenSearch 會將其視為陣列。空陣列是有效的，會被識別為具有零個元素的陣列欄位，而不是沒有值的欄位。
+字串（`""`） | [`text`]({{site.url}}{{site.baseurl}}/mappings/supported-field-types/text/) 欄位搭配 [`keyword`]({{site.url}}{{site.baseurl}}/mappings/supported-field-types/keyword/) 子欄位，或 [`date`]({{site.url}}{{site.baseurl}}/mappings/supported-field-types/date/) 欄位，或數值欄位 | 由字元組成的字串序列。根據預設，字串會對應為具有 `keyword` 子欄位的 `text` 欄位。不過，如果字串符合日期格式（且已啟用日期偵測），則會成為 `date` 欄位。如果已啟用數值偵測，且字串代表數字，則會成為適當的數值欄位類型。
 
-這些是唯一會被自動偵測的欄位類型。所有其他欄位類型都必須明確對應。
+只有這些欄位類型會被自動偵測。所有其他欄位類型都必須明確對應。
 
 ### 動態範本
 
-動態範本 (dynamic template) 為 OpenSearch 動態新增的欄位定義自訂對應。範本會依偵測到的資料類型、名稱或路徑選取欄位，並套用您指定的對應。如需更多資訊，請參閱[動態範本]({{site.url}}{{site.baseurl}}/mappings/dynamic-templates/)。
+動態範本會為 OpenSearch 動態新增的欄位定義自訂對應。範本會依據欄位偵測到的資料類型、名稱或路徑選取欄位，並套用您指定的對應。如需詳細資訊，請參閱[動態範本]({{site.url}}{{site.baseurl}}/mappings/dynamic-templates/)。
 
 ### 動態對應設定
 
-OpenSearch 提供多種設定，用於控制在處理新欄位時動態對應的行為。
+OpenSearch 提供數個設定，用來控制動態對應在處理新欄位時的行為。
 
 #### 日期偵測
 
-預設情況下，OpenSearch 會自動偵測日期格式的字串並建立 `date` 欄位。當 `date_detection` 已啟用 (預設) 時，新的字串欄位會依據 `dynamic_date_formats` 中指定的日期模式進行檢查。如果找到符合的項目，就會以對應的格式建立新的 `date` 欄位。
+根據預設，OpenSearch 會自動偵測日期格式的字串，並建立 `date` 欄位。啟用 `date_detection` 時（預設），系統會依據 `dynamic_date_formats` 中指定的日期模式檢查新的字串欄位。如果找到相符項目，就會以相應的格式建立新的 `date` 欄位。
 
 `dynamic_date_formats` 的預設值為：
 ```
@@ -149,7 +149,7 @@ PUT sample-index/_doc/1
 ```
 {% include copy-curl.html %}
 
-您可以將 `date_detection` 設定為 `false` 來停用自動日期偵測：
+您可以將 `date_detection` 設為 `false` 來停用自動日期偵測：
 
 ```json
 PUT sample-index
@@ -161,9 +161,9 @@ PUT sample-index
 ```
 {% include copy-curl.html %}
 
-停用日期偵測後，日期格式的字串將改為對應為 `text` 欄位。
+停用日期偵測後，日期格式的字串會改為對應為 `text` 欄位。
 
-您可以指定自己的 `dynamic_date_formats` 來自訂偵測所使用的日期模式：
+您可以指定自己的 `dynamic_date_formats`，自訂用於偵測的日期模式：
 
 ```json
 PUT sample-index
@@ -177,9 +177,9 @@ PUT sample-index
 
 #### 數值偵測
 
-雖然 JSON 支援原生數值資料類型，但某些應用程式可能會將數字以字串形式傳送。啟用 `numeric_detection` 時，OpenSearch 可以自動偵測數值字串，並將其對應為數值欄位。
+雖然 JSON 支援原生數值資料類型，但部分應用程式可能會以字串形式傳送數字。啟用 `numeric_detection` 時，OpenSearch 可以自動偵測數值字串，並將其對應為數值欄位。
 
-數值偵測預設為停用。建議的做法是針對數值欄位使用明確的對應。
+數值偵測預設為停用。建議的做法是為數值欄位使用明確對應。
 {: .note}
 
 若要啟用數值偵測，請傳送下列請求：
@@ -194,7 +194,7 @@ PUT sample-index
 ```
 {% include copy-curl.html %}
 
-接著將包含數值欄位的文件編製索引至該索引：
+接著，將包含數值欄位的文件編製索引至該索引：
 
 ```json
 PUT sample-index/_doc/1
@@ -211,14 +211,14 @@ PUT sample-index/_doc/1
 
 ## 擷取對應
 
-若要取得一或多個索引的所有對應，請使用下列請求：
+若要取得一個或多個索引的所有對應，請使用下列請求：
 
 ```json
 GET {index}/_mapping
 ```
 {% include copy-curl.html %}
 
-在上述請求中，`<index>` 可以是索引名稱，或以逗號分隔的索引名稱清單。
+在上述請求中，`<index>` 可以是索引名稱，也可以是以逗號分隔的索引名稱清單。
 
 若要取得所有索引的所有對應，請使用下列請求：
 
@@ -241,7 +241,7 @@ GET sample-index1/_mapping/field/year,age
 ```
 {% include copy-curl.html %}
 
-回應會包含指定的欄位：
+回應包含指定的欄位：
 
 ```json
 {
@@ -276,7 +276,7 @@ GET sample-index1/_mapping/field/year,age
 
 ### 忽略格式錯誤的 IP 位址
 
-下列範例說明如何建立對應，指定 OpenSearch 應忽略任何包含不符合 [`ip`]({{site.url}}{{site.baseurl}}/opensearch/supported-field-types/ip/) 資料類型之格式錯誤 IP 位址的文件。您可以將 `ignore_malformed` 參數設為 `true` 來達成此目的。
+下列範例說明如何建立對應，指定 OpenSearch 應忽略任何包含不符合 [`ip`]({{site.url}}{{site.baseurl}}/opensearch/supported-field-types/ip/) 資料類型之格式錯誤 IP 位址的文件。您可以將 `ignore_malformed` 參數設定為 `true` 來達成此目的。
 
 若要建立具有 `ip` 對應的索引，請使用 PUT 請求：
 
@@ -295,7 +295,7 @@ PUT /test-index
 ```
 {% include copy-curl.html %}
 
-接著新增含有格式錯誤 IP 位址的文件：
+接著，新增一份包含格式錯誤 IP 位址的文件：
 
 ```json
 PUT /test-index/_doc/1
@@ -347,9 +347,9 @@ GET /test-index/_search
 }
 ```
 
-### 將字串欄位對應至 `text` 與 `keyword` 類型
+### 將字串欄位對應為 `text` 與 `keyword` 類型
 
-若要建立名為 `movies1` 的索引，並使用動態範本將所有字串欄位同時對應至 `text` 與 `keyword` 類型，您可以使用下列請求：
+若要建立名為 `movies1` 的索引，並使用動態範本將所有字串欄位同時對應為 `text` 與 `keyword` 類型，您可以使用下列請求：
 
 ```json
 PUT movies1
@@ -376,7 +376,7 @@ PUT movies1
 ```
 {% include copy-curl.html %}
 
-此動態範本可確保您文件中的任何字串欄位都會同時以全文 `text` 類型與 `keyword` 類型編製索引。
+此動態範本可確保文件中的所有字串欄位，都會同時以全文 `text` 類型與 `keyword` 類型編製索引。
 
 ## 對應參數
 
@@ -388,7 +388,7 @@ OpenSearch 會自動為每份文件管理數個中繼資料欄位，例如 `_sou
 
 ## 對應限制設定
 
-OpenSearch 提供數項設定，可防止對應爆炸並控制對應成長。這些設定有助於維持叢集效能，並防止因建立過多欄位而造成的記憶體問題。
+OpenSearch 提供數項設定，用於防止對應爆炸並控制對應的成長。這些設定有助於維持叢集效能，並防止因建立過多欄位而導致的記憶體問題。
 
 如需所有對應限制設定的詳細資訊，包括其預設值與有效範圍，請參閱[對應限制設定]({{site.url}}{{site.baseurl}}/mappings/mapping-explosion/#mapping-limit-settings)。
 

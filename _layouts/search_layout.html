@@ -13,21 +13,25 @@ layout: table_wrappers
     <div class="search-page--wrapper">
       <div class="search-page--input-container">
         <div class="search-page--results--wrapper">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" class="search-page--results--input-icon" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                </svg>
           <input type="search" class="search-page--results--input-box" id="searchPageInput" placeholder="搜尋文件" aria-label="搜尋字詞" autocomplete="off">
-          <button type="button" id="searchSubmit">搜尋</button>
+          <button type="button" id="searchSubmit" class="btn-dark-blue">搜尋</button>
         </div>
       </div>
       <div class="search-page">
-        <aside class="search-page--sidebar">
-          <h2>篩選結果</h2>
-          <label for="searchSection">文件分類</label>
+        <aside class="search-page--sidebar" aria-labelledby="searchPageFiltersHeading">
+          <h2 id="searchPageFiltersHeading" class="search-page--sidebar--heading">篩選結果</h2>
+          <label class="search-page--sidebar--label" for="searchSection">文件分類</label>
           <select id="searchSection"><option value="">所有文件</option></select>
         </aside>
         <div class="search-page--results">
           <section class="search-page--results--display" aria-label="搜尋結果">
             <h2 class="search-page--results--display--header" id="searchPageResultsHeader" aria-live="polite">請輸入搜尋字詞。</h2>
             <div class="search-page--results--display--container" id="searchPageResultsContainer"></div>
-            <button type="button" id="searchMore" hidden>顯示更多結果</button>
+            <button type="button" id="searchMore" class="btn-dark-blue" hidden>顯示更多結果</button>
           </section>
         </div>
       </div>

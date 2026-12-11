@@ -1,16 +1,16 @@
 ---
 # Modified by the jiayun zh-TW fork: Taiwan Traditional Chinese translation and website adaptations.
 layout: default
-title: "節點熱門執行緒"
+title: "節點忙碌執行緒"
 parent: Nodes APIs
 nav_order: 30
 ---
 
-# Nodes Hot Threads API
+# 節點忙碌執行緒 API
 **1.0 版推出**
 {: .label .label-purple }
 
-Nodes Hot Threads 端點提供所選叢集節點上忙碌 JVM 執行緒的相關資訊，讓您以獨特的角度檢視每個節點上的活動。
+節點忙碌執行緒（Nodes Hot Threads）端點提供所選叢集節點上忙碌 JVM 執行緒的相關資訊，讓您以獨特的角度檢視每個節點上的活動。
 
 
 ## 端點
@@ -22,11 +22,11 @@ GET /_nodes/{node_id}/hot_threads
 
 ## 路徑參數
 
-您可以在請求中加入下列選用的路徑參數。
+您可以在請求中加入下列選用路徑參數。
 
 參數 | 類型 | 說明
 :--- | :--- | :---
-`node_id` | String | 以逗號分隔的節點 ID 清單，用於篩選結果。支援[節點篩選條件]({{site.url}}{{site.baseurl}}/api-reference/nodes-apis/index/#node-filters)。預設為 `_all`。
+`node_id` | 字串 | 以逗號分隔的節點 ID 清單，用於篩選結果。支援[節點篩選條件]({{site.url}}{{site.baseurl}}/api-reference/nodes-apis/index/#node-filters)。預設為 `_all`。
 
 ## 查詢參數
 
@@ -34,14 +34,14 @@ GET /_nodes/{node_id}/hot_threads
 
 參數 | 類型 | 說明
 :--- | :---| :---
-`snapshots` | Integer | 執行緒堆疊追蹤的取樣次數。預設為 `10`。
-`interval` | Time | 連續兩次取樣之間的間隔。預設為 `500ms`。
-`threads` | Integer | 要傳回資訊的最忙碌執行緒數量。預設為 `3`。
-`ignore_idle_threads` | Boolean   | 不顯示處於已知閒置狀態的執行緒，例如正在等待 socket select 或正從空的工作佇列中拉取工作的執行緒。預設為 `true`。
-type | String | 支援的執行緒類型為 `cpu`、`wait` 或 `block`。預設為 `cpu`。
-`timeout` | Time | 設定節點回應的時間限制。預設值為 `30s`。
+`snapshots` | 整數 | 執行緒堆疊追蹤的取樣次數。預設為 `10`。
+`interval` | 時間 | 連續兩次取樣之間的間隔。預設為 `500ms`。
+`threads` | 整數 | 要傳回資訊的最忙碌執行緒數量。預設為 `3`。
+`ignore_idle_threads` | 布林值   | 不顯示處於已知閒置狀態的執行緒，例如正在等待 socket select 或正從空的工作佇列中取出工作的執行緒。預設為 `true`。
+type | 字串 | 支援的執行緒類型為 `cpu`、`wait` 或 `block`。預設為 `cpu`。
+`timeout` | 時間 | 設定節點回應的時間限制。預設值為 `30s`。
 
-## 範例請求
+## 請求範例
 
 <!-- spec_insert_start
 component: example_code
@@ -65,7 +65,7 @@ response = client.nodes.info(
     python=step1_python %}
 <!-- spec_insert_end -->
 
-## 範例回應
+## 回應範例
 
 ```bash
 ::: {opensearch}{F-ByTQzVQ3GQeYzQJArJGQ}{GxbcLdCATPWggOuQHJAoCw}{127.0.0.1}{127.0.0.1:9300}{dimr}{shard_indexing_pressure_enabled=true}
@@ -77,20 +77,20 @@ response = client.nodes.info(
        org.opensearch.performanceanalyzer.collectors.ScheduledMetricCollectorsExecutor.run(ScheduledMetricCollectorsExecutor.java:100)
 ```
 
-## 範例回應
+## 回應範例
 
-與大多數 OpenSearch API 回應不同，此回應為文字格式。
+與大多數 OpenSearch API 回應不同，此回應採用文字格式。
 
 回應中包含的每個叢集節點各有一個區段。
 
-每個區段都以單獨一行開頭，該行包含下列片段：
+每個區段的開頭是單獨一行，包含下列片段。
 
 行片段 | 說明
 :--- |:-------
-<code>:::&nbsp;</code>  | 行首（一個易於辨識的視覺符號）。
+<code>:::&nbsp;</code>  | 行首（一個明顯的視覺符號）。
 `{global-eu-35}` | 節點名稱。
-`{uFPbKLDOTlOmdnwUlKW8sw}` | NodeId。
-`{OAM8OT5CQAyasWuIDeVyUA}` | EphemeralId。
+`{uFPbKLDOTlOmdnwUlKW8sw}` | 節點 ID（NodeId）。
+`{OAM8OT5CQAyasWuIDeVyUA}` | 臨時 ID（EphemeralId）。
 `{global-eu-35.local}` | 主機名稱。
 `{[gdv2:a284:2acv:5fa6:0:3a2:7260:74cf]:9300}` | 主機位址。
 `{dimr}` | 節點角色（d=資料、i=匯入、m=叢集管理員、r=遠端叢集用戶端）。
@@ -136,4 +136,4 @@ response = client.nodes.info(
 
 ## 必要權限
 
-如果您使用 Security 外掛程式，請確認您已設定下列權限：`cluster:monitor/nodes/hot_threads`。
+如果您使用 Security 外掛程式，請務必設定下列權限：`cluster:monitor/nodes/hot_threads`。

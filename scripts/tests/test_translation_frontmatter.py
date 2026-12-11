@@ -12,7 +12,7 @@ from translation_pipeline.protect import Protector, tokens_in
 
 LANDING_IDS = {
     "fm.title",
-    "fm.more_cards.0.heading", "fm.more_cards.0.description",
+    "fm.more_cards.0.heading", "fm.more_cards.0.description", "fm.more_cards.0.link_text",
     "fm.more_cards.1.heading", "fm.more_cards.1.description",
     "fm.features.0.heading", "fm.features.0.description", "fm.features.0.image_alt",
     "fm.flows.0.heading", "fm.flows.0.list.0", "fm.flows.0.list.1",

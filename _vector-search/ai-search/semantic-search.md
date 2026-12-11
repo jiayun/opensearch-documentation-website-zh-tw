@@ -12,19 +12,19 @@ redirect_from:
 
 # 語意搜尋
 
-語意搜尋會考量查詢的上下文與意圖。在 OpenSearch 中，語意搜尋是透過文字嵌入模型來實現。語意搜尋會建立稠密向量（一連串的浮點數），並將資料匯入向量索引。
+語意搜尋會考量查詢的脈絡與意圖。在 OpenSearch 中，語意搜尋使用文字嵌入模型將文字轉換為稠密向量（一組浮點數清單）。在匯入時，OpenSearch 會為每份文件產生一個向量，並將其儲存在向量索引中。在搜尋時，OpenSearch 會將查詢文字轉換為向量，並傳回向量與查詢向量最接近的文件。
 
 **先決條件**<br>
-在使用語意搜尋之前，您必須設定文字嵌入模型。如需詳細資訊，請參閱[選擇模型]({{site.url}}{{site.baseurl}}/ml-commons-plugin/integrating-ml-models/#choosing-a-model)。
+使用語意搜尋之前，您必須先設定文字嵌入模型。如需詳細資訊，請參閱[選擇模型]({{site.url}}{{site.baseurl}}/ml-commons-plugin/integrating-ml-models/#choosing-a-model)。
 {: .note}
 
 ## 設定語意搜尋
 
-您可以透過兩種方式之一來設定語意搜尋。在[手動設定](#manual-setup)中，您自行設定資料匯入管線與索引，可完全掌控每個元件。或者，您也可以[使用語意欄位](#using-a-semantic-field)，這種方式可簡化設定程序，同時仍允許您自訂部分組態。
+您可以透過以下兩種方式之一設定語意搜尋。在[手動設定](#manual-setup)中，您需自行設定資料匯入管線與索引，因此可以掌控每個元件。或者，您也可以[使用語意欄位](#using-a-semantic-field)，這種方式可簡化設定，同時仍允許您自訂部分組態。
 
 ## 手動設定
 
-若要手動設定語意搜尋，請依照下列步驟：
+若要手動設定語意搜尋，請依照下列步驟操作：
 
 1. [建立資料匯入管線](#step-1-create-an-ingest-pipeline)。
 1. [建立用於匯入的索引](#step-2-create-an-index-for-ingestion)。
@@ -33,9 +33,9 @@ redirect_from:
 
 ### 步驟 1：建立資料匯入管線
 
-若要產生向量嵌入，您需要建立包含 [`text_embedding` 處理器]({{site.url}}{{site.baseurl}}/api-reference/ingest-apis/processors/text-embedding/)的[資料匯入管線]({{site.url}}{{site.baseurl}}/api-reference/ingest-apis/index/)，該處理器會將文件欄位中的文字轉換為向量嵌入。處理器的 `field_map` 會決定要從哪些輸入欄位產生向量嵌入，以及要將嵌入儲存在哪些輸出欄位中。
+若要產生向量嵌入，請建立包含 [`text_embedding` 處理器]({{site.url}}{{site.baseurl}}/api-reference/ingest-apis/processors/text-embedding/)的[資料匯入管線]({{site.url}}{{site.baseurl}}/api-reference/ingest-apis/index/)，此處理器會將文件欄位中的文字轉換為向量嵌入。處理器的 `field_map` 決定要從哪些輸入欄位產生向量嵌入，以及要將嵌入儲存在哪些輸出欄位中。
 
-下列範例請求會建立資料匯入管線，其中 `passage_text` 的文字會轉換為文字嵌入，而嵌入會儲存在 `passage_embedding` 中：
+下列範例請求會建立一個資料匯入管線，將 `passage_text` 中的文字轉換為文字嵌入，並將嵌入儲存在 `passage_embedding` 中。請將模型 ID 替換為您的文字嵌入模型 ID：
 
 ```json
 PUT /_ingest/pipeline/nlp-ingest-pipeline
@@ -55,13 +55,13 @@ PUT /_ingest/pipeline/nlp-ingest-pipeline
 ```
 {% include copy-curl.html %}
 
-若要將長文字分割為段落，請在 `text_embedding` 處理器之前使用 `text_chunking` 匯入處理器。如需詳細資訊，請參閱[文字區塊化]({{site.url}}{{site.baseurl}}/search-plugins/text-chunking/)。
+若要將長文字分割為段落，請在 `text_embedding` 處理器之前使用 `text_chunking` 匯入處理器。如需詳細資訊，請參閱[文字分塊]({{site.url}}{{site.baseurl}}/vector-search/ingesting-data/text-chunking/)。
 
 ### 步驟 2：建立用於匯入的索引
 
-為了使用您在管線中定義的文字嵌入處理器，請建立向量索引，並將上一個步驟建立的管線新增為預設管線。請確保 `field_map` 中定義的欄位對應為正確的類型。延續先前的範例，`passage_embedding` 欄位必須對應為維度符合模型維度的 k-NN 向量。同樣地，`passage_text` 欄位應對應為 `text`。
+若要使用管線中定義的文字嵌入處理器，請建立向量索引，並將上一個步驟建立的管線設為預設資料匯入管線。將 `field_map` 中定義的欄位對應為正確的類型。在此範例中，請將 `passage_embedding` 欄位對應為 `knn_vector`，並設定與模型嵌入維度相符的 `dimension`，再將 `passage_text` 欄位對應為 `text`。
 
-下列範例請求會建立已設定預設資料匯入管線的向量索引：
+下列範例請求會建立一個向量索引，並使用該資料匯入管線作為其預設管線。`dimension` 為 `768`，與 `huggingface/sentence-transformers/msmarco-distilbert-base-tas-b` 模型相符：
 
 ```json
 PUT /my-nlp-index
@@ -94,7 +94,7 @@ PUT /my-nlp-index
 ```
 {% include copy-curl.html %}
 
-如需建立向量索引及其支援方法的詳細資訊，請參閱[建立向量索引]({{site.url}}{{site.baseurl}}/search-plugins/knn/knn-index/)。
+如需建立向量索引及其支援方法的詳細資訊，請參閱[建立向量索引]({{site.url}}{{site.baseurl}}/vector-search/creating-vector-index/)。
 
 ### 步驟 3：將文件匯入索引
 
@@ -118,13 +118,13 @@ PUT /my-nlp-index/_doc/2
 ```
 {% include copy-curl.html %}
 
-在文件匯入索引之前，資料匯入管線會對文件執行 `text_embedding` 處理器，為 `passage_text` 欄位產生文字嵌入。編製索引的文件包含 `passage_text` 欄位（其中含有原始文字）以及 `passage_embedding` 欄位（其中含有向量嵌入）。
+在文件匯入索引之前，資料匯入管線會對文件執行 `text_embedding` 處理器，為 `passage_text` 欄位產生文字嵌入。已編製索引的文件包含 `passage_text` 欄位（內含原始文字）以及 `passage_embedding` 欄位（內含向量嵌入）。 
 
 ### 步驟 4：搜尋索引
 
-若要在索引上執行向量搜尋，請在 [Query DSL]({{site.url}}{{site.baseurl}}/query-dsl/) 查詢中使用 `neural` 查詢子句。若要將搜尋限制在符合條件的文件，請使用[向量搜尋篩選器]({{site.url}}{{site.baseurl}}/vector-search/filter-search-knn/index/)。
+若要執行語意搜尋，請使用 [`neural`]({{site.url}}{{site.baseurl}}/query-dsl/specialized/neural/) 查詢。OpenSearch 會使用指定的模型，從查詢文字產生嵌入，並在向量欄位中搜尋 `k` 個最接近的文件。若要將搜尋範圍限制在符合條件的文件，請使用[向量搜尋篩選器]({{site.url}}{{site.baseurl}}/vector-search/filter-search-knn/index/)。
 
-下列範例請求使用布林查詢來合併兩個查詢子句：一個神經查詢和一個 `match` 查詢。`script_score` 查詢會為查詢子句指派自訂權重：
+下列範例請求使用布林查詢來結合 `neural` 查詢與 `match` 查詢。每個子句都包裝在 `script_score` 查詢中，該查詢會將子句的分數乘以自訂權重：
 
 ```json
 GET /my-nlp-index/_search
@@ -172,7 +172,7 @@ GET /my-nlp-index/_search
 ```
 {% include copy-curl.html %}
 
-回應會包含這兩份文件，並依兩個子句的合併分數排序：
+回應包含這兩份文件，並依兩個子句的合併分數排序：
 
 ```json
 {
@@ -214,14 +214,14 @@ GET /my-nlp-index/_search
 }
 ```
 
-若要在一個步驟中建立資料匯入管線和索引，您可以使用[語意搜尋工作流程範本]({{site.url}}{{site.baseurl}}/vector-search/ai-search/workflows/workflow-templates/#semantic-search)。
+若要一次建立資料匯入管線與索引，請使用[語意搜尋工作流程範本]({{site.url}}{{site.baseurl}}/vector-search/ai-search/workflows/workflow-templates/#semantic-search)。
 {: .tip}
 
-### 在索引或欄位上設定預設模型
+### 為索引或欄位設定預設模型
 
-[`neural`]({{site.url}}{{site.baseurl}}/query-dsl/specialized/neural/) 查詢需要模型 ID 才能產生向量嵌入。若要避免在每次神經查詢請求中傳入模型 ID，您可以在向量索引或欄位上設定預設模型。 
+`neural` 查詢需要模型 ID 來產生向量嵌入。為了避免在每個 `neural` 查詢中傳遞模型 ID，您可以為向量索引或欄位設定預設模型。
 
-首先，建立包含 [`neural_query_enricher`]({{site.url}}{{site.baseurl}}/search-plugins/search-pipelines/neural-query-enricher/) 請求處理器的[搜尋管線]({{site.url}}{{site.baseurl}}/search-plugins/search-pipelines/index/)。若要為索引設定預設模型，請在 `default_model_id` 參數中提供模型 ID。若要為特定欄位設定預設模型，請在 `neural_field_default_id` 對應表中提供欄位名稱及對應的模型 ID。如果您同時提供 `default_model_id` 和 `neural_field_default_id`，則 `neural_field_default_id` 優先：
+首先，建立含有 [`neural_query_enricher`]({{site.url}}{{site.baseurl}}/search-plugins/search-pipelines/neural-query-enricher/) 請求處理器的[搜尋管線]({{site.url}}{{site.baseurl}}/search-plugins/search-pipelines/index/)。若要為索引設定預設模型，請在 `default_model_id` 參數中提供模型 ID。若要為特定欄位設定預設模型，請在 `neural_field_default_id` 對應表中提供欄位名稱及對應的模型 ID。如果同時提供 `default_model_id` 和 `neural_field_default_id`，則對於 `neural_field_default_id` 所列出的欄位，會優先採用其設定。查詢中指定的模型 ID 優先於這兩者：
 
 ```json
 PUT /_search/pipeline/default_model_pipeline 
@@ -241,7 +241,7 @@ PUT /_search/pipeline/default_model_pipeline
 ```
 {% include copy-curl.html %}
 
-接著，為您的索引設定預設模型：
+接著，將此搜尋管線設為索引的預設搜尋管線：
 
 ```json
 PUT /my-nlp-index/_settings
@@ -251,7 +251,7 @@ PUT /my-nlp-index/_settings
 ```
 {% include copy-curl.html %}
 
-現在，您可以在搜尋時省略模型 ID：
+現在，您在搜尋時可以省略模型 ID：
 
 ```json
 GET /my-nlp-index/_search
@@ -277,7 +277,7 @@ GET /my-nlp-index/_search
 
 ```json
 {
-  "took" : 41,
+  "took" : 156,
   "timed_out" : false,
   "_shards" : {
     "total" : 1,
@@ -290,12 +290,12 @@ GET /my-nlp-index/_search
       "value" : 2,
       "relation" : "eq"
     },
-    "max_score" : 1.22762,
+    "max_score" : 0.032846622,
     "hits" : [
       {
         "_index" : "my-nlp-index",
         "_id" : "2",
-        "_score" : 1.22762,
+        "_score" : 0.032846622,
         "_source" : {
           "passage_text" : "Hi planet",
           "id" : "s2"
@@ -304,7 +304,7 @@ GET /my-nlp-index/_search
       {
         "_index" : "my-nlp-index",
         "_id" : "1",
-        "_score" : 1.2251667,
+        "_score" : 0.0312111,
         "_source" : {
           "passage_text" : "Hello world",
           "id" : "s1"
@@ -317,11 +317,11 @@ GET /my-nlp-index/_search
 
 ## 使用語意欄位
 
-若要使用 `semantic` 欄位手動設定語意搜尋，請依照下列步驟操作。如需更多資訊，包括使用 `semantic` 欄位時的限制，請參閱[語意欄位類型]({{site.url}}{{site.baseurl}}/mappings/supported-field-types/semantic/)。 
+若要使用 `semantic` 欄位設定語意搜尋，請依照下列步驟操作。如需更多資訊，包括 `semantic` 欄位的限制，請參閱[語意欄位類型]({{site.url}}{{site.baseurl}}/mappings/supported-field-types/semantic/)。
 
-### 步驟 1：建立包含語意欄位的索引
+### 步驟 1：建立含有語意欄位的索引
 
-建立一個索引，並在 `semantic` 欄位中指定 `model_id`。在此範例中，`semantic` 欄位為 `passage_text`。OpenSearch 會根據模型組態自動建立對應的嵌入欄位。不需要資料匯入管線——OpenSearch 會在編製索引時使用指定的模型自動產生嵌入：
+建立索引，並在 `semantic` 欄位中指定 `model_id`。在此範例中，`semantic` 欄位為 `passage_text`，模型為 `huggingface/sentence-transformers/all-MiniLM-L6-v2`。OpenSearch 會根據模型組態建立對應的嵌入欄位，並在匯入時產生嵌入，因此您不需要建立資料匯入管線：
 
 ```json
 PUT /my-nlp-index
@@ -344,14 +344,14 @@ PUT /my-nlp-index
 ```
 {% include copy-curl.html %}
 
-建立索引後，您可以擷取其對應，以驗證嵌入欄位是否已自動建立：
+若要確認 OpenSearch 已建立嵌入欄位，請擷取索引對應：
 
 ```json
 GET /my-nlp-index/_mapping
 ```
 {% include copy-curl.html %}
 
-回應會顯示自動建立的 `passage_text_semantic_info` 欄位：
+回應包含 OpenSearch 所建立的 `passage_text_semantic_info` 欄位。`embedding` 欄位的 `dimension` 和 `space_type` 取自模型組態：
 
 ```json
 {
@@ -404,7 +404,7 @@ GET /my-nlp-index/_mapping
 
 ### 步驟 2：將文件匯入索引
 
-若要將文件匯入上一個步驟建立的索引，請傳送下列請求：
+若要將文件匯入上一個步驟所建立的索引，請傳送下列請求：
 
 ```json
 PUT /my-nlp-index/_doc/1
@@ -415,14 +415,14 @@ PUT /my-nlp-index/_doc/1
 ```
 {% include copy-curl.html %}
 
-在文件匯入索引之前，OpenSearch 會執行內建的資料匯入管線，產生嵌入並將其儲存在 `passage_text_semantic_info.embedding` 欄位中。若要確認嵌入已正確產生，請擷取該文件：
+在文件匯入索引之前，OpenSearch 會產生嵌入，並將其儲存在 `passage_text_semantic_info` 物件的 `embedding` 欄位中。若要確認已產生嵌入，請擷取該文件：
 
 ```json
 GET /my-nlp-index/_doc/1
 ```
 {% include copy-curl.html %}
 
-回應會在 `passage_text_semantic_info` 欄位中包含產生的嵌入：
+回應的 `passage_text_semantic_info` 欄位中包含所產生的嵌入：
 
 ```json
 {
@@ -441,7 +441,7 @@ GET /my-nlp-index/_doc/1
         "type": "TEXT_EMBEDDING"
       },
       "embedding": [
-        -0.034477286,
+        -0.034477267,
         ...
       ]
     },
@@ -452,7 +452,7 @@ GET /my-nlp-index/_doc/1
 
 ### 步驟 3：搜尋索引
 
-若要查詢 `semantic` 欄位的嵌入，請提供 `semantic` 欄位的名稱（在此範例中為 `passage_text`）及查詢文字。您無需指定 `model_id`，OpenSearch 會自動從索引對應中的欄位組態擷取它，並改寫查詢，將底層嵌入欄位設為查詢目標：
+若要搜尋 `semantic` 欄位，請在 `neural` 查詢中提供欄位名稱（在此範例中為 `passage_text`）及查詢文字。您不需要指定 `model_id`。OpenSearch 會從欄位對應中讀取模型 ID，並對嵌入欄位執行查詢：
 
 ```json
 GET /my-nlp-index/_search
@@ -473,7 +473,7 @@ GET /my-nlp-index/_search
 ```
 {% include copy-curl.html %}
 
-回應包含符合條件的文件：
+回應包含相符的文件：
 
 ```json
 {
@@ -490,12 +490,12 @@ GET /my-nlp-index/_search
       "value": 1,
       "relation": "eq"
     },
-    "max_score": 0.7564365,
+    "max_score": 0.75643647,
     "hits": [
       {
         "_index": "my-nlp-index",
         "_id": "1",
-        "_score": 0.7564365,
+        "_score": 0.75643647,
         "_source": {
           "passage_text": "Hello world",
           "id": "s1"
@@ -508,5 +508,5 @@ GET /my-nlp-index/_search
 
 ## 後續步驟
 
-- 若要將搜尋結果限制為符合條件的文件，請參閱[篩選向量搜尋結果]({{site.url}}{{site.baseurl}}/vector-search/filter-search-knn/index/)。
-- 若要了解如何建置 AI 搜尋應用程式，請探索我們的[語意搜尋教學]({{site.url}}{{site.baseurl}}/vector-search/tutorials/semantic-search/)。
+- 若要將搜尋結果限制為符合特定條件的文件，請參閱[篩選向量搜尋結果]({{site.url}}{{site.baseurl}}/vector-search/filter-search-knn/index/)。
+- 若要了解如何建置 AI 搜尋應用程式，請參閱[語意搜尋教學]({{site.url}}{{site.baseurl}}/tutorials/vector-search/semantic-search/)。

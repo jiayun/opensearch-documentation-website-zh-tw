@@ -10,13 +10,13 @@ has_children: false
 
 # 進階 LTR 功能
 
-OpenSearch Learning to Rank (LTR) 提供額外的功能。建議您在使用這些功能之前，先對 OpenSearch LTR 有基礎的了解。
+OpenSearch Learning to Rank (LTR) 提供其他功能。建議您先對 OpenSearch LTR 有基本了解，再使用這些功能。
 
 ## 可重複使用的特徵
 
-[建立特徵]({{site.url}}{{site.baseurl}}/search-plugins/ltr/working-with-features/)包含上傳一份特徵清單。為避免在多個特徵集中重複定義相同的常用特徵，您可以維護一個可重複使用的特徵庫。
+[建立特徵]({{site.url}}{{site.baseurl}}/search-plugins/ltr/working-with-features/)需要上傳特徵清單。為避免在多個特徵集中重複定義常用特徵，您可以維護一個可重複使用的特徵程式庫。
 	
-例如，如果 title 欄位查詢在您的特徵集中經常使用，您可以使用 feature API 建立可重複使用的 title 查詢：
+例如，如果您的特徵集中經常使用標題欄位查詢，您可以使用特徵 API 建立可重複使用的標題查詢：
 
 ```json
     POST _ltr/_feature/titleSearch
@@ -36,7 +36,7 @@ OpenSearch Learning to Rank (LTR) 提供額外的功能。建議您在使用這�
 ```
 {% include copy-curl.html %}
 
-一般的 CRUD 操作皆適用，因此您可以使用下列操作刪除特徵：
+一般的 CRUD 操作同樣適用，因此您可以使用下列操作刪除特徵： 
 
 ```json
 DELETE _ltr/_feature/titleSearch
@@ -65,32 +65,40 @@ POST /_ltr/_featureset/my_featureset/_addfeatures/titleSearch
 ```
 {% include copy-curl.html %}
 
-這會將 `titleSearch` 特徵新增至 `my_featureset` 特徵集中的下一個序號位置。
+這會將 `titleSearch` 特徵加入 `my_featureset` 特徵集中的下一個序數位置。
+
+預設情況下，如果新增的特徵與特徵集中現有特徵的名稱相同，操作會失敗。若要取代現有特徵，請將 `merge` 查詢參數設為 `true`。OpenSearch 會取代名稱相符的特徵並保留其序數位置，並將名稱為新的特徵附加到特徵集的結尾：
+
+```json
+POST /_ltr/_featureset/my_featureset/_addfeatures/titleSearch?merge=true
+```
+{% include copy-curl.html %}
 
 ## 衍生特徵
 
-衍生特徵是建構在其他特徵之上的特徵。這些特徵可以表示為 [Lucene 運算式](http://lucene.apache.org/core/{{site.lucene_version}}/expressions/index.html?org/apache/lucene/expressions/js/package-summary.html)，並透過 `"template_language": "derived_expression"` 識別。
+衍生特徵是以其他特徵為基礎建構的特徵。這類特徵可以用 [Lucene 運算式](http://lucene.apache.org/core/{{site.lucene_version}}/expressions/index.html?org/apache/lucene/expressions/js/package-summary.html)表示，並以 `"template_language": "derived_expression"` 識別。 
 
-此外，衍生特徵可以接受 [`Number`](https://docs.oracle.com/javase/8/docs/api/java/lang/Number.html) 類型的查詢時間變數，如 [建立特徵集]({{site.url}}{{site.baseurl}}/search-plugins/ltr/working-with-features#creating-feature-sets) 所述。
+此外，衍生特徵可以接受類型為 [`Number`](https://docs.oracle.com/javase/8/docs/api/java/lang/Number.html) 的查詢時間變數，如[建立特徵集]({{site.url}}{{site.baseurl}}/search-plugins/ltr/working-with-features#creating-feature-sets)中所述。
 
 ### 指令碼特徵
 
-指令碼特徵是 [衍生特徵](#derived-features) 的一種。這些特徵可以存取 `feature_vector`，但它們是以原生或 Painless OpenSearch 指令碼實作，而非 [Lucene 運算式](http://lucene.apache.org/core/{{site.lucene_version}}/expressions/index.html?org/apache/lucene/expressions/js/package-summary.html)。
+指令碼特徵是一種[衍生特徵](#derived-features)。這些特徵可以存取 `feature_vector`，但它們是以原生或 Painless OpenSearch 指令碼實作，而不是以 [Lucene
+運算式](http://lucene.apache.org/core/{{site.lucene_version}}/expressions/index.html?org/apache/lucene/expressions/js/package-summary.html)實作。 
 
-若要識別這些特徵，請設定 `"template_language": "script_feature""`。自訂指令碼可以透過 [Java Map](https://docs.oracle.com/javase/8/docs/api/java/util/Map.html) 存取 `feature_vector`，如 [建立特徵集]({{site.url}}{{site.baseurl}}/search-plugins/ltr/working-with-features#creating-feature-sets) 所述。
+若要識別這些特徵，請設定 `"template_language": "script_feature""`。自訂指令碼可以透過 [Java Map](https://docs.oracle.com/javase/8/docs/api/java/util/Map.html) 存取 `feature_vector`，如[建立特徵集]({{site.url}}{{site.baseurl}}/search-plugins/ltr/working-with-features#creating-feature-sets)中所述。
 
-以指令碼為基礎的特徵可能會影響 OpenSearch 叢集的效能，因此如果您需要高效能的查詢，最好避免使用它們。
+以指令碼為基礎的特徵可能會影響 OpenSearch 叢集的效能，因此如果您需要高效能的查詢，最好避免使用這類特徵。
 {: .warning}
 
 ### 指令碼特徵參數
 
-指令碼特徵是 LTR 情境中的原生或 Painless 指令碼。如需更多資訊，請參閱 [Painless 指令碼語言]({{site.url}}{{site.baseurl}}/scripting/painless/)。這些指令碼特徵可以接受參數，如 [OpenSearch 指令碼文件]({{site.url}}{{site.baseurl}}/api-reference/script-apis/index/) 所述。使用 LTR 指令碼時，您可以覆寫參數值與名稱。參數化的優先順序由低至高如下：
+指令碼特徵是 LTR 語境中的原生或 Painless 指令碼。如需詳細資訊，請參閱 [Painless 指令碼語言]({{site.url}}{{site.baseurl}}/scripting/painless/)。這些指令碼特徵可以接受參數，如 [OpenSearch 指令碼文件]({{site.url}}{{site.baseurl}}/api-reference/script-apis/index/)中所述。使用 LTR 指令碼時，您可以覆寫參數值與參數名稱。參數化的優先順序由低至高如下：
 
-- 參數名稱與值會直接傳遞至原始指令碼，但不會傳遞至 LTR 指令碼參數。這些無法在查詢時間設定。
-- 參數名稱會同時傳遞至 `sltr` 查詢與原始指令碼，讓指令碼參數值可以在查詢時間被覆寫。
-- LTR 指令碼參數名稱與原生指令碼參數名稱之間的間接對應，讓您在 LTR 特徵定義中可以使用與底層原生指令碼不同的參數名稱。這讓您在 LTR 情境中定義與使用指令碼時更具彈性。
+- 參數名稱與值直接傳遞給來源指令碼，但不包含在 LTR 指令碼參數中。這些參數無法在查詢時設定。 
+- 參數名稱同時傳遞給 `sltr` 查詢與來源指令碼，讓指令碼參數值可以在查詢時被覆寫。
+- 透過將 LTR 指令碼參數名稱間接對應到原生指令碼參數名稱，您可以在 LTR 特徵定義中使用與底層原生指令碼不同的參數名稱。這讓您在 LTR 語境中定義與使用指令碼時更具彈性。
 
-例如，若要建立一個可自訂的方式，在搜尋結果中對電影進行排名，同時考量 title 符合度與其他可調整因素，您可以使用下列請求：
+例如，若要設定一種可自訂的方式，同時考量標題比對與其他可調整因素，為搜尋結果中的電影排名，您可以使用下列請求：
 
 ```json
 POST _ltr/_featureset/more_movie_features
@@ -134,18 +142,18 @@ POST _ltr/_featureset/more_movie_features
 ```
 {% include copy-curl.html %}
 
-## 多重特徵儲存庫
+## 多個特徵存放區
 
-特徵儲存庫對應一個獨立的 LTR 系統，包括由單一索引與快取支援的特徵、特徵集與模型。特徵儲存庫通常代表單一搜尋問題或應用程式，例如 Wikipedia 或 Wiktionary。若要在 OpenSearch 叢集中使用多個特徵儲存庫，您可以使用提供的 API 建立與管理它們。
+特徵存放區對應一個獨立的 LTR 系統，包含以單一索引與快取為後端的特徵、特徵集與模型。特徵存放區通常代表單一搜尋問題或應用程式，例如 Wikipedia 或 Wiktionary。若要在 OpenSearch 叢集中使用多個特徵存放區，您可以使用所提供的 API 建立與管理它們。
 
-例如，先建立 `wikipedia` 特徵儲存庫：
+例如，先建立 `wikipedia` 特徵存放區：
 
 ```json
 PUT _ltr/wikipedia
 ```
 {% include copy-curl.html %}
 
-然後在該儲存庫中建立特徵集：
+接著在該存放區中建立特徵集：
 
 ```json
 POST _ltr/wikipedia/_featureset/attempt_1
@@ -170,7 +178,7 @@ POST _ltr/wikipedia/_featureset/attempt_1
 ```
 {% include copy-curl.html %}
 
-記錄特徵時，您可以在查詢的 `sltr` 區段中使用 `store` 參數指定特徵儲存庫，如下列範例結構所示。如果您未提供 `store` 參數，則會使用預設儲存庫來查詢特徵集。
+記錄特徵時，您可以在查詢的 `sltr` 區段中使用 `store` 參數指定特徵存放區，如下列範例結構所示。如果您未提供 `store` 參數，系統會使用預設存放區查詢特徵集。
 
 ```json
 {
@@ -195,34 +203,60 @@ DELETE _ltr/wikipedia/_featureset/attempt_1
 
 ## 模型快取
 
-Model Caching 外掛程式使用內部快取來儲存已編譯的模型。若要強制重新編譯模型，您可以清除特徵儲存庫的快取：
+OpenSearch 會針對 Learning to Rank 特徵、特徵集與已編譯的模型使用內部快取。若要強制 OpenSearch 重新編譯模型，請清除特徵儲存區（feature store）的快取。下列請求會清除預設特徵儲存區的快取：
 
 ```json
 POST /_ltr/_clearcache
 ```
 {% include copy-curl.html %}
 
-若要取得特定儲存庫的整個叢集快取統計資料，請使用下列請求：
+若要清除具名特徵儲存區的快取，請在路徑中指定儲存區名稱：
+
+```json
+POST /_ltr/wikipedia/_clearcache
+```
+{% include copy-curl.html %}
+
+若要擷取整個叢集的快取統計資料，請傳送下列請求：
 
 ```json
 GET /_ltr/_cachestats
 ```
 {% include copy-curl.html %}
 
-您可以使用下列節點設定來控制內部快取的特性：
+您可以使用下列設定來設定內部快取。
 
-```
-# limit cache usage to 12 megabytes (defaults to 10mb or max_heap/10 if lower) ltr.caches.max_mem: 12mb
-# Evict cache entries 10 minutes after insertion (defaults to 1hour, set to 0 to disable) ltr.caches.expire_after_write: 10m
-# Evict cache entries 10 minutes after access (defaults to 1hour, set to 0 to disable) ltr.caches.expire_after_read: 10m
+設定 | 動態 | 說明
+:--- | :--- | :---
+`ltr.caches.max_mem` | 是 | 每個快取可使用的記憶體上限。此限制分別套用至特徵、特徵集與模型快取，因此節點上快取使用的記憶體總量可達此值的三倍。預設為 JVM 堆積的 1%，但至少為 10 MB，至多為堆積的 10%。
+`ltr.caches.expire_after_write` | 否 | 快取項目在插入後經過多久會被移出。設為 `0` 可停用到期機制。預設為 `1h`。
+`ltr.caches.expire_after_read` | 否 | 快取項目在最後一次存取後經過多久會被移出。設為 `0` 可停用到期機制。預設為 `1h`。
+
+若要設定靜態設定，請將其加入每個節點上的 `opensearch.yml`，如下列範例所示：
+
+```yaml
+ltr.caches.expire_after_write: 10m
+ltr.caches.expire_after_read: 10m
 ```
 {% include copy.html %}
 
+由於 `ltr.caches.max_mem` 是動態設定，您也可以使用 Cluster Settings API 更新此設定：
+
+```json
+PUT _cluster/settings
+{
+  "persistent": {
+    "ltr.caches.max_mem": "50mb"
+  }
+}
+```
+{% include copy-curl.html %}
+
 ## 額外記錄
 
-如[記錄特徵]({{site.url}}{{site.baseurl}}/search-plugins/ltr/logging-features/)所述，您可以使用記錄擴充功能，為每份文件傳回特徵值。對於原生指令碼，您也可以隨記錄的特徵一併傳回其他任意資訊。
+如[記錄特徵]({{site.url}}{{site.baseurl}}/search-plugins/ltr/logging-features/)所述，您可以使用記錄擴充功能，隨每份文件傳回特徵值。對於原生指令碼，您也可以隨記錄的特徵一併傳回其他任意資訊。
 
-對於原生指令碼，`extra_logging` 參數會注入指令碼參數中。此參數是 [`Supplier<Map<String,Object>>`](https://docs.oracle.com/javase/8/docs/api/java/util/function/Supplier.html)，僅在記錄擷取階段提供非 null 的 `Map<String,Object>`。您加入此 Map 的任何值，都會隨記錄的特徵一併傳回：
+對於原生指令碼，`extra_logging` 參數會注入至指令碼參數中。此參數為 [`Supplier<Map<String,Object>>`](https://docs.oracle.com/javase/8/docs/api/java/util/function/Supplier.html)，僅在記錄的擷取（fetch）階段提供非 null 的 `Map<String,Object>`。您加入此 map 的任何值，都會與記錄的特徵一併傳回：
 
 ```java
 {
@@ -240,7 +274,7 @@ GET /_ltr/_cachestats
 ```
 {% include copy-curl.html %}
 
-若存取了額外記錄 Map，它會以額外項目的形式隨記錄的特徵一併傳回。記錄特徵的格式 (包含額外記錄資訊) 會類似下列範例：
+若存取了額外記錄 map，它會以額外項目的形式隨記錄的特徵一併傳回。記錄特徵的格式（包括額外記錄資訊）將類似下列範例：
 
 ```json
   {
@@ -271,9 +305,9 @@ GET /_ltr/_cachestats
 
 ## 特徵分數快取
 
-根據預設，Feature Score Caching 外掛程式會同時為模型推論與特徵分數記錄計算特徵分數。例如，若您撰寫查詢以重新評分前 100 份文件，並傳回前 10 份文件及其特徵分數，則此外掛程式會為模型推論計算前 100 份文件的特徵分數，接著計算並記錄前 10 份文件的分數。
+根據預設，Feature Score Caching 外掛程式會同時為模型推論與特徵分數記錄計算特徵分數。例如，若您撰寫查詢來對前 100 份文件重新評分，並傳回前 10 份文件及其特徵分數，則外掛程式會先為模型推論計算前 100 份文件的特徵分數，接著再計算並記錄前 10 份文件的分數。
 
-下列查詢顯示此行為：
+下列查詢展示了此行為：
 
 ```json
 POST tmdb/_search
@@ -309,7 +343,7 @@ POST tmdb/_search
 ```
 {% include copy-curl.html %}
 
-在某些環境中，快取模型推論的特徵分數並將其重複用於記錄，可能會更快。若要啟用特徵分數快取，請將 `cache: "true"`
+在某些環境中，快取模型推論所用的特徵分數並重複用於記錄，速度可能會更快。若要啟用特徵分數快取，請將 `cache: "true"`
 旗標加入作為特徵分數記錄目標的 `sltr` 查詢，如下列範例所示：
 
 ```json
@@ -327,14 +361,14 @@ POST tmdb/_search
 
 ## 統計資料
 
-您可以使用 Stats API 擷取此外掛程式的整體狀態與統計資料。若要這麼做，請傳送下列請求：
+您可以使用 Stats API 擷取外掛程式的整體狀態與統計資料。為此，請傳送下列請求：
 
 ```json
 GET /_plugins/_ltr/stats
 ```
 {% include copy-curl.html %}
 
-回應包含叢集相關資訊、已設定的儲存庫、各種外掛程式元件的快取統計資料，以及請求計數：
+回應包含叢集、已設定的儲存區、各外掛程式元件的快取統計資料，以及請求計數等資訊：
 
 ```json
 {
@@ -395,15 +429,15 @@ GET /_plugins/_ltr/stats/{stat}
 
 下表列出可用的 `stat` 值。
 
-統計項目 | 說明
+統計資料 | 說明
 :--- | :---
-`stores` | 已設定特徵儲存庫的相關資訊。
-`status` | 此外掛程式的整體狀態。
-`cache` | 各種外掛程式元件 (特徵、特徵集與模型) 的每節點快取統計資料。
-`request_total_count` | 每節點已執行 LTR 查詢數目的計數器。
-`request_error_count` | 每節點失敗 LTR 查詢數目的計數器。
+`stores` | 已設定特徵儲存區的相關資訊。
+`status` | 外掛程式的整體狀態。
+`cache` | 各外掛程式元件（特徵、特徵集與模型）的每個節點快取統計資料。
+`request_total_count` | 每個節點已執行之 LTR 查詢數量的計數器。
+`request_error_count` | 每個節點失敗之 LTR 查詢數量的計數器。
 
-您可以傳送下列請求，將資訊限制在叢集中的單一節點：
+您可以傳送下列請求，將資訊限制為叢集中的單一節點：
 
 ```json
 GET /_plugins/_ltr/{nodeId}/stats
@@ -414,9 +448,9 @@ GET /_plugins/_ltr/{nodeId}/stats/{stat}
 實驗性
 {: .label .label-red }
 
-`TermStatQuery` 目前處於實驗階段，隨著程式碼演進，領域特定語言（DSL）可能會變動。如需穩定的詞彙統計存取方式，請參閱 [`ExplorerQuery`]({{site.url}}{{site.baseurl}}/search-plugins/ltr/feature-engineering/#getting-raw-term-statistics)。
+`TermStatQuery` 目前處於實驗階段，其領域特定語言（DSL）可能會隨著程式碼的發展而變更。如需以穩定的方式存取詞彙統計資料，請參閱 [`ExplorerQuery`]({{site.url}}{{site.baseurl}}/search-plugins/ltr/feature-engineering/#getting-raw-term-statistics)。
 
-`TermStatQuery` 是舊版 `ExplorerQuery` 的重新設計版本。它提供更清楚的方式來指定詞彙，並為實驗提供更大的彈性。此查詢回傳的資料與 `ExplorerQuery` 相同，但允許您指定自訂的 Lucene 運算式來取得所需的資料，如下列範例所示：
+`TermStatQuery` 是舊版 `ExplorerQuery` 的重新設計版本。它提供更清楚的方式來指定詞彙，並為實驗提供更大的彈性。此查詢傳回的資料與 `ExplorerQuery` 相同，但可讓您指定自訂的 Lucene 運算式來擷取所需的資料，如下列範例所示：
 
 ```json
 POST tmdb/_search
@@ -433,36 +467,36 @@ POST tmdb/_search
 ```
 {% include copy-curl.html %}
 
-`expr` 參數用於指定 Lucene 運算式。此運算式會以每個詞彙為單位執行。運算式可以是簡單的統計類型，也可以是包含多個統計類型的自訂公式，例如 `(tf * idf) / 2`。Lucene 運算式環境中可用的統計類型列於下表。
+`expr` 參數用於指定 Lucene 運算式。此運算式會針對每個詞彙個別執行。運算式可以是簡單的統計類型，也可以是包含多種統計類型的自訂公式，例如 `(tf * idf) / 2`。下表列出 Lucene 運算式脈絡中可用的統計類型。
 
 類型 | 說明
 :---| :---
-`df` | 詞彙的直接文件頻率。例如，若 `rambo` 出現在多份文件中的三個電影標題裡，則值會是 `3`。
-`idf` | 使用公式 `log((NUM_DOCS+1)/(raw_df+1)) + 1` 計算的反向文件頻率（IDF）。
-`tf` | 文件的詞彙頻率。例如，若 `rambo` 在同一份文件的電影簡介中出現三次，則值會是 `3`。
-`tp` | 文件的詞彙位置。單一詞彙可能回傳多個位置，因此您應檢視 `pos_aggr` 參數的行為。
-`ttf` | 詞彙在整個索引中的總詞彙頻率。例如，若 `rambo` 在所有文件的 `overview` 欄位中總共出現 100 次，則值會是 `100`。
+`df` | 詞彙的直接文件頻率。例如，若 `rambo` 出現在多份文件中的三個電影標題中，則值為 `3`。
+`idf` | 使用公式 `log((NUM_DOCS+1)/(raw_df+1)) + 1` 計算的逆文件頻率（IDF）。
+`tf` | 文件的詞彙頻率。例如，若 `rambo` 在同一份文件的電影簡介中出現三次，則值為 `3`。
+`tp` | 文件的詞彙位置。單一詞彙可能傳回多個位置，因此您應檢視 `pos_aggr` 參數的行為。
+`ttf` | 詞彙在整個索引中的總詞彙頻率。例如，若 `rambo` 在所有文件的 `overview` 欄位中總共出現 100 次，則值為 `100`。
 
-`aggr` 參數指定要套用至從 `expr` 收集之統計資料的彙總類型。例如，若您指定詞彙 `rambo` 和 `rocky`，則查詢會收集這兩個詞彙的統計資料。由於只能回傳單一值，您需要決定要使用哪種統計計算。可用的彙總類型為 `min`、`max`、`avg`、`sum` 和 `stddev`。此查詢也提供下列計數：`matches`（目前文件中符合的詞彙數量）和 `unique`（查詢中傳入的不重複詞彙數量）。
+`aggr` 參數指定要套用至從 `expr` 收集之統計資料的彙總類型。例如，若您指定詞彙 `rambo` 和 `rocky`，查詢便會收集這兩個詞彙的統計資料。由於只能傳回單一值，您必須決定要使用哪一種統計計算方式。可用的彙總類型有 `min`、`max`、`avg`、`sum` 和 `stddev`。此查詢也提供下列計數：`matches`（目前文件中相符的詞彙數量）和 `unique`（查詢中傳入的不重複詞彙數量）。
 
-`terms` 參數指定要收集統計資料的詞彙陣列。僅支援單一詞彙，不支援片語或 span 查詢。若您的欄位已斷詞，您可以在陣列中的一個字串內傳入多個詞彙。
+`terms` 參數指定要收集統計資料的詞彙陣列。僅支援單一詞彙，不支援片語或 span 查詢。若您的欄位經過斷詞，可以在陣列中的一個字串內傳入多個詞彙。
 
-`fields` 參數指定要檢查指定 `terms` 的欄位。若未指定 `analyzer`，則會使用每個欄位所設定的 `search_analyzer`。
+`fields` 參數指定要檢查所指定 `terms` 的欄位。若未指定 `analyzer`，則會使用每個欄位已設定的 `search_analyzer`。
 
-選用參數列於下表。
+下表列出選用參數。
 
 類型 | 說明
 :---| :---
-`analyzer` | 若有指定，則使用此分析器取代每個欄位所設定的 `search_analyzer`。
-`pos_aggr` | 由於每個詞彙可能有多個位置，您可以使用此參數指定要套用至詞彙位置的彙總。此參數支援與 `aggr` 參數相同的值，並預設為 `avg`。
+`analyzer` | 若有指定，則會使用此分析器，而非每個欄位已設定的 `search_analyzer`。
+`pos_aggr` | 由於每個詞彙可能有多個位置，您可以使用此參數指定要套用至詞彙位置的彙總。此參數支援的值與 `aggr` 參數相同，預設為 `avg`。
 
 ### 指令碼注入
 
-指令碼注入可將詞項統計資料注入指令碼內容中。使用 `ScriptFeatures` 時，您可以傳遞帶有 `terms`、`fields` 及 `analyzer` 參數的 `term_stat` 物件。接著，名為 `termStats` 的注入變數會提供您自訂指令碼中原始值的存取權。這讓您能存取所有基礎資料，進而實現進階特徵工程。
+指令碼注入可讓您將詞彙統計資料注入指令碼脈絡中。使用 `ScriptFeatures` 時，您可以傳入包含 `terms`、`fields` 和 `analyzer` 參數的 `term_stat` 物件。接著，名為 `termStats` 的注入變數可讓您在自訂指令碼中存取原始值。這讓您能存取所有底層資料，以進行進階的特徵工程。
 
-若要存取符合的詞元數量，請使用 `params.matchCount.get`。若要存取唯一詞元數量，請使用 `params.uniqueTerms`。
+若要存取相符詞元的計數，請使用 `params.matchCount.get`。若要存取不重複詞元的計數，請使用 `params.uniqueTerms`。
 
-您可以在指令碼定義中將 `term_stat` 參數寫死，或傳遞該參數以便在查詢時設定。例如，下列範例查詢定義了一個特徵集，其中包含使用寫死 `term_stat` 參數的指令碼特徵：
+您可以在指令碼定義中將 `term_stat` 參數寫死，也可以傳入參數並在查詢時設定。例如，下列範例查詢定義了一個特徵集，其中的指令碼特徵使用寫死的 `term_stat` 參數：
 
 ```json
 POST _ltr/_featureset/test
@@ -490,10 +524,10 @@ POST _ltr/_featureset/test
 ```
 {% include copy-curl.html %}
 
-在本機指定分析器名稱時，必須加上驚嘆號 (!) 前置字元。否則，這些名稱會被視為參數查閱值。
+在本機指定分析器名稱時，必須在名稱前加上驚嘆號 (!)。否則，名稱會被視為參數查閱值。
 {: .note}
 
-若要設定參數查閱，您可以傳遞要從中提取值的參數名稱，如下列範例請求所示：
+若要設定參數查閱，您可以傳入要從中取得值的參數名稱，如下列範例請求所示：
 
 ```json
 POST _ltr/_featureset/test
@@ -521,7 +555,7 @@ POST _ltr/_featureset/test
 ```
 {% include copy-curl.html %}
 
-或者，您也可以將 `term_stat` 參數作為查詢時參數傳遞，如下列請求所示：
+或者，您也可以將 `term_stat` 參數作為查詢時期參數傳入，如下列請求所示：
 
 ```json
 POST tmdb/_search

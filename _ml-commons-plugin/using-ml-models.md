@@ -1,7 +1,7 @@
 ---
 # Modified by the jiayun zh-TW fork: Taiwan Traditional Chinese translation and website adaptations.
 layout: default
-title: "在 OpenSearch 中使用機器學習模型"
+title: "在 OpenSearch 中使用 ML 模型"
 parent: Integrating ML models
 has_children: true
 has_toc: false
@@ -12,28 +12,28 @@ redirect_from:
 models:
 - heading: OpenSearch 提供的預先訓練模型
   link: /ml-commons-plugin/pretrained-models/
-  description: 探索 OpenSearch 為 AI 應用程式即用而最佳化的機器學習模型系列
+  description: 探索 OpenSearch 經過最佳化的 ML 模型集合，可立即用於 AI 應用程式
 - heading: 自訂模型
   link: /ml-commons-plugin/custom-local-models/
-  description: 了解如何在 OpenSearch 中上傳及提供您自己的機器學習模型，以滿足特殊使用情境
+  description: 了解如何在 OpenSearch 中上傳並提供您自己的 ML 模型，以因應特定使用案例
 gpu:
 - heading: GPU 加速
   link: /ml-commons-plugin/gpu-acceleration/
-  description: 利用 ML 節點上的 GPU 加速來提升效能
+  description: 在您的 ML 節點上運用 GPU 加速，以獲得更佳效能
 ---
 
-# 在 OpenSearch 中使用機器學習模型
-**於 2.9 版導入**
+# 在 OpenSearch 中使用 ML 模型
+**於 2.9 版推出**
 {: .label .label-purple }
 
-若要將機器學習 (ML) 模型整合到您的 OpenSearch 叢集中，您可以在本機上傳及提供這些模型。請選擇下列其中一個選項。
+您可以將機器學習 (ML) 模型上傳至 OpenSearch 叢集，並在本機執行這些模型。請選擇下列其中一個選項。
 
-{% include cards.html cards=page.models %}
+{% include cards.html cards=page.models variant="spaced" %}
 
-在正式環境中，請在專用的 ML 節點上執行本機模型，而不是在資料節點上執行。如需詳細資訊，請參閱[節點選取設定]({{site.url}}{{site.baseurl}}/ml-commons-plugin/cluster-settings/#node-selection-settings)。
+在生產環境中，請在專用的 ML 節點上執行本機模型。如需詳細資訊，請參閱[節點選取設定]({{site.url}}{{site.baseurl}}/ml-commons-plugin/cluster-settings/#node-selection-settings)。
 {: .important}
 
-不支援在 CentOS 7 作業系統上執行本機模型。此外，並非所有本機模型都能在所有硬體與作業系統上執行。
+不支援在 CentOS 7 作業系統上執行本機模型。此外，部分本機模型無法在所有硬體和作業系統上執行。
 {: .important}
 
-{% include cards.html cards=page.gpu %}
+{% include cards.html cards=page.gpu variant="spaced" %}

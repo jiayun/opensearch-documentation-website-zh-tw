@@ -11,11 +11,11 @@ cards:
 - heading: 巢狀欄位向量搜尋
   description: 使用向量搜尋來搜尋巢狀欄位
   link: /vector-search/specialized-operations/nested-search-knn/
-- heading: 徑向搜尋
-  description: 搜尋向量空間中與查詢點距離在指定最大距離內，或分數高於最低分數閾值的所有點
+- heading: 半徑搜尋
+  description: 搜尋向量空間中與查詢點的距離在指定最大距離內，或分數達到指定最低分數閾值的所有點
   link: /vector-search/specialized-operations/radial-search-knn/
-- heading: 使用 MMR 重新排序的向量搜尋
-  description: 使用最大邊際相關性 (MMR) 自動依據相關性與多樣性重新排序，以改善向量搜尋結果
+- heading: 使用 MMR 重新排名的向量搜尋
+  description: 使用最大邊際相關性 (maximal marginal relevance，MMR) 自動兼顧相關性與多樣性進行重新排名，以改善向量搜尋結果
   link: /vector-search/specialized-operations/vector-search-mmr/
 ---
 
@@ -23,4 +23,4 @@ cards:
 
 OpenSearch 支援下列特殊向量搜尋應用。
 
-{% include cards.html cards=page.cards %}
+{% include cards.html cards=page.cards variant="spaced" %}

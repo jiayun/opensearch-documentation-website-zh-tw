@@ -1,16 +1,16 @@
 ---
 # Modified by the jiayun zh-TW fork: Taiwan Traditional Chinese translation and website adaptations.
 layout: default
-title: "取得指令碼執行環境"
+title: "取得指令碼脈絡"
 parent: Script APIs
 nav_order: 70
 ---
 
-# Get Script Contexts API
-**於 1.0 版推出**
+# 取得指令碼脈絡 API
+**1.0 版引入**
 {: .label .label-purple }
 
-擷取所有可使用指令碼的執行環境，例如搜尋、更新或彙總執行環境。
+擷取所有可使用指令碼的可用脈絡，例如搜尋、更新或彙總脈絡。
 
 ## 請求範例
 
@@ -563,20 +563,20 @@ response = client.get_script_context()
 
 ## 回應本文欄位
 
-`GET _script_context` 請求會傳回下列回應欄位：
+`GET _script_context` 請求會傳回下列回應欄位。
 
 | 欄位 | 資料類型 | 說明 | 
 :--- | :--- | :---
-| `contexts` | 清單 | 所有情境的清單。請參閱[指令碼物件](#script-context)。  |
+| `contexts` | 清單 | 所有脈絡的清單。請參閱[指令碼物件](#script-context)。  |
 
-#### 指令碼情境
+#### 指令碼脈絡
 
 | 欄位 | 資料類型 | 說明 | 
 :--- | :--- | :---
-| `name` | 字串 | 情境名稱。 |
-| `methods` | 清單 | 情境允許使用的方法清單。請參閱[指令碼物件](#context-methods)。 |
+| `name` | 字串 | 脈絡名稱。 |
+| `methods` | 清單 | 該脈絡允許使用的方法清單。請參閱[指令碼物件](#context-methods)。 |
 
-#### 情境方法
+#### 脈絡方法
 
 | 欄位 | 資料類型 | 說明 | 
 :--- | :--- | :---

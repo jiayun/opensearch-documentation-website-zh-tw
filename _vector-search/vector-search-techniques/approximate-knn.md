@@ -12,24 +12,24 @@ redirect_from:
 
 # 近似 k-NN 搜尋
 
-標準的 k 最近鄰 (k-NN) 搜尋方法會以暴力法計算相似度，量測查詢與多個點之間的最近距離，從而產生精確結果。這種做法在許多應用中效果良好。不過，面對維度極高的超大型資料集時，會產生擴展性問題，降低搜尋效率。近似 k-NN 搜尋方法可運用能更有效率地重組索引並降低可搜尋向量維度的工具來克服此問題。使用此方法必須犧牲準確度，但能明顯提升搜尋處理速度。
+精確 k 最近鄰（k-NN）搜尋會將查詢向量與索引中的每個向量逐一比較。這種方式能產生精確的結果，但面對由高維度向量組成的大型資料集時，擴充性不佳。近似 k-NN 搜尋會將向量組織成索引結構（例如圖形或叢集），讓搜尋只需檢查一小部分的向量。這種方式會犧牲部分準確度，換取大幅降低的搜尋延遲。
 
-OpenSearch 中的近似 k-NN 搜尋方法，使用 [NMSLIB](https://github.com/nmslib/nmslib)、[Faiss](https://github.com/facebookresearch/faiss) 與 [Lucene](https://lucene.apache.org/) 程式庫的近似最近鄰 (ANN) 演算法來驅動 k-NN 搜尋。這些搜尋方法運用 ANN，以改善大型資料集的搜尋延遲。在 OpenSearch 提供的三種搜尋方法中，此方法為大型資料集提供最佳的搜尋擴展性。當資料集達到數十萬個向量時，此方法是首選。
+OpenSearch 中的近似 k-NN 搜尋使用 [Faiss](https://github.com/facebookresearch/faiss) 和 [Lucene](https://lucene.apache.org/) 程式庫中的近似最近鄰（ANN）演算法。在 OpenSearch 提供的三種 k-NN 搜尋方法中，近似 k-NN 搜尋對大型資料集的擴充性最佳。當資料集達到數十萬個向量時，它是首選的方法。
 
-[`opensearch-jvector` 外掛程式]({{site.url}}{{site.baseurl}}/install-and-configure/additional-plugins/opensearch-jvector/) 為近似 k-NN 搜尋提供額外的 `jvector` 引擎，以純 Java 實作 DiskANN 風格的索引編製。此引擎支援執行緒安全的並行匯入、無須完整重建圖的增量索引更新，以及原生乘積量化 (PQ)。當您的資料集持續成長，或大於可用記憶體，且您需要在高壓縮率下達到高召回率時，請考慮 `jvector`。
+[`opensearch-jvector` 外掛程式]({{site.url}}{{site.baseurl}}/install-and-configure/additional-plugins/opensearch-jvector/) 為近似 k-NN 搜尋提供額外的 `jvector` 引擎，以純 Java 實作 DiskANN 風格的索引。此引擎支援執行緒安全的並行匯入、不需完整重建圖形的增量索引更新，以及原生乘積量化（PQ）。當您的資料集持續成長，或資料集大於可用記憶體且您需要在高壓縮比下維持高召回率時，請考慮使用 `jvector`。
 
-如需 OpenSearch 所支援演算法的相關資訊，請參閱 [方法與引擎]({{site.url}}{{site.baseurl}}/mappings/supported-field-types/knn-methods-engines/)。
+如需 OpenSearch 支援的演算法相關資訊，請參閱[方法與引擎]({{site.url}}{{site.baseurl}}/mappings/supported-field-types/knn-methods-engines/)。
 {: .note}
 
-在編製索引期間，OpenSearch 會為每個 `knn-vector` 欄位／Lucene 分段配對建立向量的原生程式庫索引，以便在搜尋時有效率地找出查詢向量的 k 個最近鄰。如需進一步了解 Lucene 分段，請參閱 [Apache Lucene 文件](https://lucene.apache.org/core/{{site.lucene_version}}/core/org/apache/lucene/codecs/lucene104/package-summary.html#package-description)。這些原生程式庫索引會在搜尋期間載入原生記憶體，並由快取管理。如需進一步了解如何將原生程式庫索引預先載入記憶體，請參閱 [Warmup API]({{site.url}}{{site.baseurl}}/vector-search/api/knn#warmup-operation)。此外，您也可以使用 [Stats API]({{site.url}}{{site.baseurl}}/vector-search/api/knn#stats) 查看哪些原生程式庫索引已載入記憶體。
+對於 Faiss 引擎，OpenSearch 會在編製索引期間，為每組 `knn_vector` 欄位與 Lucene 分段的組合建立向量的原生程式庫索引。在搜尋期間，OpenSearch 會使用這些原生程式庫索引來尋找查詢向量的 k 個最近鄰。若要進一步了解 Lucene 分段，請參閱 [Apache Lucene 文件](https://lucene.apache.org/core/{{site.lucene_version}}/core/org/apache/lucene/codecs/lucene104/package-summary.html#package-description)。原生程式庫索引會在搜尋期間載入原生記憶體，並由快取管理。若要將原生程式庫索引預先載入記憶體，請使用 [Warmup API]({{site.url}}{{site.baseurl}}/vector-search/api/knn#warmup-operation)。若要查看哪些原生程式庫索引已載入記憶體，請使用 [Stats API]({{site.url}}{{site.baseurl}}/vector-search/api/knn#stats)。
 
-由於原生程式庫索引是在編製索引期間建立的，因此無法先對索引套用篩選條件，再使用此搜尋方法。所有篩選條件都會套用到 ANN 搜尋所產生的結果。
+您可以篩選近似 k-NN 搜尋結果。使用高效率 k-NN 篩選時，Faiss 和 Lucene 引擎會在向量搜尋期間套用篩選條件，因此只要至少有 `k` 個文件符合篩選條件，搜尋就會傳回 `k` 個結果。如需更多資訊，請參閱[篩選資料]({{site.url}}{{site.baseurl}}/vector-search/filter-search-knn/)。
 
-## 近似 k-NN 入門
+## 近似 k-NN 搜尋入門
 
-若要使用近似搜尋功能，您必須先建立向量索引，並將 `index.knn` 設為 `true`。此設定會告知 OpenSearch 為該索引建立原生程式庫索引。
+若要使用近似 k-NN 搜尋，請先建立向量索引，並將 `index.knn` 設定設為 `true`。此設定會告知 OpenSearch 為該索引建立原生程式庫索引。
 
-接著，您必須新增一或多個 `knn_vector` 資料類型的欄位。下列範例使用 `faiss` 引擎，建立包含兩個 `knn_vector` 欄位的索引：
+接著，新增一或多個 `knn_vector` 資料類型的欄位。下列請求會建立一個索引，其中包含兩個使用 `faiss` 引擎的 `knn_vector` 欄位：
 
 ```json
 PUT my-knn-index-1
@@ -74,14 +74,14 @@ PUT my-knn-index-1
 ```
 {% include copy-curl.html %}
 
-在前述範例中，兩個 `knn_vector` 欄位都是使用方法定義進行設定。此外，`knn_vector` 欄位也可以使用模型進行設定。如需詳細資訊，請參閱 [k-NN 向量]({{site.url}}{{site.baseurl}}/mappings/supported-field-types/knn-vector/)。
+在上述範例中，兩個 `knn_vector` 欄位都是使用方法定義來設定。此外，`knn_vector` 欄位也可以使用模型來設定。如需更多資訊，請參閱 [k-NN 向量]({{site.url}}{{site.baseurl}}/mappings/supported-field-types/knn-vector/)。
 
-`knn_vector` 資料類型支援浮點數向量；對 NMSLIB、Faiss 與 Lucene 引擎而言，維度數量最高可達 16,000，由 `dimension` 對應參數設定。
+對於 Faiss 和 Lucene 引擎，`knn_vector` 欄位最多支援 16,000 個維度的向量。您可以在 `dimension` 對應參數中設定維度數量。
 
-在 OpenSearch 中，codec 負責索引的儲存與擷取。OpenSearch 使用自訂 codec 將向量資料寫入原生程式庫索引，以便底層的 k-NN 搜尋程式庫讀取。
+在 OpenSearch 中，編解碼器（codec）負責處理索引的儲存與擷取。OpenSearch 使用自訂編解碼器將向量資料寫入原生程式庫索引，讓底層的 k-NN 搜尋程式庫能夠讀取這些資料。
 {: .tip }
 
-建立索引之後，您可以在其中新增一些資料：
+建立索引後，將資料新增至索引：
 
 ```json
 POST _bulk
@@ -106,7 +106,7 @@ POST _bulk
 ```
 {% include copy-curl.html %}
 
-接著，您可以使用 `knn` 查詢類型，對資料執行 ANN 搜尋：
+若要對資料執行 ANN 搜尋，請使用 `knn` 查詢：
 
 ```json
 GET my-knn-index-1/_search
@@ -124,31 +124,73 @@ GET my-knn-index-1/_search
 ```
 {% include copy-curl.html %}
 
+回應包含 `my_vector2` 值最接近查詢向量的兩個文件：
+
+```json
+{
+  "took": 36,
+  "timed_out": false,
+  "_shards": {
+    "total": 1,
+    "successful": 1,
+    "skipped": 0,
+    "failed": 0
+  },
+  "hits": {
+    "total": {
+      "value": 2,
+      "relation": "eq"
+    },
+    "max_score": 84.7,
+    "hits": [
+      {
+        "_index": "my-knn-index-1",
+        "_id": "7",
+        "_score": 84.7,
+        "_source": {
+          "my_vector2": [2.5, 3.5, 5.6, 6.7],
+          "price": 5.5
+        }
+      },
+      {
+        "_index": "my-knn-index-1",
+        "_id": "8",
+        "_score": 82.2,
+        "_source": {
+          "my_vector2": [4.5, 5.5, 6.7, 3.7],
+          "price": 4.4
+        }
+      }
+    ]
+  }
+}
+```
+
 ## 傳回的結果數量
 
-在前述查詢中，`k` 代表搜尋每個圖所傳回的近鄰數量。您也必須包含 `size` 參數，指出您希望查詢最終傳回的結果數量。  
+在上述查詢中，`k` 是每個圖形的搜尋所傳回的鄰近點數量。`size` 參數指定查詢最終傳回的結果數量。
 
-對於 NMSLIB 與 Faiss 引擎，`k` 代表分片中每個分段所傳回的文件數量上限。對於 Lucene 引擎，`k` 代表一個分片所傳回的文件數量。`k` 的最大值為 10,000。
+對於 Faiss 引擎，`k` 是分片中每個分段傳回的文件數量上限。對於 Lucene 引擎，`k` 是每個分片傳回的文件數量。`k` 的最大值為 10,000。
 
-無論使用哪一種引擎，每個分片都會向協調節點傳回 `size` 筆結果。因此，協調節點收到的結果總數為 `size * number of shards`。協調節點彙整從所有節點收到的結果之後，查詢會傳回前 `size` 筆結果。
+對於這兩種引擎，每個分片最多會將 `size` 個結果傳回給協調節點，因此協調節點最多會收到 `size * number of shards` 個結果。協調節點彙整從所有分片收到的結果後，查詢會傳回前 `size` 個結果。
 
-下表提供數種情境下，各引擎所傳回結果數量的範例。在這些範例中，假設分段與分片所包含的文件數量，足以傳回表中指定的結果數量。
+下表提供在數種情境下，各引擎傳回結果數量的範例。在這些範例中，假設分段和分片中包含的文件數量足以傳回表格中指定的結果數量。
 
-`size` 	| `k` | 主要分片數量 | 	每個分片的分段數量 | Faiss/NMSLIB 傳回的結果數量 | Lucene 傳回的結果數量
+`size` 	| `k` | 主要分片數量 | 	每個分片的分段數量 | 傳回的結果數量（Faiss） | 傳回的結果數量（Lucene）
 :--- | :--- | :--- | :--- | :--- | :---
 10 |	1 |	1 |	4 |	4 | 1
 10 | 10 |	1 |	4 |	10 | 10
 10 |	1 |	2 |	4 |	8 | 2
 
-只有當 `k` 小於 `size` 時，Faiss/NMSLIB 傳回的結果數量才會與 Lucene 傳回的結果數量不同。如果 `k` 與 `size` 相等，所有引擎都會傳回相同的結果數量。 
+只有在 `k` 小於 `size` 時，Faiss 傳回的結果數量才會與 Lucene 傳回的結果數量不同。若 `k` 與 `size` 相等，兩種引擎會傳回相同數量的結果。
 
-您可以使用 `k`、`min_score` 或 `max_distance` 進行 [徑向搜尋]({{site.url}}{{site.baseurl}}/search-plugins/knn/radial-search-knn/)。
+若要傳回位於距離或分數閾值內的所有文件，請指定 `max_distance` 或 `min_score`，而非 `k`。如需更多資訊，請參閱[徑向搜尋]({{site.url}}{{site.baseurl}}/vector-search/specialized-operations/radial-search-knn/)。
 
 ## 從模型建立向量索引
 
-對於 OpenSearch 支援的某些演算法，原生程式庫索引必須先經過訓練才能使用。為每個新建立的分段都進行訓練成本很高，因此 OpenSearch 採用 *模型* 的概念，在建立分段時初始化原生程式庫索引。您可以呼叫 [Train API]({{site.url}}{{site.baseurl}}/vector-search/api/knn#train-a-model)，並傳入訓練資料的來源與模型的方法定義來建立模型。訓練完成後，模型會序列化至 k-NN 模型系統索引。接著，在編製索引期間，系統會從該索引取出模型，用來初始化各個分段。
+部分演算法（例如 IVF）需要經過訓練的原生程式庫索引。為每個新分段進行訓練的成本很高，因此 OpenSearch 只訓練一次*模型*，再用它初始化每個新分段的原生程式庫索引。若要建立模型，請呼叫 [Train API]({{site.url}}{{site.baseurl}}/vector-search/api/knn#train-a-model)，並傳入訓練資料的來源與模型的方法定義。訓練完成後，OpenSearch 會將模型儲存在 k-NN 模型系統索引中。編製索引期間，OpenSearch 會從該索引讀取模型以初始化分段。
 
-若要訓練模型，您首先需要一個包含訓練資料的 OpenSearch 索引。訓練資料可以來自任何維度與您要建立的模型維度相符的 `knn_vector` 欄位。訓練資料可以與您計畫編製索引的資料相同，也可以來自另一個資料集。若要建立訓練索引，請傳送下列請求：
+若要訓練模型，您必須先有一個包含訓練資料的索引。訓練資料可以來自任何 `knn_vector` 欄位，只要其維度與您要建立的模型維度相符即可。訓練資料可以與您打算編製索引的資料相同，也可以來自另一個資料集。若要建立訓練索引，請傳送下列請求：
 
 ```json
 PUT /train-index
@@ -171,7 +213,7 @@ PUT /train-index
 
 請注意，索引設定中並未設定 `index.knn`。這可確保您不會為此索引建立原生程式庫索引。
 
-您現在可以將一些資料新增至索引：
+將資料新增至訓練索引：
 
 ```json
 POST _bulk
@@ -186,7 +228,7 @@ POST _bulk
 ```
 {% include copy-curl.html %}
 
-完成將資料編製索引至訓練索引後，您可以呼叫 Train API：
+將訓練資料編製索引後，呼叫 Train API：
 
 ```json
 POST /_plugins/_knn/models/my-model/_train
@@ -212,9 +254,17 @@ POST /_plugins/_knn/models/my-model/_train
 ```
 {% include copy-curl.html %}
 
-此範例之所以僅用四個向量就能成功訓練，是因為它使用預設值為 `4` 的 `nlist`，以及值為 `2` 的 `code_size`，而這至少需要 2<sup>2</sup> = 4 個訓練向量。如果您省略 `code_size` 或提高其值，就需要更多訓練資料。例如，省略 `code_size` 需要超過 1,000 個訓練向量。如需方法參數與最少訓練向量數量的詳細資訊，請參閱 [IVF 訓練需求]({{site.url}}{{site.baseurl}}/mappings/supported-field-types/knn-methods-engines/#ivf-training-requirements)。
+回應包含模型 ID：
 
-Train API 會在訓練工作開始後立即傳回。若要檢查工作狀態，請使用 Get Model API：
+```json
+{
+  "model_id": "my-model"
+}
+```
+
+此範例僅用四個向量就能成功訓練，是因為它使用預設的 `nlist` 值 `4`，以及值為 `2` 的 `code_size`，因此至少需要 2<sup>2</sup> = 4 個訓練向量。如果您省略 `code_size` 或將其調高，就需要更多訓練資料。例如，省略 `code_size` 時需要超過 1,000 個訓練向量。如需方法參數及最少訓練向量數量的詳細資訊，請參閱 [IVF 訓練需求]({{site.url}}{{site.baseurl}}/mappings/supported-field-types/knn-methods-engines/#ivf-training-requirements)。
+
+Train API 會在訓練工作開始時立即傳回。若要檢查工作狀態，請使用 [Get Model API]({{site.url}}{{site.baseurl}}/vector-search/api/knn#get-a-model)：
 
 ```json
 GET /_plugins/_knn/models/my-model?filter_path=state
@@ -229,7 +279,7 @@ GET /_plugins/_knn/models/my-model?filter_path=state
 }
 ```
 
-模型進入 `created` 狀態後，您可以建立一個索引，使用此模型來初始化其原生程式庫索引：
+訓練完成後，模型狀態會變更為 `created`。接著，您可以建立使用該模型初始化其原生程式庫索引的索引：
 
 ```json
 PUT /target-index
@@ -251,7 +301,7 @@ PUT /target-index
 ```
 {% include copy-curl.html %}
 
-最後，您可以將要搜尋的文件新增至索引：
+最後，將您要搜尋的文件新增至索引：
 
 ```json
 POST _bulk
@@ -266,4 +316,76 @@ POST _bulk
 ```
 {% include copy-curl.html %}
 
-資料匯入後，就可以用與任何其他 `knn_vector` 欄位相同的方式進行搜尋。
+您可以用搜尋任何其他 `knn_vector` 欄位的相同方式搜尋 `target-field` 欄位。
+
+IVF 方法會將向量分成 `nlist` 個清單（預設為 `4`），並在搜尋時只檢查每個分片中的 `nprobes` 個清單。由於 `nprobes` 預設為 `1`，搜尋傳回的結果可能少於 `k` 個。若要檢查更多清單，請在查詢的 `method_parameters` 中設定 `nprobes`。下列請求會檢查每個分片中的全部四個清單：
+
+```json
+GET /target-index/_search
+{
+  "query": {
+    "knn": {
+      "target-field": {
+        "vector": [2.5, 3.5, 5.6, 6.7],
+        "k": 2,
+        "method_parameters": {
+          "nprobes": 4
+        }
+      }
+    }
+  }
+}
+```
+{% include copy-curl.html %}
+
+回應包含三個結果，多於 `k`：
+
+```json
+{
+  "took": 20,
+  "timed_out": false,
+  "_shards": {
+    "total": 3,
+    "successful": 3,
+    "skipped": 0,
+    "failed": 0
+  },
+  "hits": {
+    "total": {
+      "value": 3,
+      "relation": "eq"
+    },
+    "max_score": 1.0,
+    "hits": [
+      {
+        "_index": "target-index",
+        "_id": "2",
+        "_score": 1.0,
+        "_source": {
+          "target-field": [2.5, 3.5, 5.6, 6.7]
+        }
+      },
+      {
+        "_index": "target-index",
+        "_id": "4",
+        "_score": 0.1369863,
+        "_source": {
+          "target-field": [1.5, 5.5, 4.5, 6.4]
+        }
+      },
+      {
+        "_index": "target-index",
+        "_id": "1",
+        "_score": 0.1369863,
+        "_source": {
+          "target-field": [1.5, 5.5, 4.5, 6.4]
+        }
+      }
+    ]
+  }
+}
+```
+
+結果數量超過 `k`，是因為 `k` 會分別限制每個分段的結果，而協調節點會合併所有分片的結果。如需詳細資訊，請參閱[傳回的結果數量](#number-of-returned-results)。
+
+若未設定 `method_parameters`，相同的查詢只會檢查每個分片中的一個清單，且只傳回一個結果。如需詳細資訊，請參閱[在查詢中指定方法參數]({{site.url}}{{site.baseurl}}/query-dsl/specialized/k-nn/#specifying-method-parameters-in-the-query)。
