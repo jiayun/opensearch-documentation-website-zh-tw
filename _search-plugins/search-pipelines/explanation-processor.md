@@ -6,18 +6,19 @@ nav_order: 15
 has_children: false
 parent: User-defined search processors
 grand_parent: Search pipelines
+great_grand_parent: Modifying searches
 ---
 
 # 混合分數說明處理器
-自 2.19 版起提供
+於 2.19 版引入
 {: .label .label-purple }
 
-`hybrid_score_explanation` 回應處理器會將正規化與組合結果加入傳回的搜尋回應。您可以將它用作除錯工具，以了解分數正規化流程。如需詳細資訊，請參閱[混合查詢]({{site.url}}{{site.baseurl}}/query-dsl/compound/hybrid/)。
+`hybrid_score_explanation` 回應處理器會將正規化與組合的結果加入傳回的搜尋回應中。您可以將其作為偵錯工具，以了解分數正規化的過程。如需詳細資訊，請參閱[混合查詢]({{site.url}}{{site.baseurl}}/query-dsl/compound/hybrid/)。
 
 若要在透過搜尋管線執行的混合查詢中使用 `explain` 參數，您必須在該管線中設定 `hybrid_score_explanation` 回應處理器。
 {: .important}
 
-在[融合模式]({{site.url}}{{site.baseurl}}/vector-search/ai-search/hybrid-search/fusion-mode/)中執行的混合查詢不需要此處理器。在融合模式中，`explain` 會在不使用搜尋管線的情況下說明正規化與組合，並使用本頁所示的相同說明。
+以[融合模式]({{site.url}}{{site.baseurl}}/vector-search/ai-search/hybrid-search/fusion-mode/)執行的混合查詢不需要此處理器。在融合模式下，`explain` 不需搜尋管線即可描述正規化與組合過程，並使用本頁所示的相同說明。
 {: .note}
 
 ## 請求本文欄位
@@ -26,19 +27,19 @@ grand_parent: Search pipelines
 
 欄位 | 資料類型 | 說明
 :--- | :--- | :---
-`tag` | 字串 | 處理器的識別字。選用。
+`tag` | 字串 | 處理器的識別碼。選用。
 `description` | 字串 | 處理器的說明。選用。
-`ignore_failure` | 布林值 | 若為 `true`，OpenSearch 會[忽略此處理器的任何失敗]({{site.url}}{{site.baseurl}}/search-plugins/search-pipelines/creating-search-pipeline/#ignoring-processor-failures)，並繼續執行搜尋管線中其餘的處理器。選用。預設為 `false`。
+`ignore_failure` | 布林值 | 若為 `true`，OpenSearch 會[忽略此處理器的任何失敗]({{site.url}}{{site.baseurl}}/search-plugins/search-pipelines/creating-search-pipeline/#ignoring-processor-failures)，並繼續執行搜尋管線中的其餘處理器。選用。預設為 `false`。
 
 ## 範例
 
-以下範例示範如何搭配 `hybrid_score_explanation` 處理器使用搜尋管線。
+下列範例示範如何使用含有 `hybrid_score_explanation` 處理器的搜尋管線。
 
 如需完整範例，請參閱[語意搜尋與混合搜尋入門]({{site.url}}{{site.baseurl}}/ml-commons-plugin/semantic-search#tutorial)。
 
-### 建立搜尋管線 
+### 建立搜尋管線
 
-以下請求會建立包含 `normalization-processor` 與 `hybrid_score_explanation` 處理器的搜尋管線：
+下列請求會建立包含 `normalization-processor` 與 `hybrid_score_explanation` 處理器的搜尋管線：
 
 ```json
 PUT /_search/pipeline/nlp-search-pipeline
@@ -103,7 +104,7 @@ GET /my-nlp-index/_search?search_pipeline=nlp-search-pipeline&explain=true
 ```
 {% include copy-curl.html %}
 
-#### 範例回應
+#### 回應範例
 
 ```json
 {

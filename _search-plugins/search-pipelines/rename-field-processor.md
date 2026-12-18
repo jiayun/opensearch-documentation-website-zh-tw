@@ -6,13 +6,14 @@ nav_order: 100
 has_children: false
 parent: User-defined search processors
 grand_parent: Search pipelines
+great_grand_parent: Modifying searches
 ---
 
 # 重新命名欄位處理器
-於 2.8 版推出
+於 2.8 版引入
 {: .label .label-purple }
 
-`rename_field` 搜尋回應處理器會攔截搜尋回應並重新命名指定的欄位。當您的索引與應用程式對同一欄位使用不同名稱時，這非常有用。例如，如果您在索引中重新命名某個欄位，`rename_field` 處理器可以在將回應傳送至您的應用程式之前，把新名稱改回舊名稱。
+`rename_field` 搜尋回應處理器會攔截搜尋回應，並重新命名指定的欄位。當您的索引與應用程式對同一個欄位使用不同名稱時，此處理器非常實用。例如，若您在索引中重新命名了某個欄位，`rename_field` 處理器可以在將回應傳送給應用程式之前，將新名稱改回舊名稱。
 
 ## 請求本文欄位
 
@@ -23,8 +24,8 @@ grand_parent: Search pipelines
 `field` | 字串 | 要重新命名的欄位。必要。
 `target_field` | 字串 | 新的欄位名稱。必要。
 `tag` | 字串 | 處理器的識別碼。
-`description` | 字串 | 處理器的描述。
-`ignore_failure` | 布林值 | 若為 `true`，OpenSearch 會[忽略此處理器的任何失敗]({{site.url}}{{site.baseurl}}/search-plugins/search-pipelines/creating-search-pipeline/#ignoring-processor-failures)，並繼續執行搜尋管線中其餘的處理器。選用。預設為 `false`。
+`description` | 字串 | 處理器的說明。
+`ignore_failure` | 布林值 | 若為 `true`，OpenSearch 會[忽略此處理器的任何失敗]({{site.url}}{{site.baseurl}}/search-plugins/search-pipelines/creating-search-pipeline/#ignoring-processor-failures)，並繼續執行搜尋管線中的其餘處理器。選用。預設值為 `false`。
 
 ## 範例
 
@@ -32,7 +33,7 @@ grand_parent: Search pipelines
 
 ### 設定
 
-建立一個名為 `my_index` 的索引，並為含有欄位 `message` 的文件編製索引：
+建立名為 `my_index` 的索引，並將一份含有 `message` 欄位的文件編製索引：
 
 ```json
 POST /my_index/_doc/1
@@ -45,7 +46,7 @@ POST /my_index/_doc/1
 
 ### 建立搜尋管線
 
-下列請求會建立一個搜尋管線，其中包含一個將欄位 `message` 重新命名為 `notification` 的 `rename_field` 回應處理器：
+下列請求會建立一個含有 `rename_field` 回應處理器的搜尋管線，此處理器會將 `message` 欄位重新命名為 `notification`：
 
 ```json
 PUT /_search/pipeline/my_pipeline
@@ -71,7 +72,7 @@ GET /my_index/_search
 ```
 {% include copy-curl.html %}
 
-回應包含欄位 `message`：
+回應中包含 `message` 欄位：
 
 <details open markdown="block">
 <summary>
@@ -117,7 +118,7 @@ GET /my_index/_search?search_pipeline=my_pipeline
 ```
 {% include copy-curl.html %}
 
-欄位 `message` 已重新命名為 `notification`：
+`message` 欄位已重新命名為 `notification`：
 
 <details open markdown="block">
 <summary>
@@ -166,7 +167,7 @@ POST /my_index/_search?pretty&search_pipeline=my_pipeline
 ``` 
 {% include copy-curl.html %}
 
-在回應中，欄位 `message` 已重新命名為 `notification`：
+在回應中，`message` 欄位已重新命名為 `notification`：
 
 <details open markdown="block">
 <summary>

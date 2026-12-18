@@ -41,6 +41,7 @@ terms:
   - {en: source (Data Prepper), zh: 來源, note: "管線讀取事件的來源；程式碼中的 source、sources 及外掛程式識別字保持原文。"}
   - {en: agentic memory, zh: 代理記憶, note: "代理程式跨工作階段保存的語意記憶，不是硬體記憶體；首次附英文。"}
   - {en: memory container, zh: 記憶容器, note: "代理記憶的邏輯容器；不是硬體記憶體容器。API 與設定識別字保留原文。"}
+  - {en: reranking by field, zh: 依欄位重新排名, note: "OpenSearch 2.18 新增的 by_field 類型會使用 target_field 中的分數重新計算搜尋結果的排名。版本紀錄與搜尋管線文件皆使用此譯法。"}
   - {en: flow agent, zh: 流程代理程式, note: "一般標題與敘述使用中文，首次附英文；程式碼中的 flow 類型識別字保持原文。"}
   - {en: conversational flow agent, zh: 對話式流程代理程式, note: "一般標題與敘述使用中文，首次附英文；程式碼中的 conversational_flow 保持原文。"}
   - {en: context (LLM), zh: 脈絡, note: "例如先前任務的脈絡；與 content（內容）區分。程式碼與設定識別字保持原文。"}

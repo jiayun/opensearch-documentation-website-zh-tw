@@ -6,13 +6,14 @@ nav_order: 130
 has_children: false
 parent: User-defined search processors
 grand_parent: Search pipelines
+great_grand_parent: Modifying searches
 ---
 
 # 排序搜尋處理器
 於 2.16 版推出
 {: .label .label-purple }
 
-`sort` 處理器會以遞增或遞減順序排序項目陣列。數值陣列會以數值方式排序，而字串或混合陣列（字串與數字）則會以字典順序排序。若輸入不是陣列，處理器會擲回錯誤。
+`sort` 處理器會將項目陣列依遞增或遞減順序排序。數值陣列會依數值排序，而字串陣列或混合陣列（字串與數字）則會依字典順序排序。若輸入不是陣列，處理器會擲回錯誤。
 
 ## 請求本文欄位
 
@@ -21,11 +22,11 @@ grand_parent: Search pipelines
 欄位 | 資料類型 | 說明
 :--- | :--- | :---
 `field`  | 字串 | 要排序的欄位。必須是陣列。必要。
-`order`  | 字串 | 要套用的排序順序。接受 `asc`（遞增）或 `desc`（遞減）。預設為 `asc`。
-`target_field` | 字串 | 儲存已排序陣列的欄位名稱。若未指定，則已排序的陣列會儲存在與原始陣列相同的欄位中（`field` 變數）。 
+`order`  | 字串 | 要套用的排序順序。可接受 `asc` 表示遞增，或 `desc` 表示遞減。預設為 `asc`。
+`target_field` | 字串 | 用於儲存已排序陣列的欄位名稱。若未指定，已排序的陣列會儲存在與原始陣列相同的欄位中（即 `field` 變數）。 
 `tag` | 字串 | 處理器的識別碼。 
-`description` | 字串 | 處理器的描述。 
-`ignore_failure` | 布林值 | 若為 `true`，則 OpenSearch 會[忽略此處理器的任何失敗]({{site.url}}{{site.baseurl}}/search-plugins/search-pipelines/creating-search-pipeline/#ignoring-processor-failures)，並繼續執行搜尋管線中其餘的處理器。選用。預設為 `false`。
+`description` | 字串 | 處理器的說明。 
+`ignore_failure` | 布林值 | 若為 `true`，OpenSearch 會[忽略此處理器的任何失敗]({{site.url}}{{site.baseurl}}/search-plugins/search-pipelines/creating-search-pipeline/#ignoring-processor-failures)，並繼續執行搜尋管線中的其餘處理器。選用。預設為 `false`。
 
 ## 範例 
 
@@ -33,7 +34,7 @@ grand_parent: Search pipelines
 
 ### 設定
 
-建立名為 `my_index` 的索引，並將一份含有 `message` 欄位的文件編製索引；該欄位包含字串陣列：
+建立名為 `my_index` 的索引，並將一份文件編製索引，該文件包含欄位 `message`，其內容為字串陣列：
 
 ```json
 POST /my_index/_doc/1
@@ -46,7 +47,7 @@ POST /my_index/_doc/1
 
 ### 建立搜尋管線 
 
-建立包含 `sort` 回應處理器的搜尋管線，該處理器會排序 `message` 欄位，並將排序後的結果儲存在 `sorted_message` 欄位中：
+建立包含 `sort` 回應處理器的搜尋管線，該處理器會排序 `message` 欄位，並將排序結果儲存在 `sorted_message` 欄位中：
 
 ```json
 PUT /_search/pipeline/my_pipeline
@@ -117,7 +118,7 @@ GET /my_index/_search
 ```
 </details>
 
-若要使用管線搜尋，請在 `search_pipeline` 查詢參數中指定管線名稱：
+若要使用管線進行搜尋，請在 `search_pipeline` 查詢參數中指定管線名稱：
 
 ```json
 GET /my_index/_search?search_pipeline=my_pipeline
@@ -175,7 +176,7 @@ GET /my_index/_search?search_pipeline=my_pipeline
 ```
 </details>
 
-您也可以使用 `fields` 選項來搜尋文件中的特定欄位：
+您也可以使用 `fields` 選項搜尋文件中的特定欄位：
 
 ```json
 POST /my_index/_search?pretty&search_pipeline=my_pipeline
@@ -185,7 +186,7 @@ POST /my_index/_search?pretty&search_pipeline=my_pipeline
 ``` 
 {% include copy-curl.html %}
 
-在回應中，`message` 欄位會被排序，結果會儲存在 `sorted_message` 欄位中：
+在回應中，`message` 欄位已排序，且結果儲存在 `sorted_message` 欄位中：
 
 <details open markdown="block">
   <summary>

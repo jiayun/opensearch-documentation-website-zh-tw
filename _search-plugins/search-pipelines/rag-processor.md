@@ -6,15 +6,16 @@ nav_order: 115
 has_children: false
 parent: User-defined search processors
 grand_parent: Search pipelines
+great_grand_parent: Modifying searches
 ---
 
 # 檢索增強生成處理器
 於 2.12 版推出
 {: .label .label-purple }
 
-`retrieval_augmented_generation` 處理器是一種搜尋結果處理器，您可以在[對話式搜尋]({{site.url}}{{site.baseurl}}/search-plugins/conversational-search/)中用於檢索增強生成 (RAG)。此處理器會攔截查詢結果、從對話記憶中擷取對話的先前訊息，並將提示傳送給大型語言模型 (LLM)。處理器收到 LLM 的回應後，會將回應儲存至對話記憶，並同時傳回原始 OpenSearch 查詢結果與 LLM 回應。
+`retrieval_augmented_generation` 處理器是一種搜尋結果處理器，可用於[對話式搜尋]({{site.url}}{{site.baseurl}}/search-plugins/conversational-search/)中的檢索增強生成 (retrieval-augmented generation，RAG)。此處理器會攔截查詢結果、從對話記憶中擷取該對話先前的訊息，並將提示傳送至大型語言模型 (LLM)。處理器收到 LLM 的回應後，會將該回應儲存在對話記憶中，並同時傳回原始的 OpenSearch 查詢結果與 LLM 回應。
 
-`retrieval_augmented_generation` 處理器支援 OpenAI、Amazon Bedrock 及 Cohere 模型。若要使用 Amazon Bedrock 或 Cohere 模型，請在 `llm_model` 值前面加上 `bedrock/`、`bedrock-converse/` 或 `cohere/`。沒有前置字元的值會視為 OpenAI 模型。若要使用其他模型，請設定 `llm_response_field` 參數。如需更多資訊，請參閱[步驟 6：使用管線進行 RAG]({{site.url}}{{site.baseurl}}/vector-search/ai-search/conversational-search/#step-6-use-the-pipeline-for-rag)。
+`retrieval_augmented_generation` 處理器支援 OpenAI、Amazon Bedrock 和 Cohere 模型。若要使用 Amazon Bedrock 或 Cohere 模型，請在 `llm_model` 值前加上 `bedrock/`、`bedrock-converse/` 或 `cohere/` 前綴。沒有前綴的值會被視為 OpenAI 模型。若要使用其他模型，請設定 `llm_response_field` 參數。如需詳細資訊，請參閱[步驟 6：將管線用於 RAG]({{site.url}}{{site.baseurl}}/vector-search/ai-search/conversational-search/#step-6-use-the-pipeline-for-rag)。
 {: .note}
 
 ## 請求本文欄位
@@ -24,15 +25,15 @@ grand_parent: Search pipelines
 欄位 | 資料類型 | 說明
 :--- | :--- | :---
 `model_id` | 字串 | 管線中所使用模型的 ID。必要。
-`context_field_list` | 陣列 | 文件來源中包含的欄位清單，管線會將其用作 RAG 的脈絡。必要。如需更多資訊，請參閱[脈絡欄位清單](#context-field-list)。 
-`system_prompt` | 字串 | 傳送給 LLM 的系統提示，用以調整其行為，例如回應語氣。可以是角色描述或一組指示。選用。
-`user_instructions` | 字串 | 人工產生的指示，傳送給 LLM 以引導其產生結果。 
+`context_field_list` | 陣列 | 文件來源中所含欄位的清單，管線會將這些欄位作為 RAG 的脈絡。必要。如需詳細資訊，請參閱[脈絡欄位清單](#context-field-list)。 
+`system_prompt` | 字串 | 傳送給 LLM 以調整其行為（例如回應語氣）的系統提示。可以是角色設定描述或一組指示。選用。
+`user_instructions` | 字串 | 由人撰寫並傳送給 LLM 的指示，用以引導其產生結果。 
 `tag` | 字串 | 處理器的識別碼。選用。
 `description` | 字串 | 處理器的說明。選用。
 
 ### 脈絡欄位清單
 
-`context_field_list` 是文件來源中包含的欄位清單，管線會將其用作 RAG 的脈絡。例如，假設您的 OpenSearch 索引包含一組文件，每份文件都包含 `title` 和 `text`：
+`context_field_list` 是文件來源中所含欄位的清單，管線會將這些欄位作為 RAG 的脈絡。例如，假設您的 OpenSearch 索引包含一組文件，每份文件都包含 `title` 和 `text`：
 
 ```json
 {
@@ -45,7 +46,7 @@ grand_parent: Search pipelines
 }
 ```
 
-您可以在處理器中設定 `"context_field_list": ["text"]`，以指定只將 `text` 的內容傳送給 LLM。 
+您可以在處理器中設定 `"context_field_list": ["text"]`，指定只將 `text` 的內容傳送給 LLM。 
 
 ## 範例 
 
@@ -53,7 +54,7 @@ grand_parent: Search pipelines
 
 ### 建立搜尋管線 
 
-下列請求會建立含有 OpenAI 模型 `retrieval_augmented_generation` 處理器的搜尋管線：
+下列請求會為 OpenAI 模型建立包含 `retrieval_augmented_generation` 處理器的搜尋管線：
 
 ```json
 PUT /_search/pipeline/rag_pipeline
@@ -76,7 +77,7 @@ PUT /_search/pipeline/rag_pipeline
 
 ### 使用搜尋管線
 
-將 OpenSearch 查詢與儲存 LLM 生成式問答參數的 `ext` 物件結合：
+將 OpenSearch 查詢與 `ext` 物件結合，該物件儲存供 LLM 使用的生成式問答參數：
 
 ```json
 GET /my_rag_test_data/_search?search_pipeline=rag_pipeline
@@ -100,6 +101,6 @@ GET /my_rag_test_data/_search?search_pipeline=rag_pipeline
 ```
 {% include copy-curl.html %}
 
-如需設定對話式搜尋的更多資訊，請參閱 [使用 RAG 的對話式搜尋]({{site.url}}{{site.baseurl}}/search-plugins/conversational-search/)。
+如需設定對話式搜尋的詳細資訊，請參閱[使用 RAG 進行對話式搜尋]({{site.url}}{{site.baseurl}}/search-plugins/conversational-search/)。
 
 如需使用特定模型設定 RAG 的教學，請參閱 [RAG 教學]({{site.url}}{{site.baseurl}}/tutorials/gen-ai/rag/)。

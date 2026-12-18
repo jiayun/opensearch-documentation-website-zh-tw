@@ -209,12 +209,15 @@ class TranslationNavigationTests(unittest.TestCase):
                 with self.subTest(path=path, field=field, key=key):
                     self.assertEqual(len(targets), 1, targets)
                     self.assertEqual(docs[path]['data'][field], docs[targets[0]]['data']['title'])
-        self.assertEqual(dict(kinds), {'local': 61, 'cross': 1, 'alias': 3})
+        self.assertEqual(dict(kinds), {'local': 61, 'cross': 1, 'alias': 1})
         title = lambda p: docs[p]['data']['title']
         self.assertEqual(docs['_dashboards/dashboard/plugins-dashboards.md']['data']['parent'], title('_observing-your-data/index.md'))
         for page in ['agentic-context-processor.md', 'agentic-query-translator-processor.md']:
-            self.assertEqual(docs['_search-plugins/search-pipelines/' + page]['data']['parent'],
-                             title('_search-plugins/search-pipelines/search-processors.md'))
+            processor = docs['_search-plugins/search-pipelines/' + page]['data']
+            self.assertEqual((processor['parent'], processor['grand_parent'], processor['great_grand_parent']),
+                             (title('_search-plugins/search-pipelines/search-processors.md'),
+                              title('_search-plugins/search-pipelines/index.md'),
+                              title('_search-plugins/modifying-searches/index.md')))
         self.assertEqual(docs['_search-plugins/search-relevance/stats-api.md']['data']['parent'],
                          title('_search-plugins/search-relevance/compare-search-results.md'))
 

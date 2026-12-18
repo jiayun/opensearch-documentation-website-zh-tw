@@ -5,19 +5,20 @@ title: "使用搜尋管線"
 nav_order: 20
 has_children: false
 parent: Search pipelines
+grand_parent: Modifying searches
 ---
 
 # 使用搜尋管線
 
 您可以透過下列方式使用搜尋管線：
 
-- 為請求[指定現有的管線](#specifying-an-existing-search-pipeline-for-a-request)。
-- 為請求[使用暫時性管線](#using-a-temporary-search-pipeline-for-a-request)。
+- 為請求[指定現有管線](#specifying-an-existing-search-pipeline-for-a-request)。
+- 為請求[使用暫時管線](#using-a-temporary-search-pipeline-for-a-request)。
 - 為索引中的所有請求設定[預設管線](#default-search-pipeline)。
 
 ## 為請求指定現有的搜尋管線
 
-在[建立搜尋管線]({{site.url}}{{site.baseurl}}/search-plugins/search-pipelines/creating-search-pipeline/)之後，您可以透過下列方式在查詢中使用該管線。如需搭配 `filter_query` 處理器使用搜尋管線的完整範例，請參閱 [`filter_query` 處理器範例]({{site.url}}{{site.baseurl}}/search-plugins/search-pipelines/filter-query-processor#example)。
+[建立搜尋管線]({{site.url}}{{site.baseurl}}/search-plugins/search-pipelines/creating-search-pipeline/)後，您可以透過下列方式在查詢中使用該管線。如需搭配 `filter_query` 處理器使用搜尋管線的完整範例，請參閱 [`filter_query` 處理器範例]({{site.url}}{{site.baseurl}}/search-plugins/search-pipelines/filter-query-processor#example)。
 
 ### 在查詢參數中指定管線
 
@@ -45,7 +46,7 @@ GET /my-index/_search
 ```
 {% include copy-curl.html %}
 
-對於多重搜尋，您可以在搜尋請求本文中提供搜尋管線 ID，如下所示：
+若為多重搜尋，您可以在搜尋請求本文中提供搜尋管線 ID，如下所示：
 
 ```json
 GET /_msearch
@@ -57,9 +58,9 @@ GET /_msearch
 ```
 {% include copy-curl.html %}
 
-## 為請求使用暫時性搜尋管線
+## 為請求使用暫時搜尋管線
 
-除了建立搜尋管線之外，您也可以定義僅用於目前查詢的暫時性搜尋管線：
+除了建立搜尋管線之外，您也可以定義僅用於目前查詢的暫時搜尋管線：
 
 ```json
 POST /my-index/_search
@@ -96,11 +97,11 @@ POST /my-index/_search
 ```
 {% include copy-curl.html %}
 
-使用此語法時，管線不會保存，僅用於指定它的該次查詢。
+使用此語法時，管線不會保存，且僅用於指定該管線的查詢。
 
 ## 預設搜尋管線
 
-為了方便起見，您可以為索引設定預設搜尋管線。一旦索引有了預設管線，您就不需要在每個搜尋請求中指定 `search_pipeline` 查詢參數。
+為了方便起見，您可以為索引設定預設搜尋管線。索引設定預設管線後，您就不需要在每個搜尋請求中指定 `search_pipeline` 查詢參數。
 
 ### 為索引設定預設搜尋管線
 
@@ -114,20 +115,20 @@ PUT /my_index/_settings
 ```
 {% include copy-curl.html %}
 
-為 `my_index` 設定預設管線後，您可以對所有文件執行相同的搜尋：
+為 `my_index` 設定預設管線後，您可以嘗試對所有文件執行相同的搜尋：
 
 ```json
 GET /my_index/_search
 ```
 {% include copy-curl.html %}
 
-回應只包含公開文件，表示管線已預設套用：
+回應中僅包含公開文件，表示已預設套用該管線：
 
 <details open markdown="block">
-  <summary>
+<summary>
     回應
-  </summary>
-  {: .text-delta}
+</summary>
+{: .text-delta}
 
 ```json
 {
@@ -168,13 +169,13 @@ GET /alias1/_search
 ```
 {% include copy-curl.html %}
 
-回應只包含文件的公開版本，確認預設管線已成功套用：
+回應中僅包含文件的公開版本，確認已成功套用預設管線：
 
 <details open markdown="block">
-  <summary>
+<summary>
     回應
-  </summary>
-  {: .text-delta}
+</summary>
+{: .text-delta}
 
 ```json
 {
@@ -210,7 +211,7 @@ GET /alias1/_search
 
 ### 為請求停用預設管線
 
-如果您想在不套用預設管線的情況下執行搜尋請求，可以將 `search_pipeline` 查詢參數設定為 `_none`：
+若您想在不套用預設管線的情況下執行搜尋請求，可以將 `search_pipeline` 查詢參數設定為 `_none`：
 
 ```json
 GET /my_index/_search?search_pipeline=_none
@@ -219,7 +220,7 @@ GET /my_index/_search?search_pipeline=_none
 
 ### 移除預設管線
 
-若要從索引移除預設管線，請將其設定為 `null` 或 `_none`：
+若要從索引中移除預設管線，請將其設定為 `null` 或 `_none`：
 
 ```json
 PUT /my_index/_settings 

@@ -10,7 +10,7 @@ redirect_from:
 
 # 醒目提示查詢相符項目
 
-醒目提示會標示欄位中與搜尋查詢相符的部分，讓您能向使用者顯示查詢在何處相符。當您請求醒目提示時，回應中的每個命中結果都會包含一個 `highlight` 物件，其中列出每個醒目提示欄位的相符片段。
+醒目提示會標示欄位中與搜尋查詢相符的部分，讓您可以向使用者顯示查詢的相符位置。當您請求醒目提示時，回應中的每個命中結果都會包含一個 `highlight` 物件，其中列出每個醒目提示欄位的相符片段。
 
 若要醒目提示查詢相符項目，請在請求本文中與 `query` 相同的層級新增 `highlight` 物件，並在其 `fields` 物件中列出要醒目提示的欄位：
 
@@ -113,28 +113,28 @@ GET shakespeare/_search
 }
 ```
 
-醒目提示器會處理原始欄位文字。如果欄位對應將 `store` 設為 `true`，OpenSearch 會從已儲存的欄位載入文字。如果欄位未儲存，OpenSearch 會從 `_source` 欄位載入文字。若要一律從 `_source` 載入文字，請將 `force_source` 參數設為 `true`。
+醒目提示器會處理原始欄位文字。如果欄位對應將 `store` 設定為 `true`，OpenSearch 會從儲存的欄位載入文字。如果欄位未儲存，OpenSearch 會從 `_source` 欄位載入文字。若要一律從 `_source` 載入文字，請將 `force_source` 參數設定為 `true`。
 
-即使搜尋使用同義詞或詞幹提取，醒目提示仍會標示原始詞彙。
+即使搜尋使用了同義詞或詞幹提取，醒目提示仍會標示原始詞彙。
 {: .note}
 
 ## 取得位移的方法
 
 若要醒目提示某個詞彙，醒目提示器需要該詞彙在原始文字中的起始與結束字元位移。醒目提示器可從下列來源取得位移：
 
-- Postings（倒排清單）：文件編製索引時，OpenSearch 會建立倒排索引，將每個經過分析的詞彙對應到包含該詞彙的文件。這些對應稱為 _postings_。如果您在為[文字欄位]({{site.url}}{{site.baseurl}}/mappings/supported-field-types/text/)定義對應時將 `index_options` 參數設為 `offsets`，OpenSearch 也會在 postings 中儲存每個詞彙的起始與結束字元位移。在醒目提示期間，醒目提示器會直接在 postings 上重新執行原始查詢以找出每個詞彙，因此不需要重新分析文字。儲存位移可讓大型欄位的醒目提示更有效率。位移需要額外的磁碟空間，但比詞彙向量少。
+- Postings（倒排清單）：將文件編製索引時，OpenSearch 會建立反向索引，將每個經過分析的詞彙對應到包含該詞彙的文件。這些對應稱為 _postings_。如果您在對應[文字欄位]({{site.url}}{{site.baseurl}}/mappings/supported-field-types/text/)時將 `index_options` 參數設定為 `offsets`，OpenSearch 也會在 postings 中儲存每個詞彙的起始與結束字元位移。在醒目提示期間，醒目提示器會直接對 postings 重新執行原始查詢以找出每個詞彙，因此不需要重新分析文字。儲存位移可讓大型欄位的醒目提示更有效率。位移需要額外的磁碟空間，但比詞彙向量少。
 
-- 詞彙向量（Term vectors）：如果您在為文字欄位定義對應時將 [`term_vector` 參數]({{site.url}}{{site.baseurl}}/mappings/supported-field-types/text/#term-vector-parameter)設為 `with_positions_offsets`，醒目提示器會使用詞彙向量來醒目提示該欄位。詞彙向量需要最多的磁碟空間。不過，對於大於 1 MB 的欄位，以及 `prefix` 或 `wildcard` 等多詞彙查詢，詞彙向量能讓醒目提示更快，因為詞彙向量可讓您存取每份文件的詞彙字典。
+- 詞彙向量（Term vectors）：如果您在對應文字欄位時將 [`term_vector` 參數]({{site.url}}{{site.baseurl}}/mappings/supported-field-types/text/#term-vector-parameter)設定為 `with_positions_offsets`，醒目提示器會使用詞彙向量來醒目提示該欄位。詞彙向量需要最多的磁碟空間。不過，由於詞彙向量可存取每份文件的詞彙字典，因此對於大於 1 MB 的欄位，以及 `prefix` 或 `wildcard` 等多詞彙查詢，詞彙向量能加快醒目提示的速度。
 
-- 文字重新分析：如果既沒有含位移的 postings，也沒有詞彙向量，醒目提示器會重新分析文字。對於每份文件和每個要醒目提示的欄位，醒目提示器會建立一個小型的記憶體內索引，並透過 Lucene 查詢執行規劃器重新執行原始查詢，以存取目前文件的低階比對資訊。重新分析文字在大多數使用案例中都表現良好，但對於大型欄位需要更多記憶體與時間。
+- 重新分析文字：如果既沒有含位移的 postings，也沒有詞彙向量，醒目提示器會重新分析文字。針對每份文件及每個要醒目提示的欄位，醒目提示器會建立一個小型的記憶體內索引，並透過 Lucene 查詢執行規劃器重新執行原始查詢，以存取目前文件的低階相符資訊。重新分析文字在大多數使用案例中效果良好，但對於大型欄位需要更多記憶體與時間。
 
-## 文字分割與評分
+## 將文字分割為片段並評分
 
-為了建立醒目提示，醒目提示器會將欄位文字分割成片段、依據查詢為片段評分，並傳回分數最高的片段，其中相符的詞彙會以醒目提示標籤括住。各醒目提示器類型在下列方面有所不同：
+為了建立醒目提示，醒目提示器會將欄位文字分割為片段、依據查詢為片段評分，並傳回評分最高的片段，其中相符的詞彙會以醒目提示標籤括住。各醒目提示器類型的差異如下：
 
-- 將文字分割成片段：`plain` 醒目提示器純粹依長度分割文字：每當文字超過 `fragment_size` 的下一個倍數時，就會開始新的片段。因此，片段可能會在句子中間開始或結束，或以標點符號開始或結束。`unified` 和 `fvh` 醒目提示器會使用句子邊界，因此在 `fragment_size` 允許的情況下，片段會包含完整的句子。
-- 為片段評分：`plain` 醒目提示器會依片段所包含的不重複查詢詞彙數量為其評分，其中每個詞彙會貢獻其提升值（boost，預設為 1）。`fvh` 醒目提示器會計算查詢詞彙的每一次出現。`unified` 醒目提示器使用 BM25 演算法為片段評分。使用 `number_of_fragments` 參數指定要傳回多少個最佳片段。
-- 醒目提示詞彙：醒目提示器會從查詢中擷取個別的詞彙、片語和前綴，並在選取的片段中將其醒目提示。醒目提示器不會評估查詢的布林邏輯。如需詳細資訊，請參閱[查詢限制](#query-limitations)。
+- 將文字分割為片段：`plain` 醒目提示器完全依長度分割文字：每當文字超過 `fragment_size` 的下一個倍數時，就會開始新的片段。因此，片段可能在句子中間或以標點符號開始或結束。`unified` 和 `fvh` 醒目提示器會使用句子邊界，因此在 `fragment_size` 允許的情況下，片段會包含完整的句子。
+- 為片段評分：`plain` 醒目提示器會依片段所包含不重複查詢詞彙的數量為片段評分，每個詞彙貢獻其加權值（boost，預設為 1）。`fvh` 醒目提示器會計算查詢詞彙的每一次出現。`unified` 醒目提示器使用 BM25 演算法為片段評分。請使用 `number_of_fragments` 參數指定要傳回多少個最佳片段。
+- 醒目提示詞彙：醒目提示器會從查詢中擷取個別的詞彙、片語和前綴，並在選取的片段中加以醒目提示。它們不會評估查詢的布林邏輯。如需詳細資訊，請參閱[查詢限制](#query-limitations)。
 
 例如，為產品評論建立索引：
 
@@ -157,7 +157,7 @@ PUT /product-reviews
 ```
 {% include copy-curl.html %}
 
-將一則評論新增至索引：
+在索引中新增一則評論：
 
 ```json
 PUT /product-reviews/_doc/1?refresh=true
@@ -168,7 +168,7 @@ PUT /product-reviews/_doc/1?refresh=true
 ```
 {% include copy-curl.html %}
 
-下列請求使用 `plain` 醒目提示器醒目提示 `tent`，並將 `fragment_size` 設為 40 個字元：
+下列請求使用 `plain` 醒目提示器，以 40 個字元的 `fragment_size` 醒目提示 `tent`：
 
 ```json
 GET /product-reviews/_search
@@ -191,7 +191,7 @@ GET /product-reviews/_search
 ```
 {% include copy-curl.html %}
 
-`plain` 醒目提示器依長度分割文字，因此第三個片段會以前一個句子結尾的句點開頭：
+`plain` 醒目提示器依長度分割文字，因此第三個片段以結束前一個句子的句號開頭：
 
 ```json
 "highlight": {
@@ -217,13 +217,13 @@ GET /product-reviews/_search
 
 ## 醒目提示器類型
 
-OpenSearch 支援四種醒目提示器類型：`unified`、`fvh`（fast vector highlighter）、`plain` 和 `semantic`。
+OpenSearch 支援四種醒目提示器類型：`unified`、`fvh`（快速向量醒目提示器）、`plain` 和 `semantic`。
 
-下表列出各醒目提示器類型取得位移（offset）的方法。
+下表列出各醒目提示器類型取得偏移量的方法。
 
-醒目提示器 | 取得位移的方法
+醒目提示器 | 取得偏移量的方法
 :--- | :---
-[`unified`](#the-unified-highlighter) | 若 `term_vector` 設為 `with_positions_offsets`，則使用詞彙向量（term vector）；<br>若 `index_options` 設為 `offsets`，則使用 postings；<br>若兩者皆未設定，則重新分析文字。
+[`unified`](#the-unified-highlighter) | 若 `term_vector` 設為 `with_positions_offsets`，則使用詞彙向量 (term vector)；<br>若 `index_options` 設為 `offsets`，則使用 postings；<br>若兩者皆未設定，則重新分析文字。
 [`fvh`](#the-fvh-highlighter) | 詞彙向量。
 [`plain`](#the-plain-highlighter) | 重新分析文字。
 [`semantic`](#the-semantic-highlighter) | 模型推論。
@@ -251,35 +251,35 @@ GET shakespeare/_search
 
 ### `unified` 醒目提示器
 
-`unified` 醒目提示器以 Lucene Unified Highlighter 為基礎，是 OpenSearch 的預設醒目提示器。它會將文字分割成句子，並將這些句子視為個別文件，使用 BM25 演算法依相似度為句子評分。`unified` 醒目提示器支援精確片語與多詞彙醒目提示，包括模糊（fuzzy）、前綴（prefix）與規則運算式（regex）。若您使用複雜查詢在多份文件中醒目提示多個欄位，建議在以 postings 位移或詞彙向量編製索引的欄位上使用 `unified` 醒目提示器。
+`unified` 醒目提示器以 Lucene Unified Highlighter 為基礎，是 OpenSearch 中的預設醒目提示器。它會將文字分割為句子，並將這些句子視為個別文件，使用 BM25 演算法依相似度為其評分。`unified` 醒目提示器支援精確片語與多詞彙醒目提示，包括模糊、前綴和規則運算式。若您使用複雜查詢對多個文件中的多個欄位進行醒目提示，建議在以 postings 偏移量或詞彙向量編製索引的欄位上使用 `unified` 醒目提示器。
 
 ### `fvh` 醒目提示器
 
-`fvh` 醒目提示器以 Lucene Fast Vector Highlighter 為基礎。若要使用此醒目提示器，請將要醒目提示之欄位的 `term_vector` 對應參數設為 `with_positions_offsets`，這會增加索引大小。`fvh` 醒目提示器可將多個欄位中相符的詞彙合併為一個結果。它也能依相符項目的位置指派權重，因此當您醒目提示的查詢對片語相符項目的提升權重高於詞彙相符項目時，可以將片語相符項目排在詞彙相符項目之前。此外，您可以使用 `boundary_scanner` 參數設定所傳回文字片段的邊界，並使用不同的標籤醒目提示不同的詞彙。
+`fvh` 醒目提示器以 Lucene Fast Vector Highlighter 為基礎。若要使用此醒目提示器，請將要醒目提示之欄位的 `term_vector` 對應參數設為 `with_positions_offsets`，這會增加索引大小。`fvh` 醒目提示器可以將多個欄位中相符的詞彙合併為一個結果。它也可以依據相符項目的位置指派權重，因此當您醒目提示的查詢對片語相符的加權高於詞彙相符時，可以將片語相符排序在詞彙相符之前。此外，您可以使用 `boundary_scanner` 參數設定傳回文字片段的邊界，並使用不同的標籤醒目提示不同的詞彙。
 
 ### `plain` 醒目提示器
 
-`plain` 醒目提示器以標準 Lucene highlighter 為基礎。它要求要醒目提示的欄位必須個別儲存，或儲存在 `_source` 欄位中。`plain` 醒目提示器會反映查詢比對邏輯，特別是詞語重要性及片語查詢中的位置。它適用於大多數使用案例，但對於大型欄位可能較慢，因為它必須重新分析要醒目提示的文字。
+`plain` 醒目提示器以標準 Lucene 醒目提示器為基礎。它要求要醒目提示的欄位須個別儲存，或儲存於 `_source` 欄位中。`plain` 醒目提示器會反映查詢比對邏輯，特別是片語查詢中的字詞重要性與位置。它適用於大多數使用案例，但對於大型欄位可能較慢，因為它必須重新分析要醒目提示的文字。
 
 ### `semantic` 醒目提示器
 **3.0 版推出**
 {: .label .label-purple }
 
-`semantic` 醒目提示器使用機器學習（ML）模型，找出並醒目提示文字欄位中與查詢在語意上最相關的句子。醒目提示器會將欄位內容傳送至已部署的 ML 模型進行推論，因此即使句子不包含查詢詞彙，也能醒目提示在脈絡上相關的句子。`semantic` 醒目提示器會醒目提示完整句子。
+`semantic` 醒目提示器使用機器學習 (ML) 模型，識別並醒目提示文字欄位中與查詢在語意上最相關的句子。此醒目提示器會將欄位內容傳送至已部署的 ML 模型進行推論，因此即使句子不包含查詢詞彙，也能醒目提示在脈絡上相關的句子。`semantic` 醒目提示器會醒目提示完整的句子。
 
 `semantic` 醒目提示器支援兩種處理模式：
 
-- 單次推論模式（預設）：針對每份文件向模型傳送一個推論請求。同時支援本機與外部託管的模型。
-- [批次推論模式](#batch-inference-mode)：在單一推論請求中將所有文件的內容傳送至模型，當回應包含許多文件時可降低延遲。需要使用外部託管的模型。
+- 單一推論模式（預設）：針對每份文件向模型傳送一個推論請求。支援本機模型與外部託管模型。
+- [批次推論模式](#batch-inference-mode)：在單一推論請求中將所有文件的內容傳送至模型，當回應包含大量文件時可降低延遲。需要外部託管模型。
 
-在生產環境中，建議使用外部託管的模型並啟用批次推論模式。
+在生產環境中，建議使用外部託管模型並啟用批次推論模式。
 {: .tip}
 
 如需範例，請參閱[使用語意醒目提示](#using-semantic-highlighting)。
 
 ## 醒目提示參數
 
-大多數醒目提示參數都可以在全域層級的 `highlight` 物件中指定，或在欄位層級 `fields` 內的欄位物件中指定。欄位層級設定會覆寫全域設定。如需範例，請參閱[覆寫全域設定](#overriding-global-settings)。
+您可以在全域層級（於 `highlight` 物件中）或欄位層級（於 `fields` 內的欄位物件中）指定大多數醒目提示參數。欄位層級設定會覆寫全域設定。如需範例，請參閱[覆寫全域設定](#overriding-global-settings)。
 
 下表說明醒目提示參數。
 
@@ -287,36 +287,36 @@ GET shakespeare/_search
 :--- | :---
 `type` | 要使用的醒目提示器。有效值為 `unified`、`fvh`、`plain` 和 `semantic`。預設為 `unified`。
 `fields` | 要醒目提示的欄位。只能在全域層級指定。欄位名稱支援萬用字元運算式。例如，將 `fields` 設為 `my_field*`，即可醒目提示名稱以 `my_field` 開頭的所有欄位。使用萬用字元運算式時，只會醒目提示 `text`、`match_only_text` 和 `keyword` 欄位。若要醒目提示其他類型的欄位，請明確指定欄位名稱。
-`force_source` | 若為 `true`，即使欄位是個別儲存，醒目提示器仍會從 `_source` 欄位載入欄位文字。預設為 `false`。
-`require_field_match` | 若為 `true`，只會醒目提示包含查詢相符項目的欄位。若要醒目提示 `fields` 中列出的所有欄位，請將此參數設為 `false`。預設為 `true`。
-`pre_tags` | 要插入在每個醒目提示詞彙之前的標籤，以字串陣列指定。預設為 `["<em>"]`。只有 `fvh` 醒目提示器會使用多個標籤，其他醒目提示器則使用陣列中的第一個標籤。
-`post_tags` | 要插入在每個醒目提示詞彙之後的標籤，以字串陣列指定。預設為 `["</em>"]`。只有 `fvh` 醒目提示器會使用多個標籤，其他醒目提示器則使用陣列中的第一個標籤。
-`tags_schema` | 將此參數設為 `styled`，即可使用內建的標籤結構描述。只能在全域層級指定。在 `styled` 結構描述中，`pre_tags` 為 `<em class="hlt1">`、`<em class="hlt2">`、`<em class="hlt3">`、`<em class="hlt4">`、`<em class="hlt5">`、`<em class="hlt6">`、`<em class="hlt7">`、`<em class="hlt8">`、`<em class="hlt9">` 和 `<em class="hlt10">`，而 `post_tags` 為 `</em>`。
+`force_source` | 若為 `true`，即使欄位是個別儲存，醒目提示器也會從 `_source` 欄位載入欄位文字。預設為 `false`。
+`require_field_match` | 若為 `true`，則只會醒目提示包含查詢相符項目的欄位。若要醒目提示 `fields` 中列出的所有欄位，請將此參數設為 `false`。預設為 `true`。
+`pre_tags` | 在每個醒目提示詞彙之前插入的標籤，以字串陣列指定。預設為 `["<em>"]`。只有 `fvh` 醒目提示器會使用多個標籤。其他醒目提示器會使用陣列中的第一個標籤。
+`post_tags` | 在每個醒目提示詞彙之後插入的標籤，以字串陣列指定。預設為 `["</em>"]`。只有 `fvh` 醒目提示器會使用多個標籤。其他醒目提示器會使用陣列中的第一個標籤。
+`tags_schema` | 將此參數設為 `styled` 以使用內建標籤結構描述。只能在全域層級指定。在 `styled` 結構描述中，`pre_tags` 為 `<em class="hlt1">`、`<em class="hlt2">`、`<em class="hlt3">`、`<em class="hlt4">`、`<em class="hlt5">`、`<em class="hlt6">`、`<em class="hlt7">`、`<em class="hlt8">`、`<em class="hlt9">` 和 `<em class="hlt10">`，而 `post_tags` 為 `</em>`。
 `boundary_chars` | 包含所有邊界字元的字串，在 `boundary_scanner` 設為 `chars` 時使用。預設為 `".,!? \t\n"`。
-`boundary_scanner` | 指定如何分割醒目提示片段。僅適用於 `unified` 和 `fvh` 醒目提示器。有效值如下：<br>- `sentence`：依 [BreakIterator](https://docs.oracle.com/javase/8/docs/api/java/text/BreakIterator.html) 所定義的句子邊界分割醒目提示片段。您可以在 `boundary_scanner_locale` 參數中指定 BreakIterator 的地區設定。此為 `unified` 醒目提示器的預設值。<br>- `word`：依 [BreakIterator](https://docs.oracle.com/javase/8/docs/api/java/text/BreakIterator.html) 所定義的字詞邊界分割醒目提示片段。您可以在 `boundary_scanner_locale` 參數中指定 BreakIterator 的地區設定。<br>- `chars`：在 `boundary_chars` 中列出的任一字元處分割醒目提示片段。僅適用於 `fvh` 醒目提示器。此為 `fvh` 醒目提示器的預設值。
+`boundary_scanner` | 指定如何分割醒目提示片段。僅適用於 `unified` 和 `fvh` 醒目提示器。有效值如下：<br>- `sentence`：依 [BreakIterator](https://docs.oracle.com/javase/8/docs/api/java/text/BreakIterator.html) 定義的句子邊界分割醒目提示片段。您可以在 `boundary_scanner_locale` 參數中指定 BreakIterator 的地區設定。為 `unified` 醒目提示器的預設值。 <br>- `word`：依 [BreakIterator](https://docs.oracle.com/javase/8/docs/api/java/text/BreakIterator.html) 定義的字詞邊界分割醒目提示片段。您可以在 `boundary_scanner_locale` 參數中指定 BreakIterator 的地區設定。<br>- `chars`：在 `boundary_chars` 中列出的任何字元處分割醒目提示片段。僅適用於 `fvh` 醒目提示器。為 `fvh` 醒目提示器的預設值。
 `boundary_scanner_locale` | `boundary_scanner` 用來尋找句子與字詞邊界的[地區設定](https://docs.oracle.com/javase/8/docs/api/java/util/Locale.html)。有效值為語言標籤（例如 `"en-US"`）。預設為 [Locale.ROOT](https://docs.oracle.com/javase/8/docs/api/java/util/Locale.html#ROOT)。
 `boundary_max_scan` | 當 `boundary_scanner` 設為 `chars` 時，掃描邊界字元的範圍。僅適用於 `fvh` 醒目提示器。預設為 `20`。
-`encoder` | 指定是否在傳回醒目提示片段之前進行 HTML 編碼。只能在全域層級指定。有效值為 `default`（不編碼）或 `html`（先逸出文字中的 HTML，再插入醒目提示標籤）。例如，若欄位文字為 `<h3>Great tent</h3>` 且 `encoder` 設為 `html`，則醒目提示後的文字為 `"&lt;h3&gt;Great <em>tent</em>&lt;&#x2F;h3&gt;"`。預設為 `default`。
-`fragmenter` | 指定如何將文字分割成醒目提示片段。僅適用於 `plain` 醒目提示器。有效值如下：<br>- `span`（預設）：將文字分割成大小相同的片段，但會盡量避免在醒目提示的詞彙之間分割文字。<br>- `simple`：將文字分割成大小相同的片段。
-`fragment_offset` | 開始醒目提示的字元位移。只能在欄位層級指定。僅適用於 `fvh` 醒目提示器。
+`encoder` | 指定是否在傳回醒目提示片段前對其進行 HTML 編碼。只能在全域層級指定。有效值為 `default`（不編碼）或 `html`（先跳脫文字中的 HTML，再插入醒目提示標籤）。例如，若欄位文字為 `<h3>Great tent</h3>` 且 `encoder` 設為 `html`，則醒目提示的文字為 `"&lt;h3&gt;Great <em>tent</em>&lt;&#x2F;h3&gt;"`。預設為 `default`。
+`fragmenter` | 指定如何將文字分割為醒目提示片段。僅適用於 `plain` 醒目提示器。有效值如下：<br>- `span`（預設）：將文字分割為相同大小的片段，但盡量不在醒目提示詞彙之間分割文字。 <br>- `simple`：將文字分割為相同大小的片段。
+`fragment_offset` | 開始醒目提示的字元偏移量。只能在欄位層級指定。僅適用於 `fvh` 醒目提示器。
 `fragment_size` | 醒目提示片段的大小，以字元數指定。若 `number_of_fragments` 設為 `0`，則會忽略 `fragment_size`。預設為 `100`。
-`number_of_fragments` | 要傳回的片段數量上限。若 `number_of_fragments` 設為 `0`，OpenSearch 會傳回完整的欄位內容，並醒目提示其中的相符項目。預設為 `5`。
-`order` | 醒目提示片段的排序順序。有效值為 `none`（依片段在欄位中出現的順序傳回）和 `score`（依相關性排序片段）。每種醒目提示器使用不同的演算法計算相關性分數。預設為 `none`。
+`number_of_fragments` | 要傳回的片段數上限。若 `number_of_fragments` 設為 `0`，OpenSearch 會傳回整個欄位內容並醒目提示相符項目。預設為 `5`。
+`order` | 醒目提示片段的排序順序。有效值為 `none`（依片段在欄位中出現的順序傳回）和 `score`（依相關性排序片段）。每個醒目提示器使用不同的演算法計算相關性分數。預設為 `none`。
 `highlight_query` | 一個查詢，其相符項目會取代搜尋查詢的相符項目而被醒目提示。如需詳細資訊，請參閱[指定醒目提示查詢](#specifying-a-highlight-query)。
-`matched_fields` | 合併多個欄位的相符項目，以醒目提示單一欄位。只能在欄位層級指定。僅適用於 `unified` 和 `fvh` 醒目提示器。如需詳細資訊，請參閱[合併不同欄位的相符項目以醒目提示單一欄位](#combining-matches-from-different-fields-to-highlight-one-field)。
+`matched_fields` | 合併多個欄位的相符項目以醒目提示單一欄位。只能在欄位層級指定。僅適用於 `unified` 和 `fvh` 醒目提示器。如需詳細資訊，請參閱[合併不同欄位的相符項目以醒目提示單一欄位](#combining-matches-from-different-fields-to-highlight-one-field)。
 `no_match_size` | 若欄位不包含可醒目提示的相符片段，從欄位開頭起要傳回的字元數。預設為 `0`。
-`phrase_limit` | 文件中要分析的相符片語數量上限。可限制 `fvh` 醒目提示器耗用的記憶體。若您使用 `matched_fields`，`phrase_limit` 會分別套用至每個相符欄位。較高的 `phrase_limit` 會增加查詢時間與記憶體耗用量。僅適用於 `fvh` 醒目提示器。預設為 `256`。
-`max_analyzer_offset` | 要為醒目提示而分析的字元數上限。醒目提示器只會醒目提示欄位前 `max_analyzer_offset` 個字元內的相符項目。不得超過 `index.highlight.max_analyzed_offset` 索引設定的值（預設為 `1000000`）。如需詳細資訊，請參閱[醒目提示長欄位](#highlighting-long-fields)。
-`options` | 包含醒目提示器專屬選項的物件。由 `semantic` 醒目提示器使用。如需詳細資訊，請參閱[語意醒目提示器選項](#semantic-highlighter-options)。
+`phrase_limit` | 文件中要分析的相符片語數上限。用於限制 `fvh` 醒目提示器耗用的記憶體。若您使用 `matched_fields`，`phrase_limit` 會分別套用至每個相符欄位。較高的 `phrase_limit` 會增加查詢時間與記憶體耗用量。僅適用於 `fvh` 醒目提示器。預設為 `256`。
+`max_analyzer_offset` | 要分析以進行醒目提示的字元數上限。醒目提示器只會醒目提示欄位前 `max_analyzer_offset` 個字元內的相符項目。不得超過 `index.highlight.max_analyzed_offset` 索引設定的值（預設為 `1000000`）。如需詳細資訊，請參閱[醒目提示長欄位](#highlighting-long-fields)。
+`options` | 包含醒目提示器特定選項的物件。由 `semantic` 醒目提示器使用。如需詳細資訊，請參閱[語意醒目提示器選項](#semantic-highlighter-options)。
 
-`unified` 醒目提示器的句子掃描器會將長度超過 `fragment_size` 的句子，在達到 `fragment_size` 後的第一個字詞邊界處分割。若要傳回完整句子而不加以分割，請將 `fragment_size` 設為 `0`。
+`unified` 醒目提示器的句子掃描器會在達到 `fragment_size` 後的第一個字詞邊界處，分割長度大於 `fragment_size` 的句子。若要傳回完整句子而不分割，請將 `fragment_size` 設為 `0`。
 {: .note}
 
 ### 醒目提示長欄位
 
-當醒目提示器需要重新分析欄位的文字時，OpenSearch 會將其分析的字元數限制為 `index.highlight.max_analyzed_offset` 索引設定的值（預設為 `1000000`）。如果必須重新分析的欄位長度超過此限制，整個搜尋請求就會失敗。`plain` 醒目提示器一律會重新分析文字。`unified` 醒目提示器只會針對編製索引時未包含位移或詞彙向量的欄位重新分析文字，而 `fvh` 醒目提示器則從不重新分析文字。
+當醒目提示器需要重新分析欄位的文字時，OpenSearch 會將其分析的字元數限制為 `index.highlight.max_analyzed_offset` 索引設定的值（預設為 `1000000`）。如果必須重新分析的欄位長度超過此限制，整個搜尋請求就會失敗。`plain` 醒目提示器一律會重新分析文字。`unified` 醒目提示器只會針對未使用位移或詞彙向量編製索引的欄位重新分析文字，而 `fvh` 醒目提示器從不重新分析文字。
 
-若要醒目提示長欄位而不使請求失敗，請將 `max_analyzer_offset` 設定為低於 `index.highlight.max_analyzed_offset` 的值。醒目提示器接著只會分析欄位的前 `max_analyzer_offset` 個字元，並醒目提示其中的相符項目。
+若要醒目提示長欄位而不使請求失敗，請將 `max_analyzer_offset` 設為低於 `index.highlight.max_analyzed_offset` 的值。醒目提示器接著只會分析欄位的前 `max_analyzer_offset` 個字元，並醒目提示其中的相符項目。
 
 ### 語意醒目提示器選項
 
@@ -324,14 +324,14 @@ GET shakespeare/_search
 
 欄位 | 資料類型 | 說明
 :--- | :--- | :---
-`model_id` | 字串 | 用於醒目提示的已部署 ML 模型 ID。必要。在批次推論模式中，模型必須是外部託管的模型。如需詳細資訊，請參閱[連線至外部託管模型]({{site.url}}{{site.baseurl}}/ml-commons-plugin/remote-models/)。
+`model_id` | 字串 | 用於醒目提示的已部署機器學習模型 ID。必要。在批次推論模式中，模型必須是外部託管的模型。如需詳細資訊，請參閱[連線至外部託管的模型]({{site.url}}{{site.baseurl}}/ml-commons-plugin/remote-models/)。
 `max_inference_batch_size` | 整數 | 在批次推論模式中，每個推論請求所包含的文件數上限。如果要醒目提示的文件數超過此值，OpenSearch 會以此大小分批傳送文件。預設為 `100`。
 `encoder` | 字串 | 指定是否在傳回醒目提示片段之前先對其進行 HTML 編碼。`semantic` 醒目提示器不使用 `encoder` 醒目提示參數，因此請在 `options` 物件中指定此欄位。有效值為 `default`（不編碼）和 `html`。預設為 `default`。
-`no_match_size` | 整數 | 如果模型在欄位中找不到相關的句子，從欄位開頭起算要傳回的字元數。`semantic` 醒目提示器不使用 `no_match_size` 醒目提示參數，因此請在 `options` 物件中指定此欄位。預設為 `0`。
+`no_match_size` | 整數 | 如果模型在欄位中找不到相關的句子，則從欄位開頭起算要傳回的字元數。`semantic` 醒目提示器不使用 `no_match_size` 醒目提示參數，因此請在 `options` 物件中指定此欄位。預設為 `0`。
 
 ## 變更醒目提示標籤
 
-請設計您的應用程式程式碼，以剖析 `highlight` 物件中的結果，並對搜尋詞彙執行動作，例如變更其顏色或套用粗體或斜體格式。
+請設計您的應用程式程式碼，以剖析 `highlight` 物件中的結果，並對搜尋詞彙執行動作，例如變更其顏色，或套用粗體或斜體格式。
 
 若要變更預設的 `em` 標籤，請在 `pre_tags` 和 `post_tags` 參數中指定新標籤：
 
@@ -442,7 +442,7 @@ GET shakespeare/_search
 
 ## 覆寫全域設定
 
-您可以全域指定醒目提示參數，並針對個別欄位加以覆寫。下列請求會全域設定 `number_of_fragments` 和 `fragment_size`。對於 `product` 欄位，它會將 `number_of_fragments` 設定為 `0`，以傳回整個欄位內容。對於 `review` 欄位，它會依相關性排序片段，並使用 `<strong>` 標籤：
+您可以全域指定醒目提示參數，並針對個別欄位加以覆寫。下列請求會全域設定 `number_of_fragments` 和 `fragment_size`。對於 `product` 欄位，此請求會將 `number_of_fragments` 設為 `0`，以傳回整個欄位內容。對於 `review` 欄位，此請求會依相關性排序片段，並使用 `<strong>` 標籤：
 
 ```json
 GET /product-reviews/_search
@@ -512,9 +512,9 @@ GET /product-reviews/_search
 
 ## 控制醒目提示片段
 
-若要傳回整個欄位內容並醒目提示相符項目，請將 `number_of_fragments` 設定為 `0`。這對於標題等簡短欄位很實用。若要傳回不含相符項目之欄位的開頭部分，請將 `no_match_size` 設定為要傳回的字元數。
+若要傳回整個欄位內容並醒目提示相符項目，請將 `number_of_fragments` 設為 `0`。這對於標題等較短的欄位很實用。若要傳回不含相符項目之欄位的開頭部分，請將 `no_match_size` 設為要傳回的字元數。
 
-下列請求會搜尋 `review` 欄位，並傳回已醒目提示相符項目的完整評論。它還會傳回不含相符項目之 `product` 欄位的前 20 個字元：
+下列請求會搜尋 `review` 欄位，並傳回整篇評論且醒目提示相符項目。此請求也會傳回不含相符項目的 `product` 欄位的前 20 個字元：
 
 ```json
 GET /product-reviews/_search
@@ -539,7 +539,7 @@ GET /product-reviews/_search
 ```
 {% include copy-curl.html %}
 
-回應包含整個 `review` 欄位以及 `product` 欄位的開頭部分：
+回應包含整個 `review` 欄位，以及 `product` 欄位的開頭部分：
 
 ```json
 {
@@ -578,7 +578,7 @@ GET /product-reviews/_search
 
 ## 指定醒目提示查詢
 
-根據預設，OpenSearch 只會醒目提示搜尋查詢的相符項目。如果您使用快速查詢取得相符的文件，再使用較慢的查詢（例如 `rescore_query`）精簡結果，則可以指定 `highlight_query` 來醒目提示精簡後查詢的相符項目。OpenSearch 只會醒目提示 `highlight_query` 的相符項目，不會檢查 `highlight_query` 是否與搜尋查詢相符。如果 `highlight_query` 未包含搜尋查詢，與文件相符的詞彙可能不會被醒目提示，而未相符的詞彙反而可能被醒目提示。因此，請在 `highlight_query` 中包含搜尋查詢，如下列範例所示：
+根據預設，OpenSearch 只會醒目提示搜尋查詢的相符項目。如果您使用快速查詢取得相符的文件，再使用較慢的查詢（例如 `rescore_query`）來精簡結果，則可以指定 `highlight_query`，以醒目提示精簡後查詢的相符項目。OpenSearch 只會醒目提示 `highlight_query` 的相符項目，而不會檢查 `highlight_query` 是否與搜尋查詢相符。如果 `highlight_query` 未包含搜尋查詢，則與文件相符的詞彙可能不會被醒目提示，而不相符的詞彙反而可能被醒目提示。因此，請在 `highlight_query` 中包含搜尋查詢，如下列範例所示：
 
 ```json
 GET shakespeare/_search
@@ -638,7 +638,7 @@ GET shakespeare/_search
 ```
 {% include copy-curl.html %}
 
-回應包含 `highlight_query` 醒目提示的相符項目：
+回應包含 `highlight_query` 的醒目提示相符項目：
 
 ```json
 {
@@ -694,7 +694,7 @@ GET shakespeare/_search
 
 ## 合併不同欄位的相符項目以醒目提示單一欄位
 
-使用 `unified` 或 `fvh` 醒目提示器時，您可以合併不同欄位的相符項目，以醒目提示單一欄位。此功能最常見的使用案例，是醒目提示以不同方式分析並保存在多欄位 (multi-fields) 中的文字。如果您使用 `fvh` 醒目提示器，`matched_fields` 清單中的所有欄位都必須將 `term_vector` 對應參數設為 `with_positions_offsets`。只有合併相符項目的欄位會被載入，因此只有該欄位能受益於將其 `store` 對應參數設為 `true`。
+使用 `unified` 或 `fvh` 醒目提示器時，您可以合併不同欄位的相符項目，以醒目提示單一欄位。此功能最常見的使用案例，是醒目提示以不同方式分析並保存在多欄位（multi-field）中的文字。如果您使用 `fvh` 醒目提示器，則 `matched_fields` 清單中的所有欄位都必須將 `term_vector` 對應參數設為 `with_positions_offsets`。系統只會載入合併相符項目的欄位，因此只有該欄位能因將 `store` 對應參數設為 `true` 而受益。
 
 ### 範例
 
@@ -778,7 +778,7 @@ GET shakespeare-multifield/_analyze
 }
 ```
 
-`english` 分析器不僅會將字串拆分為單字，還會對詞元進行詞幹還原並移除停用詞。您可以對 `text_entry.english` 欄位使用 Analyze API 確認這一點：
+`english` 分析器不僅會將字串拆分為單字，還會對詞元進行詞幹處理並移除停用詞。您可以對 `text_entry.english` 欄位使用 Analyze API 確認這一點：
 
 ```json
 GET shakespeare-multifield/_analyze
@@ -789,7 +789,7 @@ GET shakespeare-multifield/_analyze
 ```
 {% include copy-curl.html %}
 
-回應包含經過詞幹還原的單字：
+回應包含經過詞幹處理的單字：
 
 ```json
 {
@@ -966,7 +966,7 @@ GET shakespeare-multifield/_search
 }
 ```
 
-若要讓單字「bragging」的原始形式獲得較高的分數，您可以提高 `text_entry` 欄位的權重：
+若要讓單字「bragging」的原始形式獲得較高分數，您可以提高 `text_entry` 欄位的權重：
 
 ```json
 GET shakespeare-multifield/_search
@@ -1123,7 +1123,7 @@ GET shakespeare-multifield/_search
 
 ## 使用語意醒目提示
 
-使用 `semantic` 醒目提示器之前，您必須設定並部署句子醒目提示模型。如需在 OpenSearch 中使用機器學習模型的詳細資訊，請參閱[整合機器學習模型]({{site.url}}{{site.baseurl}}/ml-commons-plugin/integrating-ml-models/)。如需 OpenSearch 提供的句子醒目提示模型相關資訊，請參閱[語意句子醒目提示模型]({{site.url}}{{site.baseurl}}/ml-commons-plugin/pretrained-models/#semantic-sentence-highlighting-models)。如需逐步指南，請參閱[使用語意醒目提示]({{site.url}}{{site.baseurl}}/tutorials/vector-search/semantic-highlighting-tutorial/)。
+使用 `semantic` 醒目提示器之前，您必須先設定並部署句子醒目提示模型。如需在 OpenSearch 中使用 ML 模型的詳細資訊，請參閱[整合 ML 模型]({{site.url}}{{site.baseurl}}/ml-commons-plugin/integrating-ml-models/)。如需 OpenSearch 提供的句子醒目提示模型相關資訊，請參閱[語意句子醒目提示模型]({{site.url}}{{site.baseurl}}/ml-commons-plugin/pretrained-models/#semantic-sentence-highlighting-models)。如需逐步指南，請參閱[使用語意醒目提示]({{site.url}}{{site.baseurl}}/tutorials/vector-search/semantic-highlighting-tutorial/)。
 
 ### 單一推論模式
 
@@ -1158,7 +1158,7 @@ GET /neural-search-index/_search
 ```
 {% include copy-curl.html %}
 
-在回應中，每份相符的文件都包含一個 `highlight` 物件，其中語意上最相關的句子會以 `<em>` 標籤括住。模型在第三份文件中找不到相關的句子，因此該命中結果不包含 `highlight` 物件：
+在回應中，每份符合的文件都包含一個 `highlight` 物件，其中語意上最相關的句子會以 `<em>` 標籤括住。模型在第三份文件中找不到相關的句子，因此該命中結果不包含 `highlight` 物件：
 
 ```json
 {
@@ -1217,12 +1217,12 @@ GET /neural-search-index/_search
 ```
 
 ### 批次推論模式
-**於 3.3 版引入**
+**3.3 版引入**
 {: .label .label-purple }
 
-批次推論模式會在單一推論請求中，將所有相符文件的內容傳送至模型。與單一推論模式相比，這可降低延遲並提高輸送量。批次推論模式需要支援批次推論的外部託管模型。如需詳細資訊，請參閱[連線至外部託管模型]({{site.url}}{{site.baseurl}}/ml-commons-plugin/remote-models/)。
+批次推論模式會在單一推論請求中，將所有相符文件的內容傳送至模型。與單一推論模式相比，此模式可降低延遲並提高輸送量。批次推論模式需要支援批次推論的外部託管模型。如需詳細資訊，請參閱[連線至外部託管模型]({{site.url}}{{site.baseurl}}/ml-commons-plugin/remote-models/)。
 
-批次推論模式在[系統產生的搜尋處理器]({{site.url}}{{site.baseurl}}/search-plugins/search-pipelines/system-generated-search-processors/)中執行。若要啟用此處理器，請將 `semantic-highlighter` 工廠新增至 `cluster.search.enabled_system_generated_factories` 叢集設定：
+批次推論模式會在[系統產生的搜尋處理器]({{site.url}}{{site.baseurl}}/search-plugins/modifying-searches/automatic-processing/)中執行。若要啟用此處理器，請將 `semantic-highlighter` 工廠新增至 `cluster.search.enabled_system_generated_factories` 叢集設定：
 
 ```json
 PUT _cluster/settings
@@ -1234,9 +1234,9 @@ PUT _cluster/settings
 ```
 {% include copy-curl.html %}
 
-若要在搜尋請求中使用批次推論模式，請在 `ext` 物件中將 `semantic_highlighting_batch` 設定為 `true`。這會為請求中所有反白顯示工具 `type` 為 `semantic` 的欄位啟用批次推論。
+若要在搜尋請求中使用批次推論模式，請在 `ext` 物件中將 `semantic_highlighting_batch` 設為 `true`。這會為請求中醒目提示器的 `type` 為 `semantic` 的每個欄位啟用批次推論。
 
-以下請求使用批次推論模式來反白顯示頂層欄位：
+下列請求使用批次推論模式來醒目提示最上層欄位：
 
 ```json
 GET /neural-search-index/_search
@@ -1270,7 +1270,7 @@ GET /neural-search-index/_search
 ```
 {% include copy-curl.html %}
 
-以下請求使用批次推論模式來反白顯示 `inner_hits` 中的欄位：
+下列請求使用批次推論模式來醒目提示 `inner_hits` 中的欄位：
 
 ```json
 GET /neural-search-index/_search
@@ -1305,8 +1305,8 @@ GET /neural-search-index/_search
 
 ## 查詢限制
 
-請注意以下限制：
+請注意下列限制：
 
-- 擷取要反白顯示的詞彙時，反白顯示工具不會反映查詢的布林邏輯。因此，對於某些複雜的布林查詢，例如巢狀布林查詢和使用 `minimum_should_match` 的查詢，OpenSearch 可能會反白顯示與查詢相符項目不對應的詞彙。
-- `fvh` 反白顯示工具不支援 span 查詢。
-- `semantic` 反白顯示工具需要在 `options` 物件的 `model_id` 欄位中指定已部署的 ML 模型。它不使用倒排清單（postings）或詞彙向量（term vectors），而是完全依賴模型推論。批次推論模式需要外部託管模型。
+- 擷取要醒目提示的詞彙時，醒目提示器不會反映查詢的布林邏輯。因此，對於某些複雜的布林查詢，例如巢狀布林查詢及使用 `minimum_should_match` 的查詢，OpenSearch 可能會醒目提示與查詢相符項目不對應的詞彙。
+- `fvh` 醒目提示器不支援 span 查詢。
+- `semantic` 醒目提示器需要在 `options` 物件的 `model_id` 欄位中指定已部署的機器學習模型。它不使用倒排清單 (postings) 或詞彙向量 (term vectors)，而是完全仰賴模型推論。批次推論模式需要外部託管的模型。

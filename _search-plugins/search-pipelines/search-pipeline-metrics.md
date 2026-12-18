@@ -5,6 +5,7 @@ title: "搜尋管線指標"
 nav_order: 60
 has_children: false
 parent: Search pipelines
+grand_parent: Modifying searches
 ---
 
 # 搜尋管線指標
@@ -165,4 +166,4 @@ GET /_nodes/stats/search_pipeline
 }
 ```
 
-如需回應中每個欄位的說明，請參閱 [Nodes Stats 搜尋管線章節]({{site.url}}{{site.baseurl}}/api-reference/nodes-apis/nodes-stats/#search_pipeline)。 
+如需回應中各欄位的說明，請參閱 [Nodes Stats 搜尋管線章節]({{site.url}}{{site.baseurl}}/api-reference/nodes-apis/nodes-stats/#search_pipeline)。 

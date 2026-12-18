@@ -5,6 +5,7 @@ title: "擷取搜尋管線"
 nav_order: 25
 has_children: false
 parent: Search pipelines
+grand_parent: Modifying searches
 ---
 
 # 擷取搜尋管線
@@ -18,12 +19,12 @@ GET /_search/pipeline
 ```
 {% include copy-curl.html %}
 
-回應包含您在上一節中設定的管線：
+回應中包含您在上一節中設定的管線：
 <details open markdown="block">
-  <summary>
+<summary>
     回應
-  </summary>
-  {: .text-delta}
+</summary>
+{: .text-delta}
 
 ```json
 {
@@ -53,7 +54,7 @@ GET /_search/pipeline/my_pipeline
 ```
 {% include copy-curl.html %}
 
-您也可以使用萬用字元模式來檢視部分管線，例如：
+您也可以使用萬用字元模式檢視部分管線，例如：
 
 ```json
 GET /_search/pipeline/my*

@@ -1,18 +1,19 @@
 ---
 # Modified by the jiayun zh-TW fork: Taiwan Traditional Chinese translation and website adaptations.
 layout: default
-title: Oversample
+title: "過度取樣"
 nav_order: 80
 has_children: false
 parent: User-defined search processors
 grand_parent: Search pipelines
+great_grand_parent: Modifying searches
 ---
 
-# Oversample 處理器
-於 2.12 版推出
+# 過度取樣處理器
+2.12 版引入
 {: .label .label-purple }
 
-`oversample` 請求處理器會將搜尋請求的 `size` 參數乘以指定的 `sample_factor` (>= 1.0)，並將原始值儲存在 `original_size` 管線變數中。`oversample` 處理器設計上與 [`truncate_hits` 回應處理器]({{site.url}}{{site.baseurl}}/search-plugins/search-pipelines/truncate-hits-processor/) 搭配使用，但也可以單獨使用。
+`oversample` 請求處理器會將搜尋請求的 `size` 參數乘以指定的 `sample_factor`（>= 1.0），並將原始值儲存在 `original_size` 管線變數中。`oversample` 處理器的設計用途是搭配 [`truncate_hits` 回應處理器]({{site.url}}{{site.baseurl}}/search-plugins/search-pipelines/truncate-hits-processor/) 使用，但也可以單獨使用。
 
 ## 請求本文欄位
 
@@ -20,20 +21,20 @@ grand_parent: Search pipelines
 
 欄位 | 資料類型 | 說明
 :--- | :--- | :---
-`sample_factor` | 浮點數 | 在處理搜尋請求之前，將套用至 `size` 參數的乘數 (>= 1.0)。必要。
-`context_prefix` | 字串 | 可用來限定 `original_size` 變數的範圍，以避免衝突。選用。
+`sample_factor` | 浮點數 | 在處理搜尋請求之前套用至 `size` 參數的乘數（>= 1.0）。必要。
+`context_prefix` | 字串 | 可用於限定 `original_size` 變數的範圍，以避免衝突。選用。
 `tag` | 字串 | 處理器的識別碼。選用。
-`description` | 字串 | 處理器的描述。選用。
-`ignore_failure` | 布林值 | 若為 `true`，OpenSearch 會[忽略此處理器的任何失敗]({{site.url}}{{site.baseurl}}/search-plugins/search-pipelines/creating-search-pipeline/#ignoring-processor-failures)，並繼續執行搜尋管線中其餘的處理器。選用。預設為 `false`。
+`description` | 字串 | 處理器的說明。選用。
+`ignore_failure` | 布林值 | 若為 `true`，OpenSearch 會[忽略此處理器的任何失敗]({{site.url}}{{site.baseurl}}/search-plugins/search-pipelines/creating-search-pipeline/#ignoring-processor-failures)，並繼續執行搜尋管線中的其餘處理器。選用。預設值為 `false`。
 
 
 ## 範例
 
-下列範例示範如何使用帶有 `oversample` 處理器的搜尋管線。
+下列範例示範如何使用含有 `oversample` 處理器的搜尋管線。
 
 ### 設定
 
-建立一個名為 `my_index` 且包含許多文件的索引：
+建立名為 `my_index` 且包含許多文件的索引：
 
 ```json
 POST /_bulk
@@ -62,7 +63,7 @@ POST /_bulk
 
 ### 建立搜尋管線
 
-下列請求會建立一個名為 `my_pipeline` 的搜尋管線，其中包含一個 `oversample` 請求處理器，該處理器要求的結果數比 `size` 中指定的多 50%：
+下列請求會建立名為 `my_pipeline` 的搜尋管線，其中包含一個 `oversample` 請求處理器，此處理器請求的命中數會比 `size` 中指定的數量多 50%：
 
 ```json
 PUT /_search/pipeline/my_pipeline 
@@ -82,7 +83,7 @@ PUT /_search/pipeline/my_pipeline
 
 ### 使用搜尋管線
 
-在不使用搜尋管線的情況下搜尋 `my_index` 中的文件：
+在不使用搜尋管線的情況下，於 `my_index` 中搜尋文件：
 
 ```json
 POST /my_index/_search
@@ -92,13 +93,13 @@ POST /my_index/_search
 ```
 {% include copy-curl.html %}
 
-回應包含五筆結果：
+回應包含五個命中結果：
 
 <details open markdown="block">
-  <summary>
+<summary>
     回應
-  </summary>
-  {: .text-delta}
+</summary>
+{: .text-delta}
 
 ```json
 {
@@ -183,13 +184,13 @@ POST /my_index/_search?search_pipeline=my_pipeline
 ```
 {% include copy-curl.html %}
 
-回應包含 8 筆文件（5 * 1.5 = 7.5，無條件進位為 8）：
+回應包含 8 份文件（5 * 1.5 = 7.5，無條件進位為 8）：
 
 <details open markdown="block">
-  <summary>
+<summary>
     回應
-  </summary>
-  {: .text-delta}
+</summary>
+{: .text-delta}
   
 ```json
 {

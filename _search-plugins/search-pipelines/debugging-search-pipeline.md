@@ -1,28 +1,29 @@
 ---
 # Modified by the jiayun zh-TW fork: Taiwan Traditional Chinese translation and website adaptations.
 layout: default
-title: "偵錯搜尋管線"
+title: "對搜尋管線進行偵錯"
 nav_order: 25
 has_children: false
 parent: Search pipelines
+grand_parent: Modifying searches
 ---
 
 
-# 偵錯搜尋管線
+# 對搜尋管線進行偵錯
 
-`verbose_pipeline` 參數提供搜尋管線中搜尋請求、搜尋回應及搜尋階段處理器的資料流程與轉換詳細資訊。它有助於疑難排解及最佳化管線，並確保處理搜尋請求和回應時的透明度。
+`verbose_pipeline` 參數可提供搜尋管線中搜尋請求、搜尋回應與搜尋階段處理器的資料流程與轉換之詳細資訊。此參數有助於對管線進行疑難排解與最佳化，並確保處理搜尋請求與回應的過程清楚透明。
 
 ## 啟用偵錯
 
-若要啟用管線偵錯，請在搜尋請求中將 `verbose_pipeline=true` 指定為查詢參數。此功能適用於全部三種搜尋管線方法：
+若要啟用管線偵錯，請在搜尋請求中將 `verbose_pipeline=true` 指定為查詢參數。此功能適用於以下三種搜尋管線使用方式：
 
 - [預設搜尋管線](#default-search-pipeline)
-- [特定搜尋管線](#specific-search-pipeline)
-- [臨時搜尋管線](#temporary-search-pipeline)
+- [指定的搜尋管線](#specific-search-pipeline)
+- [暫時搜尋管線](#temporary-search-pipeline)
 
 ### 預設搜尋管線
 
-若要在預設搜尋管線中使用 `verbose_pipeline`，請在索引設定中將該管線設為預設，並在查詢中加入 `verbose_pipeline=true`：
+若要搭配預設搜尋管線使用 `verbose_pipeline`，請在索引設定中將該管線設為預設，並在查詢中加入 `verbose_pipeline=true`：
 
 ```json
 PUT /my_index/_settings
@@ -39,20 +40,20 @@ GET /my_index/_search?verbose_pipeline=true
 
 如需預設搜尋管線的詳細資訊，請參閱[為索引中的所有請求設定預設管線]({{site.url}}{{site.baseurl}}/search-plugins/search-pipelines/using-search-pipeline/#default-search-pipeline)。
 
-### 特定搜尋管線
+### 指定的搜尋管線
 
-若要在特定搜尋管線中使用 `verbose_pipeline`，請指定管線 ID，並在查詢中加入 `verbose_pipeline=true`：
+若要搭配指定的搜尋管線使用 `verbose_pipeline`，請指定管線 ID，並在查詢中加入 `verbose_pipeline=true`：
 
 ```json
 GET /my_index/_search?search_pipeline=my_pipeline&verbose_pipeline=true
 ```
 {% include copy-curl.html %}
 
-如需使用特定搜尋管線的詳細資訊，請參閱[為請求指定現有管線]({{site.url}}{{site.baseurl}}/search-plugins/search-pipelines/using-search-pipeline/#specifying-an-existing-search-pipeline-for-a-request)。
+如需使用指定搜尋管線的詳細資訊，請參閱[為請求指定現有管線]({{site.url}}{{site.baseurl}}/search-plugins/search-pipelines/using-search-pipeline/#specifying-an-existing-search-pipeline-for-a-request)。
 
-### 臨時搜尋管線
+### 暫時搜尋管線
 
-若要在臨時搜尋管線中使用 `verbose_pipeline`，請直接在請求本文中定義管線，並在查詢中加入 `verbose_pipeline=true`：
+若要搭配暫時搜尋管線使用 `verbose_pipeline`，請直接在請求本文中定義管線，並在查詢中加入 `verbose_pipeline=true`：
 
 ```json
 POST /my_index/_search?verbose_pipeline=true
@@ -80,17 +81,17 @@ POST /my_index/_search?verbose_pipeline=true
 ```
 {% include copy-curl.html %}
 
-如需使用臨時搜尋管線的詳細資訊，請參閱[為請求使用臨時管線]({{site.url}}{{site.baseurl}}/search-plugins/search-pipelines/using-search-pipeline/#using-a-temporary-search-pipeline-for-a-request)。
+如需使用暫時搜尋管線的詳細資訊，請參閱[為請求使用暫時管線]({{site.url}}{{site.baseurl}}/search-plugins/search-pipelines/using-search-pipeline/#using-a-temporary-search-pipeline-for-a-request)。
 
 ## 回應範例
 
-啟用 `verbose_pipeline` 參數時，回應會包含額外的 `processor_results` 欄位，提供管線中每個處理器所套用轉換的相關資訊：
+啟用 `verbose_pipeline` 參數後，回應會包含額外的 `processor_results` 欄位，提供管線中各處理器所套用之轉換的相關資訊：
 
 <details open markdown="block">
-  <summary>
+<summary>
     回應
-  </summary>
-  {: .text-delta}
+</summary>
+{: .text-delta}
 
 ```json
 {

@@ -5,13 +5,14 @@ title: "使用者定義的搜尋處理器"
 nav_order: 40
 has_children: true
 parent: Search pipelines
+grand_parent: Modifying searches
 ---
 
 # 使用者定義的搜尋處理器
 
 **使用者定義的搜尋處理器**是您在搜尋管線中手動設定以自訂搜尋行為的處理器。您可以在管線組態中定義這些處理器，並控制其參數、執行順序及條件。
 
-下列各節列出 OpenSearch 中所有可用的使用者定義搜尋處理器。OpenSearch 也可以根據搜尋請求參數自動建立處理器。如需更多資訊，請參閱[系統產生的搜尋處理器]({{site.url}}{{site.baseurl}}/search-plugins/search-pipelines/system-generated-search-processors/)。
+下列各節列出 OpenSearch 中所有可用的使用者定義搜尋處理器。OpenSearch 也可以根據搜尋請求參數自動建立處理器。如需更多資訊，請參閱[根據請求自動處理]({{site.url}}{{site.baseurl}}/search-plugins/modifying-searches/automatic-processing/)。
 
 ## 搜尋請求處理器
 
@@ -37,13 +38,13 @@ _搜尋回應處理器_會攔截搜尋回應與搜尋請求 (請求中傳遞的�
 
 處理器 | 說明 | 最早可用版本
 :--- | :--- | :---
-[`agentic_context`]({{site.url}}{{site.baseurl}}/search-plugins/search-pipelines/agentic-context-processor/)| 傳回 `agentic` 查詢的代理程式摘要、產生的查詢及記憶體 ID。 | 3.3
+[`agentic_context`]({{site.url}}{{site.baseurl}}/search-plugins/search-pipelines/agentic-context-processor/)| 傳回 `agentic` 查詢的代理程式摘要、產生的查詢及記憶 ID。 | 3.3
 [`collapse`]({{site.url}}{{site.baseurl}}/search-plugins/search-pipelines/collapse-processor/)| 根據欄位值將搜尋命中結果去除重複，類似於搜尋請求中的 `collapse`。 | 2.12
 [`hybrid_score_explanation`]({{site.url}}{{site.baseurl}}/search-plugins/search-pipelines/explanation-processor/)| 在啟用 `explain` 參數時，將詳細評分資訊新增至搜尋結果，提供混合查詢中分數正規化、組合技術及個別分數計算的相關資訊。  | 2.19
 [`ml_inference`]({{site.url}}{{site.baseurl}}/search-plugins/search-pipelines/ml-inference-search-response/) | 叫用已註冊的機器學習 (ML) 模型，以將模型輸出納入為額外的搜尋回應欄位。 | 2.16 
-[`personalize_search_ranking`]({{site.url}}{{site.baseurl}}/search-plugins/search-pipelines/personalize-search-ranking/) | 使用 [Amazon Personalize](https://aws.amazon.com/personalize/) 重新排序搜尋結果 (需要設定 Amazon Personalize 服務)。 | 2.9
+[`personalize_search_ranking`]({{site.url}}{{site.baseurl}}/search-plugins/search-pipelines/personalize-search-ranking/) | 使用 [Amazon Personalize](https://aws.amazon.com/personalize/) 重新排名搜尋結果 (需要設定 Amazon Personalize 服務)。 | 2.9
 [`rename_field`]({{site.url}}{{site.baseurl}}/search-plugins/search-pipelines/rename-field-processor/)| 重新命名現有欄位。 | 2.8
-[`rerank`]({{site.url}}{{site.baseurl}}/search-plugins/search-pipelines/rerank-processor/)| 使用交叉編碼器模型重新排序搜尋結果。 | 2.12
+[`rerank`]({{site.url}}{{site.baseurl}}/search-plugins/search-pipelines/rerank-processor/)| 使用交叉編碼器模型重新排名搜尋結果。 | 2.12
 [`retrieval_augmented_generation`]({{site.url}}{{site.baseurl}}/search-plugins/search-pipelines/rag-processor/) | 用於[對話式搜尋]({{site.url}}{{site.baseurl}}/search-plugins/conversational-search/)中的檢索增強生成 (RAG)。 | 2.10 (2.12 正式推出)
 [`sort`]({{site.url}}{{site.baseurl}}/search-plugins/search-pipelines/sort-processor/)| 以遞增或遞減順序排序項目陣列。 | 2.16
 [`split`]({{site.url}}{{site.baseurl}}/search-plugins/search-pipelines/split-processor/)| 根據指定的分隔符號，將字串欄位分割為子字串陣列。 | 2.17

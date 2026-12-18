@@ -1,21 +1,22 @@
 ---
 # Modified by the jiayun zh-TW fork: Taiwan Traditional Chinese translation and website adaptations.
 layout: default
-title: "ML 推論 (回應)"
+title: "ML 推論（回應）"
 nav_order: 40
 has_children: false
 parent: User-defined search processors
 grand_parent: Search pipelines
+great_grand_parent: Modifying searches
 ---
 
 # ML 推論搜尋回應處理器
-於 2.16 版導入
+2.16 版引入
 {: .label .label-purple }
 
-`ml_inference` 搜尋回應處理器用於呼叫已註冊的機器學習 (ML) 模型，將其輸出納入搜尋結果文件中的新欄位。
+`ml_inference` 搜尋回應處理器用於呼叫已註冊的機器學習 (ML) 模型，將模型的輸出納入為搜尋結果中文件的新欄位。
 
-**必要條件**<br>
-使用 `ml_inference` 搜尋回應處理器之前，您必須擁有託管在 OpenSearch 叢集上的本機 ML 模型，或透過 ML Commons 外掛程式連線至 OpenSearch 叢集的外部託管模型。如需本機模型的詳細資訊，請參閱 [在 OpenSearch 內使用 ML 模型]({{site.url}}{{site.baseurl}}/ml-commons-plugin/using-ml-models/)。如需外部託管模型的詳細資訊，請參閱 [連線至外部託管模型]({{site.url}}{{site.baseurl}}/ml-commons-plugin/remote-models/index/)。
+**先決條件**<br>
+使用 `ml_inference` 搜尋回應處理器之前，您必須在 OpenSearch 叢集上託管本機 ML 模型，或透過 ML Commons 外掛程式將外部託管的模型連線至您的 OpenSearch 叢集。如需本機模型的詳細資訊，請參閱[在 OpenSearch 中使用 ML 模型]({{site.url}}{{site.baseurl}}/ml-commons-plugin/using-ml-models/)。如需外部託管模型的詳細資訊，請參閱[連線至外部託管的模型]({{site.url}}{{site.baseurl}}/ml-commons-plugin/remote-models/index/)。
 {: .note}
 
 ## 語法
@@ -56,30 +57,30 @@ grand_parent: Search pipelines
 | 參數 | 資料類型 | 必要/選用 | 說明  |
 |:--| :--- | :--- |:---|
 | `model_id` | 字串 | 必要 | 處理器所使用的 ML 模型 ID。 |
-| `function_name`        | 字串    | 外部託管模型為選用<br/><br/>本機模型為必要 | 處理器中設定的 ML 模型函式名稱。對於本機模型，有效值為 `sparse_encoding`、`sparse_tokenize`、`text_embedding` 和 `text_similarity`。對於外部託管模型，有效值為 `remote`。預設為 `remote`。 |
-| `model_config`         | 物件    | 選用   | ML 模型的自訂組態選項。對於外部託管模型，若設定此項，此組態會覆寫預設的連接器參數。對於本機模型，您可以在 `model_input` 中加入 `model_config`，以覆寫註冊時設定的模型組態。如需詳細資訊，請參閱 [`model_config` 物件]({{site.url}}{{site.baseurl}}/ml-commons-plugin/api/model-apis/register-model/#the-model_config-object)。 |
-| `model_input`          | 字串    | 外部託管模型為選用<br/><br/>本機模型為必要 | 定義模型所預期輸入欄位格式的範本。每種本機模型類型可能使用不同的輸入集合。對於外部託管模型，預設為 `"{ \"parameters\": ${ml_inference.parameters} }`。 |
-| `input_map`            | 陣列 | 外部託管模型為選用<br/><br/>本機模型為必要 | 一個陣列，指定如何將搜尋回應中的文件欄位對應到模型輸入欄位。陣列的每個元素都是 `"<model_input_field>": "<document_field>"` 格式的對應，並對應至一個文件欄位的一次模型呼叫。若外部託管模型未指定輸入對應，則所有文件欄位會直接作為輸入傳遞給模型。`input_map` 的大小表示模型被呼叫的次數（Predict API 請求的次數）。 |
+| `function_name`        | 字串    | 外部託管模型為選用<br/><br/>本機模型為必要 | 處理器中所設定 ML 模型的函式名稱。對於本機模型，有效值為 `sparse_encoding`、`sparse_tokenize`、`text_embedding` 和 `text_similarity`。對於外部託管模型，有效值為 `remote`。預設為 `remote`。 |
+| `model_config`         | 物件    | 選用   | ML 模型的自訂組態選項。對於外部託管模型，若有設定，此組態會覆寫預設的連接器參數。對於本機模型，您可以將 `model_config` 新增至 `model_input`，以覆寫註冊時設定的模型組態。如需詳細資訊，請參閱[`model_config` 物件]({{site.url}}{{site.baseurl}}/ml-commons-plugin/api/model-apis/register-model/#the-model_config-object)。 |
+| `model_input`          | 字串    | 外部託管模型為選用<br/><br/>本機模型為必要 | 定義模型預期之輸入欄位格式的範本。每種本機模型類型可能使用不同的輸入組合。對於外部託管模型，預設為 `"{ \"parameters\": ${ml_inference.parameters} }`。 |
+| `input_map`            | 陣列 | 外部託管模型為選用<br/><br/>本機模型為必要 | 指定如何將搜尋回應中的文件欄位對應至模型輸入欄位的陣列。陣列的每個元素都是 `"<model_input_field>": "<document_field>"` 格式的對應，並對應至一次針對文件欄位的模型呼叫。若外部託管模型未指定輸入對應，則所有文件欄位都會直接作為輸入傳遞給模型。`input_map` 的大小表示模型被呼叫的次數（Predict API 請求的數量）。 |
 | `<model_input_field>`  | 字串    | 外部託管模型為選用<br/><br/>本機模型為必要  | 模型輸入欄位名稱。 |
-| `<document_field>`     | 字串    | 外部託管模型為選用<br/><br/>本機模型為必要 | 搜尋回應中用作模型輸入的文件欄位名稱或 JSON 路徑。  |
-| `output_map`           | 陣列 | 外部託管模型為選用<br/><br/>本機模型為必要 | 一個陣列，指定如何將模型輸出欄位對應到搜尋回應文件中的新欄位。陣列的每個元素都是 `"<new_document_field>": "<model_output_field>"` 格式的對應。 |
-| `<new_document_field>` | 字串    | 外部託管模型為選用<br/><br/>本機模型為必要 | 文件中新欄位的名稱，模型的輸出（由 `model_output` 指定）會儲存在此欄位。若外部託管模型未指定輸出對應，則模型輸出的所有欄位都會加入新的文件欄位。  |
-| `<model_output_field>` | 字串    | 外部託管模型為選用<br/><br/>本機模型為必要 | 模型輸出中要儲存至 `new_document_field` 的欄位名稱或 JSON 路徑。  |
-| `full_response_path`   | 布林值   | 選用   | 若 `model_output_field` 包含欄位的完整 JSON 路徑而非欄位名稱，請將此參數設為 `true`。屆時模型輸出將被完整解析以取得該欄位的值。本機模型預設為 `true`，外部託管模型預設為 `false`。  |
-| `ignore_missing`       | 布林值   | 選用  | 若為 `true`，且 `input_map` 或 `output_map` 中定義的任何輸入欄位遺漏，則會忽略此處理器。否則，欄位遺漏會導致失敗。預設為 `false`。 |
-| `ignore_failure`       | 布林值   | 選用  | 指定處理器在遇到錯誤時是否仍繼續執行。若為 `true`，則會忽略此處理器並繼續搜尋。若為 `false`，則任何失敗都會導致搜尋被取消。預設為 `false`。 |
-| `override`             | 布林值   | 選用   | 當回應中的文件已包含名稱為 `<new_document_field>` 所指定名稱的欄位時，此參數才有作用。若 `override` 為 `false`，則會略過輸入欄位。若為 `true`，則現有的欄位值會被新的模型輸出覆寫。預設為 `false`。  |
-| `max_prediction_tasks` | 整數   | 選用  | 文件搜尋期間可執行的並行模型呼叫數目上限。預設為 `10`。  |
-| `one_to_one`           | 布林值    | 選用  | 將此參數設為 `true`，可為每個文件呼叫模型一次（發出一個 Predict API 請求）。預設值（`false`）指定以搜尋回應中的所有文件呼叫模型，發出一個 Predict API 請求。 |
-| `description`          | 字串    | 選用  | 處理器的簡要說明。 |
-| `tag`                  | 字串    | 選用 | 處理器的識別標籤。在偵錯時可用於區分相同類型的處理器。 |
+| `<document_field>`     | 字串    | 外部託管模型為選用<br/><br/>本機模型為必要 | 搜尋回應中作為模型輸入之文件欄位的名稱或 JSON 路徑。  |
+| `output_map`           | 陣列 | 外部託管模型為選用<br/><br/>本機模型為必要 | 指定如何將模型輸出欄位對應至搜尋回應文件中新欄位的陣列。陣列的每個元素都是 `"<new_document_field>": "<model_output_field>"` 格式的對應。 |
+| `<new_document_field>` | 字串    | 外部託管模型為選用<br/><br/>本機模型為必要 | 文件中用於儲存模型輸出（由 `model_output` 指定）的新欄位名稱。若外部託管模型未指定輸出對應，則模型輸出的所有欄位都會新增至新的文件欄位。  |
+| `<model_output_field>` | 字串    | 外部託管模型為選用<br/><br/>本機模型為必要 | 模型輸出中要儲存至 `new_document_field` 之欄位的名稱或 JSON 路徑。  |
+| `full_response_path`   | 布林值   | 選用   | 若 `model_output_field` 包含欄位的完整 JSON 路徑而非欄位名稱，請將此參數設為 `true`。如此一來，模型輸出將會被完整剖析以取得該欄位的值。本機模型的預設值為 `true`，外部託管模型的預設值為 `false`。  |
+| `ignore_missing`       | 布林值   | 選用  | 若為 `true`，且 `input_map` 或 `output_map` 中定義的任何輸入欄位遺漏，則會略過此處理器。否則，遺漏欄位會導致失敗。預設為 `false`。 |
+| `ignore_failure`       | 布林值   | 選用  | 指定處理器在遇到錯誤時是否繼續執行。若為 `true`，則會略過此處理器並繼續搜尋。若為 `false`，則任何失敗都會導致搜尋被取消。預設為 `false`。 |
+| `override`             | 布林值   | 選用   | 當回應中的文件已包含名稱為 `<new_document_field>` 中所指定名稱的欄位時適用。若 `override` 為 `false`，則會略過該輸入欄位。若為 `true`，則現有的欄位值會被新的模型輸出覆寫。預設為 `false`。  |
+| `max_prediction_tasks` | 整數   | 選用  | 文件搜尋期間可同時執行的模型呼叫數量上限。預設為 `10`。  |
+| `one_to_one`           | 布林值    | 選用  | 將此參數設為 `true`，即可針對每份文件各呼叫一次模型（發出一個 Predict API 請求）。預設值 (`false`) 表示使用搜尋回應中的所有文件呼叫模型，並發出一個 Predict API 請求。 |
+| `description`          | 字串    | 選用  | 處理器的簡短說明。 |
+| `tag`                  | 字串    | 選用 | 處理器的識別標籤。可用於偵錯時區分相同類型的處理器。 |
 
-`input_map` 與 `output_map` 對應支援標準 [JSON path](https://github.com/json-path/JsonPath) 標記法，以指定複雜的資料結構。
+`input_map` 和 `output_map` 對應支援標準 [JSON 路徑](https://github.com/json-path/JsonPath)表示法，用於指定複雜的資料結構。
 {: .note}
 
 ### 設定
 
-建立一個名為 `my_index` 的索引，並將一份文件編製索引以說明對應：
+建立名為 `my_index` 的索引，並將一份文件編製索引以說明對應：
 
 ```json
 POST /my_index/_doc/1
@@ -91,21 +92,21 @@ POST /my_index/_doc/1
 
 ## 使用處理器
 
-依照下列步驟在管線中使用處理器。建立處理器時必須提供模型 ID。在使用處理器測試管線之前，請確認模型已成功部署。您可以使用 [Get Model API]({{site.url}}{{site.baseurl}}/ml-commons-plugin/api/model-apis/get-model/) 檢查模型狀態。
+請依照下列步驟在管線中使用處理器。建立處理器時，您必須提供模型 ID。在使用該處理器測試管線之前，請確認模型已成功部署。您可以使用 [Get Model API]({{site.url}}{{site.baseurl}}/ml-commons-plugin/api/model-apis/get-model/) 檢查模型狀態。
 
-對於本機模型，您必須提供 `model_input` 欄位，以指定模型輸入格式。請在 `model_input` 中加入 `model_config` 的任何輸入欄位。
+對於本機模型，您必須提供 `model_input` 欄位以指定模型輸入格式。請將 `model_config` 中的所有輸入欄位新增至 `model_input`。
 
 對於遠端模型，`model_input` 欄位為選用，其預設值為 `"{ \"parameters\": ${ml_inference.parameters} }`。
 
 ### 範例：本機模型
 
-下列範例示範如何使用本機模型設定 `ml_inference` 搜尋回應處理器。
+下列範例說明如何使用本機模型設定 `ml_inference` 搜尋回應處理器。
 
 **步驟 1：建立管線**
 
-下列範例示範如何為 `huggingface/sentence-transformers/all-distilroberta-v1` 本機模型建立搜尋管線。該模型是託管在您的 OpenSearch 叢集中的[預先訓練句子轉換器模型]({{site.url}}{{site.baseurl}}/ml-commons-plugin/pretrained-models/#sentence-transformers)。
+下列範例說明如何為 `huggingface/sentence-transformers/all-distilroberta-v1` 本機模型建立搜尋管線。此模型是託管於您 OpenSearch 叢集中的[預先訓練句子轉換器模型]({{site.url}}{{site.baseurl}}/ml-commons-plugin/pretrained-models/#sentence-transformers)。
 
-如果您使用 Predict API 叫用該模型，則請求如下所示：
+如果您使用 Predict API 叫用模型，請求如下所示：
 
 ```json
 POST /_plugins/_ml/_predict/text_embedding/cleMb4kBJ1eYAeTMFFg4
@@ -116,13 +117,13 @@ POST /_plugins/_ml/_predict/text_embedding/cleMb4kBJ1eYAeTMFFg4
 }
 ```
 
-使用此結構描述，請依照下列方式指定 `model_input`：
+使用此結構描述，依下列方式指定 `model_input`：
 
 ```json
  "model_input": "{ \"text_docs\": ${input_map.text_docs}, \"return_number\": ${model_config.return_number}, \"target_response\": ${model_config.target_response} }"
 ```
 
-在 `input_map` 中，將 `passage_text` 文件欄位對應到模型預期的 `text_docs` 欄位：
+在 `input_map` 中，將 `passage_text` 文件欄位對應至模型所預期的 `text_docs` 欄位：
 
 ```json
 "input_map": [
@@ -132,7 +133,7 @@ POST /_plugins/_ml/_predict/text_embedding/cleMb4kBJ1eYAeTMFFg4
 ]
 ```
 
-由於您將要轉換為嵌入的欄位指定為 JSON 路徑，因此需要將 `full_response_path` 設定為 `true`。這樣系統會剖析完整的 JSON 文件以取得輸入欄位：
+由於您是以 JSON 路徑指定要轉換為嵌入的欄位，因此需要將 `full_response_path` 設為 `true`。接著系統會剖析完整的 JSON 文件以取得輸入欄位：
 
 ```json
 "full_response_path": true
@@ -146,7 +147,7 @@ POST /_plugins/_ml/_predict/text_embedding/cleMb4kBJ1eYAeTMFFg4
 }
 ```
 
-Predict API 請求會傳回以下回應：
+Predict API 請求會傳回下列回應：
 
 ```json
 {
@@ -172,7 +173,7 @@ Predict API 請求會傳回以下回應：
 }
 ```
 
-模型會在 `$.inference_results.*.output.*.data` 欄位中產生嵌入。`output_map` 會將此欄位對應到搜尋回應文件中新建立的 `passage_embedding` 欄位：
+模型會在 `$.inference_results.*.output.*.data` 欄位中產生嵌入。`output_map` 會將此欄位對應至搜尋回應文件中新建立的 `passage_embedding` 欄位：
 
 ```json
 "output_map": [
@@ -182,9 +183,9 @@ Predict API 請求會傳回以下回應：
 ]
 ```
 
-若要使用本機模型設定 `ml_inference` 搜尋回應處理器，請明確指定 `function_name`。在此範例中，`function_name` 為 `text_embedding`。有關有效 `function_name` 值的資訊，請參閱 [請求本文欄位](#request-body-fields)。
+若要使用本機模型設定 `ml_inference` 搜尋回應處理器，請明確指定 `function_name`。在此範例中，`function_name` 為 `text_embedding`。如需有效 `function_name` 值的相關資訊，請參閱[請求欄位](#request-body-fields)。
 
-以下是最終的 `ml_inference` 搜尋回應處理器搭配本機模型的組態：
+以下是使用本機模型之 `ml_inference` 搜尋回應處理器的最終組態：
 
 ```json
 PUT /_search/pipeline/ml_inference_pipeline_local
@@ -222,7 +223,7 @@ PUT /_search/pipeline/ml_inference_pipeline_local
 
 **步驟 2：執行管線**
 
-執行以下查詢，並在請求中提供管線名稱：
+執行下列查詢，並在請求中提供管線名稱：
 
 ```json
 GET /my_index/_search?search_pipeline=ml_inference_pipeline_local
@@ -280,11 +281,11 @@ GET /my_index/_search?search_pipeline=ml_inference_pipeline_local
 
 ### 範例：外部託管的文字嵌入模型
 
-下列範例示範如何使用外部託管的模型設定 `ml_inference` 搜尋回應處理器。
+下列範例說明如何使用外部託管的模型設定 `ml_inference` 搜尋回應處理器。
 
 **步驟 1：建立管線**
 
-下列範例示範如何為外部託管的文字嵌入模型建立搜尋管線。該模型需要一個 `input` 欄位，並在 `data` 欄位中產生結果。它會將 `passage_text` 欄位中的文字轉換為文字嵌入，並將嵌入儲存在 `passage_embedding` 欄位中。`function_name` 未在處理器組態中明確指定，因此預設為 `remote`，表示外部託管的模型：
+下列範例說明如何為外部託管的文字嵌入模型建立搜尋管線。此模型需要 `input` 欄位，並在 `data` 欄位中產生結果。它會將 `passage_text` 欄位中的文字轉換為文字嵌入，並將嵌入儲存於 `passage_embedding` 欄位。處理器組態中未明確指定 `function_name`，因此預設為 `remote`，表示這是外部託管的模型：
 
 ```json
 PUT /_search/pipeline/ml_inference_pipeline
@@ -326,7 +327,7 @@ POST /_plugins/_ml/models/cleMb4kBJ1eYAeTMFFg4/_predict
 }
 ```
 
-為外部託管的模型指定 `input_map` 時，您可以直接參照 `input` 欄位，而不用提供其點路徑 `parameters.input`：
+為外部託管的模型指定 `input_map` 時，您可以直接參照 `input` 欄位，而不必提供其點路徑 `parameters.input`：
 
 ```json
 "input_map": [
@@ -338,7 +339,7 @@ POST /_plugins/_ml/models/cleMb4kBJ1eYAeTMFFg4/_predict
 
 **步驟 2：執行管線**
 
-執行以下查詢，並在請求中提供管線名稱：
+執行下列查詢，並在請求中提供管線名稱：
 
 ```json
 GET /my_index/_search?search_pipeline=ml_inference_pipeline_local
@@ -351,7 +352,7 @@ GET /my_index/_search?search_pipeline=ml_inference_pipeline_local
 ```
 {% include copy-curl.html %}
 
-回應確認處理器已在 `passage_embedding` 欄位中產生文字嵌入。`_source` 內的文件現在同時包含 `passage_text` 和 `passage_embedding` 欄位：
+回應確認處理器已在 `passage_embedding` 欄位中產生文字嵌入。`_source` 中的文件現在同時包含 `passage_text` 和 `passage_embedding` 欄位：
 
 ```json
 {
@@ -392,11 +393,11 @@ GET /my_index/_search?search_pipeline=ml_inference_pipeline_local
 
 ### 範例：外部託管的大型語言模型
 
-此範例示範如何設定 `ml_inference` 搜尋回應處理器，以搭配外部託管的大型語言模型 (LLM) 使用，並將模型回應對應至搜尋擴充物件。使用 `ml_inference` 處理器，您可以讓 LLM 直接在回應中摘要搜尋結果。摘要會包含在搜尋回應的 `ext` 欄位中，讓您能在原始搜尋結果旁無縫存取 AI 產生的洞察。
+本範例示範如何設定 `ml_inference` 搜尋回應處理器，使其搭配外部託管的大型語言模型 (LLM) 運作，並將模型的回應對應至搜尋擴充物件。使用 `ml_inference` 處理器，您可以讓 LLM 直接在回應中摘要搜尋結果。摘要會包含在搜尋回應的 `ext` 欄位中，讓您在檢視原始搜尋結果的同時，也能順暢取得 AI 產生的洞見。
 
 **先決條件**
 
-您必須為此使用案例設定外部託管的 LLM。如需外部託管模型的詳細資訊，請參閱[連線至外部託管模型]({{site.url}}{{site.baseurl}}/ml-commons-plugin/remote-models/index/)。註冊 LLM 後，您可以使用下列請求進行測試。此請求需要提供 `prompt` 和 `context` 欄位：
+此使用案例需要您設定外部託管的 LLM。如需外部託管模型的詳細資訊，請參閱[連線至外部託管模型]({{site.url}}{{site.baseurl}}/ml-commons-plugin/remote-models/index/)。註冊 LLM 後，您可以使用下列請求進行測試。此請求需要提供 `prompt` 和 `context` 欄位：
 
 ```json
 POST /_plugins/_ml/models/KKne6JIBAs32TwoK-FFR/_predict
@@ -474,10 +475,10 @@ PUT /_search/pipeline/my_pipeline_request_review_llm
 在此組態中，您提供了下列參數：
 
 - `model_id` 參數指定生成式 AI 模型的 ID。
-- `function_name` 參數設為 `REMOTE`，表示此模型為外部託管。
-- `input_map` 參數會將文件中的 review 欄位對應至模型預期的 context 欄位。
-- `output_map` 參數指定模型回應應儲存在搜尋回應中的 `ext.ml_inference.llm_response`。
-- `model_config` 參數包含提示，告知模型如何處理輸入並產生摘要。
+- `function_name` 參數設為 `REMOTE`，表示模型為外部託管。
+- `input_map` 參數將文件中的 review 欄位對應至模型預期的 context 欄位。
+- `output_map` 參數指定模型的回應應儲存在搜尋回應的 `ext.ml_inference.llm_response` 中。
+- `model_config` 參數包含一個提示，告訴模型如何處理輸入並產生摘要。
 
 **步驟 2：將範例文件編製索引**
 
@@ -496,7 +497,7 @@ POST /_bulk
 
 **步驟 3：執行管線**
 
-使用管線執行搜尋查詢：
+使用此管線執行搜尋查詢：
 
 ```json
 GET /review_string_index/_search?search_pipeline=my_pipeline_request_review_llm
@@ -508,7 +509,7 @@ GET /review_string_index/_search?search_pipeline=my_pipeline_request_review_llm
 ```
 {% include copy-curl.html %}
 
-回應包含原始文件，並在 `ext.ml_inference.llm_response` 欄位中包含產生的摘要：
+回應包含原始文件，以及 `ext.ml_inference.llm_response` 欄位中產生的摘要：
 
 ```json
 {
@@ -571,11 +572,11 @@ GET /review_string_index/_search?search_pipeline=my_pipeline_request_review_llm
 
 ### 範例：使用文字相似度模型重新排名搜尋結果
 
-下列範例示範如何使用文字相似度模型設定 `ml_inference` 搜尋回應處理器。
+下列範例說明如何搭配文字相似度模型設定 `ml_inference` 搜尋回應處理器。
 
 **先決條件**
 
-在此使用案例中，您必須設定外部託管的文字相似度模型。如需外部託管模型的詳細資訊，請參閱[連接外部託管模型]({{site.url}}{{site.baseurl}}/ml-commons-plugin/remote-models/index/)。註冊文字相似度模型後，您可以使用下列請求進行測試。此請求要求您在 `inputs` 欄位中提供 `text` 和 `text_pair` 欄位：
+此使用案例需要您設定外部託管的文字相似度模型。如需外部託管模型的詳細資訊，請參閱[連線至外部託管模型]({{site.url}}{{site.baseurl}}/ml-commons-plugin/remote-models/index/)。註冊文字相似度模型後，您可以使用下列請求進行測試。此請求需要您在 `inputs` 欄位中提供 `text` 和 `text_pair` 欄位：
 
 ```json
 POST /_plugins/_ml/models/Ialx65IBAs32TwoK1lXf/_predict
@@ -591,7 +592,7 @@ POST /_plugins/_ml/models/Ialx65IBAs32TwoK1lXf/_predict
 ```
 {% include copy-curl.html %}
 
-模型會傳回每份輸入文件的相似度分數：
+模型會為每份輸入文件傳回相似度分數：
 
 ```json
 {
@@ -630,7 +631,7 @@ POST _bulk
 
 **步驟 2：建立搜尋管線**
 
-在此範例中，您將建立一個搜尋管線，以 `one-to-one` 推論模式使用文字相似度模型，個別處理搜尋結果中的每份文件。此設定可讓模型針對每份文件發出一個預測請求，為每個搜尋結果提供特定的相關性見解。使用 `input_map` 將搜尋請求對應至查詢文字時，JSON 路徑必須以 `$._request` 或 `_request` 開頭：
+在此範例中，您將建立一個搜尋管線，以 `one-to-one` 推論模式使用文字相似度模型，逐一處理搜尋結果中的每份文件。此設定可讓模型針對每份文件提出一次預測請求，為每筆搜尋命中結果提供具體的相關性洞見。使用 `input_map` 將搜尋請求對應至查詢文字時，JSON 路徑必須以 `$._request` 或 `_request` 開頭：
 
 ```json
 PUT /_search/pipeline/my_rerank_pipeline
@@ -676,18 +677,18 @@ PUT /_search/pipeline/my_rerank_pipeline
 
 - `model_id` 參數指定文字相似度模型的唯一識別碼。
 - `function_name` 參數設為 `REMOTE`，表示模型為外部託管。
-- `input_map` 參數將每份文件的 `diary` 欄位對應至模型的 `text` 輸入，並將搜尋查詢詞彙對應至 `text_pair` 輸入。`$._request` 前置詞會讓 JSON 路徑從搜尋請求而非文件讀取，因此 `$._request.query.term.diary.value` 會解析為 `diary` 欄位上 `term` 查詢的 `value`。對於步驟 3 中的搜尋請求，此值為 `today`。
+- `input_map` 參數將每份文件中的 `diary` 欄位對應至模型的 `text` 輸入，並將搜尋查詢詞彙對應至 `text_pair` 輸入。`$._request` 前置詞會讓 JSON 路徑從搜尋請求而非文件中讀取，因此 `$._request.query.term.diary.value` 會解析為 `diary` 欄位上 `term` 查詢的 `value`。對於步驟 3 中的搜尋請求，此值為 `today`。
 - `output_map` 參數將模型的分數對應至每份文件中名為 `rank_score` 的欄位。
 - `model_input` 參數會格式化模型的輸入，確保其符合 Predict API 預期的結構。
-- `one_to_one` 參數設為 `true`，確保模型個別處理每份文件，而非將多份文件批次處理。
-- `ignore_missing` 參數設為 `false`，若文件中缺少對應的欄位，處理器將會失敗。
-- `ignore_failure` 參數設為 `false`，若 ML 推論處理器發生錯誤，整個管線將會失敗。
+- `one_to_one` 參數設為 `true`，確保模型逐一處理每份文件，而不是將多份文件批次處理。
+- `ignore_missing` 參數設為 `false`，若文件中缺少已對應的欄位，處理器就會失敗。
+- `ignore_failure` 參數設為 `false`，若 ML 推論處理器發生錯誤，整個管線就會失敗。
 
-`rerank` 處理器會在 ML 推論之後套用。它會根據 ML 模型產生的 `rank_score` 欄位重新排名文件，然後從最終結果中移除此欄位。
+`rerank` 處理器會在 ML 推論之後套用。它會根據 ML 模型產生的 `rank_score` 欄位重新排列文件順序，然後從最終結果中移除此欄位。
 
 **步驟 3：執行管線**
 
-現在使用建立的管線執行搜尋：
+現在使用已建立的管線執行搜尋：
 
 ```json
 GET /demo-index-0/_search?search_pipeline=my_rerank_pipeline
@@ -756,5 +757,5 @@ GET /demo-index-0/_search?search_pipeline=my_rerank_pipeline
 
 ## 後續步驟
 
-- 參閱[使用外部託管的 cross-encoder 模型依欄位重新排名]({{site.url}}{{site.baseurl}}/search-plugins/search-relevance/rerank-by-field-cross-encoder/)的完整範例。
+- 請參閱[使用外部託管的交叉編碼器模型依欄位重新排名]({{site.url}}{{site.baseurl}}/search-plugins/search-relevance/rerank-by-field-cross-encoder/)的完整範例。
 - 如需使用 Cohere Rerank 依欄位重新排名結果的教學，請參閱[使用 Cohere Rerank 依欄位重新排名搜尋結果]({{site.url}}{{site.baseurl}}/tutorials/reranking/reranking-by-field/)。

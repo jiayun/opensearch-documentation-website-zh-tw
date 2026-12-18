@@ -6,13 +6,14 @@ nav_order: 120
 has_children: false
 parent: User-defined search processors
 grand_parent: Search pipelines
+great_grand_parent: Modifying searches
 ---
 
 # 指令碼搜尋處理器
-於 2.8 版推出
+2.8 版引入
 {: .label .label-purple }
 
-`script` 搜尋請求處理器會攔截搜尋請求，並加入在傳入請求上執行的內嵌 [Painless]({{site.url}}{{site.baseurl}}/scripting/painless/) 指令碼。此指令碼只能對下列請求欄位執行：
+`script` 搜尋請求處理器會攔截搜尋請求，並加入一個內嵌的 [Painless]({{site.url}}{{site.baseurl}}/scripting/painless/) 指令碼，在傳入的請求上執行。此指令碼只能在下列請求欄位上執行：
 
 - `from` 
 - `size` 
@@ -37,11 +38,11 @@ grand_parent: Search pipelines
 `lang` | 字串 | 指令碼語言。選用。僅支援 `painless`。
 `tag` | 字串 | 處理器的識別碼。選用。
 `description` | 字串 | 處理器的說明。選用。
-`ignore_failure` | 布林值 | 若為 `true`，OpenSearch 會[忽略此處理器的任何失敗]({{site.url}}{{site.baseurl}}/search-plugins/search-pipelines/creating-search-pipeline/#ignoring-processor-failures)，並繼續執行搜尋管線中的其餘處理器。選用。預設為 `false`。
+`ignore_failure` | 布林值 | 若為 `true`，OpenSearch 會[忽略此處理器的任何失敗]({{site.url}}{{site.baseurl}}/search-plugins/search-pipelines/creating-search-pipeline/#ignoring-processor-failures)，並繼續執行搜尋管線中其餘的處理器。選用。預設值為 `false`。
 
 ## 範例 
 
-下列請求會建立包含 `script` 請求處理器的搜尋管線。此指令碼將分數解釋限制為僅針對一份文件，因為 `explain` 是一項耗費資源的作業：
+下列請求會建立一個包含 `script` 請求處理器的搜尋管線。由於 `explain` 是成本高昂的操作，此指令碼將分數說明限制為僅針對一份文件：
 
 ```json
 PUT /_search/pipeline/explain_one_result
