@@ -205,7 +205,7 @@ Elasticsearch 6.8 中的對應類型功能在 Elasticsearch 7.0 及更新版本�
   "mappings": {
     "properties": {
       "field1": { "type": "text" },
-      "field2": { "type": "keyword" },
+      "field2": { "type": "keyword" }
     }
   }
 }

@@ -20,7 +20,7 @@ The source inventory contains 1,918 pages. Translation and independent review ru
 | `translation/schemas/*.json` | yes | JSON Schemas for the model request/result formats |
 | `.translation-cache/` | no (ignored) | Validated chunk results, approved reviews, commit journal, run logs |
 
-Baseline commit: `d0d8e417082d729810c9f4a2fbe15fd040749079`. Pages are all
+Baseline commit: `73629356973bf8df16875e1b01c0086d894eec01`. Pages are all
 `output: true` collections in the baseline `_config.yml` (files with front
 matter) plus `index.md`, `search.md` and `404.md`. `translation/` (including
 the inventory and source store) is excluded from the Jekyll build by

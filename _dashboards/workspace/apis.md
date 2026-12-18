@@ -414,7 +414,7 @@ curl -k -u admin:admin \
     "success": true,
     "result": [
         {
-            "id": "619cc200-ecd0-11ee-95b1-e7363f9e289d",
+            "id": "619cc200-ecd0-11ee-95b1-e7363f9e289d"
         }
     ]
 }

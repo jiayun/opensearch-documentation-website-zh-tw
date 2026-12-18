@@ -126,7 +126,7 @@ nav_order: 140
   "list1[0].list2[0].name": "name1",
   "list1[0].list2[0].value": "value1",
   "list1[0].list2[1].name": "name2",
-  "list1[0].list2[1].value": "value2",
+  "list1[0].list2[1].value": "value2"
 }
 ```
 
@@ -186,7 +186,7 @@ nav_order: 140
   "list1[0].list2[0].name": "name1",
   "list1[0].list2[0].value": "value1",
   "list1[0].list2[1].name": "name2",
-  "list1[0].list2[1].value": "value2",
+  "list1[0].list2[1].value": "value2"
 }
 ```
 

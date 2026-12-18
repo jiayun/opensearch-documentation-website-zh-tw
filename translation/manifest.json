@@ -1,5 +1,5 @@
 {
- "baseline_commit": "d0d8e417082d729810c9f4a2fbe15fd040749079",
+ "baseline_commit": "73629356973bf8df16875e1b01c0086d894eec01",
  "pages": {
   "404.md": {
    "attempts": 1,
@@ -23409,7 +23409,7 @@
    "updated_at": "2026-10-07T20:52:06+00:00"
   },
   "_dashboards/management/acl.md": {
-   "attempts": 1,
+   "attempts": 0,
    "last_error": null,
    "original_front_matter": {
     "grand_parent": "Dashboards management",
@@ -23418,21 +23418,24 @@
    },
    "reviewer": {
     "approved": true,
-    "at": "2026-10-07T20:51:55+00:00",
-    "family": "agy",
+    "at": "2026-12-18T14:10:09+00:00",
+    "family": "xai:grok",
     "issues": [],
-    "model": "gemini-3.1-pro-high",
-    "prompt_version": "cd85573eb34b49f2",
-    "provider": "agy",
-    "target_sha256": "45ff68f66189da6bd81112912ed522354fda822c5c3936a4f44ad76164218142"
+    "model": "grok-4.7-build-fast",
+    "prompt_version": "02ad032cd6395dd4",
+    "provider": "grok",
+    "target_sha256": "add6b2eb847e3613af4385258547434e4adca469ae2941792dc54dea895f083c"
    },
-   "source_sha256": "638c79e0362c38b674a572400479e398914e7afa9bb0673f8371c306dc894dcc",
+   "source_sha256": "a6cf0b919fbe97353a68b58cd2589b84eb17ecd6065a949a6bd50ff19520c987",
    "status": "reviewed",
-   "target_sha256": "45ff68f66189da6bd81112912ed522354fda822c5c3936a4f44ad76164218142",
-   "translated_source_sha256": "638c79e0362c38b674a572400479e398914e7afa9bb0673f8371c306dc894dcc",
+   "target_sha256": "add6b2eb847e3613af4385258547434e4adca469ae2941792dc54dea895f083c",
+   "translated_source_sha256": "a6cf0b919fbe97353a68b58cd2589b84eb17ecd6065a949a6bd50ff19520c987",
    "translator": {
-    "at": "2026-10-07T19:11:54+00:00",
-    "prompt_version": "cd85573eb34b49f2",
+    "at": "2026-12-18T14:09:15+00:00",
+    "edit_prompt_sha256": "579754077f4a18b68c7ad12be96cf627701264fa67b13bd17eca80976d4570b1",
+    "previous_source_sha256": "638c79e0362c38b674a572400479e398914e7afa9bb0673f8371c306dc894dcc",
+    "previous_target_sha256": "45ff68f66189da6bd81112912ed522354fda822c5c3936a4f44ad76164218142",
+    "prompt_version": "02ad032cd6395dd4",
     "providers": [
      {
       "chunks": [
@@ -23441,10 +23444,18 @@
       "family": "claude",
       "model": "claude-opus-5-5",
       "provider": "claude"
+     },
+     {
+      "family": "claude",
+      "model": "claude-opus-5-5",
+      "provider": "claude",
+      "source_lines": [
+       75
+      ]
      }
     ]
    },
-   "updated_at": "2026-10-07T20:51:55+00:00"
+   "updated_at": "2026-12-18T14:10:09+00:00"
   },
   "_dashboards/management/advanced-settings.md": {
    "attempts": 1,
@@ -27675,7 +27686,7 @@
    "updated_at": "2026-10-08T02:28:04+00:00"
   },
   "_dashboards/workspace/apis.md": {
-   "attempts": 2,
+   "attempts": 0,
    "last_error": null,
    "original_front_matter": {
     "parent": "Workspaces",
@@ -27683,21 +27694,24 @@
    },
    "reviewer": {
     "approved": true,
-    "at": "2026-10-08T02:34:09+00:00",
-    "family": "agy",
+    "at": "2026-12-18T14:10:07+00:00",
+    "family": "xai:grok",
     "issues": [],
-    "model": "gemini-3.1-pro-high",
-    "prompt_version": "969e9ac2fc469d77",
-    "provider": "agy",
-    "target_sha256": "8cb2b3995d6ddbb0d823d50c755c8c52462a0415bb8ced3139a700327fbd1a89"
+    "model": "grok-4.7-build-fast",
+    "prompt_version": "02ad032cd6395dd4",
+    "provider": "grok",
+    "target_sha256": "f913adb1c5e3cbd9a9691ee618a71f4d1b075523b77277f3881f8cf70675d677"
    },
-   "source_sha256": "5620bc84ad9a6d8a76274df09d90ac8c9ce63c46615cf584206dab72211da7a4",
+   "source_sha256": "7e70afa098d6315575c3a3488c06c22638ff1c0c0c41212ce53086663719b2a8",
    "status": "reviewed",
-   "target_sha256": "8cb2b3995d6ddbb0d823d50c755c8c52462a0415bb8ced3139a700327fbd1a89",
-   "translated_source_sha256": "5620bc84ad9a6d8a76274df09d90ac8c9ce63c46615cf584206dab72211da7a4",
+   "target_sha256": "f913adb1c5e3cbd9a9691ee618a71f4d1b075523b77277f3881f8cf70675d677",
+   "translated_source_sha256": "7e70afa098d6315575c3a3488c06c22638ff1c0c0c41212ce53086663719b2a8",
    "translator": {
-    "at": "2026-10-08T02:33:22+00:00",
-    "prompt_version": "969e9ac2fc469d77",
+    "at": "2026-12-18T14:09:15+00:00",
+    "edit_prompt_sha256": "579754077f4a18b68c7ad12be96cf627701264fa67b13bd17eca80976d4570b1",
+    "previous_source_sha256": "5620bc84ad9a6d8a76274df09d90ac8c9ce63c46615cf584206dab72211da7a4",
+    "previous_target_sha256": "8cb2b3995d6ddbb0d823d50c755c8c52462a0415bb8ced3139a700327fbd1a89",
+    "prompt_version": "02ad032cd6395dd4",
     "providers": [
      {
       "chunks": [
@@ -27706,10 +27720,18 @@
       "family": "claude",
       "model": "claude-opus-5-5",
       "provider": "claude"
+     },
+     {
+      "family": "claude",
+      "model": "claude-opus-5-5",
+      "provider": "claude",
+      "source_lines": [
+       416
+      ]
      }
     ]
    },
-   "updated_at": "2026-10-08T02:34:09+00:00"
+   "updated_at": "2026-12-18T14:10:07+00:00"
   },
   "_dashboards/workspace/create-workspace.md": {
    "attempts": 0,
@@ -30550,7 +30572,7 @@
    "updated_at": "2026-10-21T03:23:37+00:00"
   },
   "_data-prepper/pipelines/configuration/processors/flatten.md": {
-   "attempts": 1,
+   "attempts": 0,
    "last_error": null,
    "original_front_matter": {
     "grand_parent": "Pipelines",
@@ -30559,21 +30581,24 @@
    },
    "reviewer": {
     "approved": true,
-    "at": "2026-11-13T03:26:58+00:00",
-    "family": "codex:gpt-6-sol",
+    "at": "2026-12-18T14:10:09+00:00",
+    "family": "xai:grok",
     "issues": [],
-    "model": "gpt-6-sol",
-    "prompt_version": "b4fedb3349fa56d6",
-    "provider": "codex-review",
-    "target_sha256": "89b5ce2d080b9cdf4d5926339a868b988770d2ba2413a7ff78d40bf68dc81679"
+    "model": "grok-4.7-build-fast",
+    "prompt_version": "02ad032cd6395dd4",
+    "provider": "grok",
+    "target_sha256": "dfbcbb7df67658bc910ade117f67c46d5692011df2b0b2f4830a5d7d7820dce0"
    },
-   "source_sha256": "998e3777edf683afe4e8d45a5278a6b8d9eb167a286788fb4286aba8c8fa46fd",
+   "source_sha256": "b1d8253560dc732432605cb95405d3f38cac03b8c611a3edb7d0b8dfbc956afd",
    "status": "reviewed",
-   "target_sha256": "89b5ce2d080b9cdf4d5926339a868b988770d2ba2413a7ff78d40bf68dc81679",
-   "translated_source_sha256": "998e3777edf683afe4e8d45a5278a6b8d9eb167a286788fb4286aba8c8fa46fd",
+   "target_sha256": "dfbcbb7df67658bc910ade117f67c46d5692011df2b0b2f4830a5d7d7820dce0",
+   "translated_source_sha256": "b1d8253560dc732432605cb95405d3f38cac03b8c611a3edb7d0b8dfbc956afd",
    "translator": {
-    "at": "2026-11-13T03:26:49+00:00",
-    "prompt_version": "b4fedb3349fa56d6",
+    "at": "2026-12-18T14:09:15+00:00",
+    "edit_prompt_sha256": "579754077f4a18b68c7ad12be96cf627701264fa67b13bd17eca80976d4570b1",
+    "previous_source_sha256": "998e3777edf683afe4e8d45a5278a6b8d9eb167a286788fb4286aba8c8fa46fd",
+    "previous_target_sha256": "89b5ce2d080b9cdf4d5926339a868b988770d2ba2413a7ff78d40bf68dc81679",
+    "prompt_version": "02ad032cd6395dd4",
     "providers": [
      {
       "chunks": [
@@ -30612,29 +30637,19 @@
       "model": "claude-opus-5-5",
       "provider": "claude",
       "upstream_section": 8
+     },
+     {
+      "family": "claude",
+      "model": "claude-opus-5-5",
+      "provider": "claude",
+      "source_lines": [
+       128,
+       188
+      ]
      }
-    ],
-    "upstream_patch": {
-     "from": "7639af70d8f40f3980dba74eb0e47a0aa2b092f6",
-     "from_path": "_data-prepper/pipelines/configuration/processors/flatten.md",
-     "kind": "unchanged_sections_reused",
-     "reused_sections": [
-      0,
-      1,
-      3,
-      4
-     ],
-     "to": "8809a8aa43fb839bd4f258ea4d2534cb51ab6df3",
-     "translated_sections": [
-      2,
-      5,
-      6,
-      7,
-      8
-     ]
-    }
+    ]
    },
-   "updated_at": "2026-11-13T03:26:58+00:00"
+   "updated_at": "2026-12-18T14:10:09+00:00"
   },
   "_data-prepper/pipelines/configuration/processors/geoip.md": {
    "attempts": 1,
@@ -54086,7 +54101,7 @@
    "updated_at": "2026-10-08T19:42:32+00:00"
   },
   "_migration-assistant-classic/migration-phases/migrate-metadata/index.md": {
-   "attempts": 2,
+   "attempts": 0,
    "last_error": null,
    "original_front_matter": {
     "parent": "Migration phases",
@@ -54094,21 +54109,24 @@
    },
    "reviewer": {
     "approved": true,
-    "at": "2026-10-08T19:43:08+00:00",
+    "at": "2026-12-18T14:09:42+00:00",
     "family": "codex:gpt-6-sol",
     "issues": [],
     "model": "gpt-6-sol",
-    "prompt_version": "0343516bacbffe7a",
+    "prompt_version": "02ad032cd6395dd4",
     "provider": "codex-review",
-    "target_sha256": "17ef4e9c389407b6978fba7c2b12593615f9fa2632da6f32a1ba7d66822c6d04"
+    "target_sha256": "69ed622a26236544bda510fe20c779e206965e2b152488530db345eda7f5f9e8"
    },
-   "source_sha256": "9d5ab994cfee239a43583be686b2a1d038598d15de8ea8df927ad5dfc2bd7799",
+   "source_sha256": "3731a8ed07d8a097076ba246c21f420a16c46aff413e0cbd3b44769a822b7112",
    "status": "reviewed",
-   "target_sha256": "17ef4e9c389407b6978fba7c2b12593615f9fa2632da6f32a1ba7d66822c6d04",
-   "translated_source_sha256": "9d5ab994cfee239a43583be686b2a1d038598d15de8ea8df927ad5dfc2bd7799",
+   "target_sha256": "69ed622a26236544bda510fe20c779e206965e2b152488530db345eda7f5f9e8",
+   "translated_source_sha256": "3731a8ed07d8a097076ba246c21f420a16c46aff413e0cbd3b44769a822b7112",
    "translator": {
-    "at": "2026-10-08T19:42:50+00:00",
-    "prompt_version": "0343516bacbffe7a",
+    "at": "2026-12-18T14:09:15+00:00",
+    "edit_prompt_sha256": "579754077f4a18b68c7ad12be96cf627701264fa67b13bd17eca80976d4570b1",
+    "previous_source_sha256": "9d5ab994cfee239a43583be686b2a1d038598d15de8ea8df927ad5dfc2bd7799",
+    "previous_target_sha256": "17ef4e9c389407b6978fba7c2b12593615f9fa2632da6f32a1ba7d66822c6d04",
+    "prompt_version": "02ad032cd6395dd4",
     "providers": [
      {
       "chunks": [
@@ -54117,10 +54135,18 @@
       "family": "codex:gpt-6.1-sol",
       "model": "gpt-6.1-sol",
       "provider": "codex"
+     },
+     {
+      "family": "claude",
+      "model": "claude-opus-5-5",
+      "provider": "claude",
+      "source_lines": [
+       207
+      ]
      }
     ]
    },
-   "updated_at": "2026-10-08T19:43:08+00:00"
+   "updated_at": "2026-12-18T14:09:42+00:00"
   },
   "_migration-assistant-classic/migration-phases/migrate-metadata/transform-dense-vector-knn-vector.md": {
    "attempts": 1,
