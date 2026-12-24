@@ -121,7 +121,7 @@ config:
 
 使用示範組態初始化 OpenSearch 時，`internal_users.yml` 中會為內部使用者提供許多預設密碼，例如 `admin`、`kibanaserver` 與 `logstash`。
 
-您應在啟動時或叢集開始執行後盡快將這些使用者的密碼更改為強式且複雜的密碼。建立密碼組態是一個簡單的程序，尤其是使用 OpenSearch 隨附的指令碼時，例如位於 `plugin/OpenSearch security/tools` 目錄中的 `hash.sh` 或 `hash.bat`。
+您應在啟動時或叢集開始執行後盡快將這些使用者的密碼更改為強式且複雜的密碼。建立密碼組態是一個簡單的程序，尤其是使用 OpenSearch 隨附的指令碼時，例如位於 `plugins/opensearch-security/tools` 目錄中的 `hash.sh` 或 `hash.bat`。
 
 `kibanaserver` 使用者是讓 OpenSearch Dashboards 與 OpenSearch 叢集通訊的重要元件。預設情況下，此使用者在示範組態中已預先設定預設密碼。您應在 OpenSearch 組態中將其替換為強式且唯一的密碼，並更新 `opensearch_dashboards.yml` 檔案以反映此變更。
 

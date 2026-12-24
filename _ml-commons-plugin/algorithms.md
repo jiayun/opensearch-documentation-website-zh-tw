@@ -12,17 +12,17 @@ OpenSearch 提供內建的機器學習 (ML) 演算法，這些演算法可在您
 
 ## 常見限制
 
-除了 Localization 演算法之外，以下所有演算法都只支援從索引擷取 10,000 份文件作為輸入。
+除了 Localization 演算法之外，以下所有演算法從索引擷取作為輸入的文件數量上限皆為 10,000 份。
 
 ## K-means
 
-K-means 是一種簡單且熱門的非監督式分群 ML 演算法，建構於 [Tribuo](https://tribuo.org/) 程式庫之上。K-means 會隨機選擇質心，然後反覆計算以最佳化質心的位置，直到每個觀測值都屬於平均值最接近的群集為止。
+K-means 是一種簡單且熱門的非監督式分群 ML 演算法，建構於 [Tribuo](https://tribuo.org/) 程式庫之上。K-means 會隨機選擇質心，然後反覆計算以最佳化質心的位置，直到每個觀測值都屬於平均值最接近的叢集為止。
 
 ### 參數
 
 參數 | 類型   | 說明 | 預設值
 :--- |:--- | :--- | :---
-`centroids` | 整數 | 要將產生的資料分成的群集數量 | `2` 
+`centroids` | 整數 | 要將產生的資料分成的叢集數量 | `2` 
 `iterations` | 整數 | 對資料執行的迭代次數，直到產生平均值為止 | `10`
 `distance_type` | 列舉，例如 `EUCLIDEAN`、`COSINE` 或 `L1` | 用於測量質心之間距離的測量類型 | `EUCLIDEAN`
 
@@ -72,19 +72,19 @@ POST /_plugins/_ml/_train/kmeans
 參數 | 類型   | 說明 | 預設值
 :--- |:--- | :--- | :---
 `target` | 字串 | 要預測的目標變數名稱。用於識別模型在訓練期間將學習預測哪個特徵。 | `NA`
-`learning_rate` | Double | 迭代最佳化演算法中使用的初始步長。 | `0.01`
-`momentum_factor` | Double | 加快權重調整速率的額外權重因子。這有助於讓最小化程序脫離局部最小值。  | `0`
-`epsilon` | Double | 用於穩定梯度反轉的值。 | `1.00E-06`
-`beta1` | Double | 動差估計的指數衰減率。 |  `0.9`
-`beta2` | Double | 動差估計的指數衰減率。 |  `0.99`
-`decay_rate` | Double | 均方根傳播 (RMSProp)。 | `0.9`
+`learning_rate` | 雙精度浮點數 | 迭代最佳化演算法中使用的初始步長。 | `0.01`
+`momentum_factor` | 雙精度浮點數 | 加快權重調整速率的額外權重因子。這有助於讓最小化程序脫離局部最小值。  | `0`
+`epsilon` | 雙精度浮點數 | 加到參數更新分母中的小常數，用於防止除以零。 | `1.00E-06`
+`beta1` | 雙精度浮點數 | 梯度的一階動差（平均值）估計的指數衰減率。 |  `0.9`
+`beta2` | 雙精度浮點數 | 梯度的二階動差（未中心化變異數）估計的指數衰減率。 |  `0.99`
+`decay_rate` | 雙精度浮點數 | 均方根傳播 (Root Mean Square Propagation, RMSProp) 最佳化器所使用之梯度平方移動平均的衰減率。 | `0.9`
 `momentum_type` | 字串 | 所定義的隨機梯度下降 (SGD) 動量類型，有助於將梯度向量朝正確方向加速，進而快速收斂。| `STANDARD`
 `optimiser` | 字串 | 模型中使用的最佳化器。 | `ADA_GRAD`
 `objective` | 字串 | 所使用的目標函式。 | `SQUARED_LOSS` 
 `epochs` | 整數 | 迭代次數。 | `5`|
 `batch_size` | 整數 | 最小批次大小。 | `1`
 `logging_interval` | 整數 | 訓練迭代期間的記錄頻率。設為 `-1` 可停用記錄。 | `-1`
-`seed` | Long | 用於產生可重現結果的隨機種子。控制亂數產生器的初始化。 | `12345`
+`seed` | 長整數 | 用於產生可重現結果的隨機種子。控制亂數產生器的初始化。 | `12345`
 
 
 
@@ -184,7 +184,7 @@ RCF 支援下列參數。
 `sample_size` | 整數 | 森林中串流取樣器所使用的樣本大小。 | `256`
 `output_after` | 整數 | 串流取樣器在傳回結果前所需的點數。 | `32`
 `training_data_size` | 整數 | 訓練資料的大小。 | 資料集大小
-`anomaly_score_threshold` | double | 異常分數的門檻值。 | `1.0` 
+`anomaly_score_threshold` | 雙精度浮點數 | 異常分數的門檻值。 | `1.0` 
 
 #### Fit RCF
 
@@ -196,8 +196,8 @@ RCF 支援下列參數。
 `shingle_size` | 整數 | Shingle，即最近記錄的連續序列。 | `8`
 `sample_size` | 整數 | 森林中串流取樣器所使用的樣本大小。 | `256`
 `output_after` | 整數 | 串流取樣器在傳回結果前所需的點數。 | `32`
-`time_decay` | double | 森林中串流取樣器所使用的衰減因子。 | `0.0001` 
-`anomaly_rate` | double | 異常率。 | `0.005`
+`time_decay` | 雙精度浮點數 | 森林中串流取樣器所使用的衰減因子。 | `0.0001` 
+`anomaly_rate` | 雙精度浮點數 | 異常率。 | `0.005`
 `time_field` | 字串 | (**必要**) RCF 用作時間序列資料的時間欄位。 | N/A
 `date_format` | 字串 | `time_field` 欄位的日期與時間格式。 | `yyyy-MM-ddHH:mm:ss`
 `time_zone` | 字串 | `time_field` 欄位的時區。 | `UTC` 
@@ -215,7 +215,7 @@ RCF 支援下列參數。
 
 ## RCF Summarize
 
-RCF Summarize 是一種以 Clustering Using Representatives (CURE) 演算法為基礎的分群演算法。相較於使用隨機迭代進行分群的 [k-means](#k-means)，RCF Summarize 使用階層式分群技術。此演算法一開始會選取一組數量大於質心真實分布的隨機質心。在迭代過程中，彼此過於接近的質心對會自動合併。因此，質心數量 (`max_k`) 會收斂至符合真實分布的合理群集數量，而非固定的 `k` 個群集。  
+RCF Summarize 是一種以 Clustering Using Representatives (CURE) 演算法為基礎的分群演算法。相較於使用隨機迭代進行分群的 [k-means](#k-means)，RCF Summarize 使用階層式分群技術。此演算法一開始會選取一組數量大於質心真實分布的隨機質心。在迭代過程中，彼此過於接近的質心對會自動合併。因此，質心數量 (`max_k`) 會收斂至符合真實分布的合理叢集數量，而非固定的 `k` 個叢集。  
 
 ### 參數
 
@@ -232,7 +232,7 @@ RCF Summarize 是一種以 Clustering Using Representatives (CURE) 演算法為�
 
 ### 範例：訓練與預測
 
-下列範例會估計群集中心，並為給定資料框中的每個樣本提供群集標籤。
+下列範例會估計叢集中心，並為給定資料框中的每個樣本提供叢集標籤。
 
 #### 範例請求
 
@@ -435,12 +435,12 @@ Localization 演算法只能直接執行。因此，它無法與 ML Commons Trai
 
 | 參數 | 類型 | 說明 | 預設值 |
 |---|---|---|---|
-| `learning_rate` | Double | 迭代最佳化演算法中使用的初始步長。 | `1` |
-| `momentum_factor` | Double | 用於加速權重調整速率的額外權重因子。這有助於將最小化程序帶離局部最小值。 | `0` |
-| `epsilon` | Double | 用於穩定梯度反轉的值。 | `0.1` |
-| `beta1` | Double | 矩估計的指數衰減率。 | `0.9` |
-| `beta2` | Double | 矩估計的指數衰減率。 | `0.99` |
-| `decay_rate` | Double | 均方根傳播 (RMSProp)。 | `0.9` |
+| `learning_rate` | 雙精度浮點數 | 迭代最佳化演算法中使用的初始步長。 | `1` |
+| `momentum_factor` | 雙精度浮點數 | 用於加速權重調整速率的額外權重因子。這有助於將最小化程序帶離局部最小值。 | `0` |
+| `epsilon` | 雙精度浮點數 | 加到參數更新分母中的小常數，用於防止除以零。 | `0.1` |
+| `beta1` | 雙精度浮點數 | 梯度的一階動差（平均值）估計的指數衰減率。 | `0.9` |
+| `beta2` | 雙精度浮點數 | 梯度的二階動差（未中心化變異數）估計的指數衰減率。 | `0.99` |
+| `decay_rate` | 雙精度浮點數 | 均方根傳播 (Root Mean Square Propagation, RMSProp) 最佳化器所使用之梯度平方移動平均的衰減率。 | `0.9` |
 | `momentum_type` | 字串 | 隨機梯度下降 (SGD) 動量，有助於將梯度向量朝正確方向加速，從而快速收斂。 | `STANDARD` |
 | `optimiser` | 字串 | 模型中使用的最佳化器。  | `ADA_GRAD` |
 | `target` | 字串 | 目標欄位。 | null |
@@ -659,7 +659,7 @@ Tribuo 的訓練器並未內建收斂指標。因此，ML Commons 無法透過 M
 
 ## 指標相關性
 
-指標相關性 (metrics correlation) 功能是 OpenSearch 2.7 中發布的實驗性功能，無法用於正式環境。若要提供改進此功能的意見回饋，請在 [ML Commons 儲存庫](https://github.com/opensearch-project/ml-commons)中建立 issue。
+指標相關性 (metrics correlation) 功能是 OpenSearch 2.7 中發布的實驗性功能，無法用於正式環境。若要提供改進此功能的意見回饋，請在 [ML Commons 儲存庫](https://github.com/opensearch-project/ml-commons)中建立議題。
 {: .warning }
 
 指標相關性演算法會在一組指標資料中找出事件。該演算法將事件定義為一段時間範圍，其中多個指標同時顯示異常行為。當給定一組指標時，該演算法會計算發生的事件數量、每個事件發生的時間，並判斷每個事件涉及哪些指標。

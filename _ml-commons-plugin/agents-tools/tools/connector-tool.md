@@ -15,15 +15,11 @@ grand_parent: Agents and tools
 {: .label .label-purple }
 <!-- vale on -->
 
-`ConnectorTool` 使用[連接器]({{site.url}}{{site.baseurl}}/ml-commons-plugin/remote-models/connectors/)來呼叫任何 REST API 函式。例如，您可以使用 `ConnectorTool` 透過其 REST API 介面呼叫 Lambda 函式。
+`ConnectorTool` 會使用外部服務的 REST API 向該服務傳送請求。例如，您可以使用 `ConnectorTool` 呼叫 AWS Lambda 函式。
 
-## 步驟 1：以 execute 動作註冊連接器
+## 步驟 1：建立包含 `execute` 動作的連接器
 
-`ConnectorTool` 只能在連接器內執行 `execute` 動作。在建立 `ConnectorTool` 之前，您需要設定連接器，並在 `actions` 陣列中提供 `execute` 動作。`execute` 動作用於呼叫 REST API 端點上的函式，類似於用於呼叫機器學習 (ML) 模型的 `predict` 動作。
-
-在此範例中，您將為一個接受兩個整數並回傳其總和的簡單 AWS Lambda 函式建立連接器。此函式託管在具有特定 URL 的專用端點上，您將在 `url` 參數中提供該 URL。如需更多資訊，請參閱 [Lambda 函式 URL](https://docs.aws.amazon.com/lambda/latest/dg/lambda-urls.html)。
-
-若要建立連接器，請傳送下列請求：
+若要使用 `ConnectorTool`，您必須建立包含 `execute` 動作的[連接器]({{site.url}}{{site.baseurl}}/ml-commons-plugin/remote-models/connectors/)。在此範例中，您將為一個 Lambda 函式建立連接器，該函式接受兩個整數並傳回其總和。請在 `url` 欄位中提供函式 URL。如需詳細資訊，請參閱 [Lambda 函式 URL](https://docs.aws.amazon.com/lambda/latest/dg/lambda-urls.html)。`request_body` 定義傳送至函式的請求範本，並包含 `${parameters.number1}` 和 `${parameters.number2}` 預留位置：
 
 ```json
 POST _plugins/_ml/connectors/_create
@@ -56,7 +52,7 @@ POST _plugins/_ml/connectors/_create
 ```
 {% include copy-curl.html %} 
 
-OpenSearch 會回應連接器 ID：
+OpenSearch 會傳回連接器 ID：
 
 ```json
 {
@@ -64,9 +60,9 @@ OpenSearch 會回應連接器 ID：
 }
 ```
 
-## 步驟 2：註冊將執行 ConnectorTool 的流程代理程式
+## 步驟 2：註冊執行 `ConnectorTool` 的流程代理程式
 
-在此範例中，Lambda 函式會將兩個輸入數字相加，並在 `result` 欄位中回傳其總和：
+在此範例中，Lambda 函式會將兩個輸入數字相加，並在 `result` 欄位中傳回其總和：
 
 ```json
 {
@@ -74,9 +70,9 @@ OpenSearch 會回應連接器 ID：
 }
 ```
 
-預設情況下，`ConnectorTool` 預期來自 Lambda 函式的回應包含名為 `response` 的欄位。然而，在此範例中，Lambda 函式的回應並未包含 `response` 欄位。若要改為從 `result` 欄位擷取結果，您需要提供 `response_filter`，指定指向 `result` 欄位的 [JSON 路徑](https://github.com/json-path/JsonPath)（`$.result`）。透過使用 `response_filter`，`ConnectorTool` 將以指定的 JSON 路徑擷取結果，並在 `response` 欄位中回傳。
+依預設，`ConnectorTool` 預期 Lambda 函式會傳回名為 `response` 的欄位。若要改為從 `result` 欄位擷取結果，請在 `response_filter` 參數中指定該欄位的 [JSON 路徑](https://github.com/json-path/JsonPath) (`$.result`)。`ConnectorTool` 會使用此路徑擷取結果。
 
-若要設定 Lambda 函式的工作流程，請建立流程代理程式。流程代理程式會依序執行一連串工具，並回傳最後一個工具的輸出。若要建立流程代理程式，請傳送下列註冊代理程式請求，提供上一步驟的連接器 ID 以及 `response_filter`：
+若要執行 `ConnectorTool`，請建立流程代理程式（flow agent）。流程代理程式會依序執行一系列工具，並傳回最後一個工具的輸出。若要建立流程代理程式，請傳送下列註冊代理程式請求。請提供上一個步驟中傳回的連接器 ID 以及 `response_filter`：
 
 ```json
 POST /_plugins/_ml/agents/_register
@@ -101,7 +97,7 @@ POST /_plugins/_ml/agents/_register
 
 如需參數說明，請參閱[註冊參數](#register-parameters)。
 
-OpenSearch 會回應代理程式 ID：
+OpenSearch 會傳回代理程式 ID：
 
 ```json
 {
@@ -111,7 +107,7 @@ OpenSearch 會回應代理程式 ID：
 
 ## 步驟 3：執行代理程式
 
-接著，傳送下列請求來執行代理程式：
+傳送下列請求以執行代理程式。OpenSearch 會將 `${parameters.number1}` 和 `${parameters.number2}` 預留位置取代為請求中的 `number1` 和 `number2` 值：
 
 ```json
 POST /_plugins/_ml/agents/az1XEJABXWrLmr4miAFj/_execute
@@ -124,7 +120,7 @@ POST /_plugins/_ml/agents/az1XEJABXWrLmr4miAFj/_execute
 ```
 {% include copy-curl.html %} 
 
-OpenSearch 會回傳 Lambda 函式執行的輸出。在輸出中，欄位名稱為 `response`，而 `result` 欄位包含 Lambda 函式的結果：
+在回應中，`result` 欄位包含 Lambda 函式傳回的值：
 
 ```json
 {
@@ -147,27 +143,13 @@ OpenSearch 會回傳 Lambda 函式執行的輸出。在輸出中，欄位名稱�
 
 參數 | 類型 | 必要/選用 | 說明
 :--- | :--- | :--- | :---
-`connector_id` | 字串 | 必要 | 連接器的連接器 ID，該連接器已設定用於呼叫 API 的 `execute` 動作。
-`response_filter` | 字串 | 選用 | 指向包含 API 呼叫結果之回應欄位的 [JSON 路徑](https://github.com/json-path/JsonPath)。若未指定 `response_filter`，則 `ConnectorTool` 會預期 API 回應位於名為 `response` 的欄位中。
+`connector_id` | 字串 | 必要 | 包含 `execute` 動作的連接器 ID。
+`response_filter` | 字串 | 選用 | 回應欄位的 [JSON 路徑](https://github.com/json-path/JsonPath)，該欄位包含叫用 API 的結果。如果未指定 `response_filter`，則 `ConnectorTool` 預期 API 回應位於名為 `response` 的欄位中。
 
 ## 執行參數
 
-執行代理程式時，您可以在連接器的 `execute` 動作的 `request_body` 中定義 API 呼叫所需的任何參數。在此範例中，參數為 `number1` 和 `number2`：
-
-```json
-"actions": [
-    {
-      "action_type": "execute",
-      "method": "POST",
-      "url": "<YOUR LAMBDA FUNCTION URL>",
-      "headers": {
-        "content-type": "application/json"
-      },
-      "request_body": "{ \"number1\":\"${parameters.number1}\", \"number2\":\"${parameters.number2}\" }"
-    }
-  ]
-```
+執行代理程式時傳遞的參數，會對應至連接器 `execute` 動作之 `request_body` 中的預留位置。請在執行請求中，為每個 `${parameters.<name>}` 預留位置提供 `<name>` 參數。在此範例中，參數為 `number1` 和 `number2`。
 
 ## 測試工具
 
-您可以將此工具作為代理程式工作流程的一部分執行，或使用 [Execute Tool API]({{site.url}}{{site.baseurl}}/ml-commons-plugin/api/execute-tool/) 獨立執行。Execute Tool API 適用於測試個別工具或執行獨立操作。
+您可以在代理程式工作流程中執行此工具，也可以使用 [Execute Tool API]({{site.url}}{{site.baseurl}}/ml-commons-plugin/api/execute-tool/) 單獨執行。使用 Execute Tool API 可測試個別工具或執行獨立操作。

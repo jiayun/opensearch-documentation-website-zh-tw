@@ -11,7 +11,7 @@ nav_order: 10
 **3.5 版推出**
 {: .label .label-purple }
 
-您可以提供 `explain` 參數，以瞭解 neural sparse 近似最近鄰 (ANN) 查詢的分數計算方式。啟用後，它會提供每個搜尋結果評分程序的詳細資訊，包括查詢詞元修剪、量化點積計算、量化重新縮放，以及篩選器的套用。這種全面的洞察讓您更容易理解並最佳化 neural sparse ANN 查詢結果。如需 `explain` 的更多資訊，請參閱 [Explain API]({{site.url}}{{site.baseurl}}/api-reference/explain/)。
+您可以提供 `explain` 參數，以瞭解 neural sparse 近似最近鄰 (ANN) 查詢的分數計算方式。啟用後，它會提供每個搜尋結果評分程序的詳細資訊，包括查詢詞元修剪、量化點積計算、量化重新縮放，以及篩選器的套用。如需 `explain` 的更多資訊，請參閱 [Explain API]({{site.url}}{{site.baseurl}}/api-reference/explain/)。
 
 `explain` 在資源與時間方面都是昂貴的操作。對於生產環境叢集，我們建議僅在疑難排解時少量使用。
 {: .warning }

@@ -49,7 +49,7 @@ OpenSearch 支援下列管線彙總。
 | [`avg_bucket`]({{site.url}}{{site.baseurl}}/aggregations/pipeline/avg-bucket/) | 同層級 | 計算前一個彙總中每個桶的指標平均值。 |
 | [`bucket_script`]({{site.url}}{{site.baseurl}}/aggregations/pipeline/bucket-script/) | 父層級 | 執行指令碼，在一組桶上對每個桶進行數值運算。 |
 | [`bucket_selector`]({{site.url}}{{site.baseurl}}/aggregations/pipeline/bucket-selector/) | 父層級 | 評估指令碼，以判斷 `histogram` (或 `date_histogram`) 彙總傳回的桶是否應納入最終結果。 |
-| [`bucket_sort`]({{site.url}}{{site.baseurl}}/aggregations/pipeline/bucket-selector/) | 父層級 | 對其父層級多桶彙總所產生的桶進行排序或截斷。 |
+| [`bucket_sort`]({{site.url}}{{site.baseurl}}/aggregations/pipeline/bucket-sort/) | 父層級 | 對其父層級多桶彙總所產生的桶進行排序或截斷。 |
 | [`cumulative_sum`]({{site.url}}{{site.baseurl}}/aggregations/pipeline/cumulative-sum/) | 父層級 | 計算前一個彙總各桶的累計總和。 |
 | [`derivative`]({{site.url}}{{site.baseurl}}/aggregations/pipeline/derivative/) | 父層級 | 計算彙總中每個桶的一階與二階導數。 |
 | [`extended_stats`]({{site.url}}{{site.baseurl}}/aggregations/pipeline/extended-stats/) | 同層級 | `stats_bucket` 彙總的更完整版本，提供額外的指標。 |

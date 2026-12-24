@@ -22,7 +22,7 @@ redirect_from:
 "indices": [
     {
       "name": "geonames",
-      "body": "geonames-index.json",
+      "body": "geonames-index.json"
     }
 ]
 ```

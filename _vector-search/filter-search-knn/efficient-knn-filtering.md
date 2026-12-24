@@ -38,7 +38,7 @@ Lucene 引擎支援在使用 HNSW 圖的 k-NN 搜尋中使用 Lucene 篩選器�
 
 在執行含篩選器的 k-NN 搜尋之前，您需要建立含有 `knn_vector` 欄位的索引。針對此欄位，您需要在對應中將 `lucene` 指定為引擎，並將 `hnsw` 指定為 `method`。
 
-下列請求會建立名為 `hotels-index` 的新索引，其中包含名為 `location` 的 `knn-filter` 欄位：
+下列請求會建立名為 `hotels-index` 的新索引，其中包含名為 `location` 的 `knn_vector` 欄位：
 
 ```json
 PUT /hotels-index
@@ -311,7 +311,7 @@ POST /_bulk?refresh
 
 現在您可以建立含篩選條件的 k-NN 搜尋。在 k-NN 查詢子句中，納入用於搜尋相似襯衫的襯衫向量表示法、要傳回的最近鄰數量（`k`），以及依尺寸和評分設定的篩選條件。
 
-下列請求會搜尋評分介於 7 到 10（含）之間的小號襯衫：
+下列請求會搜尋評分介於 7 到 10（含）之間的小尺寸襯衫：
 
 ```json
 POST /products-shirts/_search

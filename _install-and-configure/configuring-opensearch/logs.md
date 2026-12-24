@@ -132,7 +132,7 @@ DEBUG 和 TRACE 層級的輸出極為詳盡。若您為了疑難排解而啟用�
 | Security         | `org.opensearch.security`        | 用於對 Security 外掛程式中的驗證、授權與 TLS 進行偵錯。  |
 | k-NN             | `org.opensearch.knn`             | 用於對 k-NN 索引建置、搜尋與記憶體管理進行偵錯。     |
 | ML Commons       | `org.opensearch.ml`              | 用於模型註冊、推論與任務執行器。  |
-| Alerting         | `org.opensearch.alerting`        | 用於監視器執行與通知。     |
+| Alerting         | `org.opensearch.alerting`        | 用於監控執行情況與通知。     |
 | Index Management | `org.opensearch.indexmanagement` | 用於索引狀態管理（ISM）政策、索引彙總（rollup）與轉換。    |
 | Discovery -- Amazon Elastic Compute Cloud (Amazon EC2)  | `org.opensearch.discovery.ec2`   | 雲端探索資訊。       |
 
@@ -301,10 +301,10 @@ PUT _cluster/settings
 
 ```yaml
 # Number of expensive search tasks to log
-cluster.task.consumers.top_n.size:100
+cluster.task.consumers.top_n.size: 100
 
 # Logging interval
-cluster.task.consumers.top_n.frequency:30s
+cluster.task.consumers.top_n.frequency: 30s
 ```
 {% include copy.html %}
 

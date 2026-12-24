@@ -37,8 +37,8 @@ GET _snapshot/{repository}/
 
 | 參數 | 資料類型 | 說明 | 
 :--- | :--- | :---
-| `cluster_manager_timeout` | Time | 等待連線到叢集管理員節點的時間長度。選用，預設為 `30s`。 |
-| `timeout` | Time | 等待回應的時間長度。如果在逾時值之前未收到回應，請求會失敗並回傳錯誤。預設為 `30s`。 |
+| `cluster_manager_timeout` | 時間 | 等待連線到叢集管理員節點的時間長度。選用，預設為 `30s`。 |
+| `timeout` | 時間 | 等待回應的時間長度。如果在逾時值之前未收到回應，請求會失敗並回傳錯誤。預設為 `30s`。 |
 
 ## 範例請求
 
@@ -93,6 +93,7 @@ response = client.snapshot.verify_repository(
     },
     "rEPtFT/B+cuuOHnQn0jy4s" : {
       "name" : "node-2"
+    }
   }
 }
 ````
@@ -103,7 +104,7 @@ response = client.snapshot.verify_repository(
 
 | 欄位 | 資料類型 | 說明 | 
 :--- | :--- | :---
-| `nodes` | 物件 | 連線到該快照儲存庫的節點清單（不是陣列）。每個節點本身是一個屬性，其中節點 ID 是鍵，並包含一個 ID（物件）和一個名稱（字串）。 |
+| `nodes` | 物件 | 連線到該快照儲存庫的節點清單（不是陣列）。每個節點本身是一個屬性，其中節點 ID 是鍵，而名稱具有一個 ID（物件）和一個名稱（字串）。 |
 
 ## 必要權限
 

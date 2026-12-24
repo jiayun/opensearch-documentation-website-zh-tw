@@ -163,7 +163,8 @@ terms:
   - {en: source code, zh: 原始碼}
   - {en: function, zh: 函式}
   - {en: variable, zh: 變數}
-  - {en: operator, zh: 運算子}
+  - {en: operator, zh: 運算子, note: "適用於查詢語法、程式設計與數學運算。Kubernetes 元件名稱保留 Operator。"}
+  - {en: OpenSearch Kubernetes Operator, zh: OpenSearch Kubernetes Operator, note: "指自動部署與管理 OpenSearch 及 OpenSearch Dashboards 的 Kubernetes 元件。首次使用全名，後續可簡稱 Operator。"}
   - {en: postfix operator, zh: 後置運算子, note: "查詢字串中的 term followed by the ~ operator 指詞彙後接 ~，例如 wind~1。保留運算子與詞彙的相對位置。"}
   - {en: slop (phrase query), zh: 詞距, note: "指片語比對容許的詞彙位置距離。程式碼及參數名稱 slop、phrase_slop 保留原文。"}
   - {en: algorithm, zh: 演算法}

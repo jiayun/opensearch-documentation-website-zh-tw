@@ -11,7 +11,7 @@ nav_order: 10
 **3.0 版新增**
 {: .label .label-purple }
 
-您可以提供 `explain` 參數，以了解 `knn` 查詢中分數的計算、正規化與合併方式。啟用後，它會提供每個搜尋結果評分程序的詳細資訊，包括所使用的分數正規化技術、不同分數的合併方式，以及各個子查詢分數的計算過程。這種全面的洞察讓您更容易理解並最佳化 `knn` 查詢結果。如需 `explain` 的更多資訊，請參閱 [Explain API]({{site.url}}{{site.baseurl}}/api-reference/explain/)。
+您可以提供 `explain` 參數，以了解 `knn` 查詢中分數的計算、正規化與合併方式。啟用後，它會提供每個搜尋結果評分程序的詳細資訊，包括所使用的分數正規化技術、不同分數的合併方式，以及各個子查詢分數的計算過程。如需 `explain` 的更多資訊，請參閱 [Explain API]({{site.url}}{{site.baseurl}}/api-reference/explain/)。
 
 `explain` 在資源與時間方面都是昂貴的操作。對於正式環境叢集，我們建議僅在疑難排解時少量使用。
 {: .warning }
@@ -23,7 +23,7 @@ GET {index}/_search?explain=true
 POST {index}/_search?explain=true
 ```
 
-`explain`：使用 Lucene 引擎的所有類型 k-NN 搜尋，不會像 Faiss 引擎那樣回傳詳細說明。
+使用 Lucene 引擎的所有類型 k-NN 搜尋，其 `explain` 不會像 Faiss 引擎那樣回傳詳細說明。
 {: .note }
 
 `explain` 參數適用於使用 Faiss 引擎的下列 k-NN 搜尋類型：
@@ -32,10 +32,10 @@ POST {index}/_search?explain=true
 - 搭配 [精確搜尋]({{site.url}}{{site.baseurl}}/vector-search/vector-search-techniques/knn-score-script/) 的近似 k-NN 搜尋
 - [磁碟型搜尋]({{site.url}}{{site.baseurl}}/vector-search/optimizing-storage/disk-based-vector-search/)
 - [搭配高效篩選的 k-NN 搜尋]({{site.url}}{{site.baseurl}}/vector-search/filter-search-knn/efficient-knn-filtering/)
-- [放射狀搜尋]({{site.url}}{{site.baseurl}}/vector-search/specialized-operations/radial-search-knn/)
+- [徑向搜尋]({{site.url}}{{site.baseurl}}/vector-search/specialized-operations/radial-search-knn/)
 - 搭配 `term` 查詢的 k-NN 搜尋
 
-`explain`：使用巢狀欄位的 k-NN 搜尋，不會像其他搜尋那樣回傳詳細說明。
+使用巢狀欄位的 k-NN 搜尋，其 `explain` 不會像其他搜尋那樣回傳詳細說明。
 {: .note }
 
 您可以將 `explain` 參數作為查詢參數提供：
@@ -251,6 +251,7 @@ GET my-knn-index/_search
       }
     ]
   }
+}
 ```
 </details>
 
@@ -510,7 +511,7 @@ GET my-knn-index/_search?explain=true
 ```
 </details>
 
-## 範例：使用詞項查詢的 k-NN 搜尋
+## 範例：搭配 term 查詢的 k-NN 搜尋
 
 ```json
 GET my-knn-index/_search?explain=true

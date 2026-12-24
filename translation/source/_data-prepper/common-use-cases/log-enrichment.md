@@ -104,7 +104,7 @@ processor:
   - add_entries:
       entries:
         - key: "key_three"
-          format: "${key_one}-${key_two}
+          format: "${key_one}-${key_two}"
 ```
 {% include copy-curl.html %}
 
@@ -265,7 +265,7 @@ The processor modifies the event by adding the new `myobject` object:
         "somevalue" : "val-b3",
         "anothervalue" : "val-b4"
       }
-    ]
+    ],
     "c" : [
       {
         "somekey" : "c",
@@ -307,7 +307,7 @@ The fields in the newly created `myobject` are then flattened accordingly:
       "somekey" : "b",
       "somevalue" : "val-b1",
       "anothervalue" : "val-b2"
-    }
+    },
     "c" : {
       "somekey" : "c",
       "somevalue" : "val-c1",
@@ -378,7 +378,7 @@ processor:
       entries:
         - source: "message"
           from: "[a-zA-Z0-9_]+"
-          to:""
+          to: ""
         - source: "message"
           from: "[ ]+"
           to: "_"  

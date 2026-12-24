@@ -12,7 +12,7 @@ nav_order: 70
 **2.19 版推出**
 {: .label .label-purple }
 
-您可以提供 `explain` 參數，以了解混合查詢如何計算、正規化及合併分數。啟用後，它會提供每個搜尋結果評分過程的詳細資訊。這包括顯示所使用的分數正規化技術、不同分數如何合併，以及個別子查詢分數的計算。這項完整資訊可讓您更容易了解並最佳化混合查詢結果。如需 `explain` 的詳細資訊，請參閱 [Explain API]({{site.url}}{{site.baseurl}}/api-reference/explain/)。
+您可以提供 `explain` 參數，以了解混合查詢如何計算、正規化及合併分數。啟用後，它會提供每個搜尋結果評分過程的詳細資訊。這包括顯示所使用的分數正規化技術、不同分數如何合併，以及個別子查詢分數的計算。如需 `explain` 的詳細資訊，請參閱 [Explain API]({{site.url}}{{site.baseurl}}/api-reference/explain/)。
 
 `explain` 在資源與時間方面都是高成本的操作。對於正式環境叢集，建議僅在疑難排解時少量使用。
 {: .warning }
@@ -111,10 +111,10 @@ POST my-nlp-index/_search?search_pipeline=my_pipeline&explain=true
 回應包含評分資訊：
 
 <details markdown="block">
-<summary>
+  <summary>
     回應
-</summary>
-{: .text-delta}
+  </summary>
+  {: .text-delta}
 
 ```json
 {

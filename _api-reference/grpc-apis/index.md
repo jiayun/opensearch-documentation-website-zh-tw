@@ -51,7 +51,7 @@ OpenSearch gRPC 功能提供另一種高效能的傳輸層，使用 [gRPC](https
 
 ```yaml
 aux.transport.types: [transport-grpc]
-aux.transport.transport-grpc.port: '9400-9500' // optional
+aux.transport.transport-grpc.port: '9400-9500' # optional
 ```
 {% include copy.html %}
 
@@ -59,7 +59,7 @@ aux.transport.transport-grpc.port: '9400-9500' // optional
 
 ```yaml
 aux.transport.types: [secure-transport-grpc]
-aux.transport.transport-grpc.port: '9400-9500' // optional
+aux.transport.transport-grpc.port: '9400-9500' # optional
 ```
 {% include copy.html %}
 

@@ -12,7 +12,7 @@ redirect_from:
 **2.17.0 版新增**
 {: .label .label-purple }
 
-這是一項實驗性功能，不建議在正式環境中使用。若要了解此功能的進度或提供意見回饋，請參閱相關的 [GitHub issue](https://github.com/opensearch-project/OpenSearch/issues/9065)。    
+這是一項實驗性功能，不建議在正式環境中使用。若要了解此功能的進度或提供意見回饋，請參閱相關的 [GitHub 議題](https://github.com/opensearch-project/OpenSearch/issues/9065)。    
 {: .warning}
 
 串流大量作業 (streaming bulk) 讓您以串流方式傳送請求，並以串流回應取得結果，藉此新增、更新或刪除多份文件。相較於傳統的 [Bulk API]({{site.url}}{{site.baseurl}}/api-reference/document-apis/bulk/)，串流匯入 (streaming ingestion) 免去估算批次大小的需要 (批次大小會受到叢集在任何時間點的運作狀態影響)，並且能在多個用戶端與叢集之間自然地施加背壓 (backpressure)。串流可透過 HTTP/2 或 HTTP/1.1 (使用分塊傳輸編碼 (chunked transfer encoding)) 運作，視用戶端與叢集所支援的功能而定。
@@ -40,12 +40,12 @@ OpenSearch 也接受對 `_bulk/stream` 路徑的 PUT 請求，但我們強烈建
 參數 | 資料類型 | 說明
 :--- | :--- | :---
 `pipeline` | 字串 | 用於預先處理文件的管線 ID。
-`refresh` | Enum | 執行編製索引作業後，是否重新整理受影響的分片。預設為 `false`。`true` 會使變更立即顯示在搜尋結果中，但會降低叢集效能。`wait_for` 會等待重新整理。請求需要較長時間才會傳回，但不會降低叢集效能。
+`refresh` | 列舉 | 執行編製索引作業後，是否重新整理受影響的分片。預設為 `false`。`true` 會使變更立即顯示在搜尋結果中，但會降低叢集效能。`wait_for` 會等待重新整理。請求需要較長時間才會傳回，但不會降低叢集效能。
 `require_alias` | 布林值 | 設為 `true` 時，要求所有動作都以索引別名而非索引為目標。預設為 `false`。
 `routing` | 字串 | 適用於未指定自身路由之作業的預設路由值。
-`timeout` | Time | 等待請求傳回的時間長度。預設為 `1m`。
+`timeout` | 時間 | 等待請求傳回的時間長度。預設為 `1m`。
 `wait_for_active_shards` | 字串 | 指定在 OpenSearch 處理大量請求之前，必須可用的作用中分片數量。預設為 `1`（僅主要分片）。可設為 `all` 或正整數。大於 1 的值需要副本。例如，若您指定的值為 3，索引必須有 2 個副本分散在另外 2 個節點上，請求才能成功。
-`batch_interval` | Time | 指定在將批次傳送至資料節點之前，應將大量作業累積成批次的時間長度。必須大於 0。若未指定，則不會依時間將作業分批。
+`batch_interval` | 時間 | 指定在將批次傳送至資料節點之前，應將大量作業累積成批次的時間長度。必須大於 0。若未指定，則不會依時間將作業分批。
 `batch_size` | 整數 | 指定在將批次傳送至資料節點之前，應將多少個大量作業累積成一個批次。必須大於 0。預設為 `1`。
 {% comment %}_source | List | asdf
 `_source_excludes` | List | asdf

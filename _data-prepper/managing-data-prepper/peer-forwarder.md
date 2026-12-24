@@ -23,7 +23,7 @@ Peer Forwarder 會根據支援的處理器所提供的識別鍵來將事件分�
 靜態探索模式可讓 Data Prepper 節點使用 IP 位址或網域名稱清單來探索節點。靜態探索模式的範例請參閱下列 YAML 檔案：
 
 ```yaml
-peer_forwarder:4
+peer_forwarder:
   discovery_mode: static
   static_endpoints: ["data-prepper1", "data-prepper2"]
 ```
@@ -93,25 +93,25 @@ Data Prepper 也必須以必要的權限執行。下列 AWS Identity and Access 
 
 | 值 | 類型 | 說明 |
 | ----  | --- |  ----------- |
-| `port` | Integer | 介於 0 與 65535 之間的值，代表 Peer Forwarder 伺服器執行所在的連接埠。預設值為 `4994`。 |
-| `request_timeout` | Integer | 代表 Peer Forwarder HTTP 伺服器的請求逾時時間長度（毫秒）。預設值為 `10000`。 |
-| `server_thread_count` | Integer | 代表 Peer Forwarder 伺服器使用的執行緒數量。預設值為 `200`。|
-| `client_thread_count` | Integer | 代表 Peer Forwarder 用戶端使用的執行緒數量。預設值為 `200`。|
-| `maxConnectionCount`  | Integer | 代表 Peer Forwarder 伺服器的最大開啟連線數。預設值為 `500`。 |
-| `discovery_mode` | String | 代表要使用的對等探索模式。允許的值為 `local_node`、`static`、`dns` 與 `aws_cloud_map`。預設為 `local_node`，即在本機處理事件。 |
-| `static_endpoints` | List | 包含所有 Data Prepper 執行個體的端點。當 `discovery_mode` 設定為 `static` 時為必要。 |
-|  `domain_name` | String | 代表要用來查詢 DNS 的單一網域名稱。通常透過為同一網域建立多個 [DNS A 記錄](https://www.cloudflare.com/learning/dns/dns-records/dns-a-record/) 來使用。當 `discovery_mode` 設定為 `dns` 時為必要。 |
-| `aws_cloud_map_namespace_name`  | String | 代表使用 AWS Cloud Map 服務探索時的 AWS Cloud Map 命名空間。當 `discovery_mode` 設定為 `aws_cloud_map` 時為必要。  |
-| `aws_cloud_map_service_name` | String | 代表使用 AWS Cloud Map 服務探索時的 AWS Cloud Map 服務。當 `discovery_mode` 設定為 `aws_cloud_map` 時為必要。 |
-| `aws_cloud_map_query_parameters`  | Map | 鍵值對，用於根據附加至執行個體的自訂屬性篩選結果。僅會傳回符合所有指定鍵值對的執行個體。 |
-| `buffer_size` | Integer | 代表緩衝區可接受的最大未檢查記錄數（未檢查記錄數等於寫入緩衝區的記錄數加上仍在處理中且尚未由 Checkpointing API 檢查的記錄數）。預設為 `512`。 |
-| `batch_size` |  Integer | 代表緩衝區在讀取時可傳回的最大記錄數。預設為 `48`。 |
-| `batch_delay` | Integer | 代表從 Peer Forwarder 緩衝區擷取 `batch_size` 筆記錄的最長時間（毫秒）。如果在此時間內未達到 `batch_size`，則會傳回部分批次。如果設定為 `0`，則會立即傳回最多 `batch_size` 筆的所有可用記錄。如果緩衝區為空，則會封鎖最多 5 毫秒以等待記錄。預設為 `3000`。 |
-|  `aws_region` |  String | 代表使用 `ACM`、`Amazon S3` 或 `AWS Cloud Map` 的 AWS 區域，並在符合下列任一條件時為必要：<br> - `use_acm_certificate_for_ssl` 設定已設為 `true`。 <br> - `ssl_certificate_file` 或 `ssl_key_file` 指定了 Amazon Simple Storage Service (Amazon S3) URI（例如 s3://mybucket/path/to/public.cert）。<br> - `discovery_mode` 已設為 `aws_cloud_map`。 |
-| `drain_timeout`  | Duration | 代表 Peer Forwarder 在關機前等待完成資料處理的時間長度。 |
-| `forwarding_batch_size` | Integer | 代表在每次對對等節點的請求中要傳送的最大記錄數。預設為 `1500`。最大值為 `15000`。 |
-| `forwarding_batch_queue_depth` | Integer | 代表批次處理佇列的深度。此值為一個純量，用於決定在將記錄傳送至對等節點之前，用於批次處理記錄的鏈結封鎖佇列的大小。佇列大小由公式 `workers * forwarding_batch_size * forwarding_batch_queue_depth` 決定。預設為 `1`。 |
-| `forwarding_batch_timeout` | Duration | 代表將批次排清至對等節點之間可發生的最長時間。預設為 `3s`。 |
+| `port` | 整數 | 介於 0 與 65535 之間的值，代表 Peer Forwarder 伺服器執行所在的連接埠。預設值為 `4994`。 |
+| `request_timeout` | 整數 | 代表 Peer Forwarder HTTP 伺服器的請求逾時時間長度（毫秒）。預設值為 `10000`。 |
+| `server_thread_count` | 整數 | 代表 Peer Forwarder 伺服器使用的執行緒數量。預設值為 `200`。|
+| `client_thread_count` | 整數 | 代表 Peer Forwarder 用戶端使用的執行緒數量。預設值為 `200`。|
+| `maxConnectionCount`  | 整數 | 代表 Peer Forwarder 伺服器的最大開啟連線數。預設值為 `500`。 |
+| `discovery_mode` | 字串 | 代表要使用的對等探索模式。允許的值為 `local_node`、`static`、`dns` 與 `aws_cloud_map`。預設為 `local_node`，即在本機處理事件。 |
+| `static_endpoints` | 清單 | 包含所有 Data Prepper 執行個體的端點。當 `discovery_mode` 設定為 `static` 時為必要。 |
+|  `domain_name` | 字串 | 代表要用來查詢 DNS 的單一網域名稱。通常透過為同一網域建立多個 [DNS A 記錄](https://www.cloudflare.com/learning/dns/dns-records/dns-a-record/) 來使用。當 `discovery_mode` 設定為 `dns` 時為必要。 |
+| `aws_cloud_map_namespace_name`  | 字串 | 代表使用 AWS Cloud Map 服務探索時的 AWS Cloud Map 命名空間。當 `discovery_mode` 設定為 `aws_cloud_map` 時為必要。  |
+| `aws_cloud_map_service_name` | 字串 | 代表使用 AWS Cloud Map 服務探索時的 AWS Cloud Map 服務。當 `discovery_mode` 設定為 `aws_cloud_map` 時為必要。 |
+| `aws_cloud_map_query_parameters`  | 對應表 | 鍵值對，用於根據附加至執行個體的自訂屬性篩選結果。僅會傳回符合所有指定鍵值對的執行個體。 |
+| `buffer_size` | 整數 | 代表緩衝區可接受的最大未檢查記錄數（未檢查記錄數等於寫入緩衝區的記錄數加上仍在處理中且尚未由 Checkpointing API 檢查的記錄數）。預設為 `512`。 |
+| `batch_size` |  整數 | 代表緩衝區在讀取時可傳回的最大記錄數。預設為 `48`。 |
+| `batch_delay` | 整數 | 代表從 Peer Forwarder 緩衝區擷取 `batch_size` 筆記錄的最長時間（毫秒）。如果在此時間內未達到 `batch_size`，則會傳回部分批次。如果設定為 `0`，則會立即傳回最多 `batch_size` 筆的所有可用記錄。如果緩衝區為空，則會封鎖最多 5 毫秒以等待記錄。預設為 `3000`。 |
+|  `aws_region` |  字串 | 代表使用 `ACM`、`Amazon S3` 或 `AWS Cloud Map` 的 AWS 區域，並在符合下列任一條件時為必要：<br> - `use_acm_certificate_for_ssl` 設定已設為 `true`。 <br> - `ssl_certificate_file` 或 `ssl_key_file` 指定了 Amazon Simple Storage Service (Amazon S3) URI（例如 s3://mybucket/path/to/public.cert）。<br> - `discovery_mode` 已設為 `aws_cloud_map`。 |
+| `drain_timeout`  | 時間長度 | 代表 Peer Forwarder 在關機前等待完成資料處理的時間長度。 |
+| `forwarding_batch_size` | 整數 | 代表在每次對對等節點的請求中要傳送的最大記錄數。預設為 `1500`。最大值為 `15000`。 |
+| `forwarding_batch_queue_depth` | 整數 | 代表批次處理佇列的深度。此值為一個純量，用於決定在將記錄傳送至對等節點之前，用於批次處理記錄的鏈結封鎖佇列的大小。佇列大小由公式 `workers * forwarding_batch_size * forwarding_batch_queue_depth` 決定。預設為 `1`。 |
+| `forwarding_batch_timeout` | 時間長度 | 代表將批次排清至對等節點之間可發生的最長時間。預設為 `3s`。 |
 
 ## SSL 組態
 
@@ -119,16 +119,16 @@ Data Prepper 也必須以必要的權限執行。下列 AWS Identity and Access 
 
 | 值 | 類型 | 說明 |
 | ----- | ---- | ----------- |
-| `ssl` | Boolean | 啟用 TLS/SSL。預設值為 `true`。 |
-| `ssl_certificate_file`| String | 代表 SSL 憑證鏈檔案路徑或 Amazon S3 路徑。以下為 Amazon S3 路徑的範例：`s3://<bucketName>/<path>`。預設為預設憑證檔案 `config/default_certificate.pem`。如需憑證產生方式的詳細資訊，請參閱[預設憑證](https://github.com/opensearch-project/data-prepper/tree/main/examples/certificates)。 |
-| `ssl_key_file`| String | 代表 SSL 金鑰檔案路徑或 Amazon S3 路徑。Amazon S3 路徑範例：`s3://<bucketName>/<path>`。預設為 `config/default_private_key.pem`，即預設私密金鑰檔案。如需私密金鑰檔案產生方式的詳細資訊，請參閱[預設憑證](https://github.com/opensearch-project/data-prepper/tree/main/examples/certificates)。 |
-| `ssl_insecure_disable_verification` | Boolean | 停用伺服器 TLS 憑證鏈的驗證。預設值為 `false`。 |
-| `ssl_fingerprint_verification_only` | Boolean | 停用伺服器 TLS 憑證鏈的驗證，改為僅驗證憑證指紋。預設值為 `false`。 |
-| `use_acm_certificate_for_ssl` | Boolean | 使用 AWS Certificate Manager (ACM) 的憑證與私密金鑰啟用 TLS/SSL。預設值為 `false`。 |
-| `acm_certificate_arn`| String | 代表 ACM 憑證的 Amazon Resource Name (ARN)。ACM 憑證優先於 Amazon S3 或本機檔案系統憑證。若 `use_acm_certificate_for_ssl` 設為 `true` 則為必要。 |
-| `acm_private_key_password` | String | 代表將用於解密私密金鑰的 ACM 私密金鑰密碼。若未提供，將產生隨機密碼。 |
-| `acm_certificate_timeout_millis` | Integer | 代表 ACM 取得憑證所需的逾時時間 (毫秒)。預設值為 `120000`。 |
-| `aws_region` | String | 代表使用 ACM、Amazon S3 或 AWS Cloud Map 的 AWS 區域。若 `use_acm_certificate_for_ssl` 設為 `true` 或 `ssl_certificate_file` 則為必要。當 `ssl_key_file` 設為使用 Amazon S3 路徑，或 `discovery_mode` 設為 `aws_cloud_map` 時亦為必要。 |
+| `ssl` | 布林值 | 啟用 TLS/SSL。預設值為 `true`。 |
+| `ssl_certificate_file`| 字串 | 代表 SSL 憑證鏈檔案路徑或 Amazon S3 路徑。以下為 Amazon S3 路徑的範例：`s3://<bucketName>/<path>`。預設為預設憑證檔案 `config/default_certificate.pem`。如需憑證產生方式的詳細資訊，請參閱[預設憑證](https://github.com/opensearch-project/data-prepper/tree/main/examples/certificates)。 |
+| `ssl_key_file`| 字串 | 代表 SSL 金鑰檔案路徑或 Amazon S3 路徑。Amazon S3 路徑範例：`s3://<bucketName>/<path>`。預設為 `config/default_private_key.pem`，即預設私密金鑰檔案。如需私密金鑰檔案產生方式的詳細資訊，請參閱[預設憑證](https://github.com/opensearch-project/data-prepper/tree/main/examples/certificates)。 |
+| `ssl_insecure_disable_verification` | 布林值 | 停用伺服器 TLS 憑證鏈的驗證。預設值為 `false`。 |
+| `ssl_fingerprint_verification_only` | 布林值 | 停用伺服器 TLS 憑證鏈的驗證，改為僅驗證憑證指紋。預設值為 `false`。 |
+| `use_acm_certificate_for_ssl` | 布林值 | 使用 AWS Certificate Manager (ACM) 的憑證與私密金鑰啟用 TLS/SSL。預設值為 `false`。 |
+| `acm_certificate_arn`| 字串 | 代表 ACM 憑證的 Amazon Resource Name (ARN)。ACM 憑證優先於 Amazon S3 或本機檔案系統憑證。若 `use_acm_certificate_for_ssl` 設為 `true` 則為必要。 |
+| `acm_private_key_password` | 字串 | 代表將用於解密私密金鑰的 ACM 私密金鑰密碼。若未提供，將產生隨機密碼。 |
+| `acm_certificate_timeout_millis` | 整數 | 代表 ACM 取得憑證所需的逾時時間 (毫秒)。預設值為 `120000`。 |
+| `aws_region` | 字串 | 代表使用 ACM、Amazon S3 或 AWS Cloud Map 的 AWS 區域。若 `use_acm_certificate_for_ssl` 設為 `true` 或 `ssl_certificate_file` 則為必要。當 `ssl_key_file` 設為使用 Amazon S3 路徑，或 `discovery_mode` 設為 `aws_cloud_map` 時亦為必要。 |
 
 #### 範例組態
 

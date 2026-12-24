@@ -19,7 +19,7 @@ nav_order: 35
 
 ## 篩選
 
-使用 [`drop_events`]({{site.url}}{{site.baseurl}}/data-prepper/pipelines/configuration/processors/drop-events/) 處理器，在將記錄事件傳送至接收端之前，篩除特定事件。例如，如果您正在收集網頁請求記錄檔，且只想儲存未成功的請求，可以建立下列管線，捨棄回應狀態碼小於 400 的所有請求，僅保留 HTTP 狀態碼為 400 及以上的記錄事件。
+使用 [`drop_events`]({{site.url}}{{site.baseurl}}/data-prepper/pipelines/configuration/processors/drop-events/) 處理器，在將記錄事件傳送至接收器之前，篩除特定事件。例如，如果您正在收集網頁請求記錄檔，且只想儲存未成功的請求，可以建立下列管線，捨棄回應狀態碼小於 400 的所有請求，僅保留 HTTP 狀態碼為 400 及以上的記錄事件。
 
 ```yaml
 log-pipeline:
@@ -105,7 +105,7 @@ processor:
   - add_entries:
       entries:
         - key: "key_three"
-          format: "${key_one}-${key_two}
+          format: "${key_one}-${key_two}"
 ```
 {% include copy-curl.html %}
 
@@ -266,7 +266,7 @@ processor:
         "somevalue" : "val-b3",
         "anothervalue" : "val-b4"
       }
-    ]
+    ],
     "c" : [
       {
         "somekey" : "c",
@@ -308,7 +308,7 @@ processor:
       "somekey" : "b",
       "somevalue" : "val-b1",
       "anothervalue" : "val-b2"
-    }
+    },
     "c" : {
       "somekey" : "c",
       "somevalue" : "val-c1",
@@ -379,7 +379,7 @@ processor:
       entries:
         - source: "message"
           from: "[a-zA-Z0-9_]+"
-          to:""
+          to: ""
         - source: "message"
           from: "[ ]+"
           to: "_"  

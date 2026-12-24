@@ -36,7 +36,7 @@ pyspark --packages org.opensearch.client:opensearch-spark-40_2.13:2.0.0
 ```
 {% include copy.html %}
 
-或者，在您的建置檔案中將 Spark 加入為相依性：
+或者，在您的建置檔案中將連接器加入為相依性：
 
 ```xml
 <dependency>
@@ -233,7 +233,7 @@ df = spark.read.format("opensearch") \
 
 ### 基本驗證
 
-為已啟用驗證的 OpenSearch 叢集提供憑證：
+為已啟用驗證的 OpenSearch 叢集提供認證資訊：
 
 ```python
 df.write.format("opensearch") \
@@ -283,7 +283,7 @@ val filtered = sc.opensearchRDD("people", "?q=name:John")
 
 ### Spark Structured Streaming
 
-此連接器支援將 Spark Structured Streaming 作為接收端：
+此連接器支援作為 Spark Structured Streaming 的接收器 (sink)：
 
 ```scala
 val query = streamingDF.writeStream

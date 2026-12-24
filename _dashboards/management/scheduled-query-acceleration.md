@@ -33,7 +33,7 @@ SQA 提供下列優點：
 
 - [使用 OpenSearch 索引最佳化查詢效能]({{site.url}}{{site.baseurl}}/dashboards/management/accelerate-external-data/)
 - [Flint 索引重新整理](https://github.com/opensearch-project/opensearch-spark/blob/main/docs/index.md#flint-index-refresh)
-- [Index State Management](https://github.com/opensearch-project/opensearch-spark/blob/main/docs/index.md#index-state-transition-1)
+- [索引狀態管理](https://github.com/opensearch-project/opensearch-spark/blob/main/docs/index.md#index-state-transition-1)
 
 ## 先決條件
 
@@ -134,7 +134,7 @@ SHOW FLINT INDEXES IN spark_catalog.default;
 
 使用下列命令來管理排程工作。
 
-### 啟用工作
+### 停用工作
 
 若要停用使用內部或外部排程器的自動重新整理，請將 `auto_refresh` 設為 `false`：
 
